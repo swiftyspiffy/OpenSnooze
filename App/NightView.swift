@@ -1,0 +1,592 @@
+import SwiftUI
+import Charts
+
+struct Dashboard: View {
+    let archive: Archive
+    @State var selected: Night
+    @State private var choosing = false
+    @State private var customizing = false
+    @State private var comparing = false
+    @State private var bedside = false
+    @State private var signal = ""
+    @State private var cursor: Date?
+    @State private var focusedStage: String?
+    @State private var showingEvents = false
+    @State private var checkingTonight = false
+    @State private var writingNote = false
+    @State private var collection: Milestones?
+    @State private var celebration: Day?
+    @AppStorage("celebration.haptics") private var haptics = true
+    @AppStorage("celebration.effects") private var effects = true
+    @AppStorage("morningGreeting") private var showGreeting = true
+    @AppStorage(DashboardLayout.key) private var stored = Data()
+    @Environment(Library.self) private var library
+    @Environment(\.dynamicTypeSize) private var size
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var direction
+    @Environment(\.scenePhase) private var phase
+
+    private var index: Int { archive.nights.firstIndex { $0.day == selected.day } ?? 0 }
+    private var zone: String { selected.originZone ?? archive.zone }
+    private var previous: Night? { archive.previousUse(before: selected) }
+    private var comparison: Night? {
+        previous ?? archive.nights.first { $0.day != selected.day }
+    }
+
+    var body: some View {
+        let groups = DashboardLayout.load(stored).groups(for: selected, sample: archive.isSample)
+        GeometryReader { proxy in
+            HStack(alignment: .top, spacing: 0) {
+                if UIDevice.current.userInterfaceIdiom == .pad,
+                   let width = ReportLayout.calendarWidth(in: proxy.size, largeText: size.isAccessibilitySize) {
+                    CalendarRail(nights: archive.nights, selected: selected.day, choose: select) {
+                        comparing = true
+                    }.frame(width: width)
+                    Divider()
+                }
+                pages(groups)
+            }
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+        .navigationTitle("Nightly report")
+        .helpTools(.night)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    if !archive.isSample {
+                        Button("Sleep journal", systemImage: "book.closed") { writingNote = true }
+                    }
+                    Button("Ready for tonight", systemImage: "checkmark.circle") { checkingTonight = true }
+                    Button("Customize Night", systemImage: "slider.horizontal.3") { customizing = true }
+                    Button("Compare nights", systemImage: "rectangle.split.2x1") { comparing = true }
+                        .disabled(comparison == nil)
+                    if !archive.isSample {
+                        Button("Bedside mode", systemImage: "bed.double.fill") { bedside = true }
+                    }
+                } label: { Label("Night options", systemImage: "ellipsis.circle") }
+            }
+        }
+        .navigationDestination(isPresented: $checkingTonight) { Tonight(library: library) }
+        .navigationDestination(isPresented: $writingNote) { JournalEditor(store: library.notebook, day: selected.day) }
+        .navigationDestination(isPresented: $showingEvents) {
+            EventList(events: selected.timeline ?? [], zone: zone)
+        }
+        .diagnosticSheet(isPresented: $choosing) {
+            NightPicker(title: String(localized: "Choose a night"), nights: archive.nights, selected: selected.day, pick: select)
+                .presentationSizing(.page)
+        }
+        .diagnosticSheet(isPresented: $customizing) { DashboardEditor() }
+        .diagnosticSheet(isPresented: $comparing) {
+            if let comparison {
+                NightComparison(archive: archive, first: selected, second: comparison)
+                    .presentationSizing(.page)
+            }
+        }
+        .fullScreenCover(isPresented: $bedside) { BedsideView(reader: library.airSense) }
+        .task {
+            if collection == nil { collection = Milestones(archive: archive, book: library.book) }
+        }
+        .task(id: phase == .active && selected.day == collection?.latest && groups.contains([.score])) {
+            guard !archive.isSample, phase == .active, groups.contains([.score]),
+                  collection?.celebrate(selected, today: Day(local: .now, zone: TimeZone(identifier: zone) ?? .current)) == true
+            else { return }
+            try? await Task.sleep(for: .milliseconds(600))
+            guard !Task.isCancelled, library.celebratedDays.insert(selected.day).inserted else { return }
+            let day = selected.day
+            celebration = day
+            try? await Task.sleep(for: .milliseconds(1400))
+            if celebration == day { celebration = nil }
+        }
+        .sensoryFeedback(.success, trigger: celebration) { _, new in haptics && new != nil }
+    }
+
+    private func pages(_ groups: [[NightCard]]) -> some View {
+        let split = DashboardLayout.splitIndex(groups)
+        let leading = Array(groups.prefix(split))
+        let rest = Array(groups.dropFirst(split))
+        let linked = rest.contains([.signals]) ? leading.first { $0.first?.isMetric == true } : nil
+        return ReportPages(singlePage: rest.isEmpty) { mode in
+            VStack(spacing: 14) {
+                HStack(spacing: 4) {
+                    step(-1)
+                    Spacer(minLength: 0)
+                    Button { choosing = true } label: {
+                        VStack(spacing: 1) {
+                            if let relative = selected.day.relative(to: Day(local: .now, zone: TimeZone(identifier: zone) ?? .current)) {
+                                Text(relative).font(.subheadline).foregroundStyle(Color.detailText)
+                            }
+                            Label(selected.day.label, systemImage: "calendar").font(.headline)
+                        }.multilineTextAlignment(.center).frame(minHeight: 44)
+                    }
+                    Spacer(minLength: 0)
+                    step(1)
+                }
+                if showGreeting, selected.day == archive.latestForAlert?.day || (archive.isSample && selected.day == archive.nights.last?.day),
+                   selected.provisional != true, selected.minutes > 0 {
+                    TimelineView(.everyMinute) { tick in
+                        let hour = Calendar.current.component(.hour, from: tick.date)
+                        let today = Day(local: tick.date, zone: TimeZone(identifier: zone) ?? .current)
+                        if (5..<15).contains(hour), selected.day == today || selected.day == today.advanced(-1) {
+                            SunriseGreeting(night: selected, previous: previous, hour: hour)
+                        }
+                    }
+                }
+                if !archive.isSample && library.airSense.readingAutomatically {
+                    SyncStatus(title: String(localized: "Checking your AirSense for new nights…")).panel()
+                } else if !archive.isSample && library.airSense.state.active == true && [.connected, .reading].contains(library.airSense.phase) {
+                    Button("Bedside mode", systemImage: "bed.double.fill") { bedside = true }
+                        .buttonStyle(.bordered).controlSize(.large)
+                }
+                let summary = mode == .rows && leading.count <= 2 && !size.isAccessibilitySize
+                    ? AnyLayout(HStackLayout(alignment: .top, spacing: 14))
+                    : AnyLayout(VStackLayout(spacing: 14))
+                summary { cards(leading, mode: mode, linked: mode == .continuous ? nil : linked) }
+                if let previous, selected.minutes > 0, groups.joined().contains(where: { $0.isMetric || $0 == .score }) {
+                    Text("Changes since your previous use on \(previous.day.short)")
+                        .font(.footnote).foregroundStyle(Color.detailText).frame(maxWidth: .infinity, alignment: .leading)
+                }
+                if groups.joined().contains(.score) {
+                    NightReviewView(night: selected, nights: archive.nights).id(selected.day)
+                }
+                if archive.source == AirSenseSummary.source, selected.minutes > 0, selected.score == nil, groups.contains([.score]) {
+                    Text("A score needs usage, leak, events per hour and mask on/off count. Some readings are missing for this night.")
+                        .font(.caption).foregroundStyle(Color.detailText).frame(maxWidth: .infinity, alignment: .leading)
+                }
+                Text("Therapy time measures machine use. Talk to your doctor before making medical decisions or changing therapy.")
+                    .font(.footnote).foregroundStyle(Color.detailText).fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                if let adjustment = selected.noonAdjustment {
+                    Text(adjustment.weightedRates
+                         ? String(localized: "Therapy continued past noon. Usage and events per hour include both parts. Leak and detailed readings come from the first report.")
+                         : String(localized: "We counted the session that crossed noon just once. Events per hour, leak and detailed readings use the machine’s noon-to-noon report."))
+                        .font(.footnote).foregroundStyle(Color.detailText).frame(maxWidth: .infinity, alignment: .leading)
+                } else if selected.readingScope == .pdfChart {
+                    Text("Daily use and events per hour are estimates from the myAir PDF charts. Only the last 30 days of each report show daily events per hour.")
+                        .font(.footnote).foregroundStyle(Color.detailText).frame(maxWidth: .infinity, alignment: .leading)
+                } else if let scope = selected.importedScope {
+                    Text(scope == .weightedNoon
+                         ? String(localized: "This report spans noon. Rates combine both parts. Leak comes from the first report.")
+                         : String(localized: "The session crossed noon. Rates and leak are for the machine’s reporting day."))
+                        .font(.footnote).foregroundStyle(Color.detailText)
+                } else if selected.leak != nil && groups.joined().contains(.seal) {
+                    Text(selected.totalLeak == true ? String(localized: "Total leak includes the mask vent. The 95th percentile uses five-minute averages.") : String(localized: "Leak is the nightly 95th percentile. A dash means the source supplied no value."))
+                        .font(.caption).foregroundStyle(Color.detailText).frame(maxWidth: .infinity, alignment: .leading)
+                }
+                if mode != .continuous { source }
+            }
+        } detail: { mode in
+            cards(rest, mode: mode, linked: mode == .continuous ? nil : linked)
+            if selected.minutes == 0 {
+                Text("This report records zero minutes of usage. No session is assumed.").font(.callout).panel()
+            }
+            if mode == .continuous { source }
+        }
+    }
+
+    @ViewBuilder private func cards(_ groups: [[NightCard]], mode: ReportLayout.Mode, linked: [NightCard]?) -> some View {
+        ForEach(groups, id: \.self) { group in
+            switch group.first {
+            case .score:
+                NavigationLink {
+                    if selected.score != nil { ScoreDetails(night: selected, archive: archive) }
+                    else { MetricDetails(trend: .summary(.usage), night: selected, archive: archive) }
+                } label: {
+                    ScoreCard(night: selected, sample: archive.isSample, previous: previous, showsDetails: true,
+                              recognition: archive.isSample ? nil : collection?.recognition(selected),
+                              celebrate: effects && celebration == selected.day && !reduceMotion)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint(selected.score == nil ? String(localized: "View therapy time") : String(localized: "View score breakdown"))
+                .gesture(NightSwipe(direction: .left) { move(direction == .leftToRight ? 1 : -1) })
+                .gesture(NightSwipe(direction: .right) { move(direction == .leftToRight ? -1 : 1) })
+            case .signals:
+                if let traces = selected.traces, !traces.isEmpty {
+                    Signals(traces: traces, zone: zone, signal: $signal, focus: $cursor, short: mode == .rows)
+                    if linked == nil, let cursor {
+                        AtTime(traces: traces, time: cursor, zone: zone) { self.cursor = nil }
+                    }
+                }
+            case .timeline:
+                TimelinePanel(night: selected, zone: zone, stage: focusedStage, showSignals: linked == nil, cursor: $cursor, showingEvents: $showingEvents)
+            case .details:
+                NightDetailsLink(night: selected, zone: zone, isAirSense: archive.source == AirSenseSummary.source)
+            case .sleep:
+                if let window = SleepWindow(day: selected.day, timeZone: zone, adjustment: selected.noonAdjustment) {
+                    SleepLink(night: selected, zone: zone, window: window, crosshair: $cursor, focusedStage: $focusedStage).id(selected.day)
+                }
+            case .milestones: MilestoneLink(archive: archive)
+            default:
+                if group == linked,
+                   let cursor, let traces = selected.traces {
+                    AtTime(traces: traces, time: cursor, zone: zone) { self.cursor = nil }
+                } else {
+                    Breakdown(night: selected, archive: archive, previous: previous, cards: group)
+                }
+            }
+        }
+    }
+
+    private var source: some View {
+        VStack(spacing: 5) {
+            if let profile = library.book.profile(for: selected) { MachineBadge(machine: profile).font(.callout) }
+            Text((selected.origin ?? archive.source).localizedLabel + "  ·  " + archive.created.formatted(date: .abbreviated, time: .omitted))
+                .foregroundStyle(Color.detailText).font(.caption).frame(maxWidth: .infinity)
+        }
+    }
+
+    private func select(_ night: Night) {
+        guard night.day != selected.day else { return }
+        cursor = nil
+        focusedStage = nil
+        celebration = nil
+        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.36)) { selected = night }
+    }
+
+    private func move(_ amount: Int) {
+        let next = index + amount
+        if archive.nights.indices.contains(next) { select(archive.nights[next]) }
+    }
+
+    private func step(_ amount: Int) -> some View {
+        Button { move(amount) } label: {
+            Image(systemName: amount < 0 ? "chevron.backward" : "chevron.forward")
+                .font(.headline).frame(width: 44, height: 44)
+                .background(Color.lagoon.opacity(0.08), in: .circle)
+        }.accessibilityLabel(amount < 0 ? String(localized: "Previous recorded night") : String(localized: "Next recorded night"))
+            .disabled(!archive.nights.indices.contains(index + amount))
+            .keyboardShortcut(amount < 0 ? .leftArrow : .rightArrow, modifiers: [.command])
+    }
+}
+
+/// A horizontal recognizer leaves vertical scrolling and taps to the enclosing controls.
+private struct NightSwipe: UIGestureRecognizerRepresentable {
+    let direction: UISwipeGestureRecognizer.Direction
+    let perform: () -> Void
+
+    func makeUIGestureRecognizer(context: Context) -> UISwipeGestureRecognizer {
+        let swipe = UISwipeGestureRecognizer()
+        swipe.direction = direction
+        return swipe
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: UISwipeGestureRecognizer, context: Context) {
+        if recognizer.state == .ended { perform() }
+    }
+}
+
+struct AtTime: View {
+    let traces: [Trace]
+    let time: Date
+    let zone: String
+    let clear: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Label(clock(time, zone, seconds: true), systemImage: "scope").font(.headline.monospacedDigit())
+                Spacer()
+                Button("Clear", action: clear).font(.subheadline).frame(minHeight: 40)
+            }
+            ForEach(traces) { channel in
+                let value = channel.sample(at: time)?.value.formatted(.number.precision(.fractionLength(0...2)))
+                LabeledContent(channel.name.localizedLabel, value: value.map { $0 + " " + channel.unit.localizedLabel } ?? "—")
+                    .monospacedDigit()
+            }
+        }.font(.subheadline).panel()
+    }
+}
+
+struct ScoreCard: View {
+    let night: Night
+    let sample: Bool
+    var previous: Night? = nil
+    var showsDetails = false
+    var recognition: String? = nil
+    var celebrate = false
+    @Environment(\.strongContrast) private var strong
+    @Environment(\.dynamicTypeSize) private var size
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) {
+                    information.frame(minWidth: 128)
+                    if !size.isAccessibilitySize { moon(diameter: 98) }
+                }
+                VStack(alignment: .leading, spacing: 14) {
+                    if !size.isAccessibilitySize { moon(diameter: 76) }
+                    information
+                }
+            }
+            if let recognition {
+                Label(recognition, systemImage: "sparkles").font(.headline).foregroundStyle(Color.seafoam)
+            } else if let message = night.scoreMessage {
+                Text(message)
+                    .font(.system(.body, design: .rounded, weight: .semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if showsDetails, night.score != nil {
+                HStack {
+                    Text("How your score adds up")
+                    Image(systemName: "chevron.right")
+                }.font(.subheadline.weight(.semibold)).foregroundStyle(Color.seafoam)
+            }
+        }
+        .multilineTextAlignment(.leading)
+        .foregroundStyle(.white).padding(.horizontal, 20).padding(.vertical, 15)
+        .frame(maxWidth: .infinity, minHeight: 185)
+        .background {
+            ScoreSky().overlay { Color.dusk.opacity(strong ? 0.84 : 0.25) }.overlay {
+                LinearGradient(colors: [.clear, Color.dusk.opacity(0.42)], startPoint: .center, endPoint: .bottom)
+            }
+        }
+        .overlay { if celebrate { MilestoneSky() } }
+        .clipShape(.rect(cornerRadius: 26))
+    }
+
+    private var information: some View {
+        VStack(alignment:.leading,spacing:10) {
+            Label(night.score == nil ? (night.readingScope == .pdfChart ? String(localized: "Estimated therapy time") : String(localized: "Therapy time")) : (sample ? (StoreCapture.enabled ? String(localized: "Nightly score") : String(localized: "Sample score")) : night.scoreSource.label),
+                  systemImage:"moon.stars.fill")
+                .font(.subheadline.weight(.semibold)).foregroundStyle(Color.seafoam)
+            if let score = night.score {
+                HStack(alignment:.firstTextBaseline,spacing:5) {
+                    Text(String(score)).font(.system(size:58,weight:.bold,design:.rounded)).contentTransition(.numericText())
+                    Text("/ 100").foregroundStyle(.white.opacity(0.92)).font(.headline)
+                }.lineLimit(1).minimumScaleFactor(0.6)
+                ChangeLabel(trend: .summary(.score), night: night, previous: previous).foregroundStyle(Color.seafoam)
+                Text("\(Measure.usage.format(Double(night.minutes))) used").font(.subheadline.weight(.medium))
+            } else {
+                Text(Measure.usage.format(Double(night.minutes))).font(.system(.largeTitle,design:.rounded,weight:.bold))
+                    .lineLimit(1).minimumScaleFactor(0.65)
+                if let ahi = night.ahi {
+                    Text(String(localized: "AHI  ") + Measure.events.format(ahi,showUnit:false)).font(.headline)
+                }
+            }
+            if let end = night.noonAdjustment?.end, let zone = night.originZone {
+                let date = Day(local: end, zone: TimeZone(identifier: zone) ?? .current)
+                Label("Ended \(date.short) at \(clock(end, zone))", systemImage: "clock").font(.caption.bold())
+            } else if night.provisional == true {
+                Label("In progress", systemImage: "clock").font(.caption.bold())
+            }
+        }.frame(maxWidth:.infinity,alignment:.leading)
+    }
+
+    private func moon(diameter: CGFloat) -> some View {
+        ScoreMoon(score: night.score, diameter: diameter).padding(8)
+    }
+}
+
+private struct Breakdown: View {
+    @Environment(\.strongContrast) private var strong
+    let night: Night
+    let archive: Archive
+    let previous: Night?
+    let cards: [NightCard]
+    @AppStorage("comfortable") private var comfortable = false
+    @Environment(\.dynamicTypeSize) private var size
+
+    var body: some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: comfortable || size.isAccessibilitySize || cards.count == 1 ? 1 : 2), spacing: 12) {
+            ForEach(cards) { card in
+                switch card {
+                case .usage: tile(.summary(.usage), String(localized: "Usage"), "clock.fill", .lagoon, night.usagePoints, 70)
+                case .seal:
+                    tile(night.totalLeak == true ? .totalLeak : .summary(.leak),
+                         night.sealPoints != nil ? String(localized: "Mask seal") : night.leakLabel, "wind", .chartIndigo, night.sealPoints, 20)
+                case .events: tile(.summary(.events), String(localized: "Events / hour"), "waveform.path.ecg", .chartRose, night.eventPoints, 5)
+                case .mask:
+                    if night.pairs == nil, Trend.sessions.value(night) != nil {
+                        tile(.sessions, String(localized: "Sessions"), "moon.zzz.fill", .chartAmber, nil, 5)
+                    } else {
+                        tile(.summary(.mask), String(localized: "Mask on/off"), "facemask.fill", .chartAmber, night.maskPoints, 5)
+                    }
+                default: EmptyView()
+                }
+            }
+        }
+    }
+
+    private func tile(_ trend: Trend, _ title: String, _ icon: String, _ tint: Color, _ points: Int?, _ maximum: Int) -> some View {
+        NavigationLink {
+            MetricDetails(trend: trend, night: night, archive: archive)
+        } label: {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 5) {
+                    Image(systemName: icon).foregroundStyle(tint)
+                    Text(title).foregroundStyle(strong ? Color.primary : Color.detailText)
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").font(.caption2.bold()).foregroundStyle(Color.detailText).accessibilityHidden(true)
+                }.font(.subheadline.weight(.medium))
+                let value = trend.value(night)
+                let estimate = night.readingScope == .pdfChart && value != nil
+                let reading = Text((estimate ? String(localized: "Est. ") : "") + (trend == .summary(.events) ? Measure.events.format(value, showUnit: false) : trend.format(value)))
+                    .font(.system(comfortable ? .title : .title3, design: .rounded, weight: .bold)).monospacedDigit().contentTransition(.numericText())
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 5) {
+                        reading.fixedSize()
+                        Spacer(minLength: 0)
+                        MiniTrend(archive: archive, day: night.day, trend: trend, tint: tint)
+                    }
+                    reading
+                }
+                ChangeLabel(trend: trend, night: night, previous: previous).foregroundStyle(strong ? Color.primary : Color.detailText)
+                if let points {
+                    HStack(spacing: 9) {
+                        ProgressView(value: Double(points), total: Double(maximum)).tint(tint).accessibilityHidden(true)
+                        Text("\(points)/\(maximum)").font(.caption.monospacedDigit()).foregroundStyle(strong ? Color.primary : Color.detailText)
+                    }
+                }
+            }.multilineTextAlignment(.leading).panel().contentShape(Rectangle())
+        }.buttonStyle(.plain)
+    }
+}
+
+private struct TimelinePanel: View {
+    let night: Night
+    let zone: String
+    let stage: String?
+    let showSignals: Bool
+    @Binding var cursor: Date?
+    @Environment(\.strongContrast) private var strong
+    @Binding var showingEvents: Bool
+
+    @ViewBuilder private var legend: some View {
+        Label("Therapy", systemImage: "minus").foregroundStyle(Color.lagoon)
+        Label("Breathing event", systemImage: "circle.fill").foregroundStyle(Color.chartIndigo)
+    }
+    var body: some View {
+        VStack(alignment: .leading, spacing: 15) {
+            HStack {
+                Text("Nightly timeline").font(.headline)
+                Spacer()
+                Image(systemName: "timeline.selection").foregroundStyle(Color.lagoon).accessibilityHidden(true)
+            }
+            if let events = night.timeline, !events.isEmpty {
+                let spans = night.recordedIntervals
+                let breathing = events.filter { $0.kind.breathing }
+                Chart {
+                    ForEach(spans.indices, id: \.self) { i in
+                        RectangleMark(xStart: .value("Start", spans[i].start), xEnd: .value("End", spans[i].end),
+                                      yStart: .value("Bottom", 0.15), yEnd: .value("Top", 0.42))
+                        .foregroundStyle(Color.lagoon.opacity(strong ? 1 : 0.84)).cornerRadius(4)
+                    }
+                    ForEach(breathing.indices, id: \.self) { i in
+                        PointMark(x: .value("Event time", breathing[i].time), y: .value("Event", 0.76))
+                            .foregroundStyle(Color.chartIndigo).symbolSize(strong ? 54 : 28)
+                    }
+                    if let cursor, cursor >= events[0].time && cursor <= events[events.count - 1].time {
+                        RuleMark(x: .value("Selected", cursor))
+                            .foregroundStyle(Color.chartRose).lineStyle(StrokeStyle(lineWidth: strong ? 3.5 : 2, dash: [4, 3]))
+                    }
+                }
+                .chartXSelection(value: Binding(get: { cursor }, set: { if let value = $0 { cursor = value } }))
+                .chartYAxis(.hidden).chartYScale(domain: 0.0...1.0)
+                .chartXScale(domain: events[0].time...max(events[0].time.addingTimeInterval(60),events[events.count-1].time))
+                .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) { _ in
+                    AxisGridLine()
+                    AxisValueLabel(format: .dateTime.hour().minute()).foregroundStyle(Color.detailText)
+                }}
+                .environment(\.timeZone, TimeZone(identifier: zone) ?? .gmt)
+                .frame(height: 99)
+                .accessibilityLabel("Recorded intervals and breathing events")
+                if let cursor {
+                    HStack {
+                        Text(clock(cursor, zone, seconds: true)).monospacedDigit()
+                        Spacer()
+                        Button("Clear") { self.cursor = nil }.frame(minHeight: 44)
+                    }.font(.subheadline)
+                    MomentReadout(night: night, time: cursor, zone: zone, stage: stage, showSignals: showSignals)
+                } else {
+                    Text("Slide across the timeline or step through events.").font(.callout).foregroundStyle(Color.detailText)
+                }
+                HStack {
+                    Button("Previous", systemImage: "chevron.left") {
+                        cursor = events.last(where: { $0.time < (cursor ?? .distantFuture) })?.time
+                    }.disabled(cursor == events.first?.time)
+                    Spacer()
+                    Button("Next event", systemImage: "chevron.right") {
+                        cursor = events.first(where: { $0.time > (cursor ?? .distantPast) })?.time
+                    }.disabled(cursor == events.last?.time)
+                }.buttonStyle(.bordered).controlSize(.regular)
+                ViewThatFits(in: .horizontal) {
+                    HStack { legend }
+                    VStack(alignment: .leading) { legend }
+                }.font(.caption)
+                if !breathing.isEmpty {
+                    let counts = Dictionary(grouping:breathing,by:\.kind).mapValues(\.count)
+                    ForEach(Moment.Kind.allCases,id:\.self) { kind in
+                        if let count = counts[kind] {
+                            VStack(spacing: 5) {
+                                LabeledContent(kind.title, value: String(count)).font(.subheadline.monospacedDigit())
+                                ProgressView(value: Double(count), total: Double(breathing.count))
+                                    .tint(.chartIndigo).accessibilityHidden(true)
+                            }
+                        }
+                    }
+                }
+                if !spans.isEmpty {
+                    Divider()
+                    let sessions = night.intervals
+                    ForEach(sessions.indices, id: \.self) { i in
+                        let seconds = night.recordedParts(of: sessions[i]).reduce(0) { $0 + $1.duration }
+                        LabeledContent(clock(sessions[i].start, zone) + " – " + clock(sessions[i].end, zone),
+                                       value: Measure.usage.format(seconds / 60))
+                    }.font(.subheadline.monospacedDigit())
+                }
+                if night.noonAdjustment?.gap != nil {
+                    Text("Your machine split this session at noon. Only the minutes it recorded count toward usage.")
+                        .font(.caption).foregroundStyle(Color.detailText)
+                }
+                Text("Times in \(zone). Bars show intervals with both a start and an end in the report.")
+                    .font(.caption).foregroundStyle(Color.detailText)
+                Button { showingEvents = true } label: {
+                    HStack { Text("Review all \(events.count) events"); Spacer(); Image(systemName: "chevron.right") }
+                        .font(.subheadline.bold()).frame(minHeight: 36)
+                }
+            } else {
+                EmptyHint(title: String(localized: "No times recorded"), detail: String(localized: "This report has no event times. Pick a different night to see a timeline."), icon: "clock.badge.questionmark")
+            }
+        }.panel()
+    }
+}
+
+func clock(_ date: Date, _ zone: String, seconds: Bool = false) -> String {
+    var format = Date.FormatStyle().hour().minute()
+    if seconds { format = format.second() }
+    format.timeZone = TimeZone(identifier: zone) ?? .gmt
+    return date.formatted(format)
+}
+
+private struct EventList: View {
+    let events: [Moment]
+    let zone: String
+    @State private var filter = 0
+    var body: some View {
+        let filtered = events.filter { filter == 0 || ($0.kind.breathing == (filter == 2)) }
+        List {
+            Picker("Show", selection: $filter) {
+                Text("All").tag(0)
+                Text("Therapy").tag(1)
+                Text("Breathing").tag(2)
+            }.pickerStyle(.segmented).listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
+            Section(zone) {
+                if filtered.isEmpty { EmptyHint(title: String(localized: "No matches"), detail: String(localized: "Change the event filter to show more of the night."), icon: "magnifyingglass") }
+                ForEach(filtered.indices, id: \.self) { i in
+                    let event = filtered[i]
+                    LabeledContent {
+                        Text(clock(event.time, zone, seconds: true)).monospacedDigit()
+                    } label: {
+                        Text(event.kind.title)
+                        if event.endOnly { Text("End time") }
+                        if let seconds = event.seconds { Text("\(seconds) seconds") }
+                    }
+                }
+            }
+        }
+        .fitVerticalScroll()
+        .navigationTitle("Events").navigationBarTitleDisplayMode(.inline)
+        .helpTools(.events)
+    }
+}

@@ -1,0 +1,504 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSBluetoothAlwaysUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Преглеждайте данни от вашите AirSense 11 или Transcend Micro, получавайте актуализации за сесиите на AirSense или намерете вашия близък iPhone или iPad за незадължителна синхронизация във фонов режим."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesen Sie Daten von Ihrem AirSense 11 oder Transcend Micro, erhalten Sie AirSense-Sitzungsaktualisierungen oder finden Sie Ihr iPhone oder iPad in der Nähe für eine optionale Hintergrundsynchronisierung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read nights from your AirSense 11 or Transcend Micro, receive AirSense session updates, or find your nearby iPhone or iPad for optional background sync."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lea datos de sus dispositivos AirSense 11 o Transcend Micro, reciba actualizaciones de sesiones de AirSense o busque su iPhone o iPad cercano para una sincronización opcional en segundo plano."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue tietoja AirSense 11 - tai Transcend Micro -laitteestasi, vastaanota AirSense-hoitojaksojen päivityksiä tai etsi lähellä olevat iPhone- tai iPad-laitteesi valinnaista taustasynkronointia varten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultez les données de vos nuits depuis votre AirSense 11 ou Transcend Micro, recevez des mises à jour des sessions AirSense, ou recherchez votre iPhone ou iPad à proximité pour une synchronisation en arrière-plan facultative."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visualizza i dati delle notti dal tuo AirSense 11 o Transcend Micro, ricevi aggiornamenti delle sessioni AirSense o trova il tuo iPhone o iPad nelle vicinanze per una sincronizzazione opzionale in background."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 11またはTranscend Microからデータを読み込んだり、AirSenseのセッション情報を取得したり、近くのiPhoneまたはiPadを使用してオプションでバックグラウンド同期を実行したりできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 11 또는 Transcend Micro에서 데이터를 읽거나, AirSense 세션 업데이트를 받거나, 주변의 iPhone 또는 iPad를 사용하여 선택적으로 백그라운드 동기화를 할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leia as noites do seu AirSense 11 ou Transcend Micro, receba atualizações das sessões do AirSense ou encontre seu iPhone ou iPad próximo para sincronização em segundo plano, opcional."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Просматривайте данные за ночи из вашего AirSense 11 или Transcend Micro, получайте обновления сеансов AirSense или находите свой ближайший iPhone или iPad для опциональной фоновой синхронизации."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перегляньте дані з вашого AirSense 11 або Transcend Micro, отримуйте оновлення сеансів AirSense або знайдіть свій iPhone або iPad поблизу для опціональної синхронізації у фоновому режимі."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从您的 AirSense 11 或 Transcend Micro 设备读取数据，接收 AirSense 治疗信息，或查找附近的 iPhone 或 iPad 以进行可选的后台同步。"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканирайте QR кода на OpenSnooze, показан в Home Assistant, за да попълните адреса за свързване. Не се запазват снимки или видеоклипове."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scannen Sie den OpenSnooze QR-Code, der in Home Assistant angezeigt wird, um Ihre Verbindungseinstellungen einzugeben. Es werden keine Fotos oder Videos gespeichert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan the OpenSnooze QR code shown in Home Assistant to fill in your connection address. No photos or videos are saved."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escanee el código QR de OpenSnooze que se muestra en Home Assistant para completar la dirección de conexión. No se guardan fotos ni videos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skannaa OpenSnooze-sovelluksen QR-koodi, joka näkyy Home Assistantissa, jotta voit täyttää yhteysasetukset. Valokuvia tai videoita ei tallenneta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scannez le code QR OpenSnooze affiché dans Home Assistant pour saisir votre adresse de connexion. Aucune photo ni vidéo n'est enregistrée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scansiona il codice QR di OpenSnooze visualizzato in Home Assistant per inserire l'indirizzo di connessione. Non vengono salvate foto o video."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Assistantに表示されるOpenSnoozeのQRコードをスキャンして、接続先アドレスを入力します。写真や動画は保存されません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Assistant에 표시되는 OpenSnooze QR 코드를 스캔하여 연결 주소를 입력하세요. 사진이나 동영상은 저장되지 않습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digitalize o código QR do OpenSnooze exibido no Home Assistant para preencher o endereço de conexão. Fotos ou vídeos não são salvos."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отсканируйте QR-код OpenSnooze, отображаемый в Home Assistant, чтобы заполнить адрес подключения. Фотографии или видео не сохраняются."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відскануйте QR-код OpenSnooze, який відображається в Home Assistant, щоб заповнити адресу підключення. Фотографії чи відео не зберігаються."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描 Home Assistant 中显示的 OpenSnooze 二维码，以填写连接地址。不会保存任何照片或视频。"
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Използвайте Face ID, за да отключите OpenSnooze и да защитите вашите отчети, когато заключването на приложението е активирано."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwenden Sie Face ID, um OpenSnooze zu entsperren und Ihre Berichte zu schützen, wenn die App-Sperre aktiviert ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Face ID to unlock OpenSnooze and protect your reports when app lock is on."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilice Face ID para desbloquear OpenSnooze y proteger sus informes cuando el bloqueo de la aplicación está activado."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käytä Face ID:tä avataksesi OpenSnooze-sovelluksen ja suojaaksesi raporttejasi, kun sovelluksen lukitus on päällä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez Face ID pour déverrouiller OpenSnooze et protéger vos rapports lorsque le verrouillage de l'application est activé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilizza Face ID per sbloccare OpenSnooze e proteggere i tuoi report quando la funzione di blocco dell'app è attiva."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face IDを使用してOpenSnoozeのロックを解除し、アプリロックがオンになっている場合はレポートを保護します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID를 사용하여 OpenSnooze를 잠금 해제하고 앱 잠금이 켜져 있는 동안 보고서를 보호하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use o Face ID para desbloquear o OpenSnooze e proteger seus relatórios quando o bloqueio do aplicativo estiver ativado."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используйте Face ID для разблокировки OpenSnooze и защиты ваших отчетов, когда включена блокировка приложения."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використовуйте Face ID для розблокування OpenSnooze та захисту ваших звітів, коли функція блокування увімкнена."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 Face ID 解锁 OpenSnooze，并在启用应用锁定时保护您的报告。"
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Преглеждайте фазите на съня за избраната от вас нощ, за да ги сравните с вашите времена на терапия."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesen Sie die Schlafphasen für den von Ihnen ausgewählten Tag, um sie mit Ihren CPAP-Therapiezeiten zu vergleichen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read sleep stages for the night you select to compare them with your PAP therapy times."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revise las etapas del sueño de la noche que seleccione para compararlas con sus tiempos de terapia PAP."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue valitsemasi yön unen vaiheet ja vertaa niitä CPAP-hoitojaksoihisi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultez les phases de sommeil pour la nuit sélectionnée afin de les comparer avec vos périodes de thérapie PAP."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visualizza le fasi del sonno per la notte selezionata per confrontarle con i tempi della tua terapia PAP."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択した日の睡眠段階を確認し、CPAP療法時間と比較します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 날짜의 수면 단계를 확인하여 PAP 치료 시간과 비교해 보세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leia os estágios do sono da noite selecionada para comparar com seus horários de terapia PAP."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Просматривайте фазы сна за выбранную вами ночь, чтобы сравнить их с вашими сеансами PAP-терапии."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перегляньте фази сну для вибраної вами ночі, щоб порівняти їх з вашими сеансами терапії."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看您选择的夜晚的睡眠阶段，并将其与您的 PAP 治疗时间进行比较。"
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze сравнява фазите на съня с терапевтичните сесии, когато избирате нощ. Той чете само данните за съня и никога не записва в Apple Health."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze vergleicht Ihre Schlafphasen mit den Therapiezeiten, wenn Sie einen Tag auswählen. Es liest nur Schlafdaten und schreibt niemals in Apple Health."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze compares your sleep stages with therapy sessions when you select a night. It only reads sleep data and never writes to Apple Health."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze compara las etapas del sueño con las sesiones de terapia cuando selecciona una noche. Solo lee datos del sueño y nunca escribe en Apple Health."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze vertaa unen vaiheita hoitojaksoihin, kun valitset yön. Se lukee vain unidataa, eikä kirjoita Apple Healthiin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze compare vos phases de sommeil avec les sessions de thérapie lorsque vous sélectionnez une nuit. Il ne lit que les données de sommeil et n'écrit jamais dans Apple Health."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze confronta le fasi del sonno con le sessioni di terapia quando selezioni una notte. Legge solo i dati del sonno e non scrive su Apple Health."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnoozeは、選択した日の睡眠段階と療法セッションを比較します。睡眠データのみを読み込み、Apple Healthには書き込みません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze는 선택한 날짜의 수면 단계를 치료 세션과 비교합니다. 수면 데이터만 읽으며 Apple Health에는 아무것도 쓰지 않습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O OpenSnooze compara seus estágios do sono com as sessões de terapia quando você seleciona uma noite. Ele lê apenas dados do sono e nunca grava no Apple Health."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze сравнивает фазы сна с сеансами терапии, когда вы выбираете ночь. Он только считывает данные о сне и никогда не записывает данные в Apple Health."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze порівнює фази сну з сеансами терапії, коли ви вибираєте ніч. Він лише зчитує дані про сон і ніколи не записує їх в Apple Health."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze 会将您的睡眠阶段与治疗时间进行比较，仅读取睡眠数据，并且不会写入 Apple Health。"
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Намерете вашия близък iPhone или iPad, за да синхронизирате отчети, да преглеждате отчети от HMS-CPAP или да изпращате избрани събития към вашия умен дом."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finden Sie Ihr iPhone oder iPad in der Nähe, um Berichte zu synchronisieren, HMS-CPAP-Berichte anzuzeigen oder ausgewählte Ereignisse an Ihr Smart Home zu senden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find your nearby iPhone or iPad to sync reports, read HMS-CPAP reports or send selected events to your smart home."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Busque su iPhone o iPad cercano para sincronizar informes, leer informes de HMS-CPAP o enviar eventos seleccionados a su hogar inteligente."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etsi lähellä olevat iPhone- tai iPad-laitteesi synkronoidaksesi raportteja, lukeaksesi HMS-CPAP-raportteja tai lähettääksesi valittuja tapahtumia älykotijärjestelmääsi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherchez votre iPhone ou iPad à proximité pour synchroniser les rapports, consulter les rapports HMS-CPAP ou envoyer des événements sélectionnés à votre maison intelligente."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trova il tuo iPhone o iPad nelle vicinanze per sincronizzare i report, visualizzare i report di HMS-CPAP o inviare eventi selezionati alla tua casa intelligente."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近くのiPhoneまたはiPadを使用してレポートを同期したり、HMS-CPAPのレポートを表示したり、選択したイベントをスマートホームに送信したりできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "주변의 iPhone 또는 iPad를 사용하여 보고서를 동기화하거나, HMS-CPAP 보고서를 확인하거나, 선택한 이벤트만 스마트 홈으로 전송하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encontre seu iPhone ou iPad próximo para sincronizar relatórios, ler relatórios do HMS-CPAP ou enviar eventos selecionados para sua casa inteligente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Найдите свой ближайший iPhone или iPad для синхронизации отчетов, просмотра отчетов HMS-CPAP или отправки выбранных событий в ваш умный дом."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Знайдіть свій iPhone або iPad поблизу, щоб синхронізувати звіти, переглядати звіти HMS-CPAP або надсилати вибрані події у ваш розумний дім."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查找附近的 iPhone 或 iPad，以同步报告、读取 HMS-CPAP 报告或将选定的事件发送到您的智能家居。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

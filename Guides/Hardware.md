@@ -1,0 +1,37 @@
+# Find your machine’s instructions
+
+[All guides](README.md)
+
+**OpenSnooze is an independent community project building an open-source interface for reading reports.** We do not own, design, develop, manufacture or sell any of these machines. We have no affiliation with or endorsement from ResMed or Transcend. All product names and trademarks belong to their owners.
+
+For questions about the machine itself, use the manufacturer’s guide for your model and country. For help reading your report in OpenSnooze, use **? → Send feedback**.
+
+OpenSnooze has its own Swift readers for AirSense 11 and Transcend Micro. For the projects behind each reader, open **? → About OpenSnooze → Licenses & credits → Machine connections**.
+
+## ResMed AirSense 11
+
+- [See the machine on ResMed’s website](https://www.resmed.com/en-us/products/cpap/machines/airsense-11/) or [open the AirSense 11 user guide (PDF)](https://document.resmed.com/en-us/documents/products/machine/airsense-11/user-guide/398291_airsense-11_user-guide_amer_multi.pdf).
+- In OpenSnooze, choose **Settings → Machines → AirSense 11**. Check the [pairing instructions](Machines.md#airsense-11-pairing) first. A new pairing may replace the current one.
+- OpenSnooze can read reports and monitor session status over Bluetooth. Check the report’s date and values against the original, especially after changing the machine’s clock.
+
+## ResMed AirMini
+
+- [See the AirMini on ResMed’s website](https://www.resmed.com/en-us/health-professionals/products/cpap/machines/airmini/) or [open the AirMini app guide for iPhone (PDF)](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/ios/1/2281191_airmini_patient-ehelp-ios_row_eng1.pdf).
+- Sync with ResMed’s AirMini app, open its Dashboard and select the day. In OpenSnooze choose **Settings → Machines → AirMini**. Check the date and every recognized reading before saving.
+- The distributed app supports [Dashboard images, manual entry and compatible files](Machines.md#airmini). A direct AirMini Bluetooth reader is excluded.
+
+## Transcend Micro
+
+- [See the machine](https://www.mytranscend.com/products/transcend-micro-auto-cpap), [choose a manual](https://www.mytranscend.com/pages/transcend-user-manuals) or [find MySleepDash instructions](https://www.mytranscend.com/pages/mysleepdash).
+- After therapy, close MySleepDash and choose **Settings → Machines → Transcend Micro**. Follow the pictured steps to read completed sessions. Compare the dates and usage with your original report.
+
+## Scope for reviewers
+
+These links describe third-party machines and their manufacturers’ apps. They do not grant OpenSnooze permission to use a brand, demonstrate a connection to OpenSnooze or establish regulatory coverage in a country. OpenSnooze displays reports and cannot change prescribed therapy. Use the [review guide](Review.md) to try the app with fictional data.
+
+---
+
+<p align="center">
+  <strong>English</strong>&nbsp; <a href="../Languages/bg/Guides/Hardware.md">Български</a>&nbsp; <a href="../Languages/de/Guides/Hardware.md">Deutsch</a>&nbsp; <a href="../Languages/es/Guides/Hardware.md">Español</a>&nbsp; <a href="../Languages/fr/Guides/Hardware.md">Français</a>&nbsp; <a href="../Languages/it/Guides/Hardware.md">Italiano</a>&nbsp; <a href="../Languages/ja/Guides/Hardware.md">日本語</a><br>
+  <a href="../Languages/ko/Guides/Hardware.md">한국어</a>&nbsp; <a href="../Languages/pt/Guides/Hardware.md">Português&nbsp;(Brasil)</a>&nbsp; <a href="../Languages/ru/Guides/Hardware.md">Русский</a>&nbsp; <a href="../Languages/fi/Guides/Hardware.md">Suomi</a>&nbsp; <a href="../Languages/uk/Guides/Hardware.md">Українська</a>&nbsp; <a href="../Languages/zh-Hans/Guides/Hardware.md">简体中文</a>
+</p>

@@ -1,0 +1,277 @@
+import SwiftUI
+
+enum SessionTiming {
+    static var minimum: Int { UserDefaults.standard.integer(forKey: "session.minimum") }
+    static var grace: Int { UserDefaults.standard.integer(forKey: "session.grace") }
+}
+
+struct ConnectionStatus: View {
+    @Environment(\.walkthrough) private var guide
+
+    let reader: AirSenseReader
+    private let history = ActivityHistory.shared
+    @AppStorage("session.minimum") private var minimum = 0
+    @AppStorage("session.grace") private var grace = 0
+    @State private var clearing = false
+    @State private var bedside = false
+
+    private var status: String {
+        if reader.waitingForBluetooth { return String(localized: "Bluetooth is off") }
+        switch reader.phase {
+        case .reading: return String(localized: "Reading nights")
+        case .connected: return reader.state.active == true ? String(localized: "Session active") : String(localized: "Connected")
+        case .connecting, .verifying: return reader.listening ? String(localized: "Reconnecting") : String(localized: "Connecting")
+        case .idle: return String(localized: "Disconnected")
+        default: return String(localized: "Setting up")
+        }
+    }
+
+    var body: some View {
+        List {
+            Section {
+                VStack(alignment: .leading, spacing: 8) {
+                    Label("AirSense 11", systemImage: "antenna.radiowaves.left.and.right").foregroundStyle(Color.seafoam)
+                    Text(status).font(.system(.title, design: .rounded, weight: .bold))
+                    if let reason = reader.message { Text(reason) }
+                    else if reader.phase == .idle { Text("Open AirSense 11 to connect or resume listening.") }
+                    else if reader.listening { Text("Listening for session changes") }
+                }.foregroundStyle(.white).padding(.vertical, 8).listRowBackground(NightSky())
+                Button("Connect or recover nights", systemImage: "arrow.triangle.2.circlepath") { reader.library?.connection = .airSense }
+                    .guideStep(guide == .missing, String(localized: "If Last sync is older than the night you need, start here."))
+                if let library = reader.library {
+                    DisclosureGroup("Using another machine?") {
+                        AirMiniButton(library: library)
+                        MicroButton(library: library)
+                        Button("HMS-CPAP") { library.connection = .hms }
+                    }
+                }
+                Button("Bedside mode", systemImage: "bed.double.fill") { bedside = true }
+                let records = history.records
+                dated(String(localized: "Last contact"), reader.lastContact ?? records.first { $0.kind == .connected }?.date)
+                dated(String(localized: "Last sync"), records.first { $0.kind == .synced }?.date ?? reader.lastSync)
+                let count = records.filter { $0.kind == .reconnect && Date.now.timeIntervalSince($0.date) < 86400 }.count
+                LabeledContent("Reconnects in 24 hours", value: String(count))
+                let waiting = HomeHub.shared.destinations.reduce(0) { $0 + $1.queued }
+                LabeledContent("Waiting to send", value: String(waiting))
+            }
+            LiveSection(reader: reader)
+            Section {
+                Picker("Confirm start after", selection: $minimum) {
+                    Text("Immediately").tag(0)
+                    Text("30 seconds").tag(30)
+                    Text("1 minute").tag(60)
+                    Text("5 minutes").tag(300)
+                }
+                Picker("Allow a break of", selection: $grace) {
+                    Text("No delay").tag(0)
+                    ForEach([1, 5, 10, 15, 30], id: \.self) { Text("\($0) min").tag(60 * $0) }
+                }
+            } header: { Text("Session timing") } footer: {
+                Text("Ignore quick mask checks or a short break during the night. This affects alerts and smart home routines. A delayed change needs confirmation from the machine. Locking your screen can delay confirmation or skip a routine.")
+            }
+            Section {
+                if history.records.isEmpty { Text("Connection, session and delivery events will appear here.") }
+                if history.storageError { Text("Couldn’t save activity on this device.") }
+                ForEach(history.records) { record in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(record.title).font(.body.weight(.medium))
+                        Text([record.diagnostic.summary, record.date.formatted(date: .abbreviated, time: .standard)]
+                            .filter { !$0.isEmpty }.joined(separator: " · "))
+                            .font(.footnote).foregroundStyle(Color.detailText)
+                    }
+                }
+            } header: {
+                HStack {
+                    Text("Recent activity")
+                    Spacer()
+                    Button("Clear") { clearing = true }.disabled(history.records.isEmpty)
+                }
+            } footer: { Text("Only the last 2,000 events are kept on this device. No addresses or readings.") }
+        }
+        .fitVerticalScroll()
+        .helpTools(.airSense, issue: reader.issue, placement: .topBarLeading)
+        .fullScreenCover(isPresented: $bedside) { BedsideView(reader: reader) }
+        .confirmationDialog("Clear activity history?", isPresented: $clearing, titleVisibility: .visible) {
+            Button("Clear activity", role: .destructive) { history.clear() }
+        }
+    }
+
+    private func dated(_ title: String, _ date: Date?) -> some View {
+        LabeledContent(title, value: date?.formatted(date: .abbreviated, time: .shortened) ?? "—")
+    }
+}
+
+struct LiveSection: View {
+    @Bindable var reader: AirSenseReader
+    var body: some View {
+        Section {
+            Toggle("Live readings", isOn: $reader.liveEnabled)
+            if reader.liveEnabled {
+                Toggle("Save overnight graphs", isOn: $reader.recordGraph)
+                if reader.streamFailed { Text("This AirSense didn’t accept the live request. Session alerts still work.") }
+                else if let sample = reader.live {
+                    TimelineView(.periodic(from: .now, by: 5)) { clock in
+                        if !sample.isFresh(at: clock.date) {
+                            Label("Waiting for fresh readings", systemImage: "clock")
+                        } else {
+                            VStack(spacing: 12) {
+                                value(String(localized: "Mask pressure"), sample.pressure, "cmH₂O")
+                                value(String(localized: "Leak"), sample.leak, "L/min")
+                                value(String(localized: "Breathing rate"), sample.rate, "/min")
+                                value(String(localized: "Tidal volume"), sample.tidal, "mL")
+                                value(String(localized: "Minute ventilation"), sample.ventilation, "L/min")
+                                Text("Received \(sample.date.formatted(date: .omitted, time: .standard))").font(.caption)
+                            }.monospacedDigit()
+                        }
+                    }
+                } else { Text("Readings appear during therapy when your AirSense is connected.").foregroundStyle(Color.detailText) }
+            }
+        } header: { Text("Live AirSense data") } footer: {
+            Text("Use live readings for reference only. Compare them with your machine’s report. Live readings use more battery. If you turn on graphs, OpenSnooze keeps about one sample per minute until sync and includes it in your report and JSON exports. Keep connected and sync after use. Closing the app before sync can lose samples. Sharing is separate in Smart home.")
+        }
+    }
+    @ViewBuilder private func value(_ title: String, _ number: Double?, _ unit: String) -> some View {
+        if let number { LabeledContent(title, value: number.formatted(.number.precision(.fractionLength(0...1))) + " " + unit) }
+    }
+}
+
+struct MachinePicker: View {
+    let library: Library
+    var body: some View {
+        if library.book.machines.count > 1 {
+            Picker("Show nights from", selection: Binding(get: { library.book.selected }, set: { id in
+                library.change { $0.selected = id }
+            })) {
+                Text("All machines").tag(nil as UUID?)
+                ForEach(library.book.machines) { MachineBadge(machine: $0).tag(Optional($0.id)) }
+            }
+        }
+    }
+}
+
+struct MachineSection: View {
+    let library: Library
+    @State private var editing: MachineProfile?
+    @State private var removing: MachineProfile?
+    @State private var styling: MachineProfile?
+    @State private var name = ""
+    var body: some View {
+        Section {
+            MachinePicker(library: library)
+            ForEach(library.book.machines) { machine in
+                Menu {
+                    Button("Show only this machine") { library.change { $0.selected = machine.id } }
+                    Button("Personalize", systemImage: "paintpalette") { styling = machine }
+                    Button("Rename") { name = machine.name; editing = machine }
+                    Button("Remove history", role: .destructive) { removing = machine }
+                } label: {
+                    HStack(spacing: 12) {
+                        MachineArt(model: machine.modelType).frame(width: 56)
+                        VStack(alignment: .leading, spacing: 4) {
+                            MachineBadge(machine: machine).font(.headline)
+                            Text("\(AirSenseSummary.nightly(machine.archive).nights.count) nights · \(machine.archive.zone)").font(.footnote).foregroundStyle(Color.detailText)
+                        }
+                    }
+                }
+            }
+        } header: { Text("My machines") } footer: {
+            Text("All machines combines nights by date. On the same date we add separate, timed sessions and weight AHI by duration. If times overlap or are missing, we show the longer report. Choose one machine to see its original readings, equipment and scores.")
+        }
+        .diagnosticSheet(item: $styling) { MachineStyleEditor(library: library, draft: $0) }
+        .alert("Name this machine", isPresented: Binding(get: { editing != nil }, set: { if !$0 { editing = nil } }), presenting: editing) { machine in
+            TextField("Name", text: $name)
+            Button("Save") { library.change { $0.rename(machine.id, to: name) } }
+            Button("Cancel", role: .cancel) {}
+        }
+        .alert("Remove this history?", isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }), presenting: removing) { machine in
+            Button("Remove", role: .destructive) { library.change { $0.remove(machine.id) } }
+            Button("Cancel", role: .cancel) {}
+        } message: { machine in
+            Text("This deletes the equipment log and saved nights for \(machine.name) and clears waiting smart home updates. Removing AirSense history stops automatic saves. Other devices keep their copies. Removing the last machine also turns off nearby sync and clears the journal, reminders and shared views.")
+        }
+    }
+}
+
+struct PersonalSection: View {
+    let library: Library
+    @AppStorage("session.activity") private var activity = false
+    @AppStorage("night.shortcuts") private var shortcuts = false
+    @AppStorage(WatchBridge.removalKey) private var pendingRemoval = ""
+    var body: some View {
+        Section {
+            if let archive = library.archive {
+                NavigationLink { WidgetGallery(archive: archive) } label: { Label("Widget gallery", systemImage: "square.grid.2x2") }
+            }
+            Toggle("Nightly score widget", isOn: Binding(get: { library.widgetShared }, set: library.shareWidget))
+            Toggle("Detailed widgets", isOn: Binding(get: { library.detailedWidgets }, set: library.shareDetails))
+            if UIDevice.current.userInterfaceIdiom == .phone {
+                Toggle("Apple Watch", isOn: Binding(get: { library.watchShared }, set: library.shareWatch))
+                if !library.watchShared && !pendingRemoval.isEmpty {
+                    Text("Waiting for your Watch to confirm removal. Open OpenSnooze on your Watch when it’s nearby.")
+                    Button("Retry removal") { WatchBridge.shared.retryRemoval() }
+                }
+            }
+            Toggle("Shortcuts", isOn: $shortcuts)
+            Toggle("Live Activity", isOn: $activity)
+                .onChange(of: activity) {
+                    if !activity { SessionActivity.finish() }
+                    else if let since = library.airSense.since, library.airSense.state.active == true { SessionActivity.show(start: since) }
+                }
+        } header: { Text("At a glance") } footer: {
+            Text("The score widget shows date, time used and score. Detailed widgets and Apple Watch use 14 days of summaries from your selected view, including AHI, leak and mask count. Shortcuts can read your latest summary. Live Activity shows elapsed AirSense time for sessions seen while the app is open. These details can be visible to others. Changes reach your watch and widgets when they refresh.")
+        }
+    }
+}
+
+struct ImportOptions: View {
+    @Bindable var library: Library
+    let item: Archive
+    @Binding var share: Bool
+    let finish: () -> Void
+
+    var body: some View {
+        if item.isSample {
+            Button("Preview sample") {
+                library.support.count(.samplesOpened)
+                library.archive = item
+                finish()
+                library.candidate = nil
+            }.disabled(library.saved)
+        } else {
+            if HomeHub.shared.nightly.contains(where: { settings in
+                HomeEvent(archive: item, fields: settings.fields)?.routed(settings, key: library.importKey)?.summary.isEmpty == false
+            }) {
+                Section {
+                    Toggle("Send this night to my smart home", isOn: $share)
+                    ForEach(HomeHub.shared.nightly, id: \.channel) { settings in
+                        if let event = HomeEvent(archive: item, fields: settings.fields)?.routed(settings, key: library.importKey), !event.summary.isEmpty {
+                            let host = (try? settings.destination().host) ?? settings.route.localizedTitle
+                            Text([settings.label, host, event.date].compactMap { $0 }.joined(separator: " · ") + "\n" + event.summary.joined(separator: " · "))
+                                .font(.footnote)
+                        }
+                    }
+                }
+            }
+            Section {
+                if !library.matches.isEmpty && library.newPairing == nil {
+                    Toggle("Save as a different machine", isOn: $library.makeNew)
+                    if !library.makeNew {
+                        Picker("Add to", selection: $library.importTarget) {
+                            ForEach(library.matches) { Text($0.name).tag(Optional($0.id)) }
+                        }.onAppear { if library.importTarget == nil { library.importTarget = library.matches.first?.id } }
+                    }
+                }
+                Button("Save nights") {
+                    finish()
+                    library.install(shareWithHome: share)
+                }
+            } footer: {
+                if item.source == MyAirAccount.source {
+                    Text("Adds your myAir history alongside your other machines. Each date counts once in All machines.")
+                } else {
+                    Text("Adds new dates and keeps your other machines. A longer or complete night can update an earlier reading. All machines will be shown together, including on any surfaces you’ve enabled.")
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,18 @@
+# Local hardware checks only. Distribution builds use project.yml.
+include: [project.yml]
+name: OpenSnoozeAirMini
+packages:
+  AirMiniKit:
+    url: https://github.com/psychoticbeef/AirMiniKit.git
+    exactVersion: 0.1.0
+targets:
+  OpenSnooze:
+    sources: [AirMiniDevelopment]
+    dependencies:
+      - package: AirMiniKit
+    settings:
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DEBUG AIRMINI_ACCESSORY"
+          INFOPLIST_FILE: AirMiniDevelopment/Info.plist
+          INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: "Read nights from your AirMini, AirSense 11 or Transcend Micro."

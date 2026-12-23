@@ -1,0 +1,50 @@
+# OpenSnooze compatibility
+
+<p align="center">
+  <strong>English</strong>&nbsp; <a href="Languages/bg/COMPATIBILITY.md">Български</a>&nbsp; <a href="Languages/de/COMPATIBILITY.md">Deutsch</a>&nbsp; <a href="Languages/es/COMPATIBILITY.md">Español</a>&nbsp; <a href="Languages/fr/COMPATIBILITY.md">Français</a>&nbsp; <a href="Languages/it/COMPATIBILITY.md">Italiano</a>&nbsp; <a href="Languages/ja/COMPATIBILITY.md">日本語</a><br>
+  <a href="Languages/ko/COMPATIBILITY.md">한국어</a>&nbsp; <a href="Languages/pt/COMPATIBILITY.md">Português&nbsp;(Brasil)</a>&nbsp; <a href="Languages/ru/COMPATIBILITY.md">Русский</a>&nbsp; <a href="Languages/fi/COMPATIBILITY.md">Suomi</a>&nbsp; <a href="Languages/uk/COMPATIBILITY.md">Українська</a>&nbsp; <a href="Languages/zh-Hans/COMPATIBILITY.md">简体中文</a>
+</p>
+
+[OpenSnooze](README.md) · [Guides](Guides/README.md) · [Support](SUPPORT.md) · [Privacy](PRIVACY.md)
+
+You need an iPhone or iPad running iOS or iPadOS 18 or later. The optional Apple Watch app needs a paired iPhone and watchOS 11 or later. To try the app without a machine, choose **Explore sample nights** on the welcome screen.
+
+## Which machines can I use?
+
+### ResMed AirSense 11
+
+[Connect by Bluetooth](Guides/Machines.md#airsense-11-pairing) to read up to 14 days at a time or save new nights automatically. Live session updates are available while connected.
+
+**Already using myAir or Home Assistant over Bluetooth?** Pairing your AirSense 11 with OpenSnooze may replace that connection. Scanning alone leaves it unchanged. To keep your pairing, import a file or use your existing HMS-CPAP server.
+
+AirSense 11 summaries include usage, mask intervals, pressure, leak and events per hour when available. OpenSnooze can [estimate a score](Guides/Nights.md#opensnooze-estimate) from these readings. To collect graphs during future sessions, enable **Live readings** and **Save overnight graphs**.
+
+### Transcend Micro
+
+[Read completed sessions over Bluetooth](Guides/Machines.md#getting-data-in) after therapy. Your machine’s firmware determines which readings are available. Live session updates aren’t available.
+
+### ResMed AirMini
+
+[Import an English Dashboard screenshot](Guides/Machines.md#airmini), enter the values yourself or use an airmini-sync JSON file. OpenSnooze doesn’t connect directly to the AirMini over Bluetooth or receive live updates from it.
+
+### HMS-CPAP and CpapDash
+
+[Connect to your server over HTTPS](Guides/Machines.md#getting-data-in) for up to 365 daily summaries and 90 detailed nights. Live updates work only while **Watch this session** is open and the screen is active.
+
+## Which files can I open?
+
+Choose **Import from Files** on the welcome screen or under **Settings → Reports & files**. Check the dates and the destination machine before saving.
+
+- **[myAir account ZIP](SUPPORT.md#myair-account-zip)** includes nightly summaries, scores, mask counts, achievements and available leak and breathing event rates. It omits individual event times.
+- **[myAir sleep therapy PDF](SUPPORT.md#myair-sleep-therapy-pdf)** includes printed summaries. OpenSnooze estimates up to 365 days of usage and 30 days of events per hour from the charts. Use the original one-page English PDF.
+- **[myAir JSON](Guides/Machines.md#getting-data-in)** imports the nightly readings in compatible version 1 reports.
+- **[AirMini JSON](Guides/Machines.md#airmini)** from an airmini-sync `sleep_data.json` file can include session times, breathing events, pressure and leak.
+- **[OpenSnooze JSON or CSV](Guides/Daily.md#backup-and-restore)** restores a saved report with available details from JSON or nightly totals from CSV. The appointment PDF is for sharing.
+
+## What else can I connect?
+
+- [Apple Health](Guides/Daily.md#sleep-stages) adds sleep stages to a saved night when the times overlap. It can’t supply a CPAP report by itself.
+- [Nearby sync](Guides/Devices.md#sync-iphone--ipad) lets an iPhone and iPad share saved reports without pairing both devices to the same machine.
+- [Home Assistant](Guides/HomeAssistant.md), [MQTT, Node-RED and n8n](Guides/Workflows.md) can receive selected readings or events. Live events require a live source. Delivery can be delayed or missed.
+
+For other models or file types, tap **Request** under **Supported Machines** or **Supported Software & Files** on the welcome screen. For machine-specific help, see the [manufacturer manuals](Guides/Hardware.md).

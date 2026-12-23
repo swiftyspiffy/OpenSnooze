@@ -1,0 +1,231 @@
+{
+  "name": "OpenSnooze",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Receive OpenSnooze",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -500,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "opensnooze/REPLACE_WITH_A_PRIVATE_RANDOM_ID",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "notes": "Replace the path before publishing. Restrict access to your network. Use the production URL in OpenSnooze.",
+      "id": "133321cd-93a7-4f62-b2b2-5101899017d6",
+      "webhookId": "467d5646-251a-4f9c-9ca8-b64ef8c449af"
+    },
+    {
+      "name": "Route event",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -240,
+        -48
+      ],
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 7,
+        "output": "={{ $json.body?.version !== 1 ? 6 : $json.body.event_type === 'night_saved' ? 0 : $json.body.event_type === 'session_started' ? 1 : $json.body.event_type === 'session_ended' ? 2 : $json.body.event_type === 'test' ? 3 : $json.body.event_type === 'connection' ? 4 : $json.body.event_type === 'live' ? 5 : 6 }}"
+      },
+      "id": "acb1abbc-a95a-42b8-ab85-362810d4387d"
+    },
+    {
+      "name": "Night saved",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        90,
+        -320
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"accepted\":true,\"event_type\":\"night_saved\"}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "52bea2a4-abea-4736-8886-3ed2db69b9f4"
+    },
+    {
+      "name": "Session started",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        90,
+        -160
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"accepted\":true,\"event_type\":\"session_started\"}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "024cbb5f-1c09-42cb-aae5-ad170f64092a"
+    },
+    {
+      "name": "Session ended",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        90,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"accepted\":true,\"event_type\":\"session_ended\"}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "fa71f263-e11b-45ce-88c8-cb923c375c86"
+    },
+    {
+      "name": "Test received",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        90,
+        160
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"accepted\":true,\"event_type\":\"test\"}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "ad417681-2d0d-4019-b2b3-f8c9a1390908"
+    },
+    {
+      "name": "Connection changed",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        90,
+        320
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"accepted\":true,\"event_type\":\"connection\"}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "b06628d1-43bf-46d5-b4cb-96f23063dd17"
+    },
+    {
+      "name": "Live readings",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        90,
+        480
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"accepted\":true,\"event_type\":\"live\"}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "8e684ff3-4b0d-4f56-a31b-d11913ad1f69"
+    },
+    {
+      "name": "Unsupported event",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        90,
+        640
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"accepted\":false}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "90f67f14-d2f7-452a-b912-d6a44a54529e"
+    }
+  ],
+  "connections": {
+    "Receive OpenSnooze": {
+      "main": [
+        [
+          {
+            "node": "Route event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route event": {
+      "main": [
+        [
+          {
+            "node": "Night saved",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Session started",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Session ended",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Test received",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Connection changed",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Live readings",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Unsupported event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": false
+  }
+}

@@ -1,0 +1,1124 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00BC1DC70277FCEDAAA64CA1 /* AirSenseNotices.txt in Resources */ = {isa = PBXBuildFile; fileRef = CCE7504DCC2DB43CB4C81155 /* AirSenseNotices.txt */; };
+		01DD22A664BD23DF4EB9B588 /* ScoreMoon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93F748666AB60109602D240A /* ScoreMoon.swift */; };
+		027A489861ECFFD5E2AEFA09 /* WidgetFaces.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A215CCD990719475B2281B /* WidgetFaces.swift */; };
+		04A588489977BAD171EB423E /* ManropeLicense.txt in Resources */ = {isa = PBXBuildFile; fileRef = AE7FE534351E92C8FEBD64A2 /* ManropeLicense.txt */; };
+		07835F11AA76E0EBEFD08C40 /* HomeTestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D73F66AF2AB6637585D77C42 /* HomeTestView.swift */; };
+		0D43261D712577B8FD690511 /* NightComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5970D019F879D6AD6D94B2B /* NightComparison.swift */; };
+		0D89907E6CDE9B7EB22E937A /* FeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ABFEFF2981A783CE5B15A8A /* FeedbackView.swift */; };
+		11B723F0AC64F43323E38B40 /* Overnight.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51EDD930925D963F909AD75 /* Overnight.swift */; };
+		13E306B1E90CBADB890DE620 /* Trend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96CB86B0AAAB9035E2EA08A0 /* Trend.swift */; };
+		14359A5A47E9AA64313002CA /* ReportLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8788109F1685D46A47490C96 /* ReportLayout.swift */; };
+		16E223210A0A64C555AA6683 /* SleepWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1F992FF1F78BF43BAAF4824 /* SleepWindow.swift */; };
+		171627D3A4BB9F9F4FC87022 /* MicroReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78C5C2D357F09CB2B718A60F /* MicroReader.swift */; };
+		186BCDD9DD58E79EE067DBC2 /* OpenSnoozeWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = D7A8FC7A15EC374DE56728B2 /* OpenSnoozeWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		18FEE80A5E60E90BE0BA689B /* RoutineReplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F90FF780F39DEA84A5041EC0 /* RoutineReplayView.swift */; };
+		1A31D71D2D7EC9E71063A0E7 /* NightView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EABE628253A37B258EDCA98 /* NightView.swift */; };
+		1AA4915B2953588131EEDAB0 /* MyAirAccount.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0D0F8E750A9F904C0D5B05 /* MyAirAccount.swift */; };
+		1CBB811F642E52652C7438BC /* NearbyBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C8A3285EB05B9D9FFDEB2F /* NearbyBackground.swift */; };
+		1CF4860DCB0C7A822DF16D41 /* WidgetFaces.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A215CCD990719475B2281B /* WidgetFaces.swift */; };
+		1D7EAF348CE4C74FA576513A /* Sample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04DEC5436F22BAE8D3226E72 /* Sample.swift */; };
+		1EB6BC2609ABEA3835F3A75E /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09ACB306657850B2F25AD43A /* Library.swift */; };
+		222144A0F2B7CDB1558A343F /* AirSenseSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1FD9E88CEB6CF45DC12851A /* AirSenseSession.swift */; };
+		227F117D2D0CC7B8EDB8020B /* Connections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5238FD12608076FDC4BDBF8A /* Connections.swift */; };
+		229721DFBC3F4A2488E5E1A5 /* AirSenseSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70242722FA2DACC941571871 /* AirSenseSummary.swift */; };
+		22B21088CF4821F7770352ED /* HomeTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC8D6C2E6024DA10808A1930 /* HomeTransport.swift */; };
+		2462D0ED511179455CBC67A9 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = CAB07B5069690759B56B9AD0 /* PrivacyInfo.xcprivacy */; };
+		269DF2BD3F7729E77DE8E900 /* AirSenseWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B2B5DAE73A82F7665FC181D /* AirSenseWire.swift */; };
+		26F91DAB22DB5A2AB5109198 /* ScoreWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7CDC1D2A9CCE41FCCF1CBBF /* ScoreWidget.swift */; };
+		2A53AB3BB4F00C00A47F390E /* CreditsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36C8061695B29FDA6B0E334B /* CreditsView.swift */; };
+		2CAF2960F800EFB5A1A68A07 /* ScoreSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA85F4A3D2C3CF03BD8D3291 /* ScoreSnapshot.swift */; };
+		3336DE498BBAF5DB2F9B3564 /* Support.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10044340B28F2B9597FF9D4 /* Support.swift */; };
+		344B7BF77E9C3D752A420E80 /* PersonalSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5494044CB49AF14B67061BF0 /* PersonalSnapshot.swift */; };
+		347FD4D931D010F8F636A7AD /* ActivityHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB47BD17FC1CD6C64FA95E75 /* ActivityHistory.swift */; };
+		3824E72A26A268BF3359D8A0 /* SessionFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62ABB13902264BE60A978D04 /* SessionFilter.swift */; };
+		390AB24A9AF3D729CFA0DEDD /* AppLock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F3BB35B9B1960B0DC880F20 /* AppLock.swift */; };
+		39B3BC4BECBB1600A6044D88 /* HomeSharing.swift in Sources */ = {isa = PBXBuildFile; fileRef = B774ADC2900215AD144450B6 /* HomeSharing.swift */; };
+		3CFD397CF87DA5BD7DCD8A52 /* NotificationPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABF8C3A919A17B9C9C84F4A4 /* NotificationPlan.swift */; };
+		457006B418A3488AF7B0298C /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = CE7C436E8ABC3A18568657A6 /* AppShortcuts.xcstrings */; };
+		46E9999CE185EC5579EB4990 /* Machines.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB90B646011F980C6479F312 /* Machines.swift */; };
+		4B64FD0FFBC4BCD5D55C4156 /* Transfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8AC08B612B5611BC2C0E70A /* Transfer.swift */; };
+		4CB5E4C684788C3E4999725B /* Bedside.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87F9B5EC68943FCCA5DE8C01 /* Bedside.swift */; };
+		4D0D2175610B5FF44DD6F01B /* ReportPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABFAE6B1200A819C1C83666E /* ReportPages.swift */; };
+		4ECEB37F0714533E5B974850 /* SleepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 667271653748B98E210A5AA1 /* SleepView.swift */; };
+		54D8A1E8CF1701B1EE5FF19C /* Sources.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2DFCB47C097E147AFBE1E3F /* Sources.swift */; };
+		556DD6E98B68B685477F9419 /* AirMiniBluetoothCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2935D4370D1E09E53371E8F9 /* AirMiniBluetoothCheck.swift */; };
+		58714C57B76749BD191E321A /* WidgetGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = E506092DB8ADF3D4F203E5E4 /* WidgetGallery.swift */; };
+		5909F7F29FEDF1BCA7808AFF /* AirSenseMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20C353922189A1AF0497F45 /* AirSenseMonitor.swift */; };
+		591F44C6D2266DB6058735EF /* SmartHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27CA053AC4217B6F0EDA6F32 /* SmartHome.swift */; };
+		5B51CDCA3122C3AF98A568C9 /* Help.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CCBEF5EBCEE429068783F79 /* Help.swift */; };
+		5E18BE81608D27FD93DC4E2B /* Notebook.swift in Sources */ = {isa = PBXBuildFile; fileRef = F04E1152775D366AE596FE73 /* Notebook.swift */; };
+		5E8B988125C8D70CEEE4A927 /* AppLockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 506444D47B91F737CB5EB217 /* AppLockView.swift */; };
+		5F050A2219C91A6A02D45577 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A00C6E0F8C2A09ADA3A5541F /* InfoPlist.xcstrings */; };
+		61D711619B1668EC0A140C0D /* MachineStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = F76C804C9D6EE43CA07A8CAC /* MachineStyle.swift */; };
+		66C1F22F700FCAB57198644B /* BedsideFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17D67651AB8A108BA936588D /* BedsideFace.swift */; };
+		6A23BB693B7E55B36358CBEE /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 22F564D18D9AAE34E689B234 /* Localizable.xcstrings */; };
+		6B914EA840C2AEB2E34C8B8C /* ScoreFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = C26EAAC96DA2EDEFBE28C45B /* ScoreFeedback.swift */; };
+		6C45962A7DEEA06CBF79B404 /* BedsideBattery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CD6A4C2B378838B94C38AE5 /* BedsideBattery.swift */; };
+		6DEE0CE10AB053208E2B7C36 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 22F564D18D9AAE34E689B234 /* Localizable.xcstrings */; };
+		6FE26122E35EC528DFFCD3D7 /* PersonalTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ACE7D5F1D27F9AF9BE2A34C /* PersonalTools.swift */; };
+		7154BA86A094775BFB30AEA7 /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DD1ACB95D481970D6DA4AFD /* History.swift */; };
+		73FB9E2E8A72FB8BC3C5B365 /* PersonalSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5494044CB49AF14B67061BF0 /* PersonalSnapshot.swift */; };
+		74A2C7BA22801BE17DFE5F52 /* MetricDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA2F6B2095C6E50E56575DDD /* MetricDetails.swift */; };
+		7677C269F93ADC4B91108ED2 /* PersonalSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5494044CB49AF14B67061BF0 /* PersonalSnapshot.swift */; };
+		7798C5B1423528430101FFCF /* BedsideArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = C81CBFEF3E50BBFF98528F17 /* BedsideArt.swift */; };
+		77DDED4FDCB987B9A8EB6C29 /* BigInt in Frameworks */ = {isa = PBXBuildFile; productRef = 4A7731D142F5E173E8C0DE72 /* BigInt */; };
+		77E347ACBAFA7A37F9F2FE41 /* ReportMonth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 365BCEE65EF76A4696574BDA /* ReportMonth.swift */; };
+		79BD112349EB277E0EDDD12A /* NearbyTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A63AC48415B3E06B3DF19E7C /* NearbyTransport.swift */; };
+		7C1A1F090BB22824212B5BBC /* MyAirImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53F4C1A509B0C28591004533 /* MyAirImport.swift */; };
+		7EC72EA32A79751914747495 /* Dashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80C48E8EAF9B578D670CEE3 /* Dashboard.swift */; };
+		7F6BC692E328F80BD1ECB1DF /* NightInsights.swift in Sources */ = {isa = PBXBuildFile; fileRef = F493BD66BC3368A050E1B623 /* NightInsights.swift */; };
+		828FF0FD49E796AB8E519F8C /* AirSenseReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 726C59866EAC4E808D4BFA89 /* AirSenseReader.swift */; };
+		832F67CD2985C92F4703E6D5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F89671B0A72FF6329E3E881C /* PrivacyInfo.xcprivacy */; };
+		868885B0113601C4498903C5 /* Companion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 845DD9EFD377E1F68B90E017 /* Companion.swift */; };
+		89D42AA7053B3343E439BAE2 /* EquipmentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AB0894BE51B33EE80F05D1A /* EquipmentView.swift */; };
+		8B468BB7DAF573B55A45A2D7 /* DeveloperLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD3EA78B9F5B0EE520ADB9FB /* DeveloperLog.swift */; };
+		91DB0610BB0DDC9308D0B5B1 /* NightReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80D8FE5ABB39055098458112 /* NightReviewView.swift */; };
+		97340AFF704E7515FAD3EDED /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DD1ACB95D481970D6DA4AFD /* History.swift */; };
+		9B6CF1EB6BE3BE0827CA52EB /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FD5D189B23062A63D576A97 /* HistoryView.swift */; };
+		9B94625BB1B9003587E79B79 /* MyAirPDF.swift in Sources */ = {isa = PBXBuildFile; fileRef = 617B593D85B38B83ABEB0565 /* MyAirPDF.swift */; };
+		9C1966A809F597C80A21D53C /* DashboardEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 076A94FAFC988761528CAC2F /* DashboardEditor.swift */; };
+		9EEF150C1EDC082E49794BF2 /* AirMiniLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969933E551AC3EC98B877E1D /* AirMiniLog.swift */; };
+		9EFB1B36A3A0BF5C69F68957 /* Sky.swift in Sources */ = {isa = PBXBuildFile; fileRef = E23C3F55E603ECFBBF701F37 /* Sky.swift */; };
+		9F04D6AC7AD2C6E0C41DF7BD /* SmartHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 118678A034C4E2F456E02D3F /* SmartHomeView.swift */; };
+		9F0DDF0E6973F9751923A688 /* NotebookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7443846D91B41B2DCBB772E4 /* NotebookView.swift */; };
+		A26F46E0D396E1027548C166 /* DeveloperSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EAE691BA396631EFDA66F51 /* DeveloperSettings.swift */; };
+		A427807F118139884F0D750E /* Routines.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20FF64392AF31CA37915DB78 /* Routines.swift */; };
+		A5AF295027D3F34CC5FA19BD /* BedsidePower.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACB149F2B3028B123ACA492 /* BedsidePower.swift */; };
+		A82F81C61A962D5A0F395982 /* MQTT in Frameworks */ = {isa = PBXBuildFile; productRef = 0ABE654DE3C3DEEBACF456D5 /* MQTT */; };
+		A8CE87E7A21A0F94F2EC6658 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 93417924E2D41C12327FEDC5 /* Assets.xcassets */; };
+		AB6AC398B2520DA60E779DEA /* NightPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47B0DD5BB99367B980B5A8EE /* NightPicker.swift */; };
+		AE4065D4D15B17F98C2E63F1 /* BedsideEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F9B4D30D8EEEAFB9CC71527 /* BedsideEditor.swift */; };
+		AE9908E551ABA9BE496A4612 /* HMS.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47DB56C36AB344C81DDC07EA /* HMS.swift */; };
+		AFEAF3047876850DC8C27D34 /* EverydayGuides.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7347FDEC143CE2F2DC8CDEA2 /* EverydayGuides.swift */; };
+		B2A999B0501C109EBA258982 /* ConnectionGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = C967822CF415B7225B734890 /* ConnectionGuide.swift */; };
+		B3444FA6312C65AFD0650402 /* Alerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDB5F03A065F97AFF09EAD88 /* Alerts.swift */; };
+		B7B63023546FE39CF8BAFFA1 /* AirMiniView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C7B9D77C29AF2DD8F06FAA9 /* AirMiniView.swift */; };
+		BAFC013591A032535BE49AA3 /* NearbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A5DEC3D9B676D5966C106C5 /* NearbyView.swift */; };
+		BF0DFBF0D243144B45F5F71C /* HomeAssistantScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 463C9C8ED0EC36FE49692530 /* HomeAssistantScanner.swift */; };
+		C18F5593E50CF9A0B1479D03 /* LiveReadings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 575A0E27DA9AE12EC72283BB /* LiveReadings.swift */; };
+		C22A8BEF908C7C19AF2A8C16 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 22F564D18D9AAE34E689B234 /* Localizable.xcstrings */; };
+		C31B77B0FC032607B1933B61 /* SyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = E166EC016D1EDAF917EA79D8 /* SyncStatus.swift */; };
+		C55766588722EFDFB6BDB5E8 /* BedsideOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29ADD2AA2324365C9AFE74E3 /* BedsideOptions.swift */; };
+		C795E46759D26B141D89C60B /* WatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFDB28BE20046B70DB9E9B62 /* WatchApp.swift */; };
+		C8EEDF43BCCFF0C303441635 /* NotificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1DCA71B16C83F1941381006 /* NotificationView.swift */; };
+		CC42589DCA586E00B726F298 /* AirMiniDashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD558A5122B5DFF03EE6ED7 /* AirMiniDashboard.swift */; };
+		CC62892EA50140B328378B43 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 86BD2524F6CAC55B3D29D9EC /* Assets.xcassets */; };
+		CFA45A260F570B853289E5CC /* AirSenseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1E22E7C5442DC0C146DE61 /* AirSenseView.swift */; };
+		D150162295DB1B37B935FF14 /* NearbyReports.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A670F6B4D5E2850F732CEE4 /* NearbyReports.swift */; };
+		D647D856060D8505451A8E4B /* NightDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68B7F5AD97F6614B66D62F57 /* NightDetailsView.swift */; };
+		DB9871E0765FB4E0B9E73EA9 /* WelcomeLandscape.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AFBC2B6E25142E881EBDC9D /* WelcomeLandscape.swift */; };
+		E256C6C612AE5A6D7B77C150 /* NightReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DB65E8D576337D567221DA8 /* NightReview.swift */; };
+		E3CB0BC9A583E74581E2E406 /* GuideIllustration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CB841300F6C2E3E41D7A32E /* GuideIllustration.swift */; };
+		E6D21B8AFD2DB0523825F9FF /* NightWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F8A595D1D4B56F1ECA8ABE8 /* NightWidgets.swift */; };
+		E83411AACBB853BA6D182912 /* NearbySync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44E238957E52A53B3D845DDD /* NearbySync.swift */; };
+		EA00C474C556D74B36E48712 /* AirMiniGATT.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB42F3926E1096A1D9FBB199 /* AirMiniGATT.swift */; };
+		EA152168F45B80DF6233F280 /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DD1ACB95D481970D6DA4AFD /* History.swift */; };
+		EBD4C88E497D6EAF328BAB09 /* NightDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = D55E4C0C4371F7A2BB3F613A /* NightDetails.swift */; };
+		EC3C3475314EC2CE791A9DCC /* Signals.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6B70383EA0F24645B0EE963 /* Signals.swift */; };
+		F7666E21DB3759FF5ADC692A /* BedsideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46CC7AE81046DAADCEAFFB8E /* BedsideView.swift */; };
+		F809CE7D8AE449C6A1352E7C /* ScoreWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A8C2D95981C4529A55641059 /* ScoreWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F837C18053B52B2CBAC9B2DB /* MQTTNotices.txt in Resources */ = {isa = PBXBuildFile; fileRef = CE85E0361D91468DE272E162 /* MQTTNotices.txt */; };
+		FAD2E86347BB9610F3CB865B /* NightArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD33B2899F519315E4290B86 /* NightArt.swift */; };
+		FAD404B456B8920800786C9F /* Milestones.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55FC1A38B8D93E4D3D02E442 /* Milestones.swift */; };
+		FC9C302AF677A66CEC52755C /* TranscendLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 096EB8DA3971404FBAB9D206 /* TranscendLog.swift */; };
+		FDAFEE6FAE6CD875CABE9EA8 /* ScoreSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA85F4A3D2C3CF03BD8D3291 /* ScoreSnapshot.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A5C9F6C56D6EF3D5F7F386A4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6483874EE857FD28F06C06EE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 125EC643136EB94A07C9FC72;
+			remoteInfo = ScoreWidget;
+		};
+		E6CC683AABB680979711FDCD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6483874EE857FD28F06C06EE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 79D99A37B5EFD2F46E2390B5;
+			remoteInfo = OpenSnoozeWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		BBDEB72E19E16737AD272073 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F809CE7D8AE449C6A1352E7C /* ScoreWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D6151C57719C81D0D0A642C2 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				186BCDD9DD58E79EE067DBC2 /* OpenSnoozeWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		04DEC5436F22BAE8D3226E72 /* Sample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sample.swift; sourceTree = "<group>"; };
+		076A94FAFC988761528CAC2F /* DashboardEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardEditor.swift; sourceTree = "<group>"; };
+		096EB8DA3971404FBAB9D206 /* TranscendLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscendLog.swift; sourceTree = "<group>"; };
+		09ACB306657850B2F25AD43A /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
+		0CCBEF5EBCEE429068783F79 /* Help.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Help.swift; sourceTree = "<group>"; };
+		118678A034C4E2F456E02D3F /* SmartHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartHomeView.swift; sourceTree = "<group>"; };
+		17D67651AB8A108BA936588D /* BedsideFace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BedsideFace.swift; sourceTree = "<group>"; };
+		20FF64392AF31CA37915DB78 /* Routines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Routines.swift; sourceTree = "<group>"; };
+		2191D95FEE5BEC4BE2A3191A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		22F564D18D9AAE34E689B234 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		27CA053AC4217B6F0EDA6F32 /* SmartHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartHome.swift; sourceTree = "<group>"; };
+		2935D4370D1E09E53371E8F9 /* AirMiniBluetoothCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirMiniBluetoothCheck.swift; sourceTree = "<group>"; };
+		29ADD2AA2324365C9AFE74E3 /* BedsideOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BedsideOptions.swift; sourceTree = "<group>"; };
+		2CB841300F6C2E3E41D7A32E /* GuideIllustration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideIllustration.swift; sourceTree = "<group>"; };
+		2FD5D189B23062A63D576A97 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		365BCEE65EF76A4696574BDA /* ReportMonth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportMonth.swift; sourceTree = "<group>"; };
+		36C8061695B29FDA6B0E334B /* CreditsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreditsView.swift; sourceTree = "<group>"; };
+		3AB0894BE51B33EE80F05D1A /* EquipmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EquipmentView.swift; sourceTree = "<group>"; };
+		3AFBC2B6E25142E881EBDC9D /* WelcomeLandscape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeLandscape.swift; sourceTree = "<group>"; };
+		3DD1ACB95D481970D6DA4AFD /* History.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = History.swift; sourceTree = "<group>"; };
+		3F8A595D1D4B56F1ECA8ABE8 /* NightWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightWidgets.swift; sourceTree = "<group>"; };
+		3F9B4D30D8EEEAFB9CC71527 /* BedsideEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BedsideEditor.swift; sourceTree = "<group>"; };
+		44E238957E52A53B3D845DDD /* NearbySync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbySync.swift; sourceTree = "<group>"; };
+		463C9C8ED0EC36FE49692530 /* HomeAssistantScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeAssistantScanner.swift; sourceTree = "<group>"; };
+		46CC7AE81046DAADCEAFFB8E /* BedsideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BedsideView.swift; sourceTree = "<group>"; };
+		47B0DD5BB99367B980B5A8EE /* NightPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightPicker.swift; sourceTree = "<group>"; };
+		47DB56C36AB344C81DDC07EA /* HMS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HMS.swift; sourceTree = "<group>"; };
+		4ACE7D5F1D27F9AF9BE2A34C /* PersonalTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalTools.swift; sourceTree = "<group>"; };
+		4CD6A4C2B378838B94C38AE5 /* BedsideBattery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BedsideBattery.swift; sourceTree = "<group>"; };
+		506444D47B91F737CB5EB217 /* AppLockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLockView.swift; sourceTree = "<group>"; };
+		5238FD12608076FDC4BDBF8A /* Connections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Connections.swift; sourceTree = "<group>"; };
+		53F4C1A509B0C28591004533 /* MyAirImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyAirImport.swift; sourceTree = "<group>"; };
+		5494044CB49AF14B67061BF0 /* PersonalSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalSnapshot.swift; sourceTree = "<group>"; };
+		55FC1A38B8D93E4D3D02E442 /* Milestones.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Milestones.swift; sourceTree = "<group>"; };
+		575A0E27DA9AE12EC72283BB /* LiveReadings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveReadings.swift; sourceTree = "<group>"; };
+		598447D60AA6F1559F8D450C /* ScoreWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ScoreWidget.entitlements; sourceTree = "<group>"; };
+		5A670F6B4D5E2850F732CEE4 /* NearbyReports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyReports.swift; sourceTree = "<group>"; };
+		5ABFEFF2981A783CE5B15A8A /* FeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackView.swift; sourceTree = "<group>"; };
+		5B2B5DAE73A82F7665FC181D /* AirSenseWire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirSenseWire.swift; sourceTree = "<group>"; };
+		617B593D85B38B83ABEB0565 /* MyAirPDF.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyAirPDF.swift; sourceTree = "<group>"; };
+		62ABB13902264BE60A978D04 /* SessionFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionFilter.swift; sourceTree = "<group>"; };
+		667271653748B98E210A5AA1 /* SleepView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepView.swift; sourceTree = "<group>"; };
+		68B7F5AD97F6614B66D62F57 /* NightDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightDetailsView.swift; sourceTree = "<group>"; };
+		6A5DEC3D9B676D5966C106C5 /* NearbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyView.swift; sourceTree = "<group>"; };
+		6EABE628253A37B258EDCA98 /* NightView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightView.swift; sourceTree = "<group>"; };
+		70242722FA2DACC941571871 /* AirSenseSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirSenseSummary.swift; sourceTree = "<group>"; };
+		726C59866EAC4E808D4BFA89 /* AirSenseReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirSenseReader.swift; sourceTree = "<group>"; };
+		7347FDEC143CE2F2DC8CDEA2 /* EverydayGuides.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EverydayGuides.swift; sourceTree = "<group>"; };
+		7443846D91B41B2DCBB772E4 /* NotebookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookView.swift; sourceTree = "<group>"; };
+		78C5C2D357F09CB2B718A60F /* MicroReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicroReader.swift; sourceTree = "<group>"; };
+		7C7B9D77C29AF2DD8F06FAA9 /* AirMiniView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirMiniView.swift; sourceTree = "<group>"; };
+		7D1E22E7C5442DC0C146DE61 /* AirSenseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirSenseView.swift; sourceTree = "<group>"; };
+		7F3BB35B9B1960B0DC880F20 /* AppLock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLock.swift; sourceTree = "<group>"; };
+		80D8FE5ABB39055098458112 /* NightReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightReviewView.swift; sourceTree = "<group>"; };
+		845DD9EFD377E1F68B90E017 /* Companion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Companion.swift; sourceTree = "<group>"; };
+		86BD2524F6CAC55B3D29D9EC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8788109F1685D46A47490C96 /* ReportLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportLayout.swift; sourceTree = "<group>"; };
+		87F9B5EC68943FCCA5DE8C01 /* Bedside.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bedside.swift; sourceTree = "<group>"; };
+		8EAE691BA396631EFDA66F51 /* DeveloperSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperSettings.swift; sourceTree = "<group>"; };
+		93417924E2D41C12327FEDC5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		93F748666AB60109602D240A /* ScoreMoon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreMoon.swift; sourceTree = "<group>"; };
+		969933E551AC3EC98B877E1D /* AirMiniLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirMiniLog.swift; sourceTree = "<group>"; };
+		96CB86B0AAAB9035E2EA08A0 /* Trend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trend.swift; sourceTree = "<group>"; };
+		9DB65E8D576337D567221DA8 /* NightReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightReview.swift; sourceTree = "<group>"; };
+		A00C6E0F8C2A09ADA3A5541F /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		A2BEEA33AEABDAB3067714D7 /* Companion.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Companion.entitlements; sourceTree = "<group>"; };
+		A63AC48415B3E06B3DF19E7C /* NearbyTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyTransport.swift; sourceTree = "<group>"; };
+		A8AC08B612B5611BC2C0E70A /* Transfer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transfer.swift; sourceTree = "<group>"; };
+		A8C2D95981C4529A55641059 /* ScoreWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ScoreWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		ABF8C3A919A17B9C9C84F4A4 /* NotificationPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPlan.swift; sourceTree = "<group>"; };
+		ABFAE6B1200A819C1C83666E /* ReportPages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportPages.swift; sourceTree = "<group>"; };
+		AE7FE534351E92C8FEBD64A2 /* ManropeLicense.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = ManropeLicense.txt; sourceTree = "<group>"; };
+		B05A3EBB67FB4EED4AFE5EFD /* OpenSnooze.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = OpenSnooze.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10044340B28F2B9597FF9D4 /* Support.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Support.swift; sourceTree = "<group>"; };
+		B1DCA71B16C83F1941381006 /* NotificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationView.swift; sourceTree = "<group>"; };
+		B1F992FF1F78BF43BAAF4824 /* SleepWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepWindow.swift; sourceTree = "<group>"; };
+		B1FD9E88CEB6CF45DC12851A /* AirSenseSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirSenseSession.swift; sourceTree = "<group>"; };
+		B2DFCB47C097E147AFBE1E3F /* Sources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources.swift; sourceTree = "<group>"; };
+		B3C8A3285EB05B9D9FFDEB2F /* NearbyBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyBackground.swift; sourceTree = "<group>"; };
+		B5970D019F879D6AD6D94B2B /* NightComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightComparison.swift; sourceTree = "<group>"; };
+		B774ADC2900215AD144450B6 /* HomeSharing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSharing.swift; sourceTree = "<group>"; };
+		B7CDC1D2A9CCE41FCCF1CBBF /* ScoreWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreWidget.swift; sourceTree = "<group>"; };
+		BB90B646011F980C6479F312 /* Machines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Machines.swift; sourceTree = "<group>"; };
+		BDB5F03A065F97AFF09EAD88 /* Alerts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Alerts.swift; sourceTree = "<group>"; };
+		C20C353922189A1AF0497F45 /* AirSenseMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirSenseMonitor.swift; sourceTree = "<group>"; };
+		C26EAAC96DA2EDEFBE28C45B /* ScoreFeedback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreFeedback.swift; sourceTree = "<group>"; };
+		C6B70383EA0F24645B0EE963 /* Signals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Signals.swift; sourceTree = "<group>"; };
+		C7A215CCD990719475B2281B /* WidgetFaces.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetFaces.swift; sourceTree = "<group>"; };
+		C81CBFEF3E50BBFF98528F17 /* BedsideArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BedsideArt.swift; sourceTree = "<group>"; };
+		C967822CF415B7225B734890 /* ConnectionGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionGuide.swift; sourceTree = "<group>"; };
+		CA85F4A3D2C3CF03BD8D3291 /* ScoreSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreSnapshot.swift; sourceTree = "<group>"; };
+		CAB07B5069690759B56B9AD0 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		CCE7504DCC2DB43CB4C81155 /* AirSenseNotices.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = AirSenseNotices.txt; sourceTree = "<group>"; };
+		CD3EA78B9F5B0EE520ADB9FB /* DeveloperLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperLog.swift; sourceTree = "<group>"; };
+		CE7C436E8ABC3A18568657A6 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
+		CE85E0361D91468DE272E162 /* MQTTNotices.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = MQTTNotices.txt; sourceTree = "<group>"; };
+		CFDB28BE20046B70DB9E9B62 /* WatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchApp.swift; sourceTree = "<group>"; };
+		D55E4C0C4371F7A2BB3F613A /* NightDetails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightDetails.swift; sourceTree = "<group>"; };
+		D73F66AF2AB6637585D77C42 /* HomeTestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTestView.swift; sourceTree = "<group>"; };
+		D7A8FC7A15EC374DE56728B2 /* OpenSnoozeWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OpenSnoozeWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA2F6B2095C6E50E56575DDD /* MetricDetails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricDetails.swift; sourceTree = "<group>"; };
+		DBD558A5122B5DFF03EE6ED7 /* AirMiniDashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirMiniDashboard.swift; sourceTree = "<group>"; };
+		DD0D0F8E750A9F904C0D5B05 /* MyAirAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyAirAccount.swift; sourceTree = "<group>"; };
+		E166EC016D1EDAF917EA79D8 /* SyncStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncStatus.swift; sourceTree = "<group>"; };
+		E23C3F55E603ECFBBF701F37 /* Sky.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sky.swift; sourceTree = "<group>"; };
+		E506092DB8ADF3D4F203E5E4 /* WidgetGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetGallery.swift; sourceTree = "<group>"; };
+		E51EDD930925D963F909AD75 /* Overnight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Overnight.swift; sourceTree = "<group>"; };
+		E80C48E8EAF9B578D670CEE3 /* Dashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dashboard.swift; sourceTree = "<group>"; };
+		EB42F3926E1096A1D9FBB199 /* AirMiniGATT.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirMiniGATT.swift; sourceTree = "<group>"; };
+		EB47BD17FC1CD6C64FA95E75 /* ActivityHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityHistory.swift; sourceTree = "<group>"; };
+		F04E1152775D366AE596FE73 /* Notebook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notebook.swift; sourceTree = "<group>"; };
+		F493BD66BC3368A050E1B623 /* NightInsights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightInsights.swift; sourceTree = "<group>"; };
+		F5D71DA2FE92CCB501782136 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F76C804C9D6EE43CA07A8CAC /* MachineStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MachineStyle.swift; sourceTree = "<group>"; };
+		F89671B0A72FF6329E3E881C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		F90FF780F39DEA84A5041EC0 /* RoutineReplayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutineReplayView.swift; sourceTree = "<group>"; };
+		FACB149F2B3028B123ACA492 /* BedsidePower.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BedsidePower.swift; sourceTree = "<group>"; };
+		FC8D6C2E6024DA10808A1930 /* HomeTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTransport.swift; sourceTree = "<group>"; };
+		FD33B2899F519315E4290B86 /* NightArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightArt.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7EEFE15FB8FA1B18885E5270 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				77DDED4FDCB987B9A8EB6C29 /* BigInt in Frameworks */,
+				A82F81C61A962D5A0F395982 /* MQTT in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		10FB0954874EE60010C47D06 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				2935D4370D1E09E53371E8F9 /* AirMiniBluetoothCheck.swift */,
+				7C7B9D77C29AF2DD8F06FAA9 /* AirMiniView.swift */,
+				CCE7504DCC2DB43CB4C81155 /* AirSenseNotices.txt */,
+				726C59866EAC4E808D4BFA89 /* AirSenseReader.swift */,
+				7D1E22E7C5442DC0C146DE61 /* AirSenseView.swift */,
+				BDB5F03A065F97AFF09EAD88 /* Alerts.swift */,
+				506444D47B91F737CB5EB217 /* AppLockView.swift */,
+				86BD2524F6CAC55B3D29D9EC /* Assets.xcassets */,
+				C81CBFEF3E50BBFF98528F17 /* BedsideArt.swift */,
+				4CD6A4C2B378838B94C38AE5 /* BedsideBattery.swift */,
+				3F9B4D30D8EEEAFB9CC71527 /* BedsideEditor.swift */,
+				17D67651AB8A108BA936588D /* BedsideFace.swift */,
+				29ADD2AA2324365C9AFE74E3 /* BedsideOptions.swift */,
+				46CC7AE81046DAADCEAFFB8E /* BedsideView.swift */,
+				A2BEEA33AEABDAB3067714D7 /* Companion.entitlements */,
+				845DD9EFD377E1F68B90E017 /* Companion.swift */,
+				C967822CF415B7225B734890 /* ConnectionGuide.swift */,
+				5238FD12608076FDC4BDBF8A /* Connections.swift */,
+				36C8061695B29FDA6B0E334B /* CreditsView.swift */,
+				076A94FAFC988761528CAC2F /* DashboardEditor.swift */,
+				8EAE691BA396631EFDA66F51 /* DeveloperSettings.swift */,
+				3AB0894BE51B33EE80F05D1A /* EquipmentView.swift */,
+				7347FDEC143CE2F2DC8CDEA2 /* EverydayGuides.swift */,
+				5ABFEFF2981A783CE5B15A8A /* FeedbackView.swift */,
+				2CB841300F6C2E3E41D7A32E /* GuideIllustration.swift */,
+				0CCBEF5EBCEE429068783F79 /* Help.swift */,
+				2FD5D189B23062A63D576A97 /* HistoryView.swift */,
+				463C9C8ED0EC36FE49692530 /* HomeAssistantScanner.swift */,
+				D73F66AF2AB6637585D77C42 /* HomeTestView.swift */,
+				FC8D6C2E6024DA10808A1930 /* HomeTransport.swift */,
+				F5D71DA2FE92CCB501782136 /* Info.plist */,
+				09ACB306657850B2F25AD43A /* Library.swift */,
+				F76C804C9D6EE43CA07A8CAC /* MachineStyle.swift */,
+				AE7FE534351E92C8FEBD64A2 /* ManropeLicense.txt */,
+				DA2F6B2095C6E50E56575DDD /* MetricDetails.swift */,
+				78C5C2D357F09CB2B718A60F /* MicroReader.swift */,
+				55FC1A38B8D93E4D3D02E442 /* Milestones.swift */,
+				CE85E0361D91468DE272E162 /* MQTTNotices.txt */,
+				B3C8A3285EB05B9D9FFDEB2F /* NearbyBackground.swift */,
+				44E238957E52A53B3D845DDD /* NearbySync.swift */,
+				6A5DEC3D9B676D5966C106C5 /* NearbyView.swift */,
+				FD33B2899F519315E4290B86 /* NightArt.swift */,
+				B5970D019F879D6AD6D94B2B /* NightComparison.swift */,
+				68B7F5AD97F6614B66D62F57 /* NightDetailsView.swift */,
+				47B0DD5BB99367B980B5A8EE /* NightPicker.swift */,
+				80D8FE5ABB39055098458112 /* NightReviewView.swift */,
+				6EABE628253A37B258EDCA98 /* NightView.swift */,
+				7443846D91B41B2DCBB772E4 /* NotebookView.swift */,
+				B1DCA71B16C83F1941381006 /* NotificationView.swift */,
+				4ACE7D5F1D27F9AF9BE2A34C /* PersonalTools.swift */,
+				F89671B0A72FF6329E3E881C /* PrivacyInfo.xcprivacy */,
+				ABFAE6B1200A819C1C83666E /* ReportPages.swift */,
+				F90FF780F39DEA84A5041EC0 /* RoutineReplayView.swift */,
+				20FF64392AF31CA37915DB78 /* Routines.swift */,
+				93F748666AB60109602D240A /* ScoreMoon.swift */,
+				C6B70383EA0F24645B0EE963 /* Signals.swift */,
+				E23C3F55E603ECFBBF701F37 /* Sky.swift */,
+				667271653748B98E210A5AA1 /* SleepView.swift */,
+				118678A034C4E2F456E02D3F /* SmartHomeView.swift */,
+				B2DFCB47C097E147AFBE1E3F /* Sources.swift */,
+				E166EC016D1EDAF917EA79D8 /* SyncStatus.swift */,
+				3AFBC2B6E25142E881EBDC9D /* WelcomeLandscape.swift */,
+				E506092DB8ADF3D4F203E5E4 /* WidgetGallery.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		1A19F3F25554FAC83B4447BC = {
+			isa = PBXGroup;
+			children = (
+				10FB0954874EE60010C47D06 /* App */,
+				E7CF59E63F41D2CD2373C311 /* Core */,
+				EEF3BFA3C0EAC88632D911D1 /* Localization */,
+				83A28269DD5BB107CF9BD815 /* Watch */,
+				B8BFD81AC9DFDB6D3F40EDDF /* Widget */,
+				2ACD874B8770A3DBED9AD122 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2ACD874B8770A3DBED9AD122 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B05A3EBB67FB4EED4AFE5EFD /* OpenSnooze.app */,
+				D7A8FC7A15EC374DE56728B2 /* OpenSnoozeWatch.app */,
+				A8C2D95981C4529A55641059 /* ScoreWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		83A28269DD5BB107CF9BD815 /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				93417924E2D41C12327FEDC5 /* Assets.xcassets */,
+				CAB07B5069690759B56B9AD0 /* PrivacyInfo.xcprivacy */,
+				CFDB28BE20046B70DB9E9B62 /* WatchApp.swift */,
+			);
+			path = Watch;
+			sourceTree = "<group>";
+		};
+		B8BFD81AC9DFDB6D3F40EDDF /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				2191D95FEE5BEC4BE2A3191A /* Info.plist */,
+				3F8A595D1D4B56F1ECA8ABE8 /* NightWidgets.swift */,
+				598447D60AA6F1559F8D450C /* ScoreWidget.entitlements */,
+				B7CDC1D2A9CCE41FCCF1CBBF /* ScoreWidget.swift */,
+				C7A215CCD990719475B2281B /* WidgetFaces.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		E7CF59E63F41D2CD2373C311 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				EB47BD17FC1CD6C64FA95E75 /* ActivityHistory.swift */,
+				DBD558A5122B5DFF03EE6ED7 /* AirMiniDashboard.swift */,
+				EB42F3926E1096A1D9FBB199 /* AirMiniGATT.swift */,
+				969933E551AC3EC98B877E1D /* AirMiniLog.swift */,
+				C20C353922189A1AF0497F45 /* AirSenseMonitor.swift */,
+				B1FD9E88CEB6CF45DC12851A /* AirSenseSession.swift */,
+				70242722FA2DACC941571871 /* AirSenseSummary.swift */,
+				5B2B5DAE73A82F7665FC181D /* AirSenseWire.swift */,
+				7F3BB35B9B1960B0DC880F20 /* AppLock.swift */,
+				87F9B5EC68943FCCA5DE8C01 /* Bedside.swift */,
+				FACB149F2B3028B123ACA492 /* BedsidePower.swift */,
+				E80C48E8EAF9B578D670CEE3 /* Dashboard.swift */,
+				CD3EA78B9F5B0EE520ADB9FB /* DeveloperLog.swift */,
+				3DD1ACB95D481970D6DA4AFD /* History.swift */,
+				47DB56C36AB344C81DDC07EA /* HMS.swift */,
+				B774ADC2900215AD144450B6 /* HomeSharing.swift */,
+				575A0E27DA9AE12EC72283BB /* LiveReadings.swift */,
+				BB90B646011F980C6479F312 /* Machines.swift */,
+				DD0D0F8E750A9F904C0D5B05 /* MyAirAccount.swift */,
+				53F4C1A509B0C28591004533 /* MyAirImport.swift */,
+				617B593D85B38B83ABEB0565 /* MyAirPDF.swift */,
+				5A670F6B4D5E2850F732CEE4 /* NearbyReports.swift */,
+				A63AC48415B3E06B3DF19E7C /* NearbyTransport.swift */,
+				D55E4C0C4371F7A2BB3F613A /* NightDetails.swift */,
+				F493BD66BC3368A050E1B623 /* NightInsights.swift */,
+				9DB65E8D576337D567221DA8 /* NightReview.swift */,
+				F04E1152775D366AE596FE73 /* Notebook.swift */,
+				ABF8C3A919A17B9C9C84F4A4 /* NotificationPlan.swift */,
+				E51EDD930925D963F909AD75 /* Overnight.swift */,
+				5494044CB49AF14B67061BF0 /* PersonalSnapshot.swift */,
+				8788109F1685D46A47490C96 /* ReportLayout.swift */,
+				365BCEE65EF76A4696574BDA /* ReportMonth.swift */,
+				04DEC5436F22BAE8D3226E72 /* Sample.swift */,
+				C26EAAC96DA2EDEFBE28C45B /* ScoreFeedback.swift */,
+				CA85F4A3D2C3CF03BD8D3291 /* ScoreSnapshot.swift */,
+				62ABB13902264BE60A978D04 /* SessionFilter.swift */,
+				B1F992FF1F78BF43BAAF4824 /* SleepWindow.swift */,
+				27CA053AC4217B6F0EDA6F32 /* SmartHome.swift */,
+				B10044340B28F2B9597FF9D4 /* Support.swift */,
+				096EB8DA3971404FBAB9D206 /* TranscendLog.swift */,
+				A8AC08B612B5611BC2C0E70A /* Transfer.swift */,
+				96CB86B0AAAB9035E2EA08A0 /* Trend.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		EEF3BFA3C0EAC88632D911D1 /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				CE7C436E8ABC3A18568657A6 /* AppShortcuts.xcstrings */,
+				A00C6E0F8C2A09ADA3A5541F /* InfoPlist.xcstrings */,
+				22F564D18D9AAE34E689B234 /* Localizable.xcstrings */,
+			);
+			path = Localization;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		125EC643136EB94A07C9FC72 /* ScoreWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FBF77D01C7D6CC0F1B4EE4D2 /* Build configuration list for PBXNativeTarget "ScoreWidget" */;
+			buildPhases = (
+				3103DB798B45476378C103C0 /* Sources */,
+				BF6CDC52CCA32C3905C7ED3E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ScoreWidget;
+			packageProductDependencies = (
+			);
+			productName = ScoreWidget;
+			productReference = A8C2D95981C4529A55641059 /* ScoreWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		79D99A37B5EFD2F46E2390B5 /* OpenSnoozeWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FCEBE3749E2625187AF8288F /* Build configuration list for PBXNativeTarget "OpenSnoozeWatch" */;
+			buildPhases = (
+				AB48C2ECE1EEF475557A2555 /* Sources */,
+				CB7A5D777C76809640648E4B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OpenSnoozeWatch;
+			packageProductDependencies = (
+			);
+			productName = OpenSnoozeWatch;
+			productReference = D7A8FC7A15EC374DE56728B2 /* OpenSnoozeWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AE2FBF8C96E890F64DB2DFAF /* OpenSnooze */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 33675870ABDE66EE998F8E4C /* Build configuration list for PBXNativeTarget "OpenSnooze" */;
+			buildPhases = (
+				D6CC18622585CCE0CF087FDE /* Sources */,
+				50FD73B6C7913AD435C28ED3 /* Resources */,
+				7EEFE15FB8FA1B18885E5270 /* Frameworks */,
+				BBDEB72E19E16737AD272073 /* Embed Foundation Extensions */,
+				D6151C57719C81D0D0A642C2 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				84088BEA59808B6BC79A3429 /* PBXTargetDependency */,
+				9C8B83EE1913D8754C6B9D56 /* PBXTargetDependency */,
+			);
+			name = OpenSnooze;
+			packageProductDependencies = (
+				4A7731D142F5E173E8C0DE72 /* BigInt */,
+				0ABE654DE3C3DEEBACF456D5 /* MQTT */,
+			);
+			productName = OpenSnooze;
+			productReference = B05A3EBB67FB4EED4AFE5EFD /* OpenSnooze.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6483874EE857FD28F06C06EE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					125EC643136EB94A07C9FC72 = {
+						DevelopmentTeam = 42P2RC3MX3;
+					};
+					79D99A37B5EFD2F46E2390B5 = {
+						DevelopmentTeam = 42P2RC3MX3;
+					};
+					AE2FBF8C96E890F64DB2DFAF = {
+						DevelopmentTeam = 42P2RC3MX3;
+					};
+				};
+			};
+			buildConfigurationList = 377EF389F5D80A2807D00319 /* Build configuration list for PBXProject "OpenSnooze" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				bg,
+				de,
+				en,
+				es,
+				fi,
+				fr,
+				it,
+				ja,
+				ko,
+				pt,
+				ru,
+				uk,
+				"zh-Hans",
+			);
+			mainGroup = 1A19F3F25554FAC83B4447BC;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				B577EAE7540DCBFEDC067526 /* XCRemoteSwiftPackageReference "BigInt" */,
+				CD7ABBF15A65DA7ABD765F50 /* XCRemoteSwiftPackageReference "swift-mqtt" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2ACD874B8770A3DBED9AD122 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AE2FBF8C96E890F64DB2DFAF /* OpenSnooze */,
+				79D99A37B5EFD2F46E2390B5 /* OpenSnoozeWatch */,
+				125EC643136EB94A07C9FC72 /* ScoreWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		50FD73B6C7913AD435C28ED3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00BC1DC70277FCEDAAA64CA1 /* AirSenseNotices.txt in Resources */,
+				457006B418A3488AF7B0298C /* AppShortcuts.xcstrings in Resources */,
+				CC62892EA50140B328378B43 /* Assets.xcassets in Resources */,
+				5F050A2219C91A6A02D45577 /* InfoPlist.xcstrings in Resources */,
+				6DEE0CE10AB053208E2B7C36 /* Localizable.xcstrings in Resources */,
+				F837C18053B52B2CBAC9B2DB /* MQTTNotices.txt in Resources */,
+				04A588489977BAD171EB423E /* ManropeLicense.txt in Resources */,
+				832F67CD2985C92F4703E6D5 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BF6CDC52CCA32C3905C7ED3E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6A23BB693B7E55B36358CBEE /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB7A5D777C76809640648E4B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A8CE87E7A21A0F94F2EC6658 /* Assets.xcassets in Resources */,
+				C22A8BEF908C7C19AF2A8C16 /* Localizable.xcstrings in Resources */,
+				2462D0ED511179455CBC67A9 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3103DB798B45476378C103C0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EA152168F45B80DF6233F280 /* History.swift in Sources */,
+				E6D21B8AFD2DB0523825F9FF /* NightWidgets.swift in Sources */,
+				7677C269F93ADC4B91108ED2 /* PersonalSnapshot.swift in Sources */,
+				2CAF2960F800EFB5A1A68A07 /* ScoreSnapshot.swift in Sources */,
+				26F91DAB22DB5A2AB5109198 /* ScoreWidget.swift in Sources */,
+				1CF4860DCB0C7A822DF16D41 /* WidgetFaces.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB48C2ECE1EEF475557A2555 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				97340AFF704E7515FAD3EDED /* History.swift in Sources */,
+				344B7BF77E9C3D752A420E80 /* PersonalSnapshot.swift in Sources */,
+				C795E46759D26B141D89C60B /* WatchApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D6CC18622585CCE0CF087FDE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				347FD4D931D010F8F636A7AD /* ActivityHistory.swift in Sources */,
+				556DD6E98B68B685477F9419 /* AirMiniBluetoothCheck.swift in Sources */,
+				CC42589DCA586E00B726F298 /* AirMiniDashboard.swift in Sources */,
+				EA00C474C556D74B36E48712 /* AirMiniGATT.swift in Sources */,
+				9EEF150C1EDC082E49794BF2 /* AirMiniLog.swift in Sources */,
+				B7B63023546FE39CF8BAFFA1 /* AirMiniView.swift in Sources */,
+				5909F7F29FEDF1BCA7808AFF /* AirSenseMonitor.swift in Sources */,
+				828FF0FD49E796AB8E519F8C /* AirSenseReader.swift in Sources */,
+				222144A0F2B7CDB1558A343F /* AirSenseSession.swift in Sources */,
+				229721DFBC3F4A2488E5E1A5 /* AirSenseSummary.swift in Sources */,
+				CFA45A260F570B853289E5CC /* AirSenseView.swift in Sources */,
+				269DF2BD3F7729E77DE8E900 /* AirSenseWire.swift in Sources */,
+				B3444FA6312C65AFD0650402 /* Alerts.swift in Sources */,
+				390AB24A9AF3D729CFA0DEDD /* AppLock.swift in Sources */,
+				5E8B988125C8D70CEEE4A927 /* AppLockView.swift in Sources */,
+				4CB5E4C684788C3E4999725B /* Bedside.swift in Sources */,
+				7798C5B1423528430101FFCF /* BedsideArt.swift in Sources */,
+				6C45962A7DEEA06CBF79B404 /* BedsideBattery.swift in Sources */,
+				AE4065D4D15B17F98C2E63F1 /* BedsideEditor.swift in Sources */,
+				66C1F22F700FCAB57198644B /* BedsideFace.swift in Sources */,
+				C55766588722EFDFB6BDB5E8 /* BedsideOptions.swift in Sources */,
+				A5AF295027D3F34CC5FA19BD /* BedsidePower.swift in Sources */,
+				F7666E21DB3759FF5ADC692A /* BedsideView.swift in Sources */,
+				868885B0113601C4498903C5 /* Companion.swift in Sources */,
+				B2A999B0501C109EBA258982 /* ConnectionGuide.swift in Sources */,
+				227F117D2D0CC7B8EDB8020B /* Connections.swift in Sources */,
+				2A53AB3BB4F00C00A47F390E /* CreditsView.swift in Sources */,
+				7EC72EA32A79751914747495 /* Dashboard.swift in Sources */,
+				9C1966A809F597C80A21D53C /* DashboardEditor.swift in Sources */,
+				8B468BB7DAF573B55A45A2D7 /* DeveloperLog.swift in Sources */,
+				A26F46E0D396E1027548C166 /* DeveloperSettings.swift in Sources */,
+				89D42AA7053B3343E439BAE2 /* EquipmentView.swift in Sources */,
+				AFEAF3047876850DC8C27D34 /* EverydayGuides.swift in Sources */,
+				0D89907E6CDE9B7EB22E937A /* FeedbackView.swift in Sources */,
+				E3CB0BC9A583E74581E2E406 /* GuideIllustration.swift in Sources */,
+				AE9908E551ABA9BE496A4612 /* HMS.swift in Sources */,
+				5B51CDCA3122C3AF98A568C9 /* Help.swift in Sources */,
+				7154BA86A094775BFB30AEA7 /* History.swift in Sources */,
+				9B6CF1EB6BE3BE0827CA52EB /* HistoryView.swift in Sources */,
+				BF0DFBF0D243144B45F5F71C /* HomeAssistantScanner.swift in Sources */,
+				39B3BC4BECBB1600A6044D88 /* HomeSharing.swift in Sources */,
+				07835F11AA76E0EBEFD08C40 /* HomeTestView.swift in Sources */,
+				22B21088CF4821F7770352ED /* HomeTransport.swift in Sources */,
+				1EB6BC2609ABEA3835F3A75E /* Library.swift in Sources */,
+				C18F5593E50CF9A0B1479D03 /* LiveReadings.swift in Sources */,
+				61D711619B1668EC0A140C0D /* MachineStyle.swift in Sources */,
+				46E9999CE185EC5579EB4990 /* Machines.swift in Sources */,
+				74A2C7BA22801BE17DFE5F52 /* MetricDetails.swift in Sources */,
+				171627D3A4BB9F9F4FC87022 /* MicroReader.swift in Sources */,
+				FAD404B456B8920800786C9F /* Milestones.swift in Sources */,
+				1AA4915B2953588131EEDAB0 /* MyAirAccount.swift in Sources */,
+				7C1A1F090BB22824212B5BBC /* MyAirImport.swift in Sources */,
+				9B94625BB1B9003587E79B79 /* MyAirPDF.swift in Sources */,
+				1CBB811F642E52652C7438BC /* NearbyBackground.swift in Sources */,
+				D150162295DB1B37B935FF14 /* NearbyReports.swift in Sources */,
+				E83411AACBB853BA6D182912 /* NearbySync.swift in Sources */,
+				79BD112349EB277E0EDDD12A /* NearbyTransport.swift in Sources */,
+				BAFC013591A032535BE49AA3 /* NearbyView.swift in Sources */,
+				FAD2E86347BB9610F3CB865B /* NightArt.swift in Sources */,
+				0D43261D712577B8FD690511 /* NightComparison.swift in Sources */,
+				EBD4C88E497D6EAF328BAB09 /* NightDetails.swift in Sources */,
+				D647D856060D8505451A8E4B /* NightDetailsView.swift in Sources */,
+				7F6BC692E328F80BD1ECB1DF /* NightInsights.swift in Sources */,
+				AB6AC398B2520DA60E779DEA /* NightPicker.swift in Sources */,
+				E256C6C612AE5A6D7B77C150 /* NightReview.swift in Sources */,
+				91DB0610BB0DDC9308D0B5B1 /* NightReviewView.swift in Sources */,
+				1A31D71D2D7EC9E71063A0E7 /* NightView.swift in Sources */,
+				5E18BE81608D27FD93DC4E2B /* Notebook.swift in Sources */,
+				9F0DDF0E6973F9751923A688 /* NotebookView.swift in Sources */,
+				3CFD397CF87DA5BD7DCD8A52 /* NotificationPlan.swift in Sources */,
+				C8EEDF43BCCFF0C303441635 /* NotificationView.swift in Sources */,
+				11B723F0AC64F43323E38B40 /* Overnight.swift in Sources */,
+				73FB9E2E8A72FB8BC3C5B365 /* PersonalSnapshot.swift in Sources */,
+				6FE26122E35EC528DFFCD3D7 /* PersonalTools.swift in Sources */,
+				14359A5A47E9AA64313002CA /* ReportLayout.swift in Sources */,
+				77E347ACBAFA7A37F9F2FE41 /* ReportMonth.swift in Sources */,
+				4D0D2175610B5FF44DD6F01B /* ReportPages.swift in Sources */,
+				18FEE80A5E60E90BE0BA689B /* RoutineReplayView.swift in Sources */,
+				A427807F118139884F0D750E /* Routines.swift in Sources */,
+				1D7EAF348CE4C74FA576513A /* Sample.swift in Sources */,
+				6B914EA840C2AEB2E34C8B8C /* ScoreFeedback.swift in Sources */,
+				01DD22A664BD23DF4EB9B588 /* ScoreMoon.swift in Sources */,
+				FDAFEE6FAE6CD875CABE9EA8 /* ScoreSnapshot.swift in Sources */,
+				3824E72A26A268BF3359D8A0 /* SessionFilter.swift in Sources */,
+				EC3C3475314EC2CE791A9DCC /* Signals.swift in Sources */,
+				9EFB1B36A3A0BF5C69F68957 /* Sky.swift in Sources */,
+				4ECEB37F0714533E5B974850 /* SleepView.swift in Sources */,
+				16E223210A0A64C555AA6683 /* SleepWindow.swift in Sources */,
+				591F44C6D2266DB6058735EF /* SmartHome.swift in Sources */,
+				9F04D6AC7AD2C6E0C41DF7BD /* SmartHomeView.swift in Sources */,
+				54D8A1E8CF1701B1EE5FF19C /* Sources.swift in Sources */,
+				3336DE498BBAF5DB2F9B3564 /* Support.swift in Sources */,
+				C31B77B0FC032607B1933B61 /* SyncStatus.swift in Sources */,
+				FC9C302AF677A66CEC52755C /* TranscendLog.swift in Sources */,
+				4B64FD0FFBC4BCD5D55C4156 /* Transfer.swift in Sources */,
+				13E306B1E90CBADB890DE620 /* Trend.swift in Sources */,
+				DB9871E0765FB4E0B9E73EA9 /* WelcomeLandscape.swift in Sources */,
+				027A489861ECFFD5E2AEFA09 /* WidgetFaces.swift in Sources */,
+				58714C57B76749BD191E321A /* WidgetGallery.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		84088BEA59808B6BC79A3429 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 79D99A37B5EFD2F46E2390B5 /* OpenSnoozeWatch */;
+			targetProxy = E6CC683AABB680979711FDCD /* PBXContainerItemProxy */;
+		};
+		9C8B83EE1913D8754C6B9D56 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 125EC643136EB94A07C9FC72 /* ScoreWidget */;
+			targetProxy = A5C9F6C56D6EF3D5F7F386A4 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1BFA6E01824838300A2FF7FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Widget/ScoreWidget.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.swiftyspiffy.OpenSnooze.ScoreWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		67D43F61A34DAC3CE1090C29 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Companion.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = OpenSnooze;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Read nights from your AirSense 11 or Transcend Micro, receive AirSense session updates, or find your nearby iPhone or iPad for optional background sync.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scan the OpenSnooze QR code shown in Home Assistant to fill in your connection address. No photos or videos are saved.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Use Face ID to unlock OpenSnooze and protect your reports when app lock is on.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Read sleep stages for the night you select to compare them with your PAP therapy times.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "OpenSnooze compares your sleep stages with therapy sessions when you select a night. It only reads sleep data and never writes to Apple Health.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Find your nearby iPhone or iPad to sync reports, read HMS-CPAP reports or send selected events to your smart home.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.swiftyspiffy.OpenSnooze;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8E07AA470549F8A3101CF715 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Companion.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = OpenSnooze;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Read nights from your AirSense 11 or Transcend Micro, receive AirSense session updates, or find your nearby iPhone or iPad for optional background sync.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scan the OpenSnooze QR code shown in Home Assistant to fill in your connection address. No photos or videos are saved.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Use Face ID to unlock OpenSnooze and protect your reports when app lock is on.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Read sleep stages for the night you select to compare them with your PAP therapy times.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "OpenSnooze compares your sleep stages with therapy sessions when you select a night. It only reads sleep data and never writes to Apple Health.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Find your nearby iPhone or iPad to sync reports, read HMS-CPAP reports or send selected events to your smart home.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.swiftyspiffy.OpenSnooze;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		984DBA337C054388F54C0FD3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 30;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 42P2RC3MX3;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A5380E6517A2A97053DF3096 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = OpenSnooze;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.swiftyspiffy.OpenSnooze;
+				PRODUCT_BUNDLE_IDENTIFIER = com.swiftyspiffy.OpenSnooze.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		CDAF5E659769863430B9EEF9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = OpenSnooze;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.swiftyspiffy.OpenSnooze;
+				PRODUCT_BUNDLE_IDENTIFIER = com.swiftyspiffy.OpenSnooze.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		D1EF51F01B4EEFE9A142F194 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 30;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 42P2RC3MX3;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		E9C689521A2E149A4C399C54 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Widget/ScoreWidget.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.swiftyspiffy.OpenSnooze.ScoreWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		33675870ABDE66EE998F8E4C /* Build configuration list for PBXNativeTarget "OpenSnooze" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8E07AA470549F8A3101CF715 /* Debug */,
+				67D43F61A34DAC3CE1090C29 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		377EF389F5D80A2807D00319 /* Build configuration list for PBXProject "OpenSnooze" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				984DBA337C054388F54C0FD3 /* Debug */,
+				D1EF51F01B4EEFE9A142F194 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FBF77D01C7D6CC0F1B4EE4D2 /* Build configuration list for PBXNativeTarget "ScoreWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1BFA6E01824838300A2FF7FC /* Debug */,
+				E9C689521A2E149A4C399C54 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FCEBE3749E2625187AF8288F /* Build configuration list for PBXNativeTarget "OpenSnoozeWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A5380E6517A2A97053DF3096 /* Debug */,
+				CDAF5E659769863430B9EEF9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		B577EAE7540DCBFEDC067526 /* XCRemoteSwiftPackageReference "BigInt" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/attaswift/BigInt.git";
+			requirement = {
+				kind = exactVersion;
+				version = 6.0.1;
+			};
+		};
+		CD7ABBF15A65DA7ABD765F50 /* XCRemoteSwiftPackageReference "swift-mqtt" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/emqx/swift-mqtt.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.5.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0ABE654DE3C3DEEBACF456D5 /* MQTT */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CD7ABBF15A65DA7ABD765F50 /* XCRemoteSwiftPackageReference "swift-mqtt" */;
+			productName = MQTT;
+		};
+		4A7731D142F5E173E8C0DE72 /* BigInt */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B577EAE7540DCBFEDC067526 /* XCRemoteSwiftPackageReference "BigInt" */;
+			productName = BigInt;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 6483874EE857FD28F06C06EE /* Project object */;
+}

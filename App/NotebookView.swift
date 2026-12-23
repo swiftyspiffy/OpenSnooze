@@ -1,0 +1,372 @@
+import SwiftUI
+import UserNotifications
+
+@Observable @MainActor final class NotebookStore {
+    private let file: URL
+    private(set) var book = Notebook()
+    private(set) var unavailable = false
+    var saveFailed = false
+
+    init(directory: URL) {
+        file = directory.appending(path: "notebook.json")
+        load()
+    }
+
+    func load() {
+        do {
+            book = try JSONDecoder().decode(Notebook.self, from: Data(contentsOf: file))
+            unavailable = false
+        } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
+            book = Notebook()
+            unavailable = false
+        } catch { unavailable = true }
+    }
+
+    @discardableResult func update(_ edit: (inout Notebook) -> Void) -> Bool {
+        if unavailable { load() }
+        var next = book
+        edit(&next)
+        do {
+            guard !unavailable else { throw AirSenseError.storage }
+            try Library.protect(file.deletingLastPathComponent())
+            try JSONEncoder().encode(next).write(to: file, options: [.atomic, .completeFileProtection])
+            book = next
+            return true
+        } catch { saveFailed = true; return false }
+    }
+
+    func clear() throws {
+        do { try FileManager.default.removeItem(at: file) }
+        catch let error as CocoaError where error.code == .fileNoSuchFile {}
+        book = Notebook()
+        unavailable = false
+    }
+}
+
+private struct NotebookAccess: ViewModifier {
+    @Bindable var store: NotebookStore
+    func body(content: Content) -> some View {
+        Group {
+            if store.unavailable {
+                ContentUnavailableView {
+                    Label("Journal and equipment unavailable", systemImage: "lock")
+                } description: { Text("Unlock this device and try again.") } actions: {
+                    Button("Try again") { store.load() }
+                }
+            } else { content }
+        }
+        .onAppear { if store.unavailable { store.load() } }
+        .alert("Couldn’t save your changes. Unlock this device and try again.", isPresented: $store.saveFailed) {}
+    }
+}
+
+struct JournalEditor: View {
+    let store: NotebookStore
+    @State private var draft: JournalEntry
+    @Environment(\.dismiss) private var dismiss
+    init(store: NotebookStore, day: Day) {
+        self.store = store
+        _draft = State(initialValue: store.book.entries.first { $0.day == day } ?? JournalEntry(day: day))
+    }
+    var body: some View {
+        Form {
+            Section {
+                TextField("What was different?", text: $draft.note, axis: .vertical).lineLimit(3...10)
+            } header: { Text(draft.day.label) } footer: {
+                Text("One entry per date across machines. Stays on this device and is excluded from sharing and sync.")
+            }
+            Section("Tags") {
+                ForEach(JournalEntry.suggestions, id: \.self) { tag in
+                    Button {
+                        if !draft.tags.insert(tag).inserted { draft.tags.remove(tag) }
+                    } label: {
+                        Label(tag.localizedLabel, systemImage: draft.tags.contains(tag) ? "checkmark.circle.fill" : "circle")
+                            .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+                    }.accessibilityValue(draft.tags.contains(tag) ? String(localized: "Selected") : String(localized: "Unselected"))
+                }
+            }
+            if store.book.entries.contains(where: { $0.day == draft.day }) {
+                Button("Clear this entry", role: .destructive) { draft = JournalEntry(day: draft.day) }
+            }
+        }
+        .navigationTitle("Sleep journal")
+        .toolbar { Button("Save") { if store.update({ $0.save(draft) }) { dismiss() } }.disabled(store.unavailable) }
+        .onChange(of: store.unavailable) { _, locked in
+            if !locked, let saved = store.book.entries.first(where: { $0.day == draft.day }) { draft = saved }
+        }
+        .modifier(NotebookAccess(store: store))
+    }
+}
+
+struct JournalView: View {
+    let store: NotebookStore
+    let archive: Archive
+    @State private var tag = JournalEntry.suggestions[0]
+    var body: some View {
+        List {
+            Section {
+                NavigationLink("Compare before and after a change") {
+                    ChangeView(nights: archive.nights, date: (archive.nights.last?.day ?? Day(local: .now)).advanced(-13).value)
+                }
+                Picker("Compare nights by", selection: $tag) {
+                    ForEach(JournalEntry.suggestions, id: \.self) { Text($0.localizedLabel) }
+                }
+                GroupAverages(groups: store.book.tagged(tag, in: archive.nights), first: String(localized: "Tagged"), second: String(localized: "Other"))
+            } footer: { Text("Uses completed nights in this history with journal entries. Other means you logged the night without that tag. Differences don’t tell us what caused them.") }
+            Section("On this device") {
+                if store.book.entries.isEmpty {
+                    EmptyHint(title: String(localized: "Start your journal"), detail: String(localized: "Jot down how you felt or what changed. These notes stay on this device."), icon: "book.closed.fill")
+                    if let latest = archive.latestForAlert {
+                        NavigationLink { JournalEditor(store: store, day: latest.day) } label: {
+                            Label(String(localized: "Write about ") + latest.day.short, systemImage: "square.and.pencil")
+                        }
+                    }
+                }
+                ForEach(store.book.entries) { entry in
+                    NavigationLink { JournalEditor(store: store, day: entry.day) } label: {
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text(entry.day.label).font(.headline)
+                            if !entry.tags.isEmpty { Text(entry.tags.sorted().map(\.localizedLabel).joined(separator: " · ")).foregroundStyle(Color.lagoon) }
+                            if !entry.note.isEmpty { Text(entry.note).lineLimit(2) }
+                        }
+                    }
+                }
+            }
+        }.navigationTitle("Sleep journal").modifier(NotebookAccess(store: store))
+    }
+}
+
+private struct GroupAverages: View {
+    let groups: NightGroups
+    let first: String
+    let second: String
+    var body: some View {
+        ForEach(Measure.allCases) { metric in
+            if let label = groups.label(metric) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(label).font(.headline)
+                    value(first, groups.first, metric)
+                    value(second, groups.second, metric)
+                }.padding(.vertical, 4)
+            }
+        }
+        if groups.first.isEmpty || groups.second.isEmpty { Text("Add nights on both sides to compare averages.").foregroundStyle(Color.detailText) }
+    }
+    private func value(_ title: String, _ nights: [Night], _ metric: Measure) -> some View {
+        let count = nights.compactMap(metric.value).count
+        let length = String(localized: "\(count) nights")
+        return LabeledContent("\(title) · \(length)", value: metric.format(metric.average(nights)))
+            .monospacedDigit()
+    }
+}
+
+private struct ChangeView: View {
+    let nights: [Night]
+    @State var date: Date
+    var body: some View {
+        List {
+            DatePicker("First night after change", selection: $date, displayedComponents: .date).environment(\.timeZone, .gmt)
+            let groups = NightGroups.change(Day(local: date, zone: .gmt), nights: nights)
+            Section {
+                GroupAverages(groups: groups, first: String(localized: "Before"), second: String(localized: "After"))
+            } header: { Text("Up to 14 nights each side") } footer: {
+                Text("Averages include recorded values from completed nights with therapy. The change date counts as after. Different leak types are kept separate. A change in results doesn’t establish a cause.")
+            }
+        }.navigationTitle("Before and after")
+    }
+}
+
+struct EquipmentLog: View {
+    let library: Library
+    private var store: NotebookStore { library.notebook }
+    @State private var editing: SupplyLog?
+    @State private var deleting: SupplyLog?
+    @State private var restocking: SupplyLog?
+    var body: some View {
+        List {
+            ForEach(library.book.machines) { machine in
+                Section(machine.name) {
+                    ForEach(store.book.supplies.filter { $0.machine == machine.id }) { item in
+                        DisclosureGroup {
+                            Button("Log a replacement") { editing = item }
+                            Button("Spares & usage goal") { restocking = item }
+                            ForEach(item.dates.sorted(by: >)) { day in
+                                NavigationLink {
+                                    ChangeView(nights: machine.archive.nights, date: day.value)
+                                } label: { Label(day.label, systemImage: "chart.bar") }
+                                .swipeActions {
+                                    if item.dates.count > 1 {
+                                        Button("Remove date", role: .destructive) {
+                                            store.update { book in
+                                                if let i = book.supplies.firstIndex(where: { $0.id == item.id }) { book.supplies[i].dates.remove(day) }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            Button("Delete part", role: .destructive) { deleting = item }
+                        } label: {
+                            PartCard(item: item, machine: machine)
+                        }
+                    }
+                    if !store.book.supplies.contains(where: { $0.machine == machine.id }) {
+                        Label("Add your mask, filter or tubing to track how much you’ve used it and how many spares you have.", systemImage: "shippingbox").foregroundStyle(Color.detailText)
+                    }
+                    Button("Add a part", systemImage: "plus.circle.fill") {
+                        editing = SupplyLog(machine: machine.id, part: SupplyLog.parts[0], dates: [])
+                    }
+                }
+            }
+            Text("Tap a date to compare nights before and after replacement. Swipe a date to remove it. Time includes all therapy recorded on that machine since the latest date, including partial nights. This log stays on this device.")
+        }
+        .navigationTitle("Equipment log")
+        .modifier(NotebookAccess(store: store))
+        .diagnosticSheet(item: $editing) { item in SupplyEditor(store: store, draft: item) }
+        .diagnosticSheet(item: $restocking) { item in SupplyEditor(store: store, draft: item, stockOnly: true) }
+        .confirmationDialog("Delete this part and its history?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), presenting: deleting) { item in
+            Button("Delete part", role: .destructive) { store.update { $0.supplies.removeAll { $0.id == item.id } } }
+        }
+    }
+}
+
+private struct SupplyEditor: View {
+    let store: NotebookStore
+    @State var draft: SupplyLog
+    var stockOnly = false
+    @State private var useSpare = true
+    @State private var denied = false
+    @State private var saving = false
+    @State private var date = Day(local: .now).value
+    @Environment(\.dismiss) private var dismiss
+    var body: some View {
+        NavigationStack {
+            Form {
+                Picker("Part", selection: $draft.part) {
+                    ForEach(SupplyLog.parts, id: \.self) { Text($0.localizedLabel) }
+                }.disabled(!draft.dates.isEmpty)
+                TextField("Name (optional)", text: $draft.name)
+                if !stockOnly {
+                    DatePicker("First night of use", selection: $date, in: ...Day(local: .now).value, displayedComponents: .date)
+                        .environment(\.timeZone, .gmt)
+                    if !draft.dates.isEmpty, !draft.dates.contains(selectedDate), (draft.spares ?? 0) > 0 {
+                        Toggle("Take one from my spares", isOn: $useSpare)
+                    }
+                    Text("An existing date won’t use another spare.").font(.footnote)
+                }
+                Section("Spare supplies") {
+                    Toggle("Count my spares", isOn: Binding(get: { draft.spares != nil }, set: { draft.spares = $0 ? 0 : nil }))
+                    if let count = draft.spares {
+                        Stepper("\(count) in reserve", value: Binding(get: { draft.spares ?? 0 }, set: { draft.spares = $0 }), in: 0...999)
+                        Stepper("Low at \(draft.lowAt ?? 1) or fewer", value: Binding(get: { draft.lowAt ?? 1 }, set: { draft.lowAt = $0 }), in: 0...50)
+                        Toggle("Notify when low", isOn: Binding(get: { draft.alertOnLow == true }, set: { draft.alertOnLow = $0 }))
+                        if draft.isLow { Label("Time to restock", systemImage: "cart").foregroundStyle(Color.detailText) }
+                    }
+                }
+                Section {
+                    Toggle("Set my own usage goal", isOn: Binding(get: { draft.goalHours != nil }, set: { draft.goalHours = $0 ? 100 : nil }))
+                    if let hours = draft.goalHours {
+                        Stepper("\(hours) hours", value: Binding(get: { draft.goalHours ?? 100 }, set: { draft.goalHours = $0 }), in: 10...10000, step: 10)
+                    }
+                } footer: { Text("The goal is a personal counter. Follow your supplier’s instructions for replacement.") }
+            }.navigationTitle(stockOnly ? String(localized: "Spares & usage") : draft.dates.isEmpty ? String(localized: "New part") : String(localized: "Replacement"))
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") {
+                        saving = true
+                        Task { await save() }
+                    }.disabled(saving)
+                }
+            }.modifier(NotebookAccess(store: store))
+            .alert("Spares saved", isPresented: $denied) {
+                Button("OK") { dismiss() }
+            } message: { Text("We couldn’t send reminders. Check notification access in Settings. You can still see low supplies in Equipment.") }
+            .interactiveDismissDisabled(saving)
+        }
+    }
+
+    private var selectedDate: Day { Day(local: date, zone: .gmt) }
+
+    private func save() async {
+        defer { saving = false }
+        let old = store.book.supplies.first { $0.id == draft.id }
+        var part = draft
+        if !stockOnly { part.replace(on: selectedDate, useSpare: old != nil && useSpare) }
+        if part.spares == nil { part.alertOnLow = false }
+        guard store.update({ book in
+            book.supplies.removeAll { $0.id == part.id }
+            book.supplies.append(part)
+        }) else { return }
+        let center = UNUserNotificationCenter.current()
+        let id = "stock-" + part.id.uuidString
+        if !part.isLow || part.alertOnLow != true { center.removeDeliveredNotifications(withIdentifiers: [id]) }
+        if part.alertOnLow == true {
+            do {
+                guard try await center.requestAuthorization(options: [.alert, .sound]) else { throw AirSenseError.storage }
+                if part.isLow && (old?.isLow != true || old?.alertOnLow != true) {
+                    let content = UNMutableNotificationContent()
+                    content.title = String(localized: "Time to restock")
+                    content.body = String(localized: "\(part.part.localizedLabel) · \(part.spares ?? 0) left in reserve.")
+                    content.sound = .default
+                    try await center.add(UNNotificationRequest(identifier: id, content: content, trigger: nil))
+                }
+            } catch {
+                store.update { book in
+                    if let i = book.supplies.firstIndex(where: { $0.id == part.id }) { book.supplies[i].alertOnLow = false }
+                }
+                denied = true
+                return
+            }
+        }
+        dismiss()
+    }
+}
+
+private struct PartCard: View {
+    let item: SupplyLog
+    let machine: MachineProfile
+    private var symbol: String {
+        switch item.part {
+        case "Mask": "facemask.fill"
+        case "Cushion": "oval.inset.filled"
+        case "Filter": "aqi.medium"
+        case "Hose": "wind"
+        case "Water chamber": "drop.fill"
+        default: "headphones"
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 9) {
+            HStack {
+                Image(systemName: symbol).font(.title2).foregroundStyle(machine.tint)
+                    .frame(width: 48, height: 48).background(machine.tint.opacity(0.12), in: .circle)
+                VStack(alignment: .leading) {
+                    Text(item.name.isEmpty ? item.part.localizedLabel : item.part.localizedLabel + " · " + item.name).font(.headline)
+                    if let start = item.dates.max() { Text(String(localized: "In use since ") + start.short).font(.callout).foregroundStyle(Color.detailText) }
+                }
+            }
+            if let minutes = item.usage(in: machine.archive.nights) {
+                Text(Measure.usage.format(Double(minutes)) + String(localized: " recorded")).font(.title3.bold())
+                if let goal = item.goalHours, goal > 0 {
+                    ProgressView(value: min(1, Double(minutes) / (Double(goal) * 60))).tint(machine.tint)
+                    Text("Personal goal · \(goal) hours").font(.callout)
+                } else if let start = item.dates.max() {
+                    let recent = machine.archive.nights.filter { $0.day >= start }.suffix(14)
+                    let peak = max(1, recent.map(\.minutes).max() ?? 0)
+                    HStack(alignment: .bottom, spacing: 4) {
+                        ForEach(recent) { night in
+                            RoundedRectangle(cornerRadius: 4).fill(machine.tint)
+                                .frame(maxWidth: 28).frame(height: max(2, 30 * Double(night.minutes) / Double(peak)))
+                        }
+                    }.accessibilityHidden(true)
+                    Text("Usage over the last \(recent.count) recorded dates").font(.footnote).foregroundStyle(Color.detailText)
+                }
+            } else { Text("Waiting for the first night with this part.").font(.callout) }
+            if let count = item.spares {
+                Label(String(localized: "\(count) in reserve") + (item.isLow ? String(localized: " · Restock") : ""), systemImage: item.isLow ? "cart.fill" : "shippingbox")
+                    .font(.callout.bold()).foregroundStyle(.primary)
+            }
+        }.padding(.vertical, 8)
+    }
+}

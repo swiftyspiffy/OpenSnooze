@@ -1,0 +1,93 @@
+# Your nightly report
+
+[All guides](README.md) · [Read a night](#reading-a-night) · [Score](#opensnooze-estimate) · [Journal and equipment](#journal-and-equipment) · [Bedside mode](#bedside-mode) · [Notifications](#notifications)
+
+## Reading a night
+
+Swipe across the score card or use the date arrows to move between recorded nights. Tap the date for the calendar. The rings show scores out of 100. If the report has no scores, the tiles show therapy time. Tap the score to see its breakdown. The sky follows the local time on your device.
+
+Tap the score for an animated breakdown when all four components are available. Small graphs beside the four measurements cover seven reporting dates, leaving gaps for missing readings. Calendar tiles use a dashed outline for partial nights, plain dim dates for missing reports and a plane for use of a travel machine. A plane means the source was an AirMini or Transcend Micro, even if you were at home.
+
+Tap **What changed?** on a completed night to compare it with up to 30 earlier nights. Each measurement needs at least five prior nights with that reading. The shaded range in History shows the middle half of your own readings. A solid line appears when those values match. The range describes your history and doesn’t set a treatment goal.
+
+Slide along **Nightly timeline** or tap **Next event** to see what happened at that time. Saved signals and available sleep stages follow the same time marker. Open **Compare overnight signals** or **Sleep Stages** and drag across a graph to line up readings. Stage comparisons need Apple Health access. Signals require timed samples from an import or an AirSense with **Live readings** and **Save overnight graphs** enabled. Daily averages alone can’t produce a timeline.
+
+**Night details** shows up to three highlights. For AirSense 11, these are the typical (median) breathing rate, mask leak and mask pressure when available. The mask seal score still uses the 95th percentile leak. Tap the card for therapy minutes by hour, available live or imported signals and the complete list of readings. Only sessions with known start and end times contribute to the hourly graph.
+
+Open **Night → … → Compare nights** and tap either date to change it. **Customize Night** lets you drag cards into order or tap one to pin or hide it. The layout stays on this device. **Milestones** shows awards earned from completed nights in the selected machine history, alongside imported milestones. OpenSnooze keeps the dates, writes its own titles and descriptions, and uses a general message for milestones it doesn’t recognize. This applies to saved histories and new exports, too. A travel night means a recorded night on a Transcend Micro or AirMini.
+
+On iPad, a wide window keeps the calendar beside the report. Use Command–Left and Command–Right to move through nights. History gives charts extra space, and Settings and Equipment use two columns when they fit. Narrow windows return to a single reading order. For the same history on both devices, turn on nearby sync or transfer an OpenSnooze JSON backup. Each device keeps its own copy.
+
+## OpenSnooze estimate
+
+The **OpenSnooze estimate** is our own score out of 100. OpenSnooze calculates it on your device for new and previously saved AirSense 11 Bluetooth reports. Tap the score on the Night screen to see how the four readings add up. Scores supplied by other apps can differ and keep their original source labels.
+
+| Measurement | Points |
+| --- | --- |
+| Usage | Under an hour earns 0. Otherwise round minutes divided by 6 to the nearest point, with halves up, capped at 70. |
+| 95th percentile leak | Below 17 L/min earns 20. Deduct one at 17 and another every 2 L/min, down to 0 at 55. |
+| Events per hour | Start at 5 and deduct one at each of 7, 10, 13, 16 and 19. |
+| Mask on/off count | One or two earns 5, three earns 4, four earns 3, five earns 1, and six or more earns 0. |
+
+An empty day still in progress is skipped when a previous night is available. A completed zero-use day earns 0. A night with usage needs all four measurements. OpenSnooze preserves supplied scores and leaves incompatible reports, including total-leak and combined sessions, unscored. The estimate follows your existing widget, Watch, notification and smart home sharing choices. Loading older nights does not send them again.
+
+On the Night screen and in History, the ring fills in proportion to the score. The moon changes from a violet crescent to blue at 80, mint at 90 and peach at 97. OpenSnooze gives 100 a full golden moon. The animation respects Reduce Motion. Partial nights use provisional wording. An AHI above 5 or a 95th percentile mask leak of at least 24 L/min prompts a closer look at the relevant reading. The leak rule excludes total leak. The score describes recorded therapy and cannot measure sleep quality.
+
+## Journal and equipment
+
+- **Night → … → Sleep journal** saves tags and a note for the chosen date across machines. In **History → Journal & comparisons**, select a tag to compare completed therapy nights with other journal entries. Unlogged dates are excluded.
+- **Equipment → Equipment log & spares** records first use and replacements by machine. Enter the date shown on the first report using that part. Usage counts all recorded minutes on that machine from the latest replacement, including partial nights. Expand the part and tap a date to compare up to 14 completed therapy nights before and after it. The change date counts as after. You can also compare any date from History.
+- Expand a part and tap **Spares & usage goal** to count the extras you have on hand. Choose **Notify when low** for a reminder at your chosen level. When recording a replacement, leave **Take one from my spares** on if you used one. Entering the same date twice uses only one spare.
+- The journal and equipment log stay on this device in a protected file excluded from backups, report exports, feedback and nearby sync. Deleting all reports clears both. Deleting one machine removes its parts and keeps shared journal entries.
+
+## Bedside mode
+
+<img src="Images/bedside.png" width="384" alt="A dim clock showing 10:30 with Keep screen on switched on.">
+
+1. [Connect your AirSense 11](Machines.md#airsense-11-pairing) and turn on **Keep connected**.
+2. Open **Night → … → Bedside mode** or **Settings → Connection & activity → Bedside mode**. Tap the screen name and choose **Quiet clock** for a black background.
+3. Tap the sun to change the brightness. Turn on **Keep screen on** and leave Bedside mode open. OpenSnooze remembers the switch on this device and keeps the display awake while therapy is active.
+
+**On iPhone Duo**, place the phone in a tent with the outside display facing you. Allow landscape rotation. The dim clock, session time and connection status appear against black. This layout refreshes the clock once a minute. Tap the screen to reveal the controls. To use your usual layout instead, tap the screen name and turn off **Tent mode in landscape**. This option also applies to compact landscape on other iPhones.
+
+Open **Settings → Customize Bedside** or tap **Customize** in Bedside mode. Start with Moonrise, Quiet clock, Live readings or Orbit. The arrows switch designs. Tap the screen name to add, duplicate, rename, restore or remove a design. Under **Layout**, drag items to rearrange them or tap one to move it up or down and change its size, alignment or color. Tap the preview to see sample data at full size. **Save** keeps your designs and selection on this device. **Readings** changes what’s shown. Live data still requires enabling **Settings → Connection & activity → Live readings**.
+
+During therapy, Bedside controls fade after eight seconds. Tap the screen to bring them back. VoiceOver and Switch Control keep the controls visible. The sky uses local clock time for dusk and a gentle morning glow. Black stays black. Both options are adjustable per screen in **Customize Bedside**.
+
+During a Bluetooth interruption, Bedside mode shows that it’s checking therapy for up to two minutes. If the same machine confirms ongoing therapy during that window, the clock keeps the original start time. A longer gap starts a fresh clock when therapy is detected again. Leaving Bedside mode or ending therapy releases the screen. Lock Screen and StandBy use the separate Live Activity setting.
+
+## Reports and alerts
+
+**Night** shows therapy duration, available scores and component points, event counts, timed intervals, measurements and an event list. Local estimates, CpapDash and imported myAir scores have separate labels. Missing measurements remain blank. Choose a signal, then touch the chart to inspect its nearest sample. The charts use data supplied by the selected source. For example, a summary file cannot supply a breathing waveform. Tap the score for the point breakdown or a metric for an explanation, the latest reading and a 14-day chart. Changes compare with the preceding night with recorded use, skipping blank days and incompatible measurements. The moon and stars move while the app is active unless Reduce Motion is enabled.
+
+**Sleep Stages** shows a preview when Apple Health provides sleep data. Tap to connect, change the source or compare with the recorded therapy sessions. This read-only view starts at local noon in the reporting time zone, selects one source at a time and counts overlapping sleep only once. It excludes in-bed entries and keeps Health samples out of exports.
+
+**History** has a calendar, a list, 7/30/90/365-day comparisons and a PDF for the selected period. Averages include only nights reporting that measurement. Signal trends average the samples for each night before averaging across nights. No interpolation fills missing nights. Streaks and achievements appear when provided.
+
+Dashed lines give context. The [adult sleep study reference](https://pmc.ncbi.nlm.nih.gov/articles/PMC10359192/) is 5 events per hour. The [ResMed unintended leak references](https://pmc.ncbi.nlm.nih.gov/articles/PMC5447296/) apply to the nightly 95th percentile for nasal and full-face masks. Total leak includes vent flow and uses the user’s own average. Usage and mask on/off lines explain the estimated scoring rules where applicable. These comparisons do not set individual treatment goals.
+
+### Notifications
+
+Open **Settings → Notifications** or **Help & feedback → Notifications** on the welcome screen. Each alert is optional. Choose one, edit the title, message and sound, then tap **Turn on**. **Send this preview as a test** sends a one-time test without enabling the schedule. Anyone who can see Lock Screen previews may see the message and numbers. New alerts keep results private. Turn on **Show my numbers** to choose readings, or turn it off to omit dates and numbers. Existing selections are preserved. Check your custom text too.
+
+- **Add summary** and **Add recap** let you set up to four additional schedules, each with separate days, timing, wording, readings and sound. Open an additional schedule to edit or remove it.
+- **Missing report** checks yesterday’s reporting date in the selected view. Choose a time after your usual wake-up. Tap the reminder for connection status, then **Connect or recover nights** to read AirSense history. Reminders are planned one week ahead and refreshed as you open the app and save reports.
+- **Sleep summary** can arrive at a local time every day or on selected days. For example, choose Tuesday and Friday at 8 AM. The next summary uses the most recent night dated on or after the previous scheduled day. With no qualifying report, that delivery is skipped.
+- **After saving a report** starts a timer on a confirmed import or an automatic AirSense save. Choose hours and minutes, or zero for immediate delivery. A newer save replaces the pending summary. The selected weekdays apply to delivery, including delays that cross midnight.
+- **After a session ends** uses a stop detected by AirSense 11 or HMS-CPAP. A restart cancels the wait. With **Keep connected** on and readings selected, OpenSnooze asks the AirSense for a matching report. If automatic saving is off, the read only fills in the notification. It does not save or forward a report. For HMS-CPAP, save a fresh report during the wait. If they’re late, the message can include the session time OpenSnooze observed when **Duration** is selected. A matching report can update that message quietly for two hours if it is still in Notification Center. Closing the connection before a stop prevents detection.
+- **7-day recap** averages the readings available for each measurement over the seven reporting dates before the chosen day. Missing days are skipped. A recap requires at least one recorded night. Duration means machine usage. AHI, leak, score and mask on/off counts appear only when available and selected. Partial nights are labeled.
+- In **Bedtime**, turn on **Skip if therapy has started** to skip the next reminder when OpenSnooze observes AirSense 11 or HMS-CPAP therapy within six hours beforehand. Monitoring must be active. OpenSnooze schedules the same weekday for the following week and restores its repeating schedule on a later session or app visit.
+- **Bedtime** and **Equipment care** repeat on the selected weekdays until disabled. **Replacement dates** uses the same 9 AM reminders as Equipment. You can also customize alerts for a saved report and the start and end of a session.
+
+OpenSnooze schedules notifications locally. Fixed-time summaries use saved reports. They do not automatically sync a machine or fetch new data at delivery time. Changing the selected report refreshes calendar summaries. Removing a machine clears equipment reminders. Removing all history also turns off summaries and scheduled reminders.
+
+AirSense monitoring subscribes to state changes and rechecks every minute in the foreground. Background listening is opt-in and relies on Bluetooth updates. A link loss never counts as a stop. If therapy ended during a gap, a reconnect can recover the matching night without replaying a live automation. Mask fit tests and test drives are excluded. **HMS-CPAP → Watch this session** checks the realtime endpoint every 15 seconds while that screen is open and active. The first observation and reconnections establish a baseline. HMS checks pause when the phone is locked.
+
+[Back to all guides](README.md)
+
+---
+
+<p align="center">
+  <strong>English</strong>&nbsp; <a href="../Languages/bg/Guides/Nights.md">Български</a>&nbsp; <a href="../Languages/de/Guides/Nights.md">Deutsch</a>&nbsp; <a href="../Languages/es/Guides/Nights.md">Español</a>&nbsp; <a href="../Languages/fr/Guides/Nights.md">Français</a>&nbsp; <a href="../Languages/it/Guides/Nights.md">Italiano</a>&nbsp; <a href="../Languages/ja/Guides/Nights.md">日本語</a><br>
+  <a href="../Languages/ko/Guides/Nights.md">한국어</a>&nbsp; <a href="../Languages/pt/Guides/Nights.md">Português&nbsp;(Brasil)</a>&nbsp; <a href="../Languages/ru/Guides/Nights.md">Русский</a>&nbsp; <a href="../Languages/fi/Guides/Nights.md">Suomi</a>&nbsp; <a href="../Languages/uk/Guides/Nights.md">Українська</a>&nbsp; <a href="../Languages/zh-Hans/Guides/Nights.md">简体中文</a>
+</p>

@@ -1,0 +1,269 @@
+import Foundation
+
+/// Local presentation preferences only. No session data or machine settings.
+struct BedsideScreens: Equatable, Codable {
+    static let key = "bedside.screens.v1"
+    private static let defaults = Self()
+    var screens: [BedsideScreen]
+    var selected: UUID
+
+    init() {
+        screens = BedsideScreen.Style.allCases.map { BedsideScreen(style: $0) }
+        selected = screens[0].id
+    }
+
+    var current: BedsideScreen {
+        get { screens.first { $0.id == selected } ?? screens[0] }
+        set {
+            guard let index = screens.firstIndex(where: { $0.id == selected }) else { return }
+            screens[index] = newValue
+        }
+    }
+
+    static func load(_ data: Data) -> Self {
+        guard var value = try? JSONDecoder().decode(Self.self, from: data),
+              !value.screens.isEmpty,
+              Set(value.screens.map(\.id)).count == value.screens.count,
+              value.screens.allSatisfy(\.valid) else { return defaults }
+        if !value.screens.contains(where: { $0.id == value.selected }) { value.selected = value.screens[0].id }
+        return value
+    }
+
+    mutating func add(_ screen: BedsideScreen) {
+        var copy = screen
+        copy.id = UUID()
+        var suffix = 2
+        while screens.contains(where: { $0.name.localizedCaseInsensitiveCompare(copy.name) == .orderedSame }) {
+            copy.name = "\(screen.name) \(suffix)"
+            suffix += 1
+        }
+        screens.append(copy)
+        selected = copy.id
+    }
+
+    mutating func step(forward: Bool) {
+        guard let index = screens.firstIndex(where: { $0.id == selected }) else { return }
+        let next = (index + (forward ? 1 : screens.count - 1)) % screens.count
+        selected = screens[next].id
+    }
+
+    mutating func removeCurrent() {
+        guard screens.count > 1, let index = screens.firstIndex(where: { $0.id == selected }) else { return }
+        screens.remove(at: index)
+        selected = screens[min(index, screens.count - 1)].id
+    }
+
+    mutating func resetCurrent() {
+        var replacement = BedsideScreen(style: current.style)
+        replacement.id = selected
+        replacement.name = current.name
+        current = replacement
+    }
+}
+
+struct BedsideScreen: Codable, Equatable, Identifiable {
+    enum Style: String, Codable, CaseIterable {
+        case moonrise = "Moonrise", quiet = "Quiet clock", live = "Live readings", orbit = "Orbit"
+    }
+    enum Sky: String, Codable, CaseIterable {
+        case alpine = "Alpine", aurora = "Aurora", dusk = "Dusk", black = "Black"
+    }
+    enum Dial: String, Codable, CaseIterable {
+        case rounded = "Round", light = "Light", mono = "Mono", analog = "Analog"
+    }
+    enum Position: String, Codable, CaseIterable {
+        case top = "Top", middle = "Middle", bottom = "Bottom"
+    }
+    enum Size: String, Codable, CaseIterable {
+        case small = "Small", medium = "Medium", large = "Large"
+        var scale: CGFloat {
+            switch self { case .small: 0.72; case .medium: 1; case .large: 1.3 }
+        }
+    }
+    enum Side: String, Codable, CaseIterable {
+        case leading = "Left", center = "Center", trailing = "Right"
+    }
+    enum Kind: String, Codable, CaseIterable, Identifiable {
+        case moon = "Moon", date = "Date", clock = "Clock", elapsed = "Therapy time"
+        case start = "Start time", status = "Session status", readings = "Live readings"
+        var id: Self { self }
+        var symbol: String {
+            switch self {
+            case .moon: "moon.stars.fill"
+            case .date: "calendar"
+            case .clock: "clock.fill"
+            case .elapsed: "timer"
+            case .start: "bed.double.fill"
+            case .status: "antenna.radiowaves.left.and.right"
+            case .readings: "waveform.path.ecg"
+            }
+        }
+    }
+    struct Item: Equatable, Codable, Identifiable {
+        let kind: Kind
+        var size: Size
+        var side: Side
+        var color: Int?
+        var id: Kind { kind }
+        init(_ kind: Kind, _ size: Size = .medium, _ side: Side = .center) {
+            self.kind = kind
+            self.size = size
+            self.side = side
+        }
+    }
+    enum Metric: String, Codable, CaseIterable, Identifiable {
+        case pressure = "Mask pressure", leak = "Leak", rate = "Breathing rate"
+        case tidal = "Tidal volume", ventilation = "Minute ventilation"
+        var id: Self { self }
+        var unit: String {
+            switch self {
+            case .pressure: "cmH₂O"
+            case .leak, .ventilation: "L/min"
+            case .rate: "breaths/min"
+            case .tidal: "mL"
+            }
+        }
+        func value(in sample: LiveReadings) -> Double? {
+            switch self {
+            case .pressure: sample.pressure
+            case .leak: sample.leak
+            case .rate: sample.rate
+            case .tidal: sample.tidal
+            case .ventilation: sample.ventilation
+            }
+        }
+    }
+
+    var id = UUID()
+    var name: String
+    let style: Style
+    var sky: Sky
+    var fadeControls: Bool?
+    var livingSky: Bool?
+    var tint: Int
+    var dial: Dial = .rounded
+    var position: Position = .middle
+    var seconds = true
+    var motion = true
+    var items: [Item]
+    var metrics: [Metric] = [.pressure, .leak, .rate]
+
+    init(style: Style) {
+        self.style = style
+        name = style.localizedTitle
+        switch style {
+        case .moonrise:
+            sky = .alpine
+            tint = 0x89F0DC
+            items = [Item(.moon), Item(.date), Item(.clock), Item(.elapsed), Item(.status)]
+        case .quiet:
+            sky = .black
+            tint = 0xFFAB76
+            dial = .light
+            seconds = false
+            items = [Item(.clock, .large), Item(.elapsed, .small)]
+        case .live:
+            sky = .aurora
+            tint = 0x92DEFF
+            items = [Item(.clock, .small), Item(.elapsed, .large), Item(.start), Item(.readings), Item(.status)]
+        case .orbit:
+            sky = .dusk
+            tint = 0xFFD6A3
+            dial = .analog
+            items = [Item(.date), Item(.clock, .large), Item(.elapsed), Item(.status)]
+        }
+    }
+
+    var valid: Bool {
+        !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+        Set(items.map(\.kind)).count == items.count &&
+        (contains(.clock) || contains(.elapsed)) &&
+        !metrics.isEmpty && Set(metrics).count == metrics.count
+    }
+
+    func contains(_ kind: Kind) -> Bool { items.contains { $0.kind == kind } }
+
+    func canHide(_ kind: Kind) -> Bool {
+        switch kind {
+        case .clock: contains(.elapsed)
+        case .elapsed: contains(.clock)
+        default: true
+        }
+    }
+
+    mutating func hide(_ kind: Kind) {
+        if canHide(kind) { items.removeAll { $0.kind == kind } }
+    }
+
+    mutating func show(_ kind: Kind) {
+        if !contains(kind) { items.append(Item(kind)) }
+    }
+
+    mutating func move(_ kind: Kind, up: Bool) {
+        guard let index = items.firstIndex(where: { $0.kind == kind }) else { return }
+        let target = index + (up ? -1 : 1)
+        if items.indices.contains(target) { items.swapAt(index, target) }
+    }
+
+    mutating func toggleMetric(_ metric: Metric) {
+        if metrics.contains(metric) {
+            if metrics.count > 1 { metrics.removeAll { $0 == metric } }
+        } else {
+            metrics.append(metric)
+        }
+    }
+
+    /// Balance the two panes on a wide screen without changing the saved order.
+    var split: Int {
+        guard items.count > 1 else { return items.count }
+        let weights = items.map { item -> CGFloat in
+            let height: CGFloat
+            switch item.kind {
+            case .moon: height = 128
+            case .clock: height = dial == .analog ? 190 : 106
+            case .elapsed: height = 82
+            case .readings: height = metrics.count > 3 ? 184 : 96
+            case .status: height = 44
+            case .date, .start: height = 28
+            }
+            return height * item.size.scale + 16
+        }
+        let total = weights.reduce(0, +)
+        var best = 1, cost = CGFloat.infinity, left: CGFloat = 0
+        for i in 1..<items.count {
+            left += weights[i-1]
+            let separateDate = items[i-1].kind == .date && items[i].kind == .clock
+            let score = abs(total - 2 * left) + (separateDate ? 100 : 0)
+            if score < cost { cost = score; best = i }
+        }
+        return best
+    }
+}
+
+extension LiveReadings {
+    func isFresh(at now: Date) -> Bool { (0...20).contains(now.timeIntervalSince(date)) }
+}
+
+struct BedsideSnapshot {
+    let now: Date
+    let since: Date?
+    let status: String
+    let warning: Bool
+    var help: String?
+    var sample: LiveReadings?
+    var readingHint: String?
+
+    var elapsed: Duration? {
+        guard let since, since <= now else { return nil }
+        return .seconds(Int(now.timeIntervalSince(since)))
+    }
+
+    func therapyTime(seconds: Bool) -> String? {
+        elapsed?.formatted(.time(pattern: seconds ? .hourMinuteSecond : .hourMinute(padHourToLength: 1, roundSeconds: .down)))
+    }
+
+    var freshReadings: LiveReadings? {
+        guard !warning, readingHint == nil, let sample, sample.isFresh(at: now) else { return nil }
+        return sample
+    }
+}

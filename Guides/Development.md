@@ -1,0 +1,86 @@
+# Development
+
+[All guides](README.md) · [Build and test](#build-and-test) · [Translation](#translating-the-app) · [AirMini](#checking-airmini-bluetooth-compatibility) · [Client API](#client-api) · [Review checklist](Review.md)
+
+## Build and test
+
+Open OpenSnooze.xcodeproj in Xcode. The app uses HealthKit. The iOS app and widget extension use group.com.swiftyspiffy.OpenSnooze. The embedded Watch app has bundle ID com.swiftyspiffy.OpenSnooze.watchkitapp and needs its own signing profile for distribution. XcodeGen regenerates the project from project.yml when the file list or build settings change. Only synthetic data belongs in this repository.
+
+The English guide pictures use the same SwiftUI views as the app. After changing an example, run the command in [RenderExamples.swift](RenderExamples.swift) on a Mac and commit the updated images.
+
+```sh
+swift test
+xcodebuild -project OpenSnooze.xcodeproj -scheme OpenSnooze -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project OpenSnooze.xcodeproj -scheme OpenSnooze -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+```
+
+We adapted the AirSense Bluetooth protocol and summary decoder from Marcelo Oliveira de Araujo’s MIT-licensed [hass-resmed-airsense project](https://github.com/maroliar/hass-resmed-airsense/tree/01dae572e9fe0732905e11427fed826266f91354). The OpenSnooze Swift implementation uses BigInt 6.0.1, CryptoKit, CommonCrypto and Security. See [third-party notices](../App/AirSenseNotices.txt). The tests use synthetic pairs, encrypted frames, session changes, restored monitoring state and summary fragments. Never commit real pairing material or therapy captures.
+
+We wrote the Transcend Micro reader in Swift using [sjbowden’s public protocol notes](https://github.com/sjbowden/transcend-mini-CPAP/blob/main/PROTOCOL.md). Neither Bluetooth reader links a manufacturer SDK.
+
+The data layer has been exercised against a local HMS-CPAP 9.1.1 instance seeded with synthetic sessions, plus myAir account ZIPs, PDF and JSON reports and Transcend Micro captures. Direct Bluetooth reads, HealthKit, widget refresh and notification delivery need testing on a signed device.
+
+## Translating the app
+
+The app, Watch app and widgets share [Localizable.xcstrings](../Localization/Localizable.xcstrings). The iOS app also uses [InfoPlist.xcstrings](../Localization/InfoPlist.xcstrings) for permission prompts and [AppShortcuts.xcstrings](../Localization/AppShortcuts.xcstrings) for Siri phrases.
+
+Use SwiftUI string literals or `String(localized:)` for complete phrases. Keep identifiers, export fields and event names stable. For labels derived from stored values, add a manual entry and use `localizedTitle` or `localizedLabel` at the point of display. Check the context before translating terms such as leak, pressure and session. The initial translations were machine-assisted and need native-speaker review.
+
+Build in Xcode to extract new strings. Run these checks from the project root with Python 3.9 or later.
+
+```sh
+python3 tools/localization/validate_catalog.py
+python3 -m unittest discover -s tools/localization
+```
+
+To check the strings extracted by the compiler and the translations in all three built bundles, add `-derivedDataPath build` to the Debug simulator build above, then run
+
+```sh
+python3 tools/localization/validate_catalog.py \
+    --stringsdata-root build/Build/Intermediates.noindex/OpenSnooze.build \
+    --app build/Build/Products/Debug-iphonesimulator/OpenSnooze.app
+```
+
+An optional developer tool lists untranslated UI strings with `python3 tools/localization/translate_catalog.py`. Add `--language es --write` to draft missing Spanish text using a local Ollama instance running `translategemma:12b`. Review the drafts in Xcode before marking them translated. Handle plural forms, permission prompts and Siri phrases separately. The app uses only bundled translations.
+
+## Checking AirMini Bluetooth compatibility
+
+In a Debug build only, choose **Settings → Machines → AirMini → Check Bluetooth compatibility**. The App Store build offers screenshot, manual and file imports. This optional check uses Core Bluetooth. It cannot import nights.
+
+1. After your session, leave the AirMini powered on. Keep an existing Bluetooth connection in Settings. Otherwise press the AirMini Bluetooth button and look for the flashing blue light.
+2. Tap **Find my AirMini**. Select only a machine you recognize. If the name has six digits, compare them with the end of the serial number. Other ResMed machines can appear. Cancel any unexpected pairing prompt.
+3. OpenSnooze lists the services and characteristic properties visible to iOS, then closes its own connection. It sends no machine commands and does not read characteristic values or subscribe to updates. **View technical details** previews the exact text available through **Share check results**. Sharing is optional. The report contains the discovery method, service and characteristic UUIDs, and properties. It omits names, device identifiers, advertisements, and sleep data.
+
+The [AirMini manual, pages 27–28](https://document.resmed.com/en-us/documents/products/machine/airmini/user-guide/airmini_user-guide_amer_eng.pdf#page=27) lists the BT121 radio and GATT. [Apple supports GATT over Classic as well as LE](https://developer.apple.com/videos/play/wwdc2019/901/). Known [AirMini implementations](https://github.com/ananthb/airsupply/blob/main/docs/protocol.md) use serial Bluetooth or iAP2 for therapy data. No verified mapping from GATT characteristics to therapy records is available yet.
+
+The check looks for nearby advertisements and system connections matching selected services. [FD56](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Assigned_Numbers/out/en/index-en.html) identifies ResMed. [1A700001](https://github.com/plusmalias/rfwatch/blob/60abc7f6fcdc7b0f0e523eefb97a1b124aaf049c/core/src/main/resources/devices/uuid128.tsv#L125) is an unverified community hint. Neither identifies a specific model. A write and notify/indicate pair in one nonstandard service warrants investigation, but cannot establish protocol compatibility. A negative check is inconclusive because iOS can filter services and the check skips unrecognized device names.
+
+## AirMini Bluetooth development build
+
+The standard project excludes the AirMini accessory protocol and its SDK dependencies. For local hardware testing, generate the separate project with `xcodegen generate --spec project-airmini.yml` and use the OpenSnooze scheme in OpenSnoozeAirMini.xcodeproj with Debug selected. Use the standard project for TestFlight and App Store distribution. [Apple’s External Accessory documentation](https://developer.apple.com/documentation/externalaccessory) explains manufacturer authorization. Confirm ResMed’s MFi approval and review encryption disclosures before distributing accessory support.
+
+The development project uses [AirMiniKit](https://github.com/psychoticbeef/AirMiniKit) 0.1.0 and [libairmini](https://github.com/psychoticbeef/libairmini) through iOS External Accessory and com.resmed.rpc. See the [licenses](../AirMiniDevelopment/AirMiniNotices.txt). OpenSnooze uses the transport and device wrapper directly. It keeps reconnect keys in the local Keychain when a stable accessory identifier is available. It does not persist the four-digit key or raw messages.
+
+After a session, close the AirMini app, open **AirMini → Read over Bluetooth**, press the machine’s Bluetooth button and select it in the iOS picker. On first connection, enter the four digits on the back of the machine ([ResMed’s iOS guide](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=8)). Keep the screen open. OpenSnooze requests up to 30 days of mask events, respiratory events, one-minute pressure and leak. It closes the connection before review and discards interrupted transfers. No therapy controls are exposed.
+
+## Client API
+
+Only release archives built with the official OpenSnooze team and bundle ID can use the production API. In development builds, simulators and forks with their own signing settings, anonymous counts stay off and feedback is preview-only. Use the test transport in `SupportTests.swift` to check submissions locally.
+
+The service is maintained separately at opensnooze.app. Both requests use JSON over HTTPS, without cookies, credentials, persistent client identifiers or redirects. A successful response must be HTTP 204 or a 2xx response with `{"accepted":true}`. Other responses, including HTML, are unconfirmed. A 413 asks the sender to shorten the report or remove the image.
+
+| POST endpoint | Body |
+| --- | --- |
+| `https://opensnooze.app/api/metrics` | `version`, `build`, and `counts` with nonzero totals for `launches`, `samplesOpened`, `importsSaved` and `errors`, plus 17 screen categories and 11 problem categories defined in `AppCount`. Counts are batched in memory for up to a minute and flushed on backgrounding. Failed batches are dropped. |
+| `https://opensnooze.app/api/feedback` | `category` (problem, idea, question, other) and `message`. A known issue can be sent without typing. For replies, add only `email`. Without an email the optional fields are `context` (screen, issue), `app` (version, build, system), `recentScreens`, `developerLogs` (up to 2,000 reviewed steps), `logs` (reviewed diagnostic events with elapsed times, fixed labels, destination type, HTTP status, network error code and retry delay) and `screenshotJPEG` (Base64, up to 1600 pixels on the long side and 3 MB before encoding). |
+
+The service uses the network address in memory for throttling. It retains only daily usage totals for 365 days, grouped by version and build for the original four counters and across all builds for each new category. Feedback is separate and expires after 90 days. Check App Privacy disclosures against these flows before launch. The bundled privacy manifest records use of app preferences. Tests use an injected transport and synthetic payloads.
+
+[Back to all guides](README.md)
+
+---
+
+<p align="center">
+  <strong>English</strong>&nbsp; <a href="../Languages/bg/Guides/Development.md">Български</a>&nbsp; <a href="../Languages/de/Guides/Development.md">Deutsch</a>&nbsp; <a href="../Languages/es/Guides/Development.md">Español</a>&nbsp; <a href="../Languages/fr/Guides/Development.md">Français</a>&nbsp; <a href="../Languages/it/Guides/Development.md">Italiano</a>&nbsp; <a href="../Languages/ja/Guides/Development.md">日本語</a><br>
+  <a href="../Languages/ko/Guides/Development.md">한국어</a>&nbsp; <a href="../Languages/pt/Guides/Development.md">Português&nbsp;(Brasil)</a>&nbsp; <a href="../Languages/ru/Guides/Development.md">Русский</a>&nbsp; <a href="../Languages/fi/Guides/Development.md">Suomi</a>&nbsp; <a href="../Languages/uk/Guides/Development.md">Українська</a>&nbsp; <a href="../Languages/zh-Hans/Guides/Development.md">简体中文</a>
+</p>

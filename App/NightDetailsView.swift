@@ -1,0 +1,158 @@
+import SwiftUI
+import Charts
+
+struct NightDetailsLink: View {
+    let night: Night
+    let zone: String
+    let isAirSense: Bool
+
+    var body: some View {
+        let details = NightDetails(night)
+        if !details.readings.isEmpty || night.traces?.isEmpty == false || !night.intervals.isEmpty {
+            NavigationLink {
+                NightReadings(night: night, zone: zone, isAirSense: isAirSense, details: details)
+            } label: {
+                NightDetailsSummary(details: details)
+                    .panel()
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Opens all readings for this night.")
+        }
+    }
+}
+
+private struct NightReadings: View {
+    let night: Night
+    let zone: String
+    let isAirSense: Bool
+    @State private var signal = ""
+    @State private var focus: Date?
+    let details: NightDetails
+
+    var body: some View {
+        List {
+            Section {
+                Text(night.day.label).font(.headline)
+            }
+            if let traces = night.traces, !traces.isEmpty {
+                Section {
+                    Signals(traces: traces, zone: zone, signal: $signal, focus: $focus, short: false)
+                        .listRowInsets(EdgeInsets())
+                    if let focus {
+                        AtTime(traces: traces, time: focus, zone: zone) { self.focus = nil }
+                            .listRowInsets(EdgeInsets())
+                    }
+                } footer: {
+                    Text("Gaps mean no readings were recorded. The graph shows samples, which may cover only part of the night.")
+                }
+            } else if isAirSense {
+                Section {
+                    Label("Want to see pressure and leak over time?", systemImage: "chart.xyaxis.line").font(.headline)
+                    Text("This night has no live samples. For future nights, open Settings → Connection & activity. Turn on Live readings and Save overnight graphs, then stay connected during therapy.")
+                        .font(.callout).foregroundStyle(Color.detailText)
+                }
+            }
+            let hours = night.therapyHours(zone: zone)
+            if !hours.isEmpty {
+                Section {
+                    Chart(hours) { hour in
+                        BarMark(xStart: .value(String(localized: "Start"), hour.start),
+                                xEnd: .value(String(localized: "End"), hour.start.addingTimeInterval(3600)),
+                                y: .value(String(localized: "Minutes"), hour.minutes))
+                            .foregroundStyle(Color.lagoon.gradient).cornerRadius(4)
+                            .accessibilityLabel(clock(hour.start, zone))
+                            .accessibilityValue(Measure.usage.format(hour.minutes))
+                    }
+                    .chartYScale(domain: 0...60)
+                    .chartYAxis {
+                        AxisMarks(values: [0, 30, 60]) { _ in
+                            AxisGridLine()
+                            AxisValueLabel().foregroundStyle(Color.detailText)
+                        }
+                    }
+                    .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) { _ in
+                        AxisValueLabel(format: .dateTime.hour().minute()).foregroundStyle(Color.detailText)
+                    } }
+                    .environment(\.timeZone, TimeZone(identifier: zone) ?? .gmt)
+                    .frame(height: 145).padding(.vertical, 8)
+                } header: { Text("Therapy minutes by hour") } footer: {
+                    Text("Each bar counts the minutes of recorded therapy in that hour. Only sessions with a start and end time are included.")
+                }
+            }
+            if details.readings.contains(where: { $0.name.hasSuffix(" median") || $0.name.hasSuffix(" P95") }) {
+                Section {
+                    Text("Median is the middle reading. That’s the typical value shown on the card. P95 means 95% of readings were at or below that number. Max is the highest reading.")
+                        .font(.callout).foregroundStyle(Color.detailText)
+                }
+            }
+            ForEach(details.sections, id: \.group) { section in
+                Section(section.group.localizedTitle) {
+                    ForEach(section.items.indices, id: \.self) { index in
+                        let reading = section.items[index]
+                        NightReadingRow(title: reading.name.localizedLabel, reading: reading)
+                    }
+                }
+            }
+        }
+        .fitVerticalScroll()
+        .navigationTitle("Night details")
+        .navigationBarTitleDisplayMode(.inline)
+        .helpTools(.night, counting: .detailViews)
+    }
+}
+
+struct NightDetailsSummary: View {
+    let details: NightDetails
+
+    var body: some View {
+        let highlights = details.highlights
+        let count = details.readings.count
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Night details").font(.headline)
+            ForEach(highlights, id: \.title) { item in
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Image(systemName: item.symbol).foregroundStyle(Color.lagoon)
+                        .frame(width: 22).accessibilityHidden(true)
+                    NightReadingRow(title: item.title, reading: item.reading)
+                }
+            }
+            if !highlights.isEmpty { Divider() }
+            HStack {
+                if count > 1 && count > highlights.count {
+                    Text("See all \(count) readings")
+                } else {
+                    Text("View details")
+                }
+                Spacer(minLength: 4)
+                Image(systemName: "chevron.right").accessibilityHidden(true)
+            }
+            .font(.callout.weight(.semibold)).foregroundStyle(Color.lagoon)
+        }
+        .multilineTextAlignment(.leading)
+    }
+}
+
+private struct NightReadingRow: View {
+    let title: String
+    let reading: Reading
+
+    var body: some View {
+        let label = Text(title)
+        let value = Text(Trend.reading(reading.name, reading.unit).format(reading.value))
+            .monospacedDigit().fontWeight(.semibold)
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .firstTextBaseline) {
+                label.fixedSize()
+                Spacer(minLength: 10)
+                value.fixedSize()
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                label
+                value
+            }.frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .font(.callout)
+        .accessibilityElement(children: .combine)
+    }
+}

@@ -1,0 +1,253 @@
+import Foundation
+import Observation
+
+// Fixed labels only. Keep these in sync with the feedback service's allowlist.
+// Never log messages, URLs, credentials, device IDs, file names or readings.
+enum ActivityKind: String, Codable, CaseIterable {
+    case connected = "AirSense connected", reconnect = "Reconnecting to AirSense", disconnected = "AirSense disconnected"
+    case started = "Session started", ended = "Session ended", resumed = "Short break skipped"
+    case synced = "AirSense nights saved", recovered = "Checked for missed nights"
+    case imported = "Report imported", readFailed = "Couldn’t read nights", error = "App problem"
+    case sent = "Smart home update sent", retry = "Waiting to resend", failed = "Delivery failed", expired = "Old update skipped"
+    case unavailable = "Live readings unavailable"
+    case launched = "App launched", foreground = "App active", background = "App in background", unlocked = "Protected files available"
+    case bluetooth = "AirSense Bluetooth", pairing = "AirSense pairing", monitor = "AirSense monitoring"
+    case status = "AirSense status", stream = "AirSense live readings", sync = "AirSense sync"
+    case history = "Machine history", library = "Saved reports", file = "File import", export = "Export"
+    case home = "Smart home setup", queued = "Smart home update queued", sending = "Sending smart home update"
+    case skipped = "Smart home update skipped", simulation = "Smart home test", response = "Smart home HTTP response"
+    case micro = "Transcend Micro", mini = "AirMini", server = "HMS-CPAP", qr = "Setup scanner"
+    case alerts = "Notifications", sleep = "Sleep stages", widget = "Widgets", watch = "Watch sync"
+    case liveActivity = "Live Activity", lock = "App lock", feedback = "Feedback delivery"
+}
+
+enum ActivityDetail: String, Codable, CaseIterable {
+    case enabled = "Enabled", disabled = "Disabled", requested = "Requested", ready = "Ready"
+    case succeeded = "Succeeded", failed = "Failed", cancelled = "Cancelled", denied = "Permission denied"
+    case saved = "Saved", removed = "Removed", restored = "Restored", unavailable = "Unavailable"
+    case scanning = "Searching", connecting = "Connecting", discovering = "Checking services"
+    case subscribed = "Subscribed", verifying = "Verifying", code = "Waiting for code"
+    case timedOut = "Timed out", interrupted = "Interrupted", rejected = "Rejected", malformed = "Unreadable response"
+    case noHistory = "No history available", storage = "Storage unavailable", locked = "Waiting for unlock"
+    case baseline = "Initial state only", pending = "Waiting for confirmation", brief = "Brief session skipped"
+    case automatic = "Automatic read", manual = "Manual read", recovery = "Checking for missed nights"
+    case unchanged = "No changes", partial = "Incomplete report", deferred = "Deferred", staged = "Waiting to import"
+    case newMachine = "New machine", matched = "Matched saved machine", newPairing = "Matched after pairing change"
+    case legacy = "Matched older report", duplicate = "Combined duplicate histories", separate = "Kept separate by request"
+    case ambiguous = "Multiple possible matches", mismatch = "Different or unverified history", zone = "Different time zone"
+    case offline = "Offline", dns = "Host lookup failed", unreachable = "Cannot reach server", lost = "Connection lost"
+    case tls = "Secure connection failed", blocked = "Network policy blocked request", transport = "Transport failed"
+    case invalid = "Invalid settings", html = "Unexpected HTML response", unconfirmed = "No receipt"
+    case tooLarge = "Too large", rateLimited = "Rate limited", invalidReport = "Invalid report"
+    case test = "Test", scheduled = "Scheduled", expired = "Expired", superseded = "Replaced by newer state"
+
+    static func failure(_ error: Error) -> Self {
+        switch error {
+        case let url as URLError:
+            switch url.code {
+            case .notConnectedToInternet: .offline
+            case .cannotFindHost, .dnsLookupFailed: .dns
+            case .cannotConnectToHost: .unreachable
+            case .networkConnectionLost: .lost
+            case .timedOut: .timedOut
+            case .cancelled: .cancelled
+            case .secureConnectionFailed, .serverCertificateUntrusted, .serverCertificateHasBadDate,
+                 .serverCertificateNotYetValid, .serverCertificateHasUnknownRoot: .tls
+            case .appTransportSecurityRequiresSecureConnection, .dataNotAllowed: .blocked
+            default: .transport
+            }
+        case AirSenseError.noHistory: .noHistory
+        case AirSenseError.malformed: .malformed
+        case AirSenseError.lostFragment: .interrupted
+        case AirSenseError.code, AirSenseError.rejected, AirSenseError.refused, AirSenseError.pairing,
+             HomeProblem.rejected: .rejected
+        case AirSenseError.storage, HomeProblem.storage: .storage
+        case HomeProblem.delivery: .transport
+        case HomeProblem.unconfirmed: .unconfirmed
+        case is HomeProblem: .invalid
+        case is CancellationError: .cancelled
+        case SupportAPI.Failure.unconfirmed: .unconfirmed
+        case SupportAPI.Failure.invalidEmail, SupportAPI.Failure.invalidReport: .invalidReport
+        case SupportAPI.Failure.rateLimited: .rateLimited
+        case SupportAPI.Failure.tooLarge: .tooLarge
+        case SupportAPI.Failure.unavailable: .unavailable
+        default: .failed
+        }
+    }
+}
+
+enum DeliverySubject: String, Codable, CaseIterable {
+    case connected = "Connected", disconnected = "Disconnected", started = "Session start", ended = "Session end"
+    case night = "Night summary", live = "Live readings", test = "Test", add = "Add sensors", remove = "Remove sensors"
+
+    init(_ message: HomeMessage) {
+        switch message {
+        case .addSensors: self = .add
+        case .removeSensors: self = .remove
+        case .event(let event):
+            switch event.event_type {
+            case .connection: self = event.connected == true ? .connected : .disconnected
+            case .started: self = .started
+            case .ended: self = .ended
+            case .night: self = .night
+            case .live: self = .live
+            case .test: self = .test
+            }
+        }
+    }
+}
+
+// A separate payload keeps local record IDs out of feedback, including legacy records.
+struct DiagnosticLog: Encodable, Equatable, Sendable {
+    var at: String
+    let kind: ActivityKind
+    let detail: ActivityDetail?
+    let route: HomeRoute?
+    let subject: DeliverySubject?
+    let issue: AppIssue?
+    let http: Int?
+    let network: Int?
+    let delay: Int?
+
+    var summary: String {
+        [route?.localizedTitle, subject?.localizedTitle, detail?.localizedTitle, issue?.localizedTitle,
+         http.map { String(localized: "HTTP \($0)") }, network.map { String(localized: "URL error \($0)") }, delay.map { String(localized: "Retry in \($0)s") }]
+            .compactMap { $0 }.joined(separator: " · ")
+    }
+}
+
+struct ActivityRecord: Codable, Identifiable, Sendable {
+    let id: UUID
+    let date: Date
+    let kind: ActivityKind
+    let route: HomeRoute?
+    var detail: ActivityDetail?
+    var subject: DeliverySubject?
+    var issue: AppIssue?
+    var http: Int?
+    var network: Int?
+    var delay: Int?
+
+    enum SkipReason: String, Codable {
+        case wake = "Outside wake-up hours or session too short"
+        case machine = "Machine or event excluded by your sharing choices"
+    }
+    var skipReason: SkipReason?
+    var destination: String?
+
+    var title: String {
+        kind == .failed && detail == .unconfirmed ? String(localized: "Delivery unconfirmed") : kind.localizedTitle
+    }
+
+    var diagnostic: DiagnosticLog {
+        .init(at: date.ISO8601Format(Date.ISO8601FormatStyle(includingFractionalSeconds: true)),
+              kind: kind, detail: detail, route: route, subject: subject, issue: issue,
+              http: http, network: network, delay: delay)
+    }
+}
+
+@MainActor @Observable final class ActivityHistory {
+    static let shared = ActivityHistory()
+    static let limit = 2_000
+    private(set) var records = [ActivityRecord]()
+    private(set) var storageError = false
+    private let file: URL?
+    private var needsLoad = false
+    @ObservationIgnored private let writer = DispatchQueue(label: "OpenSnooze.activity", qos: .utility)
+    @ObservationIgnored private var pendingWrite: DispatchWorkItem?
+
+    init(file: URL? = nil) {
+        #if os(iOS)
+        self.file = file ?? URL.applicationSupportDirectory.appending(path: "Therapy/activity.json")
+        #else
+        self.file = file
+        #endif
+        load()
+    }
+
+    private func load() {
+        guard let file else { return }
+        do {
+            let stored = try JSONDecoder().decode([ActivityRecord].self, from: Data(contentsOf: file))
+            records = Array((records + stored).prefix(Self.limit))
+            needsLoad = false
+        } catch CocoaError.fileReadNoSuchFile { needsLoad = false }
+        catch { needsLoad = true; storageError = true }
+    }
+
+    var diagnostics: [DiagnosticLog] { records.map(\.diagnostic) }
+
+    func log(_ kind: ActivityKind, _ detail: ActivityDetail? = nil, route: HomeRoute? = nil,
+             destination: String? = nil, skipReason: ActivityRecord.SkipReason? = nil, subject: DeliverySubject? = nil, issue: AppIssue? = nil, http: Int? = nil,
+             error: Error? = nil, delay: Int? = nil) {
+        if needsLoad { load() }
+        switch kind {
+        case .launched, .foreground, .background, .unlocked:
+            DeveloperLog.shared.log(.lifecycle, kind == .background ? .deferred : kind == .launched ? .requested : .ready)
+            return // Lifecycle events belong only to explicit, timed troubleshooting sessions.
+        case .bluetooth, .reconnect, .connected, .disconnected:
+            DeveloperLog.shared.log(.link, detail ?? error.map(ActivityDetail.failure) ??
+                (kind == .connected ? .ready : kind == .disconnected ? .lost : .connecting))
+        case .micro: DeveloperLog.shared.log(.micro, detail ?? .failed)
+        case .server: DeveloperLog.shared.log(.hms, detail ?? error.map(ActivityDetail.failure) ?? .failed)
+        case .mini: DeveloperLog.shared.log(.mini, detail ?? .failed)
+        case .sleep: DeveloperLog.shared.log(.sleep, detail ?? .failed)
+        default: break
+        }
+        // Keep actionable failures, but don't retain a history of routine user actions.
+        switch kind {
+        case .file, .export, .lock, .qr, .feedback, .sleep:
+            if error == nil, issue == nil, detail != .failed, detail != .unavailable,
+               detail != .invalid, detail != .denied { return }
+        default: break
+        }
+        let code = (error as? URLError)?.errorCode
+        records.insert(.init(id: UUID(), date: .now, kind: kind, route: route,
+                             detail: detail ?? error.map(ActivityDetail.failure), subject: subject, issue: issue,
+                             http: http.flatMap { (100...599).contains($0) ? $0 : nil },
+                             network: code.flatMap { (-9999..<0).contains($0) ? $0 : nil },
+                             delay: delay.flatMap { (1...3600).contains($0) ? $0 : nil }, skipReason: skipReason, destination: destination), at: 0)
+        if records.count > Self.limit { records.removeLast() }
+        save()
+    }
+
+    func clear() {
+        needsLoad = false
+        records.removeAll()
+        save()
+        flush()
+    }
+
+    func flush() { writer.sync {} }
+
+    // Bluetooth callbacks run on the main actor. Coalesce pending disk writes
+    // without dropping events. A running write always precedes the next one.
+    private func save() {
+        guard let file, !needsLoad else { return }
+        pendingWrite?.cancel()
+        let work = DispatchWorkItem { @Sendable [weak self, records] in
+            let failed: Bool
+            do { try LocalFile.save(records, to: file); failed = false }
+            catch { failed = true }
+            DispatchQueue.main.async { [weak self] in self?.storageError = failed }
+        }
+        pendingWrite = work
+        writer.async(execute: work)
+    }
+}
+
+enum LocalFile {
+    /// Only short-lived queued updates and diagnostic events need access while locked.
+    static func save(_ value: some Encodable, to file: URL) throws {
+        var dir = file.deletingLastPathComponent()
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        var options: Data.WritingOptions = [.atomic]
+        #if os(iOS)
+        var fields = URLResourceValues()
+        fields.isExcludedFromBackup = true
+        try dir.setResourceValues(fields)
+        options.insert(.completeFileProtectionUntilFirstUserAuthentication)
+        #endif
+        try JSONEncoder().encode(value).write(to: file, options: options)
+    }
+}

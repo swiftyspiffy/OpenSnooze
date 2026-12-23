@@ -1,0 +1,496 @@
+import SwiftUI
+import UniformTypeIdentifiers
+import WidgetKit
+
+@MainActor @Observable final class Library {
+    var archive: Archive?
+    var candidate: Archive?
+    var connection: Connection?
+    var incoming: Archive?
+    let airSense = AirSenseReader()
+    let notebook: NotebookStore
+    let nearby: NearbySync
+    var showingNearby = false
+    var walkthrough: GuideExample?
+    var airSenseReview: AirSenseReport?
+    private(set) var book = MachineLibrary()
+    var importTarget: UUID?
+    var makeNew = false
+    var newPairing: UUID? { airSenseReview?.archive == candidate ? airSenseReview?.historyID : nil }
+    var matches: [MachineProfile] { candidate.map { book.backupMatches($0) } ?? [] }
+    var importKey: String? {
+        if let newPairing { return newPairing.uuidString }
+        guard !makeNew else { return nil }
+        let choices = matches
+        return (choices.first { $0.id == importTarget } ?? (choices.count == 1 ? choices.first : nil))?.routeKey
+    }
+
+    var selectedKey: String? {
+        if book.machines.count == 1 { return book.machines.first?.routeKey }
+        return book.machines.first { $0.id == book.selected }?.routeKey
+    }
+
+    var watchShared = UserDefaults.standard.bool(forKey: "night.watch")
+    var detailedWidgets = UserDefaults.standard.bool(forKey: "night.widgets")
+    var revision = UUID()
+    struct Receipt {
+        let date = Date()
+        let message: String
+    }
+    private(set) var receipt: Receipt?
+    // Value snapshots share unchanged arrays. No second medical record is written to disk.
+    struct UndoImport {
+        let previous: MachineLibrary
+        let source: String
+        let count: Int
+        let queued: Set<UUID>
+    }
+    private(set) var undoImport: UndoImport?
+    @ObservationIgnored var celebratedDays = Set<Day>()
+    let support = AppSupport(details: .current)
+    struct Problem {
+        let message: String
+        let context: ReportContext
+    }
+    private(set) var problem: Problem?
+
+    func failed(_ screen: AppScreen, _ issue: AppIssue, _ message: String) {
+        problem = Problem(message: message, context: .init(screen: screen, issue: issue))
+        ActivityHistory.shared.log(.error, issue: issue)
+        support.encountered(issue)
+    }
+
+    func dismissProblem() { problem = nil }
+
+    var reading = false
+    var picking = false
+    private(set) var saved = false
+    private(set) var widgetShared = false
+    private let file: URL
+
+    private func stagedReports() throws -> [URL] {
+        let directory = file.deletingLastPathComponent()
+        guard FileManager.default.fileExists(atPath: directory.path) else { return [] }
+        return try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
+            .filter { $0.lastPathComponent == "AirSense.json" ||
+                ($0.lastPathComponent.hasPrefix("AirSense-") && $0.pathExtension == "json") }
+    }
+
+    init(directory: URL = .applicationSupportDirectory) {
+        file = directory.appending(path: "Therapy", directoryHint: .isDirectory).appending(path: "report.json")
+        notebook = NotebookStore(directory: file.deletingLastPathComponent())
+        nearby = NearbySync(directory: file.deletingLastPathComponent())
+        airSense.library = self
+        nearby.library = self
+    }
+
+    private func loadReport() throws {
+        let start = ContinuousClock.now
+        DeveloperLog.shared.log(.load, .requested)
+        defer { DeveloperLog.shared.log(.load, archive == nil ? .failed : .restored, count: book.machines.count, since: start) }
+        book = try MachineLibrary.decode(Data(contentsOf: file))
+        ActivityHistory.shared.log(.library, .restored)
+        if let pairing = airSense.historyID {
+            var repaired = book
+            do {
+                if try repaired.consolidate(activePairing: pairing) {
+                    try JSONEncoder().encode(repaired).write(to: file, options: nearby.reportOptions)
+                    book = repaired
+                    ActivityHistory.shared.log(.history, .duplicate)
+                }
+            } catch { ActivityHistory.shared.log(.history, .failed, issue: .save) }
+        }
+        archive = book.current
+        try restoreSurfaces()
+    }
+
+    // A locked sync can update reports, but widget files still use Complete
+    // protection. Reconcile them and the Watch on the next unlock.
+    private static let pendingSurfaces = "nearby.refreshOnUnlock"
+    private var needsSurfaceRestore = false
+
+    private func restoreSurfaces() throws {
+        guard UIApplication.shared.isProtectedDataAvailable else {
+            needsSurfaceRestore = true
+            revision = UUID()
+            return
+        }
+        needsSurfaceRestore = false
+        let pending = UserDefaults.standard.bool(forKey: Self.pendingSurfaces)
+        if let record = archive, let published = ScoreStorage.shared?.load() {
+            if pending || published.matchesSavedReport(record) || book.matchesLegacyWidget(published) { widgetShared = true }
+            else { try revokeWidget() }
+        }
+        refreshSurfaces()
+        if pending, let archive {
+            NotificationSettings.shared.refreshCalendar(archive)
+            UserDefaults.standard.removeObject(forKey: Self.pendingSurfaces)
+        }
+    }
+
+    func shareWatch(_ on: Bool) {
+        if watchShared && !on { UserDefaults.standard.set(true, forKey: "watch.sent") }
+        watchShared = on
+        UserDefaults.standard.set(on, forKey: "night.watch")
+        WatchBridge.shared.update(on ? PersonalSnapshot(archive) : nil)
+    }
+
+    func shareDetails(_ on: Bool) {
+        do {
+            guard let storage = ScoreStorage.shared else { throw CocoaError(.fileWriteNoPermission) }
+            try storage.details(on ? PersonalSnapshot(archive) : nil)
+            detailedWidgets = on
+            UserDefaults.standard.set(on, forKey: "night.widgets")
+            WidgetCenter.shared.reloadAllTimelines()
+            ActivityHistory.shared.log(.widget, on ? .enabled : .disabled)
+        } catch { failed(.library, .widget, String(localized: "Unlock this device to update the detailed widgets.")) }
+    }
+
+    private func refreshSurfaces() {
+        let start = ContinuousClock.now
+        defer { DeveloperLog.shared.log(.surfaces, .requested, since: start) }
+        revision = UUID()
+        if widgetShared { shareWidget(true) }
+        if detailedWidgets { shareDetails(true) }
+        WatchBridge.shared.update(watchShared ? PersonalSnapshot(archive) : nil)
+    }
+
+    var reminderScope: String {
+        guard let id = book.selected, id != book.machines.first?.id else { return "" }
+        return id.uuidString + "-"
+    }
+
+    private func commit(_ next: MachineLibrary, fromPeer: Bool = false) throws {
+        let start = ContinuousClock.now
+        var written = false
+        DeveloperLog.shared.log(.write, .requested, count: next.machines.count)
+        defer { DeveloperLog.shared.log(.write, written ? .saved : .failed, since: start) }
+        guard (!saved || !book.machines.isEmpty), let current = next.current else { throw Transfer.Problem.invalid }
+        try prepareDirectory()
+        try JSONEncoder().encode(next).write(to: file, options: nearby.reportOptions)
+        written = true
+        if DeveloperLog.shared.isRecording() {
+            DeveloperLog.shared.log(.project, .ready, count: current.nights.filter { $0.noonAdjustment?.end != nil }.count)
+        }
+        if book.machines.contains(where: { previous in
+            next.machines.first { $0.id == previous.id }?.archive.supplies != previous.archive.supplies
+        }) { NotificationSettings.shared.removeReplacementDates() }
+        if book.machines != next.machines { undoImport = nil }
+        book = next
+        archive = current
+        saved = true
+        ActivityHistory.shared.log(.library, .saved)
+        if UIApplication.shared.isProtectedDataAvailable {
+            refreshSurfaces()
+            NotificationSettings.shared.refreshCalendar(current)
+            NotificationSettings.shared.refreshMissing(current)
+        } else {
+            revision = UUID()
+            UserDefaults.standard.set(true, forKey: Self.pendingSurfaces)
+        }
+        if !fromPeer { nearby.localReportChanged() }
+    }
+
+    var canSyncNearby: Bool {
+        !reading && !picking && candidate == nil && incoming == nil && archive?.isSample != true &&
+        nearby.canReadReports &&
+        (!book.machines.isEmpty || (!saved && !FileManager.default.fileExists(atPath: file.path)))
+    }
+
+    func installNearby(_ merged: MachineLibrary, basedOn revision: UUID) throws {
+        // Reread the latest local snapshot on retry if an import or edit won the race.
+        guard canSyncNearby, self.revision == revision else { throw NearbyFailure.busy }
+        guard merged != book else { return }
+        try commit(merged, fromPeer: true)
+        ActivityHistory.shared.log(.history, .saved)
+        // No HomeHub delivery, session events, import notices or review requests for replicas.
+    }
+
+    func change(_ edit: (inout MachineLibrary) -> Void) {
+        var next = book
+        edit(&next)
+        guard next != book else { return }
+        if next.machines.isEmpty { clear(); return }
+        do {
+            if next.machines.count < book.machines.count {
+                HomeHub.shared.cancel()
+                if book.machines.contains(where: { old in
+                    old.pairing != nil && !next.machines.contains { $0.id == old.id }
+                }) { airSense.setAutomatic(false); airSense.recordGraph = false }
+            }
+            let removed = Set(book.machines.map(\.id)).subtracting(next.machines.map(\.id))
+            try commit(next)
+            if !removed.isEmpty { notebook.update { $0.supplies.removeAll { removed.contains($0.machine) } } }
+        } catch { failed(.library, .save, String(localized: "Couldn’t update the saved machines.")) }
+    }
+
+    /// Backfill gaps and finalized partials without replaying session transitions.
+    func recover(_ result: AirSenseReport) throws -> Bool {
+        guard !reading, candidate == nil, incoming == nil, archive?.isSample != true,
+              !result.archive.incomplete, result.archive.source == AirSenseSummary.source else {
+            ActivityHistory.shared.log(.sync, .deferred)
+            return false
+        }
+        let old = book.matching(result.archive, pairing: result.historyID).first?.archive
+        var next = book
+        let decision = try next.add(result.archive, pairing: result.historyID)
+        ActivityHistory.shared.log(.history, decision)
+        guard let merged = next.matching(result.archive, pairing: result.historyID).first?.archive,
+              merged.nights != old?.nights else { return false }
+        try commit(next)
+        if let latest = merged.latestForAlert, latest == result.archive.latestForAlert,
+           latest != old?.latestForAlert, let end = latest.intervals.last?.end,
+           (0...86400).contains(Date.now.timeIntervalSince(end)) {
+            HomeHub.shared.installed(result.archive, key: result.historyID.uuidString)
+            NotificationSettings.shared.receivedNight(result.archive, pairing: result.historyID)
+        }
+        support.didSaveImport(isSample: false)
+        receipt = Receipt(message: String(localized: "You’re all caught up!"))
+        return true
+    }
+
+    private func prepareDirectory() throws {
+        try Self.protect(file.deletingLastPathComponent())
+    }
+
+    static func protect(_ directory: URL) throws {
+        var dir = directory
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        var fields = URLResourceValues()
+        fields.isExcludedFromBackup = true
+        try dir.setResourceValues(fields)
+    }
+
+    /// Migrate existing files too. A failed migration must not leave a
+    /// partially opted-in library behind.
+    func changeReportProtection(allowLocked: Bool, extra: [URL]) throws {
+        let manager = FileManager.default
+        let staged = try stagedReports()
+        var changed: [(URL, FileProtectionType)] = []
+        do {
+            for url in [file] + extra + staged where manager.fileExists(atPath: url.path) {
+                let original = try manager.attributesOfItem(atPath: url.path)[.protectionKey] as? FileProtectionType
+                let standard: FileProtectionType = staged.contains(url) ? .completeUnlessOpen : .complete
+                let target: FileProtectionType = allowLocked ? .completeUntilFirstUserAuthentication : standard
+                try manager.setAttributes([.protectionKey: target], ofItemAtPath: url.path)
+                changed.append((url, original ?? standard))
+            }
+        } catch {
+            for (url, protection) in changed.reversed() {
+                try? manager.setAttributes([.protectionKey: protection], ofItemAtPath: url.path)
+            }
+            throw error
+        }
+    }
+
+    // Without explicit locked sync, a newly staged file can only be reopened after unlock.
+    func stage(_ result: AirSenseReport) throws {
+        try prepareDirectory()
+        let url = file.deletingLastPathComponent().appending(path: "AirSense-\(UUID().uuidString).json")
+        let protection: Data.WritingOptions = nearby.useLockedStorage
+            ? .completeFileProtectionUntilFirstUserAuthentication : .completeFileProtectionUnlessOpen
+        try JSONEncoder().encode(result).write(to: url, options: [.atomic, protection])
+    }
+
+    func collectNights() {
+        if notebook.unavailable && UIApplication.shared.isProtectedDataAvailable { notebook.load() }
+        guard nearby.canReadReports else {
+            ActivityHistory.shared.log(.library, .locked)
+            return
+        }
+        if archive != nil && UIApplication.shared.isProtectedDataAvailable &&
+           (needsSurfaceRestore || UserDefaults.standard.bool(forKey: Self.pendingSurfaces)) {
+            do { try restoreSurfaces() }
+            catch { ActivityHistory.shared.log(.widget, .failed) }
+        }
+        if archive == nil, FileManager.default.fileExists(atPath: file.path) {
+            saved = true
+            do { try loadReport() }
+            catch {
+                failed(.library, .open, String(localized: "The saved report could not be opened. Try reopening the app or restoring a backup."))
+                return
+            }
+        }
+        guard candidate == nil, incoming == nil, !reading, archive?.isSample != true else { return }
+        do {
+            let files = try stagedReports()
+            guard !files.isEmpty else { return }
+            let results = try files.map { try JSONDecoder().decode(AirSenseReport.self, from: Data(contentsOf: $0)) }
+            var next = book
+            for result in results.sorted(by: { $0.archive.created < $1.archive.created }) {
+                guard !result.archive.incomplete, result.archive.source == AirSenseSummary.source else {
+                    throw Transfer.Problem.invalid
+                }
+                let decision = try next.add(result.archive, pairing: result.historyID)
+                ActivityHistory.shared.log(.history, decision)
+            }
+            try commit(next)
+            support.didSaveImport(isSample: false)
+            for url in files { try FileManager.default.removeItem(at: url) }
+            receipt = Receipt(message: String(localized: "You’re all caught up!"))
+        } catch {
+            failed(.library, .save, String(localized: "Couldn’t add the new AirSense night. Check your device’s free space and reopen OpenSnooze."))
+        }
+    }
+
+    func read(_ url: URL) async {
+        guard !reading else { return }
+        let start = ContinuousClock.now
+        DeveloperLog.shared.log(.file, .requested)
+        ActivityHistory.shared.log(.file, .requested)
+        reading = true
+        defer { reading = false }
+        do {
+            candidate = try await Task.detached(priority: .userInitiated) {
+                let access = url.startAccessingSecurityScopedResource()
+                defer { if access { url.stopAccessingSecurityScopedResource() } }
+                let stream = try FileHandle(forReadingFrom: url)
+                defer { try? stream.close() }
+                return try Transfer.read(stream.read(upToCount: Transfer.limit+1) ?? Data())
+            }.value
+            ActivityHistory.shared.log(.file, .ready)
+            DeveloperLog.shared.log(.file, .ready, count: candidate?.nights.count, since: start)
+        } catch {
+            DeveloperLog.shared.log(.file, .failure(error), since: start)
+            failed(.files, .file(error), (error as? LocalizedError)?.errorDescription ??
+                   String(localized: "Cannot open that file. Download it in Files and try again."))
+        }
+    }
+
+    func install(shareWithHome: Bool) {
+        guard let record = candidate, !record.isSample, !record.nights.isEmpty else { return }
+        do {
+            var next = book
+            let key = importKey
+            let decision = try next.add(record, pairing: newPairing, to: importTarget, newProfile: makeNew && newPairing == nil)
+            ActivityHistory.shared.log(.history, decision)
+            next.selected = nil
+            let previous = book
+            try commit(next)
+            ActivityHistory.shared.log(newPairing == nil ? .imported : .synced)
+            support.didSaveImport(isSample: false)
+            receipt = Receipt(message: record.incomplete ? String(localized: "Available nights saved") :
+                                newPairing == nil ? String(localized: "Report saved") : String(localized: "You’re all caught up!"))
+            if record.source != MyAirAccount.source, record.nights.last?.readingScope != .pdfChart {
+                NotificationSettings.shared.receivedNight(record, pairing: newPairing)
+            }
+            let destinations = HomeHub.shared.destinations
+            let prior = Set(destinations.flatMap { $0.pendingNightIDs })
+            if shareWithHome { HomeHub.shared.installed(record, key: key) }
+            if next.machines != previous.machines {
+                undoImport = UndoImport(previous: previous, source: record.device ?? record.source, count: record.nights.count,
+                                        queued: Set(destinations.flatMap { $0.pendingNightIDs }).subtracting(prior))
+            }
+        } catch {
+            failed(.review, .save, String(localized: "Could not save the report. Check the device’s free space and try again."))
+        }
+        candidate = nil
+    }
+
+    func undoLastImport() {
+        guard let undo = undoImport, !reading, candidate == nil, incoming == nil,
+              UIApplication.shared.isProtectedDataAvailable else { return }
+        let removed = Set(book.machines.map { $0.id }).subtracting(undo.previous.machines.map { $0.id })
+        do {
+            if undo.previous.machines.isEmpty {
+                // First import. Keep the pairing, journal and all unrelated settings.
+                if detailedWidgets { try ScoreStorage.shared?.details(nil) }
+                try revokeWidget()
+                try FileManager.default.removeItem(at: file)
+                archive = nil
+                book = undo.previous
+                saved = false
+                revision = UUID()
+                WatchBridge.shared.update(nil)
+                NotificationSettings.shared.removeReplacementDates()
+            } else {
+                try commit(undo.previous)
+            }
+            if !removed.isEmpty { notebook.update { $0.supplies.removeAll { removed.contains($0.machine) } } }
+            for home in HomeHub.shared.destinations { home.withdrawNights(undo.queued) }
+            NotificationSettings.shared.withdrewImport()
+            if let archive {
+                NotificationSettings.shared.refreshCalendar(archive)
+                NotificationSettings.shared.refreshMissing(archive)
+            }
+            undoImport = nil
+            receipt = Receipt(message: String(localized: "Import undone"))
+        } catch {
+            failed(.library, .save, String(localized: "Couldn’t undo the import. Your saved report is still here."))
+        }
+    }
+
+    func clear(stopSharing: Bool = false) {
+        guard nearby.setLockedEnabled(false) else {
+            failed(.library, .remove, String(localized: "Couldn’t turn off locked sync. Unlock this device and try again."))
+            return
+        }
+        do {
+            if stopSharing {
+                try HomeHub.shared.stopSharing()
+                try airSense.stopAndDisableMonitoring()
+                airSense.liveEnabled = false
+            }
+            airSense.recordGraph = false
+            if airSense.automatic { airSense.setAutomatic(false) }
+            guard !airSense.automatic else { throw AirSenseError.storage }
+            try notebook.clear()
+            for url in try stagedReports() { try FileManager.default.removeItem(at: url) }
+            if saved {
+                if detailedWidgets { try ScoreStorage.shared?.details(nil) }
+                try revokeWidget()
+                try FileManager.default.removeItem(at: file)
+            }
+            if nearby.enabled { nearby.setEnabled(false) }
+            UserDefaults.standard.removeObject(forKey: Self.pendingSurfaces)
+            NotificationSettings.shared.removeReportAndReminders()
+            HomeHub.shared.cancel()
+            ActivityHistory.shared.clear()
+            DeveloperLog.shared.clear()
+            #if OVERNIGHT_TEST
+            BedsideBattery.shared.clear()
+            #endif
+            shareWatch(false)
+            detailedWidgets = false
+            UserDefaults.standard.set(false, forKey: "night.widgets")
+            UserDefaults.standard.set(false, forKey: "night.shortcuts")
+            saved = false
+            celebratedDays.removeAll()
+            receipt = nil
+            undoImport = nil
+            book = MachineLibrary()
+            airSenseReview = nil
+            archive = nil
+            candidate = nil
+        } catch {
+            failed(.library, .remove, String(localized: "The report could not be removed. Unlock this device and try again."))
+        }
+    }
+
+    func shareWidget(_ enabled: Bool) {
+        guard saved, let archive, let snapshot = ScoreSnapshot(archive: archive) else { return }
+        do {
+            if enabled {
+                guard let store = ScoreStorage.shared else {
+                    failed(.library, .widget, String(localized: "The widget needs an app signed with the shared App Group."))
+                    return
+                }
+                try store.save(snapshot)
+                widgetShared = true
+                ActivityHistory.shared.log(.widget, .saved)
+                WidgetCenter.shared.reloadAllTimelines()
+            } else {
+                try revokeWidget()
+            }
+        } catch {
+            failed(.library, .widget, String(localized: "Unable to change widget sharing. Unlock your device and try again."))
+        }
+    }
+
+    private func revokeWidget() throws {
+        if let store = ScoreStorage.shared { try store.remove() }
+        else if widgetShared { throw CocoaError(.fileWriteNoPermission) }
+        widgetShared = false
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+}

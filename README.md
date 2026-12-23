@@ -1,0 +1,65 @@
+<p align="center">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-13796B?style=for-the-badge"></a>
+  <img alt="Available in 13 languages" src="https://img.shields.io/badge/Languages-13-5953A6?style=for-the-badge">
+</p>
+
+<h1 align="center">
+  <a href="https://opensnooze.app/"><img src="Art/Mark.svg" width="108" alt="OpenSnooze website"></a><br>
+  OpenSnooze
+</h1>
+
+<p align="center"><strong>A free, open-source CPAP companion for iPhone, iPad and Apple Watch.</strong></p>
+
+<p align="center">
+  <a href="Art/Overview.png"><img src="Art/Overview.png" width="100%" alt="OpenSnooze with sample data. An iPad shows a calendar and nightly report. Two iPhones show 30 days of usage and overnight graphs of pressure, leak and breathing rate."></a>
+</p>
+
+<p align="center">
+  <a href="README.md"><strong>English</strong></a>&nbsp; <a href="Languages/README.bg.md">Български</a>&nbsp; <a href="Languages/README.de.md">Deutsch</a>&nbsp; <a href="Languages/README.es.md">Español</a>&nbsp; <a href="Languages/README.fr.md">Français</a>&nbsp; <a href="Languages/README.it.md">Italiano</a>&nbsp; <a href="Languages/README.ja.md">日本語</a><br>
+  <a href="Languages/README.ko.md">한국어</a>&nbsp; <a href="Languages/README.pt.md">Português&nbsp;(Brasil)</a>&nbsp; <a href="Languages/README.ru.md">Русский</a>&nbsp; <a href="Languages/README.fi.md">Suomi</a>&nbsp; <a href="Languages/README.uk.md">Українська</a>&nbsp; <a href="Languages/README.zh-Hans.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="https://opensnooze.app/sample">Sample night</a> ·
+  <a href="COMPATIBILITY.md">Compatibility</a> ·
+  <a href="SUPPORT.md">Support</a> ·
+  <a href="PRIVACY.md">Privacy</a>
+</p>
+
+Keep reports from your home and travel CPAPs in one place. Compare last night with your usual range, wake up to a summary, or have your shades open when therapy ends.
+
+**No account required.** Reports stay on your device by default. You choose what to sync or share.
+
+OpenSnooze is a community project. We’re independent of ResMed and Transcend and don’t manufacture CPAP machines. The app reads reports without changing therapy settings or giving medical advice.
+
+## ✅ Requirements
+
+- **iPhone or iPad** running iOS or iPadOS 18 or later. The optional Apple Watch app requires a paired iPhone and watchOS 11 or later.
+- **A compatible machine or report.** To try the app without either, choose **Explore sample nights** on the welcome screen.
+
+## 🚀 Features
+
+| | Feature |
+| :---: | --- |
+| 📡 | Connect by Bluetooth to an **AirSense 11** or, after therapy, a **Transcend Micro**. |
+| 📥 | Import **myAir** reports, **AirMini** Dashboard screenshots or **HMS-CPAP** data. |
+| 🌙 | See how usage, mask seal, events per hour and mask removals add up to your score. |
+| 📈 | Track a year of trends and compare therapy times with **Apple Health** sleep stages. |
+| 🛏️ | Customize a dim bedside clock with the readings you want to see during therapy. |
+| 🔔 | Choose when to get a morning summary, a weekly recap or a reminder to replace supplies. |
+| 🏠 | Send events by machine to **Home Assistant**, **Node-RED**, **n8n** or an **MQTT** broker. |
+| ⌚ | Check your latest results on **Apple Watch**, add a widget or ask **Siri**. |
+| 🔄 | Sync reports directly between a nearby iPhone and iPad. |
+| 📄 | Create a PDF for an appointment, export readings as CSV or back up reports as JSON. |
+
+## 📚 Guides
+
+**[Browse the OpenSnooze guides →](Guides/README.md)**
+
+Find illustrated walkthroughs, troubleshooting tips and instructions for building the app. For step-by-step help on your device, open **Settings → Guides**.
+
+## ⚖️ License
+
+OpenSnooze’s original code is available under the [MIT License](LICENSE). Third-party code and fonts retain their own terms. See the notices for [AirSense and BigInt](App/AirSenseNotices.txt), [MQTT and Promise](App/MQTTNotices.txt), [Manrope](App/ManropeLicense.txt) and the [AirMini development build](AirMiniDevelopment/AirMiniNotices.txt).
+
+The license grants no rights to trademarks, service logos, the developer’s photograph, or Apple’s symbols and device artwork.

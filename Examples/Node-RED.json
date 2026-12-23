@@ -1,0 +1,70 @@
+[
+  {
+    "id": "982cfc910a801864",
+    "type": "tab",
+    "label": "OpenSnooze",
+    "disabled": false,
+    "info": "Choose an unguessable private path and restrict access to your network. Connect each output to the actions you want. No health data is logged here."
+  },
+  {
+    "id": "990ecbcf36ac8c83",
+    "z": "982cfc910a801864",
+    "type": "http in",
+    "name": "Choose a private path",
+    "url": "/opensnooze/REPLACE_WITH_A_PRIVATE_RANDOM_ID",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 155,
+    "y": 150,
+    "wires": [["5116c33e49537f44", "63ddf5d205e10104"]]
+  },
+  {
+    "id": "5116c33e49537f44",
+    "z": "982cfc910a801864",
+    "type": "http response",
+    "name": "Acknowledge",
+    "statusCode": "204",
+    "headers": {},
+    "x": 430,
+    "y": 90,
+    "wires": []
+  },
+  {
+    "id": "63ddf5d205e10104",
+    "z": "982cfc910a801864",
+    "type": "switch",
+    "name": "Night / Start / End / Test / Connection / Live",
+    "property": "payload.event_type",
+    "propertyType": "msg",
+    "rules": [
+      { "t": "eq", "v": "night_saved", "vt": "str" },
+      { "t": "eq", "v": "session_started", "vt": "str" },
+      { "t": "eq", "v": "session_ended", "vt": "str" },
+      { "t": "eq", "v": "test", "vt": "str" },
+      { "t": "eq", "v": "connection", "vt": "str" },
+      { "t": "eq", "v": "live", "vt": "str" }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 6,
+    "x": 460,
+    "y": 210,
+    "wires": [[], [], [], ["2b61ebce2b5b5401"], [], []]
+  },
+  {
+    "id": "2b61ebce2b5b5401",
+    "z": "982cfc910a801864",
+    "type": "debug",
+    "name": "Test received",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload.event_type",
+    "targetType": "msg",
+    "x": 740,
+    "y": 260,
+    "wires": []
+  }
+]

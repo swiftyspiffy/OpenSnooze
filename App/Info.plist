@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>OpenSnoozeBuildAction</key>
+    <string>$(ACTION)</string>
+    <key>OpenSnoozeTeam</key>
+    <string>$(DEVELOPMENT_TEAM)</string>
+    <key>UILaunchScreen</key>
+    <dict>
+        <key>UIColorName</key>
+        <string>WelcomeNight</string>
+    </dict>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_opensnooze._tcp</string>
+    </array>
+    <key>BGTaskSchedulerPermittedIdentifiers</key>
+    <array>
+        <string>com.swiftyspiffy.OpenSnooze.nearby-refresh</string>
+    </array>
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>bluetooth-central</string>
+        <string>fetch</string>
+    </array>
+</dict>
+</plist>

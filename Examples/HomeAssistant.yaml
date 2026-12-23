@@ -1,0 +1,30 @@
+# Paste into one new automation using Edit in YAML.
+# Replace the placeholder with a new, random webhook ID before saving.
+alias: OpenSnooze
+description: Receive a test, selected nightly results, sessions, connections and live readings.
+mode: queued
+triggers:
+  - trigger: webhook
+    webhook_id: "REPLACE_WITH_A_PRIVATE_RANDOM_ID"
+    allowed_methods: [POST]
+    local_only: true
+conditions:
+  - condition: template
+    value_template: >-
+      {{ trigger.json is defined and trigger.json is mapping and
+         trigger.json.version == 1 and
+         trigger.json.event_type in ['test', 'night_saved', 'session_started', 'session_ended', 'connection', 'live'] }}
+actions:
+  - if:
+      - condition: template
+        value_template: "{{ trigger.json.event_type == 'test' }}"
+    then:
+      - action: persistent_notification.create
+        data:
+          title: OpenSnooze
+          message: Your smart home received the test.
+    else:
+      - event: opensnooze_data
+        event_data:
+          type: "{{ trigger.json.event_type }}"
+          result: "{{ trigger.json }}"

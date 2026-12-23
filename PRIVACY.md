@@ -1,0 +1,88 @@
+# OpenSnooze privacy policy
+
+<p align="center">
+  <strong>English</strong>&nbsp; <a href="Languages/bg/PRIVACY.md">Български</a>&nbsp; <a href="Languages/de/PRIVACY.md">Deutsch</a>&nbsp; <a href="Languages/es/PRIVACY.md">Español</a>&nbsp; <a href="Languages/fr/PRIVACY.md">Français</a>&nbsp; <a href="Languages/it/PRIVACY.md">Italiano</a>&nbsp; <a href="Languages/ja/PRIVACY.md">日本語</a><br>
+  <a href="Languages/ko/PRIVACY.md">한국어</a>&nbsp; <a href="Languages/pt/PRIVACY.md">Português&nbsp;(Brasil)</a>&nbsp; <a href="Languages/ru/PRIVACY.md">Русский</a>&nbsp; <a href="Languages/fi/PRIVACY.md">Suomi</a>&nbsp; <a href="Languages/uk/PRIVACY.md">Українська</a>&nbsp; <a href="Languages/zh-Hans/PRIVACY.md">简体中文</a>
+</p>
+
+[OpenSnooze](README.md) · [Compatibility](COMPATIBILITY.md) · [Support](SUPPORT.md) · [Published policy](https://opensnooze.app/privacy)
+
+This policy covers the OpenSnooze app and **opensnooze.app**. References to “this website” and its footer refer to opensnooze.app.
+
+OpenSnooze is a free, independent community app by Cole Jelinek. No OpenSnooze account is needed. We don’t sell your data, show ads or track you across other companies’ apps and websites.
+
+**Your reports stay on your devices unless you choose to share them.** The app can send optional usage counts and feedback to opensnooze.app. Neither is required to use the app.
+
+## Your reports and devices
+
+You can keep several machines, compare their histories and add notes and equipment details. Your sleep journal and per-machine equipment log stay on this device. Both are excluded from backup, report exports, feedback and nearby sync. Reports use Apple file protection and the report folder is excluded from backups. OpenSnooze does not save your machine’s serial number in the report. Some files and queued updates remain accessible to the app while locked after the first unlock, so chosen background features can work.
+
+To delete saved reports and reminders, open **Settings → Reports & files → Remove all reports and reminders**. Turn off nearby sync on both devices first and remove reports on each one. A copy on another device can sync back. Both removal options clear your journal, parts log, local activity and developer logs, reminders and queued sends. **Remove** keeps Bluetooth listening and live sharing as configured. **Remove and stop sharing** also turns off monitoring and automatic sends. Removing one machine clears its parts log and keeps shared journal entries. This does not erase the machine, your original files, separately saved exports or copies already delivered.
+
+**Settings → Appearance & app lock** lets you require Face ID, Touch ID or the device passcode. This protects the app interface. It leaves background connections, Apple Watch, widgets, Shortcuts, notifications and Live Activities under their own controls.
+
+## myAir account exports and PDF reports
+
+The [myAir account ZIP](SUPPORT.md#myair-account-zip) can contain personal details, device identifiers, notifications and other health information alongside your nightly records. The [sleep therapy PDF](SUPPORT.md#myair-sleep-therapy-pdf) can include your name, date of birth and machine serial number. Keep both files private.
+
+This website doesn’t accept report uploads. Leave the ZIP, its individual files, the PDF and screenshots of these records out of feedback. For an import problem, tell us which format you used, your app version and the error message.
+
+From the ZIP, OpenSnooze reads only the nightly records, achievements and streaks on your device. It skips other files in the archive. Account IDs and machine serial numbers stay out of the saved history.
+
+For PDFs, OpenSnooze saves the summaries and daily estimates without keeping the PDF, your name, birth date or serial number. Removing reports in OpenSnooze leaves your original downloads in Files.
+
+## Connections you choose
+
+- **Bluetooth.** OpenSnooze reads AirSense 11 or Transcend Micro reports. Pairing AirSense can replace another connection. The AirSense key stays in this device’s Keychain. Choose **Forget pairing** to remove it. Optional listening can detect session changes and save reports while the app is in the background.
+- **Camera and pictures.** Scanning a [Home Assistant pairing code](Guides/HomeAssistant.md#connect-once) and reading an AirMini Dashboard picture happen on this device. OpenSnooze does not upload these images. Sending a screenshot with feedback is a separate choice.
+- **HMS-CPAP.** The app requests reports over HTTPS from the server you enter. Its operator can see those requests.
+- **Apple Health.** With permission, the app reads sleep stages to compare with therapy times on this device. It does not write to Health or include Health samples in reports, smart home updates, usage counts or logs. Revoke permission in Health.
+- **Sync iPhone & iPad.** When enabled on both devices, all saved machine histories, including names, dates, graphs and readings, travel directly between them over an encrypted connection. Only a random pairing key uses iCloud Keychain. OpenSnooze does not store health records in iCloud. After your first sync, you can enable background transfers, then separately allow [sync while locked](Guides/Devices.md#sync-iphone--ipad) on each device. Disable these choices in **Settings → Sync iPhone & iPad**.
+
+## Optional smart home sharing
+
+Open **Settings → Smart home** to [add a destination](Guides/SmartHome.md#set-up-a-destination). You can choose different machines, events and readings for each connection. The app sends directly to your HTTPS webhook or encrypted MQTT broker. The address and credentials are saved in this device’s Keychain. Keep pairing links, QR codes and broker details private.
+
+Nightly updates can include the report date, partial status, send time, therapy minutes, leak, score, breathing events per hour and mask count. Updates can also identify the score’s source and how the app handled an interval split at noon. Other switches can send session and connection changes with times, or live pressure, leak, breathing rate, tidal volume and ventilation. Selecting individual machines can include a model and a random identifier specific to that destination. The [OpenSnooze integration](https://github.com/swiftyspiffy/hass-opensnooze) can create a Home Assistant device per identified machine. With All machines, the phone device receives the latest accepted values. The app excludes machine serial numbers and Apple Health samples.
+
+Automatic sharing starts off. Pending automatic messages are protected on your device. Session and connection updates expire after 90 seconds and nightly updates after 24 hours. Live readings aren’t retried. If you enable Send after each save, automatic AirSense saves can send without a prompt while locked. Delivery can be delayed or missed. **Test events use example data but can trigger real routines.**
+
+Anyone with access to the receiving service may see or keep these details. To stop sharing, turn off the switches or use **Forget connection**. For MQTT discovery, remove sensors first. Delete copies at the destination separately. To revoke a Home Assistant pairing URL, remove the phone entry in Devices & services. Forgetting on the phone alone leaves the URL active. Recorder history and backups can retain readings. [Replacing a leaked address and managing retained data](https://github.com/swiftyspiffy/hass-opensnooze/blob/main/SECURITY.md).
+
+## What others can see
+
+Under **Settings → At a glance**, you can choose what to share with widgets, Shortcuts and Apple Watch. The score widget can show the date, usage, score, source and partial status. Detailed widgets and the Watch can use up to 14 days of results. When you turn off Watch sharing, check for confirmation or use Clear this Watch → Clear and pause. Widgets can retain their last display until refresh. A Siri shortcut can speak results aloud after authentication. [Choose which displays can show results](Guides/Devices.md#apple-watch-widgets-and-shortcuts). Live Activities can show session times. Local notifications can appear on the Lock Screen and Watch. Review your message and **Show my numbers** in Notifications.
+
+CSV, JSON and PDF exports can contain unencrypted health information and machine names. You decide where to save them and who receives them. Shared copies follow the receiving service’s own privacy and deletion rules.
+
+## Optional usage counts
+
+Sharing is off unless you opt in. Choose **No thanks** to skip it. To turn it off later and clear unsent counts, go to **Help & feedback → Privacy & sharing**.
+
+If you agree, the app sends totals for launches, sample previews, saved imports and errors with the app version and build. Newer versions also count views of selected screens and types of errors, such as a connection problem. The app asks again before expanding what you share.
+
+Counts exclude health data, names, device identifiers, machine details, event times, actual error messages and feedback. We keep daily totals for a year. We add up screen views and types of errors across all app versions. We can’t separate one person’s contribution from a total.
+
+## Diagnostics and feedback
+
+The app keeps the latest 2,000 activity entries locally for connection and delivery problems. Clear them in **Connection & activity**. For extra detail, **About OpenSnooze → Troubleshooting** lets you record for 15 minutes, one hour or 12 hours. Stop early using the recording indicator. Up to 2,000 extra steps remain on your device until cleared or replaced by newer steps. Stopping a recording does not send it.
+
+Review your message before sending. Asking for an email reply is optional and off by default. With a reply address, send text only. Without one, you can choose to include the issue, screen, app and system versions, recent screen names during recording, a screenshot and either or both logs. A selected log includes all eligible entries retained at review time, even if the viewer is filtered. Current builds omit feedback delivery entries and share elapsed time from the first included event. Older versions can include clock times. Timing, connection types, processing counts, delays and errors can reveal session lengths and app use. Logs exclude readings, passwords, network addresses and pairing codes. Reports and Health records aren’t attached automatically.
+
+Even without an email address, your words or images could identify you. Leave out names, contact details, passwords and medical information. Crop these out of screenshots too. A reply address links you to your message. Older reports may also include attachments with an email address. The [website form](https://opensnooze.app/feedback) accepts text and an optional reply email. Cole reviews submissions for support and improvements. A private alert links to a new report without the message, email, image or logs. Feedback, attachments and internal notes are scheduled for deletion after 90 days and may be removed sooner.
+
+To request access, correction or earlier deletion, [contact Cole](mailto:swiftyspiffy@gmail.com?subject=OpenSnooze%20privacy) with the approximate date and topic. You don’t need to resend your health data. A submission without contact details can be difficult to identify. Clearing your local logs doesn’t recall a submission.
+
+Services that help operate OpenSnooze must protect personal data to the same standard. Services you connect or send files to yourself are separate. Review their privacy policies before sharing.
+
+## Optional website analytics
+
+Google Analytics is off unless you choose **Allow analytics** in the footer. If you agree, Google receives the public page name and address, browser and device information and your IP address when you connect. We leave out query strings, form entries, app reports and admin pages. Google uses first-party analytics cookies to recognize repeat visits. Advertising features are disabled.
+
+We remember your choice for 180 days in a first-party preference cookie. Choose **Change → Keep off** in the footer to stop analytics and clear those analytics cookies. This choice is separate from sharing usage counts in the app.
+
+## This website and support
+
+The feedback form loads Cloudflare Turnstile to check for spam using browser and network information. The private admin area uses sign-in cookies. The demo uses simulated data and runs locally in your browser. There’s no report upload. Cloudflare and the hosting server process ordinary request details such as your IP address and the requested page. Cloudflare also measures traffic and network errors to operate the service.
+
+If you [email us](mailto:swiftyspiffy@gmail.com?subject=OpenSnooze%20privacy), we receive your email address and message so we can respond. Please leave out health information, reports and pairing codes.

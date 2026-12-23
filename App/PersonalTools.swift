@@ -1,0 +1,180 @@
+import SwiftUI
+@preconcurrency import ActivityKit
+import WatchConnectivity
+import AppIntents
+
+@MainActor enum SessionActivity {
+    static func show(start: Date) {
+        guard UserDefaults.standard.bool(forKey: "session.activity"),
+              ActivityAuthorizationInfo().areActivitiesEnabled, Activity<SessionAttributes>.activities.isEmpty,
+              UIApplication.shared.applicationState == .active else { return }
+        let content = ActivityContent(state: SessionAttributes.ContentState(start: start),
+                                      staleDate: start.addingTimeInterval(8 * 3600))
+        do { _ = try Activity.request(attributes: SessionAttributes(), content: content) }
+        catch { ActivityHistory.shared.log(.liveActivity, .failed) }
+    }
+
+    static func finish() {
+        for item in Activity<SessionAttributes>.activities {
+            Task { await item.end(nil, dismissalPolicy: .immediate) }
+        }
+    }
+}
+
+@MainActor final class WatchBridge: NSObject, WCSessionDelegate {
+    static let shared = WatchBridge()
+    private var context: [String: Any]?
+    private var active = false
+
+    static let removalKey = "watch.pendingRemoval"
+    private let defaults = UserDefaults.standard
+
+    func retryRemoval() {
+        guard defaults.string(forKey: Self.removalKey) != nil else { return }
+        update(nil)
+    }
+
+    func update(_ snapshot: PersonalSnapshot?) {
+        guard WCSession.isSupported() else { return }
+        var value: [String: Any] = ["shared": false]
+        if let snapshot, let data = try? JSONEncoder().encode(snapshot) {
+            defaults.removeObject(forKey: Self.removalKey)
+            value = ["shared": true, "report": data]
+        } else if defaults.bool(forKey: "watch.sent") || defaults.string(forKey: Self.removalKey) != nil {
+            let removal = defaults.string(forKey: Self.removalKey) ?? UUID().uuidString
+            defaults.set(removal, forKey: Self.removalKey)
+            value["remove"] = removal
+        }
+        context = value
+        let session = WCSession.default
+        if !active {
+            session.delegate = self
+            active = true
+            session.activate()
+        }
+        flush()
+    }
+
+    private func flush() {
+        let session = WCSession.default
+        guard let context, session.activationState == .activated, session.isPaired, session.isWatchAppInstalled else { return }
+        do {
+            try session.updateApplicationContext(context)
+            if context["shared"] as? Bool == true { defaults.set(true, forKey: "watch.sent") }
+            acknowledge()
+            ActivityHistory.shared.log(.watch, .succeeded)
+        } catch { ActivityHistory.shared.log(.watch, .failed) }
+    }
+
+    nonisolated func session(_ session: WCSession, activationDidCompleteWith state: WCSessionActivationState, error: Error?) {
+        if state == .activated { Task { @MainActor in self.flush() } }
+    }
+    nonisolated func sessionWatchStateDidChange(_ session: WCSession) {
+        Task { @MainActor in self.flush() }
+    }
+    private func acknowledge() {
+        guard let id = defaults.string(forKey: Self.removalKey),
+              WCSession.default.receivedApplicationContext["removed"] as? String == id else { return }
+        defaults.removeObject(forKey: Self.removalKey)
+        defaults.removeObject(forKey: "watch.sent")
+    }
+
+    nonisolated func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
+        Task { @MainActor in self.acknowledge() }
+    }
+    nonisolated func sessionReachabilityDidChange(_ session: WCSession) {
+        Task { @MainActor in self.flush() }
+    }
+    nonisolated func sessionDidBecomeInactive(_ session: WCSession) {}
+    nonisolated func sessionDidDeactivate(_ session: WCSession) { session.activate() }
+}
+
+struct LastNightIntent: AppIntent {
+    static let title: LocalizedStringResource = "Read latest night"
+    static let description = IntentDescription("Returns a text summary of the latest night shared with Shortcuts.")
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresLocalDeviceAuthentication
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
+        guard let night = shortcutNight() else {
+            return .result(value: "", dialog: "Unlock your iPhone or iPad, save a report and enable Shortcuts in Settings.")
+        }
+        var parts = [night.day.label, night.partial ? String(localized: "Partial report") : nil, night.duration].compactMap { $0 }
+        if let note = night.readingNote { parts.append(note) }
+        if night.ahi != nil { parts.append("AHI " + night.ahiText) }
+        if night.leak != nil { parts.append(night.leakTitle + " " + night.leakText + " L/min") }
+        if let score = night.score { parts.append("\(night.scoreLabel) \(score)") }
+        let result = parts.joined(separator: ", ")
+        return .result(value: result, dialog: "\(result)")
+    }
+}
+
+struct ConnectionsIntent: AppIntent {
+    static let title: LocalizedStringResource = "Open connection status"
+    static let openAppWhenRun = true
+    @MainActor func perform() async throws -> some IntentResult {
+        UserDefaults.standard.set(true, forKey: "open.connections")
+        return .result()
+    }
+}
+
+struct OpenSnoozeShortcuts: AppShortcutsProvider {
+    static var appShortcuts: [AppShortcut] {
+        AppShortcut(intent: LastNightIntent(), phrases: ["Read my latest night in \(.applicationName)"],
+                    shortTitle: "Latest night", systemImageName: "moon.stars.fill")
+        AppShortcut(intent: ConnectionsIntent(), phrases: ["Check my \(.applicationName) connection"],
+                    shortTitle: "Connection status", systemImageName: "antenna.radiowaves.left.and.right")
+    }
+}
+
+private func shortcutNight() -> PersonalSnapshot.Row? {
+    let url = URL.applicationSupportDirectory.appending(path: "Therapy/report.json")
+    guard UserDefaults.standard.bool(forKey: "night.shortcuts"),
+          let data = try? Data(contentsOf: url), let book = try? MachineLibrary.decode(data) else { return nil }
+    return PersonalSnapshot(book.current)?.latest
+}
+
+enum ShortcutMetric: String, AppEnum {
+    case usage, ahi, score, leak, totalLeak, mask
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Nightly measurement"
+    static let caseDisplayRepresentations: [Self: DisplayRepresentation] = [
+        .usage: "Therapy time in minutes", .ahi: "AHI", .score: "Score",
+        .leak: "Leak in L/min", .totalLeak: "Total leak in L/min", .mask: "Mask on/off count"
+    ]
+}
+
+struct NightMetricIntent: AppIntent {
+    static let title: LocalizedStringResource = "Get latest night measurement"
+    static let description = IntentDescription("Use one number from your latest report in a shortcut.")
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresLocalDeviceAuthentication
+    @Parameter(title: "Measurement") var metric: ShortcutMetric
+
+    enum Problem: LocalizedError {
+        case disabled, missing, chartEstimate, split
+        var errorDescription: String? {
+            switch self {
+            case .disabled: String(localized: "Unlock your device, save a report and turn on Shortcuts in Settings.")
+            case .missing: String(localized: "The latest night doesn’t include this measurement.")
+            case .chartEstimate: String(localized: "This value is estimated from a PDF. Use Read latest night to hear the estimate.")
+            case .split: String(localized: "This reading covers a different time period. Use Read latest night to hear the details.")
+            }
+        }
+    }
+
+    func perform() async throws -> some IntentResult & ReturnsValue<Double> {
+        guard let night = shortcutNight() else { throw Problem.disabled }
+        // A number-only shortcut cannot convey a chart estimate or a different reporting period.
+        if night.estimated && (metric == .usage || (metric == .ahi && night.ahi != nil)) { throw Problem.chartEstimate }
+        if night.scope == .machineDay && metric == .ahi && night.ahi != nil { throw Problem.split }
+        if (night.scope == .machineDay || night.scope == .weightedNoon), night.leak != nil,
+           metric == (night.total ? .totalLeak : .leak) { throw Problem.split }
+        let value: Double? = switch metric {
+        case .usage: Double(night.minutes)
+        case .ahi: night.ahi
+        case .score: night.score.map(Double.init)
+        case .mask: night.mask.map(Double.init)
+        case .leak: night.total ? nil : night.leak
+        case .totalLeak: night.total ? night.leak : nil
+        }
+        guard let value else { throw Problem.missing }
+        return .result(value: value)
+    }
+}

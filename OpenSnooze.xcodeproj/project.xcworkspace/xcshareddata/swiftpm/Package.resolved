@@ -1,0 +1,33 @@
+{
+  "originHash" : "35bc14b7cf7c04ba0b3660f252e751d5ae0a8b45b79ce1e2e76ac712154bf097",
+  "pins" : [
+    {
+      "identity" : "bigint",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/attaswift/BigInt.git",
+      "state" : {
+        "revision" : "63feef7820abb1a8fb08587d7da56bb0b7db8751",
+        "version" : "6.0.1"
+      }
+    },
+    {
+      "identity" : "swift-mqtt",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/emqx/swift-mqtt.git",
+      "state" : {
+        "revision" : "eebac4f6859da94adfbd1f666b94bee0e1ca5b82",
+        "version" : "1.5.2"
+      }
+    },
+    {
+      "identity" : "swift-promise",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/sutext/swift-promise",
+      "state" : {
+        "revision" : "68c9a890347723cd39ce6c17054f893f0806c4ee",
+        "version" : "2.3.0"
+      }
+    }
+  ],
+  "version" : 3
+}
