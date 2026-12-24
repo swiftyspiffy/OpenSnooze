@@ -4,17 +4,25 @@ import SwiftUI
 final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
     static let shared = Alerts()
 
-    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
-        if response.notification.request.identifier.hasPrefix(AlertEvent.missing.key + ".") {
-            UserDefaults.standard.set(true, forKey: "open.connections")
+    // The async delegate bridge can call UIKit's completion on a worker thread.
+    // Finish both callbacks explicitly on main, after handling the notification.
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping @Sendable () -> Void) {
+        let missing = response.notification.request.identifier.hasPrefix(AlertEvent.missing.key + ".")
+        DispatchQueue.main.async {
+            if missing { UserDefaults.standard.set(true, forKey: "open.connections") }
+            completionHandler()
         }
     }
 
-    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping @Sendable (UNNotificationPresentationOptions) -> Void) {
         let content = notification.request.content
-        if content.interruptionLevel == .passive { return [.list] }
-        if content.userInfo["anchor"] != nil { return [.banner, .list, .sound] }
-        return [.banner, .sound]
+        let options: UNNotificationPresentationOptions
+        if content.interruptionLevel == .passive { options = [.list] }
+        else if content.userInfo["anchor"] != nil { options = [.banner, .list, .sound] }
+        else { options = [.banner, .sound] }
+        DispatchQueue.main.async { completionHandler(options) }
     }
 }
 
