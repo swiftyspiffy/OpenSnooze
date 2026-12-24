@@ -107,6 +107,7 @@ private func json(_ request: URLRequest) throws -> [String: Any] {
     #expect(next.consent == .declined)
     next.chooseMetrics(true)
     next.count(.samplesOpened)
+    next.didConnectMachine(isSample: false)
     next.didSaveImport(isSample: true)
     next.didSaveImport(isSample: false)
     next.count(.errors)
@@ -286,9 +287,54 @@ private func json(_ request: URLRequest) throws -> [String: Any] {
     #expect(reopened.takeReviewRequest())
     #expect(!reopened.takeReviewRequest())
     let later = launch()
+    later.didConnectMachine(isSample: false)
     later.didSaveImport(isSample: false)
     #expect(!later.reviewPending)
     #expect(!later.takeReviewRequest())
+}
+
+@Test @MainActor func firstConnectionCanRequestReviewWithoutSavedNights() {
+    let name = UUID().uuidString
+    let defaults = UserDefaults(suiteName: name)!
+    defer { defaults.removePersistentDomain(forName: name) }
+    func launch() -> AppSupport { AppSupport(details: details, defaults: defaults, api: nil) }
+
+    let support = launch()
+    support.didConnectMachine(isSample: true)
+    #expect(!support.takeReviewRequest())
+    support.didConnectMachine(isSample: false)
+    #expect(support.reviewPending)
+    let reopened = launch()
+    #expect(reopened.takeReviewRequest())
+    reopened.didConnectMachine(isSample: false)
+    reopened.didSaveImport(isSample: false)
+    #expect(!reopened.takeReviewRequest())
+    #expect(!launch().reviewPending)
+}
+
+@Test @MainActor func connectingAndSavingShareOneRequestAndRespectPriorInstalls() {
+    let name = UUID().uuidString
+    let defaults = UserDefaults(suiteName: name)!
+    defer { defaults.removePersistentDomain(forName: name) }
+    func launch() -> AppSupport { AppSupport(details: details, defaults: defaults, api: nil) }
+
+    let support = launch()
+    support.didSaveImport(isSample: false)
+    support.cancelPendingReview()
+    #expect(!launch().reviewPending)
+    support.didConnectMachine(isSample: false)
+    support.didSaveImport(isSample: false)
+    #expect(support.takeReviewRequest())
+    #expect(!support.takeReviewRequest())
+    #expect(defaults.bool(forKey: "firstImportReviewRequested"))
+    #expect(!defaults.bool(forKey: "firstImportReviewPending"))
+
+    // Even a stale pending flag from a previous version cannot cause a duplicate.
+    defaults.set(true, forKey: "firstImportReviewPending")
+    let updated = launch()
+    updated.didConnectMachine(isSample: false)
+    #expect(!updated.reviewPending)
+    #expect(!updated.takeReviewRequest())
 }
 
 @Test @MainActor func everyFeedbackTopicIncludesOnlyTheFullReviewedLogWhenSelected() async throws {

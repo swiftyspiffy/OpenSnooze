@@ -144,10 +144,27 @@ struct Root: View {
     @Environment(\.requestReview) private var requestReview
 
     private var reviewReady: Bool {
-        library.support.reviewPending && phase == .active && selection == 0 &&
-        library.archive?.isSample == false && library.support.consent != .undecided &&
+        library.support.reviewPending && phase == .active && (selection == 0 || selection == 3) &&
+        !StoreCapture.enabled && library.archive?.isSample != true && library.support.consent != .undecided &&
         !askingForMetrics && !reviewingImport && !library.showingNearby && !library.picking && !library.reading && !removing &&
-        library.candidate == nil && library.connection == nil && library.problem == nil && reporting == nil
+        !openConnections && library.incoming == nil && library.candidate == nil && library.connection == nil &&
+        library.problem == nil && reporting == nil
+    }
+
+    @MainActor private func requestReviewWhenReady() async {
+        guard reviewReady else { return }
+        // Let the save confirmation finish. A system sheet can outlive its SwiftUI binding.
+        do { try await Task.sleep(for: .seconds(4)) } catch { return }
+        for _ in 0..<60 {
+            guard !Task.isCancelled, reviewReady else { return }
+            let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+                .filter { $0.activationState == .foregroundActive }.compactMap(\.keyWindow)
+            if !windows.isEmpty && windows.allSatisfy({ $0.rootViewController?.presentedViewController == nil }) {
+                if library.support.takeReviewRequest() { requestReview() }
+                return
+            }
+            do { try await Task.sleep(for: .seconds(1)) } catch { return }
+        }
     }
 
     @Environment(\.scenePhase) private var phase
@@ -222,16 +239,7 @@ struct Root: View {
             NearbyView(sync: library.nearby).environment(\.walkthrough, library.walkthrough)
         }
         .diagnosticSheet(isPresented: $askingForMetrics) { MetricsWelcome() }
-        .task(id: reviewReady) {
-            guard reviewReady else { return }
-            do { try await Task.sleep(for: .seconds(2)) } catch { return }
-            guard !Task.isCancelled, reviewReady,
-                  let window = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
-                    .first(where: { $0.activationState == .foregroundActive })?.keyWindow,
-                  window.rootViewController?.presentedViewController == nil,
-                  library.support.takeReviewRequest() else { return }
-            requestReview()
-        }
+        .task(id: reviewReady) { await requestReviewWhenReady() }
         .fileImporter(isPresented: $library.picking, allowedContentTypes: [.json, .commaSeparatedText, .pdf, .zip]) { result in
             switch result {
             case .success(let url): Task { await library.read(url) }

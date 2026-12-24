@@ -913,6 +913,8 @@ private struct AirSensePairing: Codable {
             streamFailed = true
             ActivityHistory.shared.log(.unavailable)
         case .ready:
+            // Only a verified, user-initiated connection qualifies. Monitoring can reconnect unattended.
+            if phase == .verifying && !listening { library?.didConnectMachine() }
             failures = 0
             phase = .connected
             canRead = true

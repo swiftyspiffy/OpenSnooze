@@ -357,6 +357,10 @@ import WidgetKit
         }
     }
 
+    func didConnectMachine() {
+        support.didConnectMachine(isSample: archive?.isSample == true)
+    }
+
     func install(shareWithHome: Bool) {
         guard let record = candidate, !record.isSample, !record.nights.isEmpty else { return }
         do {
@@ -398,6 +402,7 @@ import WidgetKit
                 try revokeWidget()
                 try FileManager.default.removeItem(at: file)
                 archive = nil
+                support.cancelPendingReview()
                 book = undo.previous
                 saved = false
                 revision = UUID()
@@ -455,6 +460,7 @@ import WidgetKit
             UserDefaults.standard.set(false, forKey: "night.widgets")
             UserDefaults.standard.set(false, forKey: "night.shortcuts")
             saved = false
+            support.cancelPendingReview()
             celebratedDays.removeAll()
             receipt = nil
             undoImport = nil

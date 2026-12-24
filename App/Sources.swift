@@ -62,7 +62,7 @@ struct ConnectionSheet: View {
                     review(result.archive)
                 }
                 case .airMini: AirMiniView(current: library.archive, received: review)
-                case .hms: ServerView(received: review)
+                case .hms: ServerView(connected: library.didConnectMachine, received: review)
                 case .micro: MicroView(received: review)
                 case .alerts: AlertOptions(library: library)
                 case .status: ConnectionStatus(reader: library.airSense)
@@ -76,12 +76,16 @@ struct ConnectionSheet: View {
     }
 
     private func review(_ archive: Archive) {
+        if (connection == .micro || connection == .hms) && !archive.isSample && !archive.incomplete {
+            library.didConnectMachine()
+        }
         library.incoming = archive
         dismiss()
     }
 }
 
 private struct ServerView: View {
+    let connected: () -> Void
     let received: (Archive) -> Void
     @AppStorage("hms.address") private var saved = ""
     @AppStorage("hms.zone") private var zone = TimeZone.current.identifier
@@ -196,6 +200,7 @@ private struct ServerView: View {
                         try Task.checkCancellation()
                         saved = client.base.absoluteString
                         if live.active == true { NotificationSettings.shared.observedTherapy() }
+                        if status == nil { connected() }
                         status = live
                         message = nil
                         checked = .now

@@ -323,6 +323,9 @@ struct SupportAPI: Sendable {
         guard log.isRecording() else { return [] }
         return log.entries.lazy.compactMap(\.screen).prefix(5).reversed()
     }
+    // Keep the original import keys so updates never ask the same installation twice.
+    private static let pendingKey = "firstImportReviewPending"
+    private static let requestedKey = "firstImportReviewRequested"
     private(set) var reviewPending: Bool
     private var counts: [String: Int] = [:]
     private var delivery: Task<Void, Never>?
@@ -333,7 +336,7 @@ struct SupportAPI: Sendable {
         self.api = api
         let saved = Consent(rawValue: defaults.string(forKey: "metricsChoice") ?? "")
         consent = api == nil ? .declined : (saved ?? .undecided)
-        reviewPending = defaults.bool(forKey: "firstImportReviewPending")
+        reviewPending = defaults.bool(forKey: Self.pendingKey) && !defaults.bool(forKey: Self.requestedKey)
         count(.launches)
     }
 
@@ -386,16 +389,29 @@ struct SupportAPI: Sendable {
     func didSaveImport(isSample: Bool) {
         guard !isSample else { return }
         count(.importsSaved)
-        guard !defaults.bool(forKey: "firstImportReviewRequested") else { return }
+        queueReview()
+    }
+
+    func didConnectMachine(isSample: Bool) {
+        guard !isSample else { return }
+        queueReview()
+    }
+
+    private func queueReview() {
+        guard !reviewPending, !defaults.bool(forKey: Self.requestedKey) else { return }
         reviewPending = true
-        defaults.set(true, forKey: "firstImportReviewPending")
+        defaults.set(true, forKey: Self.pendingKey)
+    }
+
+    func cancelPendingReview() {
+        reviewPending = false
+        defaults.removeObject(forKey: Self.pendingKey)
     }
 
     func takeReviewRequest() -> Bool {
-        guard reviewPending, !defaults.bool(forKey: "firstImportReviewRequested") else { return false }
-        reviewPending = false
-        defaults.set(true, forKey: "firstImportReviewRequested")
-        defaults.removeObject(forKey: "firstImportReviewPending")
+        guard reviewPending, !defaults.bool(forKey: Self.requestedKey) else { return false }
+        defaults.set(true, forKey: Self.requestedKey)
+        cancelPendingReview()
         return true
     }
 
