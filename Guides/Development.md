@@ -6,6 +6,10 @@
 
 Open OpenSnooze.xcodeproj in Xcode. The app uses HealthKit. The iOS app and widget extension use group.com.swiftyspiffy.OpenSnooze. The embedded Watch app has bundle ID com.swiftyspiffy.OpenSnooze.watchkitapp and needs its own signing profile for distribution. XcodeGen regenerates the project from project.yml when the file list or build settings change. Only synthetic data belongs in this repository.
 
+The owner can run [Source guard](https://github.com/swiftyspiffy/OpenSnooze/actions/workflows/manual-source-guard.yml) on `main` with **Run workflow**. Each check needs a fresh request. The dedicated Linux runner checks committed history for ignored files and common credential patterns, then validates translations. Keep real therapy data out of every commit. The reviewed synthetic CSV is the only exception for ignored files.
+
+To check a full clone locally, run `python3 -I .github/scripts/check_source.py` and the [translation checks](#translating-the-app).
+
 The English guide pictures use the same SwiftUI views as the app. After changing an example, run the command in [RenderExamples.swift](RenderExamples.swift) on a Mac and commit the updated images.
 
 ```sh
