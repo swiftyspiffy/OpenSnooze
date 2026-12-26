@@ -72,12 +72,8 @@ extension ScoreStorage {
     var detailsFile: URL { directory.appending(path: "recent.json") }
     func details(_ data: PersonalSnapshot?) throws {
         if let data {
-            var folder = directory
-            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-            var fields = URLResourceValues()
-            fields.isExcludedFromBackup = true
-            try folder.setResourceValues(fields)
-            try JSONEncoder().encode(data).write(to: detailsFile, options: [.atomic, .completeFileProtection])
+            try LocalFile.prepare(directory)
+            try JSONEncoder().encode(data).write(to: detailsFile, options: LocalFile.options())
         } else if FileManager.default.fileExists(atPath: detailsFile.path) {
             try FileManager.default.removeItem(at: detailsFile)
         }
@@ -85,7 +81,7 @@ extension ScoreStorage {
 }
 #endif
 
-#if os(iOS) && canImport(ActivityKit)
+#if os(iOS) && canImport(ActivityKit) && !targetEnvironment(macCatalyst)
 import ActivityKit
 struct SessionAttributes: ActivityAttributes {
     struct ContentState: Codable, Hashable { var start: Date }

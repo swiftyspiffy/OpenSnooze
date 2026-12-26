@@ -422,79 +422,79 @@
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Намерете вашия близък iPhone или iPad, за да синхронизирате отчети, да преглеждате отчети от HMS-CPAP или да изпращате избрани събития към вашия умен дом."
+            "value": "Намерете вашия близък iPhone, iPad или Mac, за да синхронизирате отчети, да преглеждате отчети от HMS-CPAP или да изпращате избрани събития към вашия умен дом."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Finden Sie Ihr iPhone oder iPad in der Nähe, um Berichte zu synchronisieren, HMS-CPAP-Berichte anzuzeigen oder ausgewählte Ereignisse an Ihr Smart Home zu senden."
+            "value": "Finden Sie Ihr iPhone, iPad oder Mac in der Nähe, um Berichte zu synchronisieren, HMS-CPAP-Berichte anzuzeigen oder ausgewählte Ereignisse an Ihr Smart Home zu senden."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Find your nearby iPhone or iPad to sync reports, read HMS-CPAP reports or send selected events to your smart home."
+            "value": "Find your nearby iPhone, iPad or Mac to sync reports, read HMS-CPAP reports or send selected events to your smart home."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Busque su iPhone o iPad cercano para sincronizar informes, leer informes de HMS-CPAP o enviar eventos seleccionados a su hogar inteligente."
+            "value": "Busque su iPhone, iPad o Mac cercano para sincronizar informes, leer informes de HMS-CPAP o enviar eventos seleccionados a su hogar inteligente."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Etsi lähellä olevat iPhone- tai iPad-laitteesi synkronoidaksesi raportteja, lukeaksesi HMS-CPAP-raportteja tai lähettääksesi valittuja tapahtumia älykotijärjestelmääsi."
+            "value": "Etsi lähellä olevat iPhone-, iPad- tai Mac-laitteesi synkronoidaksesi raportteja, lukeaksesi HMS-CPAP-raportteja tai lähettääksesi valittuja tapahtumia älykotijärjestelmääsi."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recherchez votre iPhone ou iPad à proximité pour synchroniser les rapports, consulter les rapports HMS-CPAP ou envoyer des événements sélectionnés à votre maison intelligente."
+            "value": "Recherchez votre iPhone, iPad ou Mac à proximité pour synchroniser les rapports, consulter les rapports HMS-CPAP ou envoyer des événements sélectionnés à votre maison intelligente."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trova il tuo iPhone o iPad nelle vicinanze per sincronizzare i report, visualizzare i report di HMS-CPAP o inviare eventi selezionati alla tua casa intelligente."
+            "value": "Trova il tuo iPhone, iPad o Mac nelle vicinanze per sincronizzare i report, visualizzare i report di HMS-CPAP o inviare eventi selezionati alla tua casa intelligente."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "近くのiPhoneまたはiPadを使用してレポートを同期したり、HMS-CPAPのレポートを表示したり、選択したイベントをスマートホームに送信したりできます。"
+            "value": "近くのiPhone、iPadまたはMacを使用してレポートを同期したり、HMS-CPAPのレポートを表示したり、選択したイベントをスマートホームに送信したりできます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "주변의 iPhone 또는 iPad를 사용하여 보고서를 동기화하거나, HMS-CPAP 보고서를 확인하거나, 선택한 이벤트만 스마트 홈으로 전송하세요."
+            "value": "주변의 iPhone, iPad 또는 Mac을 사용하여 보고서를 동기화하거나, HMS-CPAP 보고서를 확인하거나, 선택한 이벤트만 스마트 홈으로 전송하세요."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Encontre seu iPhone ou iPad próximo para sincronizar relatórios, ler relatórios do HMS-CPAP ou enviar eventos selecionados para sua casa inteligente."
+            "value": "Encontre seu iPhone, iPad ou Mac próximo para sincronizar relatórios, ler relatórios do HMS-CPAP ou enviar eventos selecionados para sua casa inteligente."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Найдите свой ближайший iPhone или iPad для синхронизации отчетов, просмотра отчетов HMS-CPAP или отправки выбранных событий в ваш умный дом."
+            "value": "Найдите свой ближайший iPhone, iPad или Mac для синхронизации отчетов, просмотра отчетов HMS-CPAP или отправки выбранных событий в ваш умный дом."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Знайдіть свій iPhone або iPad поблизу, щоб синхронізувати звіти, переглядати звіти HMS-CPAP або надсилати вибрані події у ваш розумний дім."
+            "value": "Знайдіть свій iPhone, iPad або Mac поблизу, щоб синхронізувати звіти, переглядати звіти HMS-CPAP або надсилати вибрані події у ваш розумний дім."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "查找附近的 iPhone 或 iPad，以同步报告、读取 HMS-CPAP 报告或将选定的事件发送到您的智能家居。"
+            "value": "查找附近的 iPhone、iPad 或 Mac，以同步报告、读取 HMS-CPAP 报告或将选定的事件发送到您的智能家居。"
           }
         }
       }

@@ -239,13 +239,19 @@ struct PersonalSection: View {
                 }
             }
             Toggle("Shortcuts", isOn: $shortcuts)
+            #if !targetEnvironment(macCatalyst)
             Toggle("Live Activity", isOn: $activity)
                 .onChange(of: activity) {
                     if !activity { SessionActivity.finish() }
                     else if let since = library.airSense.since, library.airSense.state.active == true { SessionActivity.show(start: since) }
                 }
+            #endif
         } header: { Text("At a glance") } footer: {
+            #if targetEnvironment(macCatalyst)
+            Text("Widgets can show 14 days of readings. Shortcuts can read your latest summary. Others may see these details.")
+            #else
             Text("The score widget shows date, time used and score. Detailed widgets and Apple Watch use 14 days of summaries from your selected view, including AHI, leak and mask count. Shortcuts can read your latest summary. Live Activity shows elapsed AirSense time for sessions seen while the app is open. These details can be visible to others. Changes reach your watch and widgets when they refresh.")
+            #endif
         }
     }
 }

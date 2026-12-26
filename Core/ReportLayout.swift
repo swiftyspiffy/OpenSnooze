@@ -36,8 +36,8 @@ struct ReportLayout {
 
     /// Leave space for two usable report columns beside a seven-day calendar.
     static func calendarWidth(in size: CGSize, largeText: Bool) -> CGFloat? {
-        guard !largeText, size.width >= 1080, size.height >= 550 else { return nil }
-        return min(390, size.width * 0.32)
+        guard !largeText, size.width >= 1024, size.height >= 550 else { return nil }
+        return min(390, max(7 * 44 + 24, size.width * 0.32))
     }
 
     init(size: CGSize, division: Division? = nil, occlusions: [CGRect] = [], largeText: Bool = false,

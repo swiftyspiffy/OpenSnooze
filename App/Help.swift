@@ -206,7 +206,11 @@ private struct PrivacyView: View {
                     Text("Sharing is off by default. Each destination gets only the events and readings you choose. Pending automatic updates are stored on this device, available while locked after the first unlock. They expire after 90 seconds for sessions or 24 hours for nights. Anyone with access there may see or store them. Forgetting the connection won’t erase messages already sent.")
                 }
                 Section("Your devices") {
+                    #if targetEnvironment(macCatalyst)
+                    Text("Widgets can show 14 days of readings. Shortcuts can read your latest summary. Others may see these details.")
+                    #else
                     Text("Choose what to show in Settings → At a glance. Apple Watch and detailed widgets can use up to 14 days of results. The score widget gets the date, usage, score, its source and whether results are partial. Turning sharing off requests removal on the next refresh. You can also opt into Shortcuts and session timing on the Lock Screen.")
+                    #endif
                     Text("OpenSnooze keeps the last 2,000 activity events on this device. You can clear them under Connection & activity. Choose Include app logs to share events such as session changes, connection types and errors. Shared logs show elapsed time and leave out feedback deliveries.")
                 }
                 Section("Messages to the developer") {

@@ -20,6 +20,7 @@ import UIKit
     }
 
     func register() {
+        #if !targetEnvironment(macCatalyst)
         BGTaskScheduler.shared.register(forTaskWithIdentifier: Self.identifier, using: .main) { [weak self] task in
             MainActor.assumeIsolated {
                 guard let self, let refresh = task as? BGAppRefreshTask else {
@@ -39,6 +40,7 @@ import UIKit
             discovery.restore()
             schedule()
         }
+        #endif
     }
 
     func schedule() {
@@ -50,7 +52,9 @@ import UIKit
     }
 
     func disable() {
+        #if !targetEnvironment(macCatalyst)
         BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: Self.identifier)
+        #endif
         discovery.disable()
         finish()
     }

@@ -1,19 +1,23 @@
 # Devices and preferences
 
-[All guides](README.md) · [Nearby sync](#sync-iphone--ipad) · [iPhone Duo](#iphone-duo) · [Apple Watch and widgets](#apple-watch-widgets-and-shortcuts) · [Appearance](#appearance) · [Languages](#languages)
+[All guides](README.md) · [Nearby sync](#nearby-sync) · [iPhone Duo](#iphone-duo) · [Apple Watch and widgets](#apple-watch-widgets-and-shortcuts) · [Appearance](#appearance) · [Languages](#languages)
 
-## Sync iPhone & iPad
+## Nearby sync
+
+Start on the iPhone. Either an iPad or a Mac can sync with it. To transfer data directly between an iPad and a Mac, export a JSON backup for each machine and import it on the other device.
+
+On Mac, keep OpenSnooze open and active while syncing. Background and locked sync are available on iPhone and iPad. Apple Health, Live Activities and camera pairing stay on supported mobile devices. For Home Assistant on Mac, paste the secure address.
 
 <img src="Images/sync.png" width="384" alt="On both your iPhone and iPad, turn on Sync nearby reports.">
 
 1. Use the same Apple Account on both devices. Enable Passwords & Keychain in iCloud and turn on Wi-Fi.
-2. On iPhone, open **Settings → Sync iPhone & iPad** and turn on **Sync nearby reports**. Allow local network access.
-3. Open OpenSnooze on iPad and choose **Sync iPhone & iPad** from the welcome screen or Settings. Enable the same switch. Keep both apps open and unlocked nearby until both show **Connected**. The first pairing may take a few minutes.
-4. After the first successful sync, you can enable **Try in the background** on both devices. Keep Wi-Fi, Bluetooth and Background App Refresh on. OpenSnooze can then try to sync while you use other apps, even with App Lock enabled. By default the devices must also be unlocked.
+2. On iPhone, open **Settings → Nearby sync** and turn on **Sync nearby reports**. Allow local network access.
+3. Open OpenSnooze on iPad or Mac and choose **Nearby sync** from the welcome screen or Settings. Enable the same switch. Keep both apps open and unlocked nearby until both show **Connected**. The first pairing may take a few minutes.
+4. For iPhone and iPad, after the first successful sync, you can enable **Try in the background** on both devices. Keep Wi-Fi, Bluetooth and Background App Refresh on. OpenSnooze can then try to sync while you use other apps, even with App Lock enabled. By default the devices must also be unlocked.
 5. To open OpenSnooze on the iPad and leave the iPhone locked, enable **Sync while this iPhone is locked** on the phone. This is optional and separate on each device. After restarting, unlock that device once before trying background sync.
 6. For an immediate update, open both apps nearby. **Sync now** restarts discovery. If connection fails, check Local Network permission and try the same Wi-Fi network on both devices. Each device keeps working offline.
 
-Opening either app briefly advertises a rotating Bluetooth identifier when background sync is enabled. The other device can recognize it using a filtered scan. Bluetooth never carries reports. Each device also requests short [background refresh opportunities](https://developer.apple.com/documentation/backgroundtasks/choosing-background-strategies-for-your-app) and can finish an exchange in progress or try after a local save. iOS controls discovery and scheduling. When both apps are in the background their execution windows must overlap, so sync can be delayed. After force-quitting, reopen the app. **Last sync** records the most recent confirmed exchange on this device.
+On iPhone and iPad, opening either app briefly advertises a rotating Bluetooth identifier when background sync is enabled. The other device can recognize it using a filtered scan. Bluetooth never carries reports. Each device also requests short [background refresh opportunities](https://developer.apple.com/documentation/backgroundtasks/choosing-background-strategies-for-your-app) and can finish an exchange in progress or try after a local save. iOS controls discovery and scheduling. When both apps are in the background their execution windows must overlap, so sync can be delayed. After force-quitting, reopen the app. **Last sync** records the most recent confirmed exchange on this device.
 
 Only the iPhone creates the random pairing key. [iCloud Keychain](https://developer.apple.com/documentation/security/ksecattrsynchronizable) shares that key between devices. OpenSnooze stores no reports in iCloud, in keeping with [App Review Guideline 5.1.3(ii)](https://developer.apple.com/app-store/review/guidelines/#health-and-health-research). Pairing is opt-in on each device. Turning it off stops the local connection and leaves the shared Keychain item in place. A change to the paired key pauses sync until you verify the Apple Account and turn the switch off and on.
 

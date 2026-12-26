@@ -6,7 +6,7 @@
 
 **Settings → Appearance & app lock → App lock** and **Help & feedback → Privacy & sharing** offer the same optional lock for this device. It starts off. Verify with Face ID, Touch ID or the device passcode to turn it on or off. Once enabled, OpenSnooze asks you to unlock on launch and each time you return from the background. Cancel to keep the app locked, then tap Unlock to try again.
 
-App lock protects the iPhone and iPad interface. It leaves widgets, Apple Watch, notification previews, Shortcuts and Live Activities under their existing settings. Bluetooth monitoring and smart home delivery can continue in the background.
+App lock protects the iPhone, iPad and Mac interface. It leaves widgets, Apple Watch, notification previews, Shortcuts and Live Activities under their existing settings. Bluetooth monitoring and smart home delivery can continue in the background.
 
 Use **Settings → Reports & files → Export & share** and select Save to Files. The JSON file exports the selected view. A combined view can contain profile names and does not preserve both originals on overlapping dates. Export each machine separately for a full backup. An individual JSON report contains the normalized history with its source, time zone, event times, traces, measurements, equipment and achievements. It excludes credentials, raw captures, HealthKit samples, server settings, widget preferences and notifications. The format has kind opensnooze and version 1. Dates use Swift Codable seconds since 2001-01-01 UTC. The nightly CSV carries the following columns in order, with a blank for missing observations, flags as 0 or 1, and a YYYY-MM-DD reporting date.
 

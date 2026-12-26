@@ -224,7 +224,7 @@ private struct HistoryChartHeight: ViewModifier {
     @Environment(\.expandedHistory) private var expanded
 
     func body(content: Content) -> some View {
-        let tall = expanded || (UIDevice.current.userInterfaceIdiom == .pad && mode == .columns)
+        let tall = expanded || (UIDevice.current.hasLargeDisplay && mode == .columns)
         content.frame(height: mode == .rows ? 120 : (tall ? 255 : 185))
     }
 }

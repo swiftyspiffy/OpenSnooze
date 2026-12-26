@@ -90,6 +90,7 @@ import UserNotifications
                 .environment(delegate.library)
                 .tint(.lagoon).preferredColorScheme(theme.scheme)
         }
+        .commands { ReportCommands() }
         .onChange(of: phase, initial: true) {
             switch phase {
             case .background:
@@ -281,6 +282,7 @@ struct Root: View {
                         } label: {
                             Text("Exit sample").font(.footnote.bold()).frame(minHeight: 44)
                         }
+                        .buttonStyle(.borderless)
                     }
                     .padding(.horizontal)
                     .background(highContrast ? AnyShapeStyle(.background) : AnyShapeStyle(.thinMaterial))
@@ -311,6 +313,11 @@ struct Root: View {
                 Welcome(library: library, removing: $removing, showingPrompt: askingForMetrics)
             }
         }
+        .modifier(ReportInput(library: library, selection: $selection,
+            enabled: !bedside && !askingForMetrics && !reviewingImport && !library.reading && !library.picking &&
+                !library.showingNearby && !removing && library.connection == nil && library.candidate == nil &&
+                library.incoming == nil && library.problem == nil && reporting == nil && destination == nil &&
+                journal.draft == nil && library.support.consent != .undecided && !StoreCapture.enabled))
         .gesture(NoticeLocation(enabled: hinge != nil, point: $lastAction))
         .modifier(BedsidePresenter(reader: library.airSense, presented: $bedside,
             available: library.archive?.isSample != true && !StoreCapture.enabled &&
@@ -335,7 +342,7 @@ struct Root: View {
                         .background(.regularMaterial, in: .rect(cornerRadius: 20)).inPane(panel)
                 }
             }
-            if phase != .active {
+            if phase == .background || (phase == .inactive && !ProcessInfo.processInfo.isMacCatalystApp) {
                 Color.dusk.ignoresSafeArea().overlay { Image(systemName: "moon.stars.fill").font(.largeTitle).foregroundStyle(Color.seafoam) }
             }
         }
@@ -366,7 +373,7 @@ struct Root: View {
                 .modifier(JournalPresenter(store: library.notebook))
         }
         .task(id: reviewReady) { await requestReviewWhenReady() }
-        .fileImporter(isPresented: $library.picking, allowedContentTypes: [.json, .commaSeparatedText, .pdf, .zip]) { result in
+        .fileImporter(isPresented: $library.picking, allowedContentTypes: ReportInput.types) { result in
             switch result {
             case .success(let url): Task { await library.read(url) }
             case .failure: library.failed(.files, .read, String(localized: "Couldn’t open that file. Try choosing it again."))
@@ -607,8 +614,8 @@ private struct WelcomeSources: View {
                     library.connection = .hms
                 }
                 divider
-                source(String(localized: "Sync iPhone & iPad"), detail: roomy || paired ? String(localized: "Share reports between nearby devices") : nil,
-                       icon: "ipad.and.iphone") {
+                source(String(localized: "Nearby sync"), detail: roomy || paired ? String(localized: "Share reports between nearby devices") : nil,
+                       icon: "arrow.triangle.2.circlepath") {
                     library.showingNearby = true
                 }
             }
@@ -733,7 +740,7 @@ struct SettingsView: View {
                 connection(.status, "waveform.path.ecg", .teal)
                 Button { library.showingNearby = true } label: {
                     HStack {
-                        row(String(localized: "Sync iPhone & iPad"), "ipad.and.iphone", .indigo)
+                        row(String(localized: "Nearby sync"), "arrow.triangle.2.circlepath", .indigo)
                         Spacer()
                         if library.nearby.enabled { Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.lagoon).accessibilityLabel("Enabled") }
                         Image(systemName: "chevron.right").font(.footnote.bold()).foregroundStyle(Color.detailText)

@@ -37,8 +37,8 @@ import UserNotifications
         let operation = DeveloperLog.shared.begin(step)
         do {
             guard !unavailable else { throw AirSenseError.storage }
-            try Library.protect(file.deletingLastPathComponent())
-            try JSONEncoder().encode(next).write(to: file, options: [.atomic, .completeFileProtection])
+            try LocalFile.prepare(file.deletingLastPathComponent())
+            try JSONEncoder().encode(next).write(to: file, options: LocalFile.options())
             book = next
             DeveloperLog.shared.finish(operation, .saved)
             return true

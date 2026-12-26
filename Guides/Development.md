@@ -4,7 +4,9 @@
 
 ## Build and test
 
-Open OpenSnooze.xcodeproj in Xcode. The app uses HealthKit. The iOS app, widget, Watch app and complication use group.com.swiftyspiffy.OpenSnooze. Enable the group for the Watch app (com.swiftyspiffy.OpenSnooze.watchkitapp) and its WidgetKit extension (com.swiftyspiffy.OpenSnooze.watchkitapp.NightComplication). Both need distribution profiles. XcodeGen regenerates the project from project.yml when the file list or build settings change. Only synthetic data belongs in this repository.
+Open OpenSnooze.xcodeproj in Xcode. The iOS app uses HealthKit. The iOS and Mac apps, widgets, Watch app and complication use group.com.swiftyspiffy.OpenSnooze. Enable the group for the Watch app (com.swiftyspiffy.OpenSnooze.watchkitapp) and its WidgetKit extension (com.swiftyspiffy.OpenSnooze.watchkitapp.NightComplication). Both need distribution profiles. XcodeGen regenerates the project from project.yml when the file list or build settings change. Only synthetic data belongs in this repository.
+
+For macOS 15 or later, select **My Mac (Mac Catalyst)** with the OpenSnooze scheme. The app and widget use the same bundle identifiers and App Group as on iOS. Use a Mac signing profile with the group enabled for each target to test sharing. Only the iOS build embeds the Watch app. The Mac build uses the Mac interface idiom and a sandbox with access to user-selected files, Bluetooth, location and outgoing connections.
 
 The owner can run [Source guard](https://github.com/swiftyspiffy/OpenSnooze/actions/workflows/manual-source-guard.yml) on `main` with **Run workflow**. Each check needs a fresh request. The dedicated Linux runner checks committed history for ignored files and common credential patterns, then validates translations. Keep real therapy data out of every commit. The reviewed synthetic CSV is the only exception for ignored files.
 
@@ -16,6 +18,7 @@ The English guide pictures use the same SwiftUI views as the app. After changing
 swift test
 xcodebuild -project OpenSnooze.xcodeproj -scheme OpenSnooze -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 xcodebuild -project OpenSnooze.xcodeproj -scheme OpenSnooze -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project OpenSnooze.xcodeproj -scheme OpenSnooze -configuration Release -destination 'platform=macOS,variant=Mac Catalyst' CODE_SIGNING_ALLOWED=NO build
 ```
 
 We adapted the AirSense Bluetooth protocol and summary decoder from Marcelo Oliveira de Araujo’s MIT-licensed [hass-resmed-airsense project](https://github.com/maroliar/hass-resmed-airsense/tree/01dae572e9fe0732905e11427fed826266f91354). The OpenSnooze Swift implementation uses BigInt 6.0.1, CryptoKit, CommonCrypto and Security. See [third-party notices](../App/AirSenseNotices.txt). The tests use synthetic pairs, encrypted frames, session changes, restored monitoring state and summary fragments. Never commit real pairing material or therapy captures.

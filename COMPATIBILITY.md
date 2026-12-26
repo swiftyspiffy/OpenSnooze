@@ -7,7 +7,7 @@
 
 [OpenSnooze](README.md) · [Guides](Guides/README.md) · [Support](SUPPORT.md) · [Privacy](PRIVACY.md)
 
-You need an iPhone or iPad running iOS or iPadOS 18 or later. The optional Apple Watch app needs a paired iPhone and watchOS 11 or later. To try the app without a machine, choose **Explore sample nights** on the welcome screen.
+OpenSnooze supports iOS 18, iPadOS 18 and macOS 15 or later. The Mac version uses Mac Catalyst. The optional Apple Watch app needs a paired iPhone and watchOS 11 or later. To try the app without a machine, choose **Explore sample nights** on the welcome screen.
 
 ## Which machines can I use?
 
@@ -46,7 +46,8 @@ Choose **Import from Files** on the welcome screen or under **Settings → Repor
 ## What else can I connect?
 
 - [Apple Health](Guides/Daily.md#sleep-stages) can show recorded sleep inside and outside timed sessions, heart rate and blood oxygen. It can’t supply a CPAP report by itself.
-- [Nearby sync](Guides/Devices.md#sync-iphone--ipad) lets an iPhone and iPad share saved reports without pairing both devices to the same machine.
+- [Nearby sync](Guides/Devices.md#nearby-sync) lets an iPhone share saved reports with an iPad or Mac without pairing both devices to the same machine. Keep both apps open for Mac transfers.
+- Use Apple Health and Live Activities on supported mobile devices. On Mac, paste the secure address to connect Home Assistant.
 - [Home Assistant](Guides/HomeAssistant.md), [MQTT, Node-RED and n8n](Guides/Workflows.md) can receive selected readings or events. Live events require a live source. Delivery can be delayed or missed.
 
 For other models or file types, tap **Request** under **Supported Machines** or **Supported Software & Files** on the welcome screen. For machine-specific help, see the [manufacturer manuals](Guides/Hardware.md).

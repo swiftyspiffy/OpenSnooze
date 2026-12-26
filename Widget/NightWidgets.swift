@@ -1,4 +1,6 @@
+#if !targetEnvironment(macCatalyst)
 import ActivityKit
+#endif
 import SwiftUI
 import WidgetKit
 
@@ -12,7 +14,9 @@ import WidgetKit
         MaskWidget()
         CalendarWidget()
         OverviewWidget()
+        #if !targetEnvironment(macCatalyst)
         SessionWidget()
+        #endif
     }
 }
 
@@ -60,6 +64,7 @@ private struct NightWidget {
     }
 }
 
+#if !targetEnvironment(macCatalyst)
 private struct SessionWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: SessionAttributes.self) { context in
@@ -80,6 +85,8 @@ private struct SessionWidget: Widget {
         }
     }
 }
+
+#endif
 
 private struct DurationWidget: Widget {
     var body: some WidgetConfiguration { NightWidget(metric: .duration).body }

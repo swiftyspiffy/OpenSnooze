@@ -32,15 +32,20 @@ targets:
         product: MQTT
       - target: OpenSnoozeWatch
         embed: true
+        destinationFilters: [iOS]
       - target: ScoreWidget
         embed: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.swiftyspiffy.OpenSnooze
         INFOPLIST_FILE: App/Info.plist
-        INFOPLIST_KEY_NSSupportsLiveActivities: YES
+        "INFOPLIST_KEY_NSSupportsLiveActivities[sdk=iphone*]": YES
         TARGETED_DEVICE_FAMILY: "1,2"
-        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MACCATALYST: YES
+        DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER: NO
+        "ENABLE_APP_SANDBOX[sdk=macosx*]": YES
+        "ENABLE_HARDENED_RUNTIME[sdk=macosx*]": YES
+        "TARGETED_DEVICE_FAMILY[sdk=macosx*]": "6"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: OpenSnooze
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.healthcare-fitness
@@ -48,10 +53,11 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
         CODE_SIGN_ENTITLEMENTS: App/Companion.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": App/Mac.entitlements
         INFOPLIST_KEY_NSFaceIDUsageDescription: "Use Face ID to unlock OpenSnooze and protect your reports when app lock is on."
         INFOPLIST_KEY_NSCameraUsageDescription: "Scan the OpenSnooze QR code shown in Home Assistant to fill in your connection address. No photos or videos are saved."
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Use your location while the app is open to suggest your home or travel machine for a missing report."
-        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Find your nearby iPhone or iPad to sync reports, read HMS-CPAP reports or send selected events to your smart home."
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Find your nearby iPhone, iPad or Mac to sync reports, read HMS-CPAP reports or send selected events to your smart home."
         INFOPLIST_KEY_NSHealthShareUsageDescription: "Read sleep stages and optional heart rate and blood oxygen to compare with therapy on this device. OpenSnooze never writes to Apple Health."
         INFOPLIST_KEY_NSHealthUpdateUsageDescription: "Read sleep stages and optional heart rate and blood oxygen to compare with therapy on this device. OpenSnooze never writes to Apple Health."
         INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: "Read nights from your AirSense 11 or Transcend Micro, receive AirSense session updates, or find your nearby iPhone or iPad for optional background sync."
@@ -92,17 +98,22 @@ targets:
   ScoreWidget:
     type: app-extension
     platform: iOS
-    sources: [Widget, Core/History.swift, Core/ScoreSnapshot.swift, Core/PersonalSnapshot.swift, Localization/Localizable.xcstrings]
+    sources: [Widget, Core/History.swift, Core/LocalFile.swift, Core/ScoreSnapshot.swift, Core/PersonalSnapshot.swift, Localization/Localizable.xcstrings]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.swiftyspiffy.OpenSnooze.ScoreWidget
         INFOPLIST_FILE: Widget/Info.plist
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_ENTITLEMENTS: Widget/ScoreWidget.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Widget/Mac.entitlements
         TARGETED_DEVICE_FAMILY: "1,2"
         SKIP_INSTALL: YES
         APPLICATION_EXTENSION_API_ONLY: YES
-        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MACCATALYST: YES
+        DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER: NO
+        "ENABLE_APP_SANDBOX[sdk=macosx*]": YES
+        "ENABLE_HARDENED_RUNTIME[sdk=macosx*]": YES
+        "TARGETED_DEVICE_FAMILY[sdk=macosx*]": "6"
 schemes:
   OpenSnooze:
     build:

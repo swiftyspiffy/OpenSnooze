@@ -32,8 +32,12 @@ struct ConnectionGuide: View {
                 Text(title).font(.system(.title2, design: .rounded, weight: .bold))
                     .accessibilityAddTraits(.isHeader).accessibilityFocused($readingStep, equals: second ? 2 : 1)
                 if !second {
+                    #if targetEnvironment(macCatalyst)
+                    Text("Keep your Mac near the machine and turn on Bluetooth in System Settings.")
+                    #else
                     Text("Plug in your machine and keep your iPhone or iPad next to it.")
                     Text("On your iPhone or iPad, check **Settings → Bluetooth**. Turn it on, then come back here. Tap **Allow** if asked.")
+                    #endif
                     if air {
                         Label("Pairing can disconnect myAir or Home Assistant. You can search without pairing.", systemImage: "exclamationmark.triangle")
                     } else {

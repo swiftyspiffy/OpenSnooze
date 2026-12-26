@@ -15,7 +15,7 @@ For step-by-step help in the app, open **Settings → Guides**. If you’re stil
 2. Check the date you went to bed as well as the date you woke up. A session that continued past noon may appear as one night under the earlier date.
 3. For AirSense 11, wait until therapy has stopped. Open **Settings → Machines → AirSense 11**, tap **Read last 14 days**, review the dates and tap **Save nights**.
 
-[Check the last successful save](Guides/Daily.md#missing-night) · [Set up automatic saves](Guides/Machines.md#airsense-11-pairing) · [Sync an iPhone and iPad](Guides/Devices.md#sync-iphone--ipad)
+[Check the last successful save](Guides/Daily.md#missing-night) · [Set up automatic saves](Guides/Machines.md#airsense-11-pairing) · [Sync an iPhone with an iPad or Mac](Guides/Devices.md#nearby-sync)
 
 ## Connect a machine
 

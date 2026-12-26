@@ -5,6 +5,7 @@ struct Dashboard: View {
     let archive: Archive
     @State var selected: Night
     @State private var choosing = false
+    @AppStorage("night.showCalendar") private var showCalendar = true
     @AppStorage("night.pinCalendar") private var pinCalendar = false
     @Environment(\.hingePartlyOpen) private var hinge
     @State private var customizing = false
@@ -39,10 +40,13 @@ struct Dashboard: View {
 
     var body: some View {
         let groups = DashboardLayout.load(stored).groups(for: selected, sample: archive.isSample)
+            .filter { $0 != [.sleep] || SleepLink.available }
         GeometryReader { proxy in
             let fold = proxy.foldLayout
             let canPin = fold.canPinCalendar && !size.isAccessibilitySize
             let pinned = canPin && pinCalendar
+            let rail = UIDevice.current.hasLargeDisplay && fold.second == nil
+                ? ReportLayout.calendarWidth(in: proxy.size, largeText: size.isAccessibilitySize) : nil
             let area = pinned ? (fold.second ?? fold.first) : CGRect(origin: .zero, size: proxy.size)
             if pinned {
                 CalendarRail(nights: archive.nights, selected: selected.day, choose: select,
@@ -50,14 +54,13 @@ struct Dashboard: View {
                     .inPane(fold.first)
             }
             HStack(alignment: .top, spacing: 0) {
-                if UIDevice.current.userInterfaceIdiom == .pad,
-                   let width = ReportLayout.calendarWidth(in: proxy.size, largeText: size.isAccessibilitySize) {
-                    CalendarRail(nights: archive.nights, selected: selected.day, choose: select) {
-                        comparing = true
-                    }.frame(width: width)
+                if let width = rail, showCalendar {
+                    CalendarRail(nights: archive.nights, selected: selected.day, choose: select,
+                                 hide: { showCalendar = false }) { comparing = true }
+                        .frame(width: width)
                     Divider()
                 }
-                pages(groups, canPin: canPin)
+                pages(groups, canPin: canPin, hasRail: rail != nil)
             }.inPane(area)
         }
         .background(Color(uiColor: .systemGroupedBackground))
@@ -127,30 +130,33 @@ struct Dashboard: View {
         return .topBarTrailing
     }
 
-    private func pages(_ groups: [[NightCard]], canPin: Bool) -> some View {
+    private func pages(_ groups: [[NightCard]], canPin: Bool, hasRail: Bool) -> some View {
+        let calendarVisible = hasRail ? showCalendar : canPin && pinCalendar
         let split = DashboardLayout.splitIndex(groups)
         let leading = Array(groups.prefix(split))
         let rest = Array(groups.dropFirst(split))
         let linked = rest.contains([.signals]) ? leading.first { $0.first?.isMetric == true } : nil
-        return ReportPages(singlePage: rest.isEmpty) { mode in
+        return ReportPages(singlePage: rest.isEmpty, compactColumns: hasRail && showCalendar) { mode in
             VStack(spacing: 14) {
                 HStack(spacing: 4) {
                     step(-1)
                     Spacer(minLength: 0)
                     Button {
-                        if canPin { pinCalendar.toggle() } else { choosing = true }
+                        if hasRail { showCalendar.toggle() }
+                        else if canPin { pinCalendar.toggle() }
+                        else { choosing = true }
                     } label: {
                         VStack(spacing: 1) {
                             if let relative = selected.day.relative(to: Day(local: .now, zone: TimeZone(identifier: zone) ?? .current)) {
                                 Text(relative).font(.subheadline).foregroundStyle(Color.detailText)
                             }
-                            Label(selected.day.label, systemImage: canPin && pinCalendar ? "calendar.circle.fill" : "calendar").font(.headline)
+                            Label(selected.day.label, systemImage: calendarVisible ? "calendar.circle.fill" : "calendar").font(.headline)
                         }.multilineTextAlignment(.center).frame(minHeight: 44)
                     }
-                    .accessibilityHint(canPin && pinCalendar ? String(localized: "Hide calendar") : String(localized: "Choose a night"))
+                    .accessibilityHint(calendarVisible ? String(localized: "Hide calendar") : String(localized: "Choose a night"))
                     Spacer(minLength: 0)
                     step(1)
-                }.reportAnchor(.date)
+                }.buttonStyle(.borderless).reportAnchor(.date)
                 if let latest = archive.latestUsable, latest.day != selected.day {
                     Button("Latest", systemImage: "arrow.right.to.line") { select(latest) }
                         .frame(maxWidth: .infinity, alignment: .trailing)

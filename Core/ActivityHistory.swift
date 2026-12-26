@@ -295,19 +295,3 @@ struct ActivityRecord: Codable, Identifiable, Sendable {
         writer.async(execute: work)
     }
 }
-
-enum LocalFile {
-    /// Only short-lived queued updates and diagnostic events need access while locked.
-    static func save(_ value: some Encodable, to file: URL) throws {
-        var dir = file.deletingLastPathComponent()
-        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        var options: Data.WritingOptions = [.atomic]
-        #if os(iOS)
-        var fields = URLResourceValues()
-        fields.isExcludedFromBackup = true
-        try dir.setResourceValues(fields)
-        options.insert(.completeFileProtectionUntilFirstUserAuthentication)
-        #endif
-        try JSONEncoder().encode(value).write(to: file, options: options)
-    }
-}

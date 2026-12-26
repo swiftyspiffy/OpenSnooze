@@ -23,7 +23,7 @@ struct SyncStatus: View {
                         }
                     }
                 }
-                Image(systemName: UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone")
+                Image(systemName: UIDevice.current.deviceSymbol)
                     .font(.system(size: 38, weight: .medium)).foregroundStyle(Color.lagoon)
             }
             .environment(\.layoutDirection, .leftToRight)

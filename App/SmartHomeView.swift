@@ -28,11 +28,17 @@ private extension HomeRoute {
 
     var steps: [String] {
         switch self {
-        case .assistant: [
+        case .assistant:
+            #if targetEnvironment(macCatalyst)
+            [String(localized: "In Home Assistant, open Settings → Devices & services → OpenSnooze."),
+             String(localized: "Paste the Home Assistant URL")]
+            #else
+            [
             String(localized: "In Home Assistant, open Settings → Devices & services → OpenSnooze."),
             String(localized: "Tap the gear next to your iPhone or iPad, then Show pairing code. If you use Home Assistant Link, you can enable Home Assistant Cloud and choose Show cloud pairing code instead."),
             String(localized: "Check that the address starts with https://. Scan the code from another screen, or paste the secure address.")
-        ]
+            ]
+            #endif
         case .mqtt: [
             String(localized: "Use an existing MQTT broker. For Home Assistant sensors, connect Home Assistant to the same broker and enable MQTT discovery."),
             String(localized: "Enter the broker address, such as mqtts://broker.example.com:8883. Use a dedicated account with permission to publish."),
@@ -595,7 +601,9 @@ private struct HomeSetup: View {
     @State private var name: String
     @State private var confirming = false
     private let editing: HomeSharing?
+    #if !targetEnvironment(macCatalyst)
     @State private var showingScanner = false
+    #endif
     @Environment(\.dismiss) private var dismiss
 
     init(route: HomeRoute, editing: HomeSharing? = nil) {
@@ -647,6 +655,7 @@ private struct HomeSetup: View {
                 }
             }
             Section {
+                #if !targetEnvironment(macCatalyst)
                 if draft.route == .assistant {
                     Button { showingScanner = true } label: {
                         Label("Scan QR code", systemImage: "qrcode.viewfinder")
@@ -654,6 +663,7 @@ private struct HomeSetup: View {
                     }
                     .accessibilityHint("Uses the camera to fill in the Home Assistant address.")
                 }
+                #endif
                 TextField("Name, like Bedroom (optional)", text: $name).accessibilityLabel("Destination name")
                 switch draft.route {
                 case .assistant:
@@ -699,7 +709,9 @@ private struct HomeSetup: View {
             }
             if draft.route == .assistant {
                 DisclosureGroup("Other ways to connect") {
+                    #if !targetEnvironment(macCatalyst)
                     Text("First time? Add the OpenSnooze integration in Home Assistant. You can scan the code during setup. Finish setup there before sending a test.")
+                    #endif
                     Text("Using an automation? Add a Webhook trigger, allow POST and keep local access on. Paste its full address above.")
                 }
             }
@@ -723,6 +735,7 @@ private struct HomeSetup: View {
             Text("Future updates will go to \((try? draft.destination().host) ?? String(localized: "the new address")) with your existing sharing choices. Waiting updates will be discarded.")
         }
         .navigationTitle(editing == nil ? draft.route.localizedTitle : String(localized: "Edit destination")).navigationBarTitleDisplayMode(.inline)
+        #if !targetEnvironment(macCatalyst)
         .diagnosticSheet(isPresented: $showingScanner) {
             HomeAssistantScanner { address in
                 guard showingScanner else { return }
@@ -731,6 +744,7 @@ private struct HomeSetup: View {
                 showingScanner = false
             }
         }
+        #endif
         .helpTools(.home, issue: issue == nil ? nil : .home)
     }
 }

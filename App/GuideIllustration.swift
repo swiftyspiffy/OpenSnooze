@@ -91,7 +91,11 @@ struct GuideIllustration: View {
                 device("iphone", "iPhone")
                 Image(systemName: type.isAccessibilitySize ? "arrow.up.arrow.down" : "arrow.left.arrow.right")
                     .foregroundStyle(accent).frame(maxWidth: type.isAccessibilitySize ? .infinity : nil)
+                #if targetEnvironment(macCatalyst)
+                device("desktopcomputer", "Mac")
+                #else
                 device("ipad", "iPad")
+                #endif
             }
             Divider()
             setting(String(localized: "Sync nearby reports"))

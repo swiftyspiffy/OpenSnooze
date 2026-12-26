@@ -24,7 +24,7 @@ private struct Guide: Identifiable {
               String(localized: "Save each machine’s report separately. Give the machines names you recognize."),
               String(localized: "Choose All machines under Show nights from. Overlapping reports count once."),
               String(localized: "Choose a single machine to see the original readings.")),
-        Guide(String(localized: "Sync my iPhone and iPad"), .nearby, .sync,
+        Guide(String(localized: "Nearby sync"), .nearby, .sync,
               String(localized: "On both devices, use the same Apple Account with iCloud Keychain enabled."),
               String(localized: "On each device, turn on Sync nearby reports. Tap Allow if asked about your local network."),
               String(localized: "Keep both apps open near each other. Tap Sync now and compare the latest date.")),
@@ -114,7 +114,7 @@ struct EverydayGuides: View {
     var body: some View {
         List {
             group(String(localized: "Getting started"), Guide.start)
-            group(String(localized: "Your nights"), Guide.mornings)
+            group(String(localized: "Your nights"), Guide.mornings.filter { $0.example != .stages || SleepLink.available })
             group(String(localized: "Smart home and other tools"), Guide.home)
         }
         .navigationTitle("Guides")

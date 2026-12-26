@@ -91,6 +91,19 @@ private func report(_ nights: [Night], device: String = "Home") -> Archive {
     #expect(!badges.celebrate(nights[3], today: start.advanced(5)))
 }
 
+@Test func calendarFitsAResizableWindowWithoutCrowdingTheReport() throws {
+    for width: CGFloat in [1024, 1080, 1194, 1366, 1920] {
+        let size = CGSize(width: width, height: 600)
+        let rail = try #require(ReportLayout.calendarWidth(in: size, largeText: false))
+        #expect(rail >= 7 * 44 + 24)
+        #expect(rail <= 390)
+        let report = ReportLayout(size: CGSize(width: width - rail - 1, height: size.height), compactColumns: true)
+        #expect(report.mode == .columns)
+        #expect(report.first.width >= 340)
+    }
+    #expect(ReportLayout.calendarWidth(in: CGSize(width: 1023, height: 700), largeText: false) == nil)
+}
+
 @Test func dashboardAdaptsToPadWindowsAndAccessibility() throws {
     let wide = CGSize(width: 1194, height: 758)
     let rail = try #require(ReportLayout.calendarWidth(in: wide, largeText: false))

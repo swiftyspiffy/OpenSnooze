@@ -45,7 +45,7 @@ struct ReportPages<Overview: View, Detail: View>: View {
     var body: some View {
         GeometryReader { proxy in
             let layout = proxy.reportLayout(largeText: type.isAccessibilitySize, singlePage: singlePage,
-                                            wideChart: wideChart && UIDevice.current.userInterfaceIdiom == .pad,
+                                            wideChart: wideChart && UIDevice.current.hasLargeDisplay,
                                             compactColumns: compactColumns, expandFlatChart: wideChart)
             ScrollViewReader { scroll in
                 ZStack(alignment: .topLeading) {
@@ -131,7 +131,7 @@ struct SettingsColumns<Leading: View, Trailing: View>: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let split = UIDevice.current.userInterfaceIdiom == .pad &&
+            let split = UIDevice.current.hasLargeDisplay &&
                 proxy.size.width >= (size.isAccessibilitySize ? 1040 : 790)
             HStack(spacing: 0) {
                 List {

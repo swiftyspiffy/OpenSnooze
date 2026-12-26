@@ -56,7 +56,7 @@ For just one number, use **Get latest night measurement** in Apple Shortcuts and
 2. Tap **Sleep Stages** and allow read access to sleep data if prompted. If you hid the card, open **Night → … → Customize Night** and show it again.
 3. If **Source** appears, choose the app or device you want to compare. Look for the **Therapy** row alongside the sleep stages.
 
-The therapy row needs recorded start and end times. A nightly total alone can’t show when the mask was on. If no stages appear, check the date and sleep access in Health on this device. [Nearby sync](Devices.md#sync-iphone--ipad) leaves Apple Health samples on the original device.
+The therapy row needs recorded start and end times. A nightly total alone can’t show when the mask was on. If no stages appear, check the date and sleep access in Health on this device. [Nearby sync](Devices.md#nearby-sync) leaves Apple Health samples on the original device.
 
 With enough timing information, **Recorded sleep** separates time asleep during recorded therapy, before the first session, between sessions and after the final one. It combines overlapping sleep intervals within one selected source. Missing, partial or ambiguous timing can prevent the calculation. A gap in the record alone does not establish what happened.
 
@@ -75,7 +75,7 @@ This option only changes Missing report. It leaves your history filter, pairing 
 1. If you use more than one machine, choose **Settings → Machines → Show nights from → All machines**. Check the dates around the one you expected. An overnight report can have the date you went to bed.
 2. For AirSense 11, open **Settings → Connection & activity**. Compare **Last contact** with **Last sync**. Recent contact alone doesn’t mean a new report has been saved. Look for **AirSense nights saved** in **Recent activity**.
 3. With the machine idle and nearby, open **Settings → Machines → AirSense 11**. Reconnect if needed, tap **Read last 14 days**, review the dates and tap **Save nights**.
-4. If the night is on your iPhone but missing on iPad, open both apps nearby and tap **Sync now** in **Settings → Sync iPhone & iPad**. Leave the machine paired with the iPhone.
+4. If the night is on your iPhone but missing on iPad or Mac, open both apps nearby and tap **Sync now** in **Settings → Nearby sync**. Leave the machine paired with the iPhone.
 
 For other machines, [check the import method](Machines.md#getting-data-in). If the night is still missing, [send feedback](Privacy.md#help-and-feedback) with what you tried. Leave out personal details and sleep results. Review any logs before sending them. To get an email reply, turn on **I’d like an email reply** and send a text-only message.
 

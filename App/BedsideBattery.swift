@@ -71,8 +71,8 @@ import Darwin
                           cpuMS: milliseconds(usage.ru_utime) + milliseconds(usage.ru_stime),
                           peakMB: Int(usage.ru_maxrss) / 1_048_576))
         do {
-            try Library.protect(file.deletingLastPathComponent())
-            try JSONEncoder().encode(data).write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+            try LocalFile.prepare(file.deletingLastPathComponent())
+            try JSONEncoder().encode(data).write(to: file, options: LocalFile.options(.completeFileProtectionUntilFirstUserAuthentication))
             failed = false
         } catch { failed = true }
     }

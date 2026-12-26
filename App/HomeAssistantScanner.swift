@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst)
 import AVFoundation
 import SwiftUI
 import VisionKit
@@ -124,3 +125,4 @@ private struct QRReader: UIViewControllerRepresentable {
         }
     }
 }
+#endif

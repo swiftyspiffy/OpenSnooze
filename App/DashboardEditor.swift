@@ -37,6 +37,8 @@ struct DashboardEditor: View {
     @Environment(\.dismiss) private var dismiss
     @State private var layout = DashboardLayout()
 
+    private func supported(_ card: NightCard) -> Bool { card != .sleep || SleepLink.available }
+
     var body: some View {
         NavigationStack {
             List {
@@ -44,13 +46,15 @@ struct DashboardEditor: View {
                     Text("Drag to rearrange. Tap a card to pin it to the top or hide it. Some cards only appear when data is available.")
                         .font(.callout).foregroundStyle(Color.detailText)
                 }
-                let pinned = layout.visible.filter { layout.pinned.contains($0) }
-                let others = layout.visible.filter { !layout.pinned.contains($0) }
+                let visible = layout.visible.filter(supported)
+                let pinned = visible.filter { layout.pinned.contains($0) }
+                let others = visible.filter { !layout.pinned.contains($0) }
                 if !pinned.isEmpty { cards(String(localized: "Pinned"), items: pinned) }
                 if !others.isEmpty { cards(String(localized: "Nightly report"), items: others) }
-                if !layout.hidden.isEmpty {
+                let hidden = layout.order.filter { layout.hidden.contains($0) && supported($0) }
+                if !hidden.isEmpty {
                     Section("Hidden") {
-                        ForEach(layout.order.filter { layout.hidden.contains($0) }) { item in
+                        ForEach(hidden) { item in
                             Button { layout.hidden.remove(item) } label: {
                                 Label("Show \(item.title)", systemImage: "plus.circle.fill").frame(minHeight: 44)
                             }

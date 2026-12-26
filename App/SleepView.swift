@@ -3,6 +3,7 @@ import HealthKit
 import Charts
 
 struct SleepLink: View {
+    static var available: Bool { !ProcessInfo.processInfo.isMacCatalystApp && HKHealthStore.isHealthDataAvailable() }
     let night: Night
     let zone: String
     let window: SleepWindow
@@ -63,7 +64,7 @@ struct SleepLink: View {
     }
 
     var body: some View {
-        if HKHealthStore.isHealthDataAvailable() {
+        if Self.available {
             Button { show = true } label: {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack {

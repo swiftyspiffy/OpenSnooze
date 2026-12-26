@@ -43,16 +43,8 @@ struct ScoreStorage {
     }
 
     func save(_ snapshot: ScoreSnapshot) throws {
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        var options: Data.WritingOptions = .atomic
-        #if os(iOS)
-        var folder = directory
-        var values = URLResourceValues()
-        values.isExcludedFromBackup = true
-        try folder.setResourceValues(values)
-        options.insert(.completeFileProtection)
-        #endif
-        try JSONEncoder().encode(snapshot).write(to: file, options: options)
+        try LocalFile.prepare(directory)
+        try JSONEncoder().encode(snapshot).write(to: file, options: LocalFile.options())
     }
 
     func remove() throws {

@@ -8,7 +8,7 @@
   OpenSnooze
 </h1>
 
-<p align="center"><strong>A free, open-source CPAP companion for iPhone, iPad and Apple Watch.</strong></p>
+<p align="center"><strong>A free, open-source CPAP companion for iPhone, iPad, Mac and Apple Watch.</strong></p>
 
 <p align="center">
   <a href="Art/Overview.png"><img src="Art/Overview.png" width="100%" alt="OpenSnooze with sample data. An iPad shows a calendar and nightly report. Two iPhones show 30 days of usage and overnight graphs of pressure, leak and breathing rate."></a>
@@ -35,6 +35,7 @@ OpenSnooze is a community project. We’re independent of ResMed and Transcend a
 ## ✅ Requirements
 
 - **iPhone or iPad** running iOS or iPadOS 18 or later. The optional Apple Watch app requires a paired iPhone and watchOS 11 or later.
+- **Mac** running macOS 15 or later. The [Mac Catalyst build](Guides/Development.md#build-and-test) shares the iPad interface and adds Mac menus and keyboard shortcuts.
 - **A compatible machine or report.** To try the app without either, choose **Explore sample nights** on the welcome screen.
 
 ## 🚀 Features
@@ -44,12 +45,12 @@ OpenSnooze is a community project. We’re independent of ResMed and Transcend a
 | 📡 | Connect by Bluetooth to an **AirSense 11** or, after therapy, a **Transcend Micro**. |
 | 📥 | Import **myAir** reports, **AirMini** screenshots in batches, **AirSense 11** SD card recordings or **HMS-CPAP** data. |
 | 🌙 | See how usage, mask seal, events per hour and mask removals add up to your score. |
-| 📈 | Compare therapy with **Apple Health** sleep, heart rate and blood oxygen. Review travel dates and prepare a custom appointment PDF. |
+| 📈 | On iPhone and iPad, compare therapy with **Apple Health** sleep, heart rate and blood oxygen. Review travel dates and prepare a custom appointment PDF. |
 | 🛏️ | Customize a dim bedside clock with the readings you want to see during therapy. |
 | 🔔 | Choose when to get a morning summary, a weekly recap or a reminder to replace supplies. |
 | 🏠 | Send events by machine to **Home Assistant**, **Node-RED**, **n8n** or an **MQTT** broker. |
 | ⌚ | Check your latest night on the **Apple Watch** face, rate your rest, add a widget or ask **Siri**. |
-| 🔄 | Sync reports directly between a nearby iPhone and iPad. |
+| 🔄 | Sync reports directly between an iPhone and a nearby iPad or Mac. |
 | 📄 | Create a PDF for an appointment, export readings as CSV or back up reports as JSON. |
 
 ## 📚 Guides

@@ -31,7 +31,7 @@ struct Signals: View {
             }
             Picker("Signal", selection: Binding(get: { trace.name }, set: { signal = $0 })) {
                 ForEach(traces) { item in Text(item.name.localizedLabel).tag(item.name) }
-            }.pickerStyle(.menu).padding(.leading,-12)
+            }.pickerStyle(.menu).padding(.leading, ProcessInfo.processInfo.isMacCatalystApp ? 0 : -12)
             let nearest = focus.flatMap(trace.sample)
             let displayed = focus == nil ? trace.average : nearest?.value
             HStack(alignment:.firstTextBaseline) {
@@ -74,7 +74,7 @@ struct Signals: View {
                     AxisValueLabel(format:.dateTime.hour().minute()).foregroundStyle(Color.detailText)
                 }}
                 .environment(\.timeZone,TimeZone(identifier:zone) ?? .gmt)
-                .frame(height: short ? 122 : (UIDevice.current.userInterfaceIdiom == .pad ? 228 : 175))
+                .frame(height: short ? 122 : (UIDevice.current.hasLargeDisplay ? 228 : 175))
                 .accessibilityLabel(trace.name.localizedLabel + String(localized: " in ") + trace.unit.localizedLabel)
                 HStack {
                     Text(String(localized: "Low  ") + number(trace.points.map(\.value).min()))

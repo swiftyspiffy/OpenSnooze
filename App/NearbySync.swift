@@ -4,7 +4,7 @@ import Observation
 import Security
 import UIKit
 
-/// Only the phone creates an item. A tablet waiting for Keychain must never
+/// Only the phone creates an item. An iPad or Mac waiting for Keychain must never
 /// race the phone by creating a competing key in a temporarily empty account.
 @MainActor private enum PairingKey {
     static let query: [String: Any] = [
@@ -87,7 +87,7 @@ import UIKit
     private(set) var lockedEnabled = UserDefaults.standard.bool(forKey: allowLocked)
     var protectionProblem = false
     private static let allowBackground = "nearby.background"
-    private(set) var backgroundEnabled = UserDefaults.standard.bool(forKey: allowBackground)
+    private(set) var backgroundEnabled = !ProcessInfo.processInfo.isMacCatalystApp && UserDefaults.standard.bool(forKey: allowBackground)
     private static let optIn = "nearby.enabled"
     private(set) var enabled = UserDefaults.standard.bool(forKey: optIn)
     private(set) var state = State.off {
@@ -129,8 +129,8 @@ import UIKit
     }
 
     private func writeBinding(_ data: Data) throws {
-        try Library.protect(binding.deletingLastPathComponent())
-        try data.write(to: binding, options: [.atomic, .completeFileProtection])
+        try LocalFile.prepare(binding.deletingLastPathComponent())
+        try data.write(to: binding, options: LocalFile.options())
     }
 
     private var unlocked: Bool { !locking && UIApplication.shared.isProtectedDataAvailable }
@@ -158,7 +158,7 @@ import UIKit
     }
 
     var reportOptions: Data.WritingOptions {
-        [.atomic, useLockedStorage ? .completeFileProtectionUntilFirstUserAuthentication : .completeFileProtection]
+        LocalFile.options(useLockedStorage ? .completeFileProtectionUntilFirstUserAuthentication : .completeFileProtection)
     }
 
     @discardableResult
@@ -214,7 +214,7 @@ import UIKit
     }
 
     func setBackgroundEnabled(_ value: Bool) {
-        guard !value || (available && lastSuccess != nil && !activeWindows.isEmpty) else { return }
+        guard !value || (!ProcessInfo.processInfo.isMacCatalystApp && available && lastSuccess != nil && !activeWindows.isEmpty) else { return }
         if !value && !setLockedEnabled(false) { return }
         backgroundEnabled = value
         UserDefaults.standard.set(value, forKey: Self.allowBackground)

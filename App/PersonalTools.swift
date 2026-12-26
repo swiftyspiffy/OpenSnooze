@@ -1,10 +1,13 @@
 import SwiftUI
+#if !targetEnvironment(macCatalyst)
 @preconcurrency import ActivityKit
+#endif
 import WatchConnectivity
 import AppIntents
 
 @MainActor enum SessionActivity {
     static func show(start: Date) {
+        #if !targetEnvironment(macCatalyst)
         guard UserDefaults.standard.bool(forKey: "session.activity"),
               ActivityAuthorizationInfo().areActivitiesEnabled, Activity<SessionAttributes>.activities.isEmpty,
               UIApplication.shared.applicationState == .active else { return }
@@ -15,12 +18,15 @@ import AppIntents
             DeveloperLog.shared.log(.liveActivity, .enabled)
         }
         catch { ActivityHistory.shared.log(.liveActivity, .failed) }
+        #endif
     }
 
     static func finish() {
+        #if !targetEnvironment(macCatalyst)
         for item in Activity<SessionAttributes>.activities {
             Task { await item.end(nil, dismissalPolicy: .immediate) }
         }
+        #endif
     }
 }
 
@@ -133,7 +139,7 @@ struct LastNightIntent: AppIntent {
         let night = shortcutNight()
         await DeveloperLog.shared.log(.shortcut, night == nil ? .unavailable : .ready)
         guard let night else {
-            return .result(value: "", dialog: "Unlock your iPhone or iPad, save a report and enable Shortcuts in Settings.")
+            return .result(value: "", dialog: "Unlock your device, save a report and turn on Shortcuts in Settings.")
         }
         var parts = [night.day.label, night.partial ? String(localized: "Partial report") : nil, night.duration].compactMap { $0 }
         if let note = night.readingNote { parts.append(note) }

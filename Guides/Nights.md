@@ -16,7 +16,11 @@ Slide along **Nightly timeline** or tap **Next event** to see what happened at t
 
 Open **Night → … → Compare nights** and tap either date to change it. Signed changes show how the second night differs from the first when readings are comparable. **Customize Night** lets you drag cards into order or tap one to pin or hide it. The layout stays on this device. **Milestones** shows awards earned from completed nights in the selected machine history, alongside imported milestones. OpenSnooze keeps the dates, writes its own titles and descriptions, and uses a general message for milestones it doesn’t recognize. This applies to saved histories and new exports, too. A travel night means a recorded night on a Transcend Micro or AirMini.
 
-On iPad, a wide window keeps the calendar beside the report. Use Command–Left and Command–Right to move through nights. History gives charts extra space, and Settings and Equipment use two columns when they fit. Narrow windows return to a single reading order. For the same history on both devices, turn on nearby sync or transfer an OpenSnooze JSON backup. Each device keeps its own copy.
+On iPad and Mac, a wide window keeps the calendar beside the report. Choose **Hide calendar** to make room for charts, then select the report date to bring it back. Narrow windows switch to a single reading order. History gives charts extra space, and Settings and Equipment use two columns when they fit.
+
+With a keyboard, use **⌘1–4** for Night, History, Equipment and Settings. **⌘←** and **⌘→** move between recorded nights. **⌘O** opens the file picker. You can also drop one supported report file from Finder or Files onto the app. Review it before saving. Use the dedicated SD card importer for card folders and recordings.
+
+Each device keeps a local library. For the same reports on multiple devices, use [nearby sync](Devices.md#nearby-sync) with an iPhone or transfer an OpenSnooze JSON backup.
 
 ## OpenSnooze estimate
 

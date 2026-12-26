@@ -15,7 +15,7 @@ Open **Settings → Guides** in the app to search the 19 walkthroughs below, che
 
 - [Save my AirSense 11 nights automatically](Machines.md#airsense-11-pairing)
 - [See my home and travel machines in one history](Machines.md#multiple-machines)
-- [Keep my iPhone and iPad in sync](Devices.md#sync-iphone--ipad)
+- [Sync an iPad or Mac with my iPhone](Devices.md#nearby-sync)
 - [Keep a dim bedside clock on during therapy](Nights.md#bedside-mode)
 - [Remind me to check my mask, tubing and supplies](Daily.md#equipment-reminders)
 

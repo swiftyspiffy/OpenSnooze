@@ -14,6 +14,41 @@ private func fixture() -> Archive {
     ])
 }
 
+#if os(macOS)
+@Test func macReportAndWidgetFoldersArePrivate() throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let folder = root.appendingPathComponent("Therapy")
+    try LocalFile.prepare(folder)
+    let report = fixture()
+    let file = folder.appendingPathComponent("report.json")
+    try Transfer.backup(report).write(to: file, options: LocalFile.options())
+    #expect(try Transfer.read(contentsOf: file) == report)
+    let storage = ScoreStorage(directory: root.appendingPathComponent("Widget"))
+    let snapshot = try #require(ScoreSnapshot(archive: report))
+    try storage.save(snapshot)
+    #expect(storage.load() == snapshot)
+    for directory in [folder, storage.directory] {
+        let attributes = try FileManager.default.attributesOfItem(atPath: directory.path)
+        #expect(attributes[.posixPermissions] as? Int == 0o700)
+    }
+}
+#endif
+
+@Test func fileImportsUseTheSameValidationAsData() throws {
+    let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+    defer { try? FileManager.default.removeItem(at: directory) }
+    let file = directory.appendingPathComponent("report.json")
+    let report = fixture()
+    try Transfer.backup(report).write(to: file)
+    #expect(try Transfer.read(contentsOf: file) == report)
+    try Data("invalid".utf8).write(to: file)
+    #expect(throws: Transfer.Problem.self) { try Transfer.read(contentsOf: file) }
+    #expect(throws: Transfer.Problem.self) { try Transfer.read(contentsOf: directory) }
+    #expect(throws: Transfer.Problem.self) { try Transfer.read(contentsOf: URL(string: "https://example.org/report.json")!) }
+}
+
 @Test func completeBackupRoundTrip() throws {
     let data = fixture()
     let restored = try Transfer.read(Transfer.backup(data))

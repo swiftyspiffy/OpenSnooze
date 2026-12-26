@@ -39,6 +39,15 @@ enum Transfer {
         return parts.dropFirst().joined(separator: ".")
     }
 
+    static func read(contentsOf url: URL) throws -> Archive {
+        guard url.isFileURL, try url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else {
+            throw Problem.invalid
+        }
+        let stream = try FileHandle(forReadingFrom: url)
+        defer { try? stream.close() }
+        return try read(stream.read(upToCount: limit + 1) ?? Data())
+    }
+
     static func read(_ data: Data, zone: TimeZone = .current) throws -> Archive {
         guard data.count <= limit else { throw Problem.tooLarge }
         if data.starts(with: [0x50, 0x4b, 0x03, 0x04]) { return try MyAirAccount.read(data, zone: zone) }

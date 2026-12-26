@@ -10,7 +10,7 @@ struct NearbyView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private var peer: String { sync.phone ? "iPad" : "iPhone" }
+    private var peer: String { sync.phone ? String(localized: "iPad or Mac") : "iPhone" }
 
     private var backgroundAdvice: String {
         if !sync.backgroundEnabled {
@@ -72,7 +72,7 @@ struct NearbyView: View {
                             Image(systemName: sync.state == .current ? "checkmark.circle.fill" : "arrow.left.arrow.right")
                                 .font(.title2.bold()).foregroundStyle(Color.seafoam)
                                 .symbolEffect(.pulse, isActive: !reduceMotion && sync.state == .exchanging)
-                            Image(systemName: "ipad").font(.system(size: 56))
+                            Image(systemName: UIDevice.current.userInterfaceIdiom == .mac ? "desktopcomputer" : "ipad").font(.system(size: 56))
                         }.accessibilityHidden(true)
                         Text(message.0).font(.system(.title2, design: .rounded, weight: .bold))
                         Text(message.1).font(.body)
@@ -96,6 +96,7 @@ struct NearbyView: View {
                 } footer: {
                     Text("Both devices send and receive all saved machine histories, including names, dates, readings and graphs. Only a random pairing key goes into iCloud Keychain.")
                 }
+                #if !targetEnvironment(macCatalyst)
                 if sync.enabled {
                     Section {
                         Toggle("Try in the background", isOn: Binding(
@@ -124,9 +125,10 @@ struct NearbyView: View {
                         Text("OpenSnooze will be able to read and update your saved reports and use a local copy of the pairing key while this device is locked. Reports stay encrypted. After a restart, unlock this device once to resume sync.")
                     }
                 }
+                #endif
                 Section("How to connect") {
                     Label("Use the same Apple Account and turn on Passwords & Keychain in iCloud on both devices.", systemImage: "1.circle.fill")
-                    Label("Turn on nearby sync on your iPhone first, then on your iPad.", systemImage: "2.circle.fill")
+                    Label("Turn on nearby sync on your iPhone first, then on your other device.", systemImage: "2.circle.fill")
                     Label("Allow Local Network and keep both apps open nearby for the first sync.", systemImage: "3.circle.fill")
                     if sync.enabled {
                         Button("Open app settings", systemImage: "gearshape") {
@@ -142,7 +144,7 @@ struct NearbyView: View {
                 }
             }
             .fitVerticalScroll()
-            .navigationTitle("Sync iPhone & iPad").navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("Nearby sync").navigationBarTitleDisplayMode(.inline)
             .alert("Couldn’t change locked sync", isPresented: $sync.protectionProblem) {
                 Button("OK", role: .cancel) {}
             } message: {

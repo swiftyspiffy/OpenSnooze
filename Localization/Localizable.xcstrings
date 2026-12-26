@@ -83114,6 +83114,88 @@
         }
       }
     },
+    "Keep your Mac near the machine and turn on Bluetooth in System Settings.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дръжте Mac близо до апарата и включете Bluetooth в системните настройки."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stelle deinen Mac in die Nähe des Geräts und aktiviere Bluetooth in den Systemeinstellungen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep your Mac near the machine and turn on Bluetooth in System Settings."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén el Mac cerca del equipo y activa Bluetooth en Ajustes del Sistema."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pidä Mac laitteen lähellä ja laita Bluetooth päälle Järjestelmäasetuksissa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardez votre Mac près de l’appareil et activez Bluetooth dans Réglages Système."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieni il Mac vicino alla macchina e attiva il Bluetooth in Impostazioni di Sistema."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macを機器の近くに置き、システム設定でBluetoothをオンにします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac을 기기 가까이에 두고 시스템 설정에서 Bluetooth를 켜세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantenha o Mac perto do aparelho e ative o Bluetooth nos Ajustes do Sistema."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разместите Mac рядом с аппаратом и включите Bluetooth в Системных настройках."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Розташуйте Mac біля апарата й увімкніть Bluetooth у Системних параметрах."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 Mac 放在机器附近，然后在“系统设置”中打开蓝牙。"
+          }
+        }
+      }
+    },
     "Keep your Micro nearby. Look for a blue light above the Bluetooth button.": {
       "localizations": {
         "bg": {
@@ -177670,6 +177752,88 @@
         }
       }
     },
+    "Turn on nearby sync on your iPhone first, then on your other device.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включете синхронизирането наблизо първо на iPhone, после на другото си устройство."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiviere die Synchronisierung in der Nähe zuerst auf deinem iPhone und dann auf deinem anderen Gerät."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on nearby sync on your iPhone first, then on your other device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa la sincronización cercana primero en tu iPhone y luego en el otro dispositivo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ota lähisynkronointi käyttöön ensin iPhonessa ja sitten toisessa laitteessa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez la synchronisation de proximité d’abord sur votre iPhone, puis sur l’autre appareil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attiva la sincronizzazione nelle vicinanze prima su iPhone, poi sull’altro dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まずiPhoneで近くのデバイスとの同期をオンにしてから、もう一方のデバイスでもオンにします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "먼저 iPhone에서 주변 기기 동기화를 켠 다음 다른 기기에서도 켜세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ative a sincronização por proximidade primeiro no iPhone e depois no outro dispositivo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала включите синхронизацию поблизости на iPhone, затем на другом устройстве."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спочатку ввімкніть синхронізацію поблизу на iPhone, а потім на іншому пристрої."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先在 iPhone 上开启附近同步，然后在另一台设备上开启。"
+          }
+        }
+      }
+    },
     "Turn this on to choose your home machine.": {
       "localizations": {
         "bg": {
@@ -191465,6 +191629,88 @@
         }
       }
     },
+    "Widgets can show 14 days of readings. Shortcuts can read your latest summary. Others may see these details.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Джаджите могат да показват данни за 14 дни. Командите могат да четат последното ви обобщение. Други хора може да видят тези данни."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widgets können Messwerte für 14 Tage anzeigen. Kurzbefehle können deine letzte Zusammenfassung lesen. Andere sehen diese Daten möglicherweise."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widgets can show 14 days of readings. Shortcuts can read your latest summary. Others may see these details."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los widgets pueden mostrar 14 días de lecturas. Atajos puede leer tu último resumen. Otras personas podrían ver estos datos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widgetit voivat näyttää 14 päivän lukemat. Pikakomennot voivat lukea viimeisimmän yhteenvedon. Muut saattavat nähdä nämä tiedot."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les widgets peuvent afficher 14 jours de mesures. Raccourcis peut lire votre dernier résumé. D’autres personnes peuvent voir ces informations."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I widget possono mostrare 14 giorni di dati. Comandi Rapidi può leggere il riepilogo più recente. Altri potrebbero vedere questi dati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウィジェットには14日分の測定値を表示できます。ショートカットでは最新の概要を読み取れます。これらの情報は他の人に見られる可能性があります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "위젯에 14일간의 측정값이 표시될 수 있습니다. 단축어가 최근 요약을 읽을 수 있습니다. 다른 사람이 이 정보를 볼 수도 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os widgets podem mostrar 14 dias de medições. O app Atalhos pode ler seu resumo mais recente. Outras pessoas podem ver esses dados."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виджеты могут показывать данные за 14 дней. Команды могут читать последнюю сводку. Эти сведения могут увидеть другие люди."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Віджети можуть показувати дані за 14 днів. Швидкі команди можуть читати останній звіт. Ці дані можуть побачити інші."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小组件可显示 14 天的读数。快捷指令可读取最新摘要。其他人可能会看到这些信息。"
+          }
+        }
+      }
+    },
     "With Keep connected on, OpenSnooze checks your AirSense 11 for results even if automatic saving is off. For HMS-CPAP, save your report during the wait. Restarting therapy cancels the message.": {
       "localizations": {
         "bg": {
@@ -197212,6 +197458,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "https://cpap.example.com"
+          }
+        }
+      }
+    },
+    "iPad or Mac": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad или Mac"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad oder Mac"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad or Mac"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad o Mac"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad tai Mac"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad ou Mac"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad o Mac"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPadまたはMac"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad 또는 Mac"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad ou Mac"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad или Mac"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad або Mac"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad 或 Mac"
           }
         }
       }

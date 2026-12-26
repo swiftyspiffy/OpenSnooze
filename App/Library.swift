@@ -271,15 +271,7 @@ import WidgetKit
     }
 
     private func prepareDirectory() throws {
-        try Self.protect(file.deletingLastPathComponent())
-    }
-
-    static func protect(_ directory: URL) throws {
-        var dir = directory
-        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        var fields = URLResourceValues()
-        fields.isExcludedFromBackup = true
-        try dir.setResourceValues(fields)
+        try LocalFile.prepare(file.deletingLastPathComponent())
     }
 
     /// Migrate existing files too. A failed migration must not leave a
@@ -310,7 +302,7 @@ import WidgetKit
         let url = file.deletingLastPathComponent().appending(path: "AirSense-\(UUID().uuidString).json")
         let protection: Data.WritingOptions = nearby.useLockedStorage
             ? .completeFileProtectionUntilFirstUserAuthentication : .completeFileProtectionUnlessOpen
-        try JSONEncoder().encode(result).write(to: url, options: [.atomic, protection])
+        try JSONEncoder().encode(result).write(to: url, options: LocalFile.options(protection))
     }
 
     func collectNights() {
@@ -355,19 +347,38 @@ import WidgetKit
     }
 
     func read(_ url: URL) async {
-        guard !reading else { return }
+        await read {
+            try await Task.detached(priority: .userInitiated) {
+                let access = url.startAccessingSecurityScopedResource()
+                defer { if access { url.stopAccessingSecurityScopedResource() } }
+                return try Transfer.read(contentsOf: url)
+            }.value
+        }
+    }
+
+    func read(_ item: NSItemProvider, type: UTType) async {
+        await read {
+            try await withCheckedThrowingContinuation { continuation in
+                // The provider's temporary file is only valid inside the callback.
+                item.loadInPlaceFileRepresentation(forTypeIdentifier: type.identifier) { url, _, error in
+                    guard let url else {
+                        continuation.resume(throwing: error ?? Transfer.Problem.invalid)
+                        return
+                    }
+                    continuation.resume(with: Result { try Transfer.read(contentsOf: url) })
+                }
+            }
+        }
+    }
+
+    private func read(_ load: () async throws -> Archive) async {
+        guard !reading, candidate == nil else { return }
         let operation = DeveloperLog.shared.begin(.file)
         ActivityHistory.shared.log(.file, .requested)
         reading = true
         defer { reading = false }
         do {
-            candidate = try await Task.detached(priority: .userInitiated) {
-                let access = url.startAccessingSecurityScopedResource()
-                defer { if access { url.stopAccessingSecurityScopedResource() } }
-                let stream = try FileHandle(forReadingFrom: url)
-                defer { try? stream.close() }
-                return try Transfer.read(stream.read(upToCount: Transfer.limit+1) ?? Data())
-            }.value
+            candidate = try await load()
             ActivityHistory.shared.log(.file, .ready)
             DeveloperLog.shared.finish(operation, .ready, count: candidate?.nights.count)
         } catch {
