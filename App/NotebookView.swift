@@ -13,26 +13,40 @@ import UserNotifications
     }
 
     func load() {
+        let operation = DeveloperLog.shared.begin(.notebook)
         do {
             book = try JSONDecoder().decode(Notebook.self, from: Data(contentsOf: file))
             unavailable = false
+            DeveloperLog.shared.finish(operation, .restored)
         } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
             book = Notebook()
             unavailable = false
-        } catch { unavailable = true }
+            DeveloperLog.shared.finish(operation, .unchanged)
+        } catch {
+            DeveloperLog.shared.finish(operation, .failure(error))
+            unavailable = true
+        }
     }
 
     @discardableResult func update(_ edit: (inout Notebook) -> Void) -> Bool {
         if unavailable { load() }
         var next = book
         edit(&next)
+        let step: DeveloperStep = next.bookmarks != book.bookmarks ? .bookmark :
+            next.entries != book.entries ? .journal : next.supplies != book.supplies ? .equipment : .notebook
+        let operation = DeveloperLog.shared.begin(step)
         do {
             guard !unavailable else { throw AirSenseError.storage }
             try Library.protect(file.deletingLastPathComponent())
             try JSONEncoder().encode(next).write(to: file, options: [.atomic, .completeFileProtection])
             book = next
+            DeveloperLog.shared.finish(operation, .saved)
             return true
-        } catch { saveFailed = true; return false }
+        } catch {
+            DeveloperLog.shared.finish(operation, .failure(error), issue: .save)
+            saveFailed = true
+            return false
+        }
     }
 
     func clear() throws {
@@ -172,6 +186,7 @@ private struct JournalEditor: View {
         }
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle("Sleep journal")
+        .onAppear { DeveloperLog.shared.log(.journal, .ready) }
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Cancel") {

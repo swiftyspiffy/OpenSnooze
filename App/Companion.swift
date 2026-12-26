@@ -26,7 +26,12 @@ import UserNotifications
         // Capture install state before the welcome screen can record a new choice.
         _ = InstallConsent.needsReset("monitor")
         _ = InstallConsent.needsReset("home")
-        ActivityHistory.shared.log(.launched)
+        let launch = DeveloperLog.shared.begin(.launch)
+        defer { DeveloperLog.shared.finish(launch, .ready) }
+        NotificationCenter.default.addObserver(self, selector: #selector(powerChanged(_:)), name: .NSProcessInfoPowerStateDidChange, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(thermalChanged(_:)), name: ProcessInfo.thermalStateDidChangeNotification, object: nil)
+        logPower()
+        logThermal()
         WatchBridge.shared.library = library
         library.nearby.registerBackgroundRefresh()
         UNUserNotificationCenter.current().delegate = Alerts.shared
@@ -36,7 +41,30 @@ import UserNotifications
         return true
     }
 
+    // ProcessInfo notifications can arrive on the posting thread.
+    @objc nonisolated private func powerChanged(_ notification: Notification) {
+        Task { @MainActor in self.logPower() }
+    }
+
+    @objc nonisolated private func thermalChanged(_ notification: Notification) {
+        Task { @MainActor in self.logThermal() }
+    }
+
+    private func logPower() {
+        DeveloperLog.shared.log(.power, ProcessInfo.processInfo.isLowPowerModeEnabled ? .enabled : .disabled)
+    }
+
+    private func logThermal() {
+        let state = ProcessInfo.processInfo.thermalState
+        DeveloperLog.shared.log(.thermal, state == .serious || state == .critical ? .unavailable : .ready, count: state.rawValue)
+    }
+
+    func applicationDidReceiveMemoryWarning(_ application: UIApplication) {
+        DeveloperLog.shared.log(.memory, .unavailable)
+    }
+
     func applicationProtectedDataWillBecomeUnavailable(_ application: UIApplication) {
+        DeveloperLog.shared.log(.protectedFiles, .locked)
         library.nearby.protectionChanged(available: false)
     }
 

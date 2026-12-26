@@ -177,6 +177,7 @@ private struct ServerView: View {
         .onAppear { address = saved }
         .task(id:loading) {
             guard loading else { return }
+            let operation = DeveloperLog.shared.begin(.hms)
             do {
                 let client = try server()
                 ActivityHistory.shared.log(.server, .requested)
@@ -184,9 +185,12 @@ private struct ServerView: View {
                 try Task.checkCancellation()
                 saved = client.base.absoluteString
                 ActivityHistory.shared.log(.server, .succeeded)
+                DeveloperLog.shared.finish(operation, .ready, count: archive.nights.count)
                 received(archive)
             } catch {
                 if !Task.isCancelled { serverFailure(error) }
+                DeveloperLog.shared.finish(operation, Task.isCancelled ? .cancelled : .failure(error),
+                                           issue: Task.isCancelled ? nil : issue)
             }
             if !Task.isCancelled { loading = false }
         }
@@ -196,15 +200,20 @@ private struct ServerView: View {
             message = nil
             do {
                 let client = try server()
+                DeveloperLog.shared.log(.hmsLive, .enabled)
                 ActivityHistory.shared.log(.server, .enabled)
                 var changes = SessionFilter()
                 while !Task.isCancelled {
+                    let start = ContinuousClock.now
                     do {
                         let live = try await client.live()
                         try Task.checkCancellation()
                         saved = client.base.absoluteString
                         if live.active == true { NotificationSettings.shared.observedTherapy() }
-                        if status == nil { connected() }
+                        if status == nil {
+                            DeveloperLog.shared.log(.hmsLive, .ready, since: start)
+                            connected()
+                        }
                         status = live
                         message = nil
                         checked = .now
@@ -219,11 +228,16 @@ private struct ServerView: View {
                         changes.reset(nil, at: .now)
                         status = nil
                         serverFailure(error, live: true)
+                        DeveloperLog.shared.log(.hmsLive, .failure(error), since: start, issue: issue)
                     }
                     try await Task.sleep(for:.seconds(15))
                 }
             } catch {
-                if !Task.isCancelled { serverFailure(error, live: true); monitoring = false }
+                if !Task.isCancelled {
+                    serverFailure(error, live: true)
+                    DeveloperLog.shared.log(.hmsLive, .failure(error), issue: issue)
+                    monitoring = false
+                }
             }
         }
     }

@@ -21,6 +21,9 @@ struct FeedbackView: View {
     @State private var photo: PhotosPickerItem?
     @State private var photoError = false
     @State private var sending = false
+    @State private var preparing = false
+    @State private var savedRecording = false
+    @State private var emptyLog = false
     @State private var sent = false
     @State private var failure: String?
     @State private var discarding = false
@@ -33,14 +36,8 @@ struct FeedbackView: View {
         self.support = support
         var draft = FeedbackDraft(category: kind, context: context, app: support.details, screens: support.screens,
                                   request: request)
-        if developer {
-            draft.includeContext = false
-            draft.includeDeveloperLogs = true
-        }
-        #if OVERNIGHT_TEST
-        let power = BedsideBattery.shared.data
-        if request == nil && !power.samples.isEmpty { draft.powerReport = power.report }
-        #endif
+        if developer { draft.includeContext = false }
+        _savedRecording = State(initialValue: developer)
         _draft = State(initialValue: draft)
     }
 
@@ -62,7 +59,7 @@ struct FeedbackView: View {
                 } else if let preview {
                     review(preview)
                 } else {
-                    compose
+                    compose.disabled(preparing)
                 }
             }
             .navigationTitle(!support.canSubmit ? String(localized: "Preview") :
@@ -76,12 +73,12 @@ struct FeedbackView: View {
                             if preview != nil { preview = nil; failure = nil; copied = false }
                             else if edited { discarding = true }
                             else { dismiss() }
-                        }.disabled(sending)
+                        }.disabled(sending || preparing)
                     }
                 }
             }
         }
-        .interactiveDismissDisabled(!sent && (edited || sending || preview != nil))
+        .interactiveDismissDisabled(!sent && (edited || preparing || sending || preview != nil))
         .confirmationDialog("Discard this message?", isPresented: $discarding, titleVisibility: .visible) {
             Button("Discard", role: .destructive) { dismiss() }
             Button("Keep editing", role: .cancel) {}
@@ -132,6 +129,14 @@ struct FeedbackView: View {
 
             Section {
                 Toggle("I’d like an email reply", isOn: $draft.wantsReply)
+                    .onChange(of: draft.wantsReply) {
+                        emptyLog = false
+                        if draft.wantsReply {
+                            draft.includeActivity = false
+                            draft.includeDeveloperLogs = false
+                            draft.includeScreens = false
+                        }
+                    }
                 if draft.wantsReply {
                     TextField("Your email address", text: $draft.email)
                         .keyboardType(.emailAddress).textContentType(.emailAddress)
@@ -173,12 +178,16 @@ struct FeedbackView: View {
                 if draft.report.message.unicodeScalars.count > 5000 {
                     Text("Shorten your message to fit 5,000 characters, including any report.")
                 }
-                Button("Review message") {
-                    draft.attachLogs(ActivityHistory.shared.diagnostics, DeveloperLog.shared.entries)
-                    preview = draft.report
+                if emptyLog {
+                    Label("No eligible entries. Try reproducing the issue or choose another log.", systemImage: "exclamationmark.triangle")
                 }
-                    .disabled(!draft.canSend || (!draft.wantsReply && photo != nil && draft.screenshotJPEG == nil))
-                    .frame(maxWidth: .infinity, minHeight: 44).font(.headline)
+                if preparing {
+                    ProgressView("Preparing logs…")
+                } else {
+                    Button("Review message") { prepareReview() }
+                        .disabled(!draft.canSend || (!draft.wantsReply && photo != nil && draft.screenshotJPEG == nil))
+                        .frame(maxWidth: .infinity, minHeight: 44).font(.headline)
+                }
             } footer: {
                 if support.canSubmit {
                     Text("Nothing is sent until you review and tap Send. Feedback is kept for up to 90 days. You can ask to have it deleted sooner.")
@@ -191,8 +200,45 @@ struct FeedbackView: View {
         .scrollDismissesKeyboard(.interactively)
     }
 
+    private func prepareReview() {
+        guard !preparing else { return }
+        preparing = true
+        emptyLog = false
+        let log = DeveloperLog.shared
+        let detailed = draft.includeDeveloperLogs && !draft.wantsReply
+        let activity = draft.includeActivity && !draft.wantsReply
+        let steps = detailed ? (savedRecording ? log.entries : log.recentEntries()) : []
+        let events = activity ? ActivityHistory.shared.diagnostics : []
+        Task {
+            let report = await draft.snapshot(activity: events, developer: steps)
+            preparing = false
+            if (detailed && report.developerLogs?.isEmpty != false) || (activity && report.logs?.isEmpty != false) {
+                emptyLog = true
+                return
+            }
+            preview = report
+        }
+    }
+
     private var attachments: some View {
         Section {
+            Toggle(isOn: $draft.includeDeveloperLogs) {
+                detail(String(localized: "Include detailed logs"), String(localized: "Recent steps, screens, processing counts, errors and timings can reveal app use and session lengths. No readings, names, addresses or credentials."))
+            }
+            .accessibilityIdentifier("feedback.includeLogs")
+            if draft.includeDeveloperLogs {
+                if !DeveloperLog.shared.entries.isEmpty {
+                    Picker("Log source", selection: $savedRecording) {
+                        Text("Recent steps").tag(false)
+                        Text("Saved recording").tag(true)
+                    }
+                }
+                if savedRecording && DeveloperLog.shared.storageError {
+                    Text("Only entries available on this device can be included. Check them before sending.")
+                } else if !savedRecording {
+                    Text("Up to 2,000 steps from the last two hours stay in memory until the app closes. Use timed recording to keep steps across launches.").font(.footnote).foregroundStyle(Color.detailText)
+                }
+            }
             Toggle(isOn: $draft.includeContext) {
                 detail(String(localized: "Where it happened"), draft.context.description)
             }
@@ -211,14 +257,6 @@ struct FeedbackView: View {
                 if draft.includeActivity && ActivityHistory.shared.storageError {
                     Text("Some earlier events couldn’t be loaded or saved. You can review all available entries before sending.")
                         .font(.subheadline).foregroundStyle(Color.detailText)
-                }
-            }
-            if !DeveloperLog.shared.entries.isEmpty {
-                Toggle(isOn: $draft.includeDeveloperLogs) {
-                    detail(String(localized: "Include developer logs"), String(localized: "Retained steps with elapsed times, screen names, processing counts and delays. These can reveal how long you used the app."))
-                }
-                if draft.includeDeveloperLogs && DeveloperLog.shared.storageError {
-                    Text("Only entries available on this device can be included. Check them before sending.")
                 }
             }
             if let jpeg = draft.screenshotJPEG {
@@ -289,6 +327,7 @@ struct FeedbackView: View {
                     }
                 }
                 if let entries = report.developerLogs {
+                    LabeledContent("Log source", value: savedRecording ? String(localized: "Saved recording") : String(localized: "Recent steps"))
                     NavigationLink { DeveloperEntries(entries: entries, relative: true) } label: {
                         detail(String(localized: "View all \(entries.count) developer entries"), String(localized: "This includes elapsed times and screens. Tap Edit to leave these out."))
                     }

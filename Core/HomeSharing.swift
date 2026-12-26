@@ -300,11 +300,17 @@ struct Outbox: Codable {
                 } else { break }
                 let subject = DeliverySubject(next)
                 let start = ContinuousClock.now
-                DeveloperLog.shared.log(.queue, .pending, count: box.items.count + immediate.count)
+                // High-rate live deliveries can otherwise crowd out the setup
+                // and retry sequence. Always retain failures and recovery.
+                if subject != .live {
+                    DeveloperLog.shared.log(.queue, .pending, count: box.items.count + immediate.count)
+                }
                 if subject != .live { ActivityHistory.shared.log(.sending, route: settings.route, destination: settings.channel, subject: subject) }
                 do {
                     try await transmit(settings, next)
-                    DeveloperLog.shared.log(.send, .succeeded, since: start)
+                    if subject != .live || problem != nil {
+                        DeveloperLog.shared.log(.send, .succeeded, since: start)
+                    }
                     guard !Task.isCancelled else { return }
                     if let id { box.items.removeAll { $0.event.event_id == id } }
                     if subject != .live { ActivityHistory.shared.log(.sent, route: settings.route, destination: settings.channel, subject: subject) }

@@ -261,6 +261,7 @@ import UIKit
         guard backgroundEnabled else { return }
         guard available else { pendingSince = .now; return }
         guard canStartBackground, !background.running else { return }
+        DeveloperLog.shared.log(.nearbyBackground, .requested)
         background.begin()
         if background.running { startIfIdle() }
     }
@@ -270,6 +271,7 @@ import UIKit
             stop()
             state = enabled ? .paused : .off
         }
+        if background.running { DeveloperLog.shared.log(.nearbyBackground, expired ? .expired : .disabled) }
         background.finish(expired: expired)
     }
 
@@ -370,6 +372,7 @@ import UIKit
 
     private func start() {
         guard ready else { state = enabled ? .paused : .off; return }
+        DeveloperLog.shared.log(.nearbyBrowse, .scanning)
         do {
             guard FileManager.default.fileExists(atPath: binding.path) else { setEnabled(false); return }
             let saved = try Data(contentsOf: binding)
@@ -459,8 +462,12 @@ import UIKit
             Task { @MainActor in
                 guard let self, let link, self.connection === link else { return }
                 switch status {
-                case .ready: self.connected(link, key: key)
-                case .waiting, .failed, .cancelled: self.schedule(.retrying)
+                case .ready:
+                    DeveloperLog.shared.log(.nearbyConnect, .ready)
+                    self.connected(link, key: key)
+                case .waiting, .failed, .cancelled:
+                    DeveloperLog.shared.log(.nearbyConnect, .interrupted)
+                    self.schedule(.retrying)
                 default: break
                 }
             }
@@ -478,16 +485,26 @@ import UIKit
             guard let self, let library else { return }
             let channel = NearbyTransport(connection: link, phone: phone, resume: resume)
             var previous: NearbyTransport.Revisions?
+            var exchange: DeveloperLog.Operation?
             do {
                 while !Task.isCancelled && connection === link && ready {
                     guard try transferKey() == key else { throw NearbyFailure.keyChanged }
                     guard library.canSyncNearby else { throw NearbyFailure.busy }
                     let revision = library.revision
-                    if previous?.local != revision { state = .exchanging }
+                    if previous?.local != revision {
+                        state = .exchanging
+                        exchange = DeveloperLog.shared.begin(.nearbyTurn)
+                    }
                     let result = try await channel.exchange(book: library.book, revision: revision, previous: previous) {
                         [weak self] merged in
                         guard let self else { throw CancellationError() }
                         try await self.save(merged, link: link, key: key, revision: revision)
+                    }
+                    if let operation = exchange {
+                        DeveloperLog.shared.finish(operation, Task.isCancelled ? .cancelled : .succeeded)
+                        exchange = nil
+                    } else if previous != result {
+                        DeveloperLog.shared.log(.nearbyTurn, .succeeded)
                     }
                     guard !Task.isCancelled, connection === link else { return }
                     if previous != result {
@@ -512,6 +529,9 @@ import UIKit
                     try await Task.sleep(for: .seconds(library.revision == revision ? 12 : 1))
                 }
             } catch {
+                let reason: ActivityDetail = Task.isCancelled ? .cancelled : .failure(error)
+                if let exchange { DeveloperLog.shared.finish(exchange, reason) }
+                else { DeveloperLog.shared.log(.nearbyTurn, reason) }
                 guard connection === link, !Task.isCancelled else { return }
                 switch error {
                 case NearbyFailure.keyChanged: schedule(.changed)

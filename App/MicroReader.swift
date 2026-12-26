@@ -17,6 +17,7 @@ import Foundation
     private var silence: Task<Void, Never>?
     private var reconnect = false
     private var sent = false
+    private var transfer: DeveloperLog.Operation?
     private(set) var devices: [CBPeripheral] = []
     private(set) var status = String(localized: "Power on the Micro, close MySleepDash and keep the device nearby.")
     private(set) var busy = false
@@ -37,6 +38,10 @@ import Foundation
 
     func stop(_ reason: String = String(localized: "Ready to search."), issue: AppIssue? = nil) {
         if let issue { ActivityHistory.shared.log(.micro, .failed, issue: issue) }
+        if let transfer {
+            DeveloperLog.shared.finish(transfer, issue == nil ? .cancelled : .failed, issue: issue)
+            self.transfer = nil
+        }
         self.issue = issue
         devices = []
         labels = [:]
@@ -65,7 +70,10 @@ import Foundation
             if searching && !devices.isEmpty {
                 central?.stopScan()
                 busy = false
-            } else { stop(text, issue: issue) }
+            } else {
+                DeveloperLog.shared.log(.microLink, .timedOut, operation: transfer, issue: issue)
+                stop(text, issue: issue)
+            }
         }
     }
 
@@ -123,6 +131,7 @@ import Foundation
 
     func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
         guard selected === peripheral else { return }
+        DeveloperLog.shared.log(.microLink, .discovering)
         peripheral.discoverServices([service])
     }
 
@@ -141,6 +150,7 @@ import Foundation
         guard error == nil, let value = peripheral.services?.first(where:{ $0.uuid == service }) else {
             stop(String(localized: "Your Micro connected, but we couldn’t find its saved nights."), issue: .bluetooth); return
         }
+        DeveloperLog.shared.log(.microLink, .verifying)
         peripheral.discoverCharacteristics([input,output],for:value)
     }
 
@@ -151,6 +161,7 @@ import Foundation
               let notify = list.first(where:{ $0.uuid == output && $0.properties.contains(.notify) }) else {
             stop(String(localized: "This version of the Micro isn’t supported yet."), issue: .bluetooth); return
         }
+        DeveloperLog.shared.log(.microLink, .ready)
         writer = write
         peripheral.setNotifyValue(true,for:notify)
     }
@@ -159,6 +170,8 @@ import Foundation
         guard selected === peripheral, characteristic.uuid == output, !sent, let writer else { return }
         guard error == nil, characteristic.isNotifying else { stop(String(localized: "Couldn’t receive data from the Micro. Make sure MySleepDash is closed."), issue: .bluetooth); return }
         sent = true
+        DeveloperLog.shared.log(.microLink, .subscribed)
+        transfer = DeveloperLog.shared.begin(.microRead)
         ActivityHistory.shared.log(.micro, .requested)
         status = String(localized: "Requesting stored sessions…")
         peripheral.writeValue(command,for:writer,type:.withResponse)
@@ -174,6 +187,7 @@ import Foundation
         guard error == nil, let data = characteristic.value, reply.count + data.count <= 1_000_000 else {
             stop(String(localized: "The Micro returned an incomplete log."), issue: .deviceRead); return
         }
+        if reply.isEmpty { DeveloperLog.shared.log(.microRead, .ready, operation: transfer) }
         reply.append(data)
         status = String(localized: "Reading your saved nights…")
         silence?.cancel()
@@ -185,10 +199,16 @@ import Foundation
 
     private func finish() {
         guard let selected else { return }
+        if let transfer {
+            DeveloperLog.shared.finish(transfer, .succeeded)
+            self.transfer = nil
+        }
+        let operation = DeveloperLog.shared.begin(.microDecode)
         do {
             if command == Data("R01\r\n".utf8) {
                 let fields = String(decoding:reply,as:UTF8.self).split(whereSeparator:\.isNewline)
                 command = try TranscendLog.request(argument: fields.count >= 2 ? String(fields[1]) : "")
+                DeveloperLog.shared.finish(operation, .ready)
                 reconnect = true
                 central?.cancelPeripheralConnection(selected)
                 deadline(8,String(localized: "Couldn’t reconnect to the Micro. Move closer and try again."))
@@ -196,8 +216,12 @@ import Foundation
                 let data = reply
                 stop(String(localized: "Read complete."))
                 result = try TranscendLog.archive(reply:data,zone:.current)
+                DeveloperLog.shared.finish(operation, .succeeded, count: result?.nights.count)
                 ActivityHistory.shared.log(.micro, .succeeded)
             }
-        } catch { stop(error.localizedDescription, issue: .deviceRead) }
+        } catch {
+            DeveloperLog.shared.finish(operation, .failure(error), issue: .deviceRead)
+            stop(error.localizedDescription, issue: .deviceRead)
+        }
     }
 }

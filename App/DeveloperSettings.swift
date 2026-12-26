@@ -29,6 +29,20 @@ struct DeveloperSettings: View {
             } footer: {
                 Text("Start recording, repeat the problem, then come back here. Recording stays on this device and stops automatically. It includes screens, times, connection steps, counts and errors. It leaves out readings, names, addresses and passwords.")
             }
+            Section {
+                NavigationLink {
+                    DeveloperEntries(entries: log.recentEntries())
+                } label: {
+                    Label("Recent diagnostic steps", systemImage: "clock.arrow.circlepath")
+                }
+                if log.entries.isEmpty {
+                    Button(role: .destructive) { clearing = true } label: {
+                        Label("Clear developer logs", systemImage: "trash")
+                    }
+                }
+            } footer: {
+                Text("Up to 2,000 steps from the last two hours stay in memory until the app closes. Use timed recording to keep steps across launches.")
+            }
             if !log.entries.isEmpty {
                 Section {
                     NavigationLink {
@@ -158,12 +172,22 @@ struct DeveloperEntries: View {
     @State private var query = ""
 
     var body: some View {
-        let filtered = entries.filter {
-            (!problemsOnly || $0.isProblem) && (category.isEmpty || $0.step.category == category) &&
-            (query.isEmpty || "\($0.step.localizedTitle) \($0.summary) \($0.at)".localizedCaseInsensitiveContains(query))
+        let search = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        let operation = search.hasPrefix("#") ? Int(search.dropFirst()) : nil
+        let filtered = entries.filter { entry in
+            if problemsOnly && !entry.isProblem { return false }
+            if !category.isEmpty && entry.step.category != category { return false }
+            if let operation { return entry.operation == operation }
+            if search.isEmpty { return true }
+            let time = relative ? FeedbackDraft.elapsed(entry.at) : entry.at
+            return "\(entry.step.localizedTitle) \(entry.summary) \(time)".localizedCaseInsensitiveContains(search)
         }
         List {
             Section {
+                LabeledContent("Problems", value: String(entries.filter(\.isProblem).count))
+                if let longest = entries.compactMap(\.elapsedMS).max() {
+                    LabeledContent("Longest operation", value: String(localized: "\(longest) ms"))
+                }
                 Picker("Feature", selection: $category) {
                     Text("All features").tag("")
                     ForEach(Set(entries.map { $0.step.category }).sorted(), id: \.self) { Text($0).tag($0) }

@@ -33,20 +33,28 @@ struct CardImportView: View {
         }
         .disabled(file != nil)
         .fileImporter(isPresented: $picking, allowedContentTypes: [.folder, .zip]) { result in
-            do { file = try result.get() } catch { problem = error.localizedDescription }
+            do { file = try result.get() } catch {
+                DeveloperLog.shared.log(.sd, .failure(error))
+                problem = error.localizedDescription
+            }
         }
         .task(id: file) {
             guard let file, let zone = TimeZone(identifier: zone) else { return }
             problem = nil
+            let operation = DeveloperLog.shared.begin(.sd)
             let job = Task.detached(priority: .userInitiated) {
                 try AirSenseCard.read(file, zone: zone, through: end)
             }
             let result = await withTaskCancellationHandler { await job.result } onCancel: { job.cancel() }
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled else { DeveloperLog.shared.finish(operation, .cancelled); return }
             self.file = nil
             switch result {
-            case .success(let archive): received(archive)
-            case .failure(let error): problem = error.localizedDescription
+            case .success(let archive):
+                DeveloperLog.shared.finish(operation, .ready, count: archive.nights.count)
+                received(archive)
+            case .failure(let error):
+                DeveloperLog.shared.finish(operation, .failure(error))
+                problem = error.localizedDescription
             }
         }
     }
@@ -137,6 +145,7 @@ struct BreathReview: View {
             }
         }
         .navigationTitle("Breath by breath")
+        .onAppear { DeveloperLog.shared.log(.flow, .ready) }
         .navigationBarTitleDisplayMode(.inline)
         .diagnosticSheet(isPresented: $marking) {
             BookmarkEditor(store: notebook, machine: machine, day: night.day, time: date, zone: zone)

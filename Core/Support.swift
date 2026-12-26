@@ -121,8 +121,14 @@ struct FeedbackDraft {
     // Preserve intervals between events without sharing wall-clock times.
     // The server accepts RFC 3339, so represent offsets from the Unix epoch.
     mutating func attachLogs(_ activity: [DiagnosticLog], _ developer: [DeveloperEntry]) {
-        logs = includeActivity && !wantsReply ? activity.filter { $0.kind != .feedback } : []
-        developerLogs = includeDeveloperLogs && !wantsReply ? developer.filter { $0.step != .feedback } : []
+        logs = includeActivity && !wantsReply ? Array(activity.lazy.filter { $0.kind != .feedback }.prefix(ActivityHistory.limit)) : []
+        developerLogs = includeDeveloperLogs && !wantsReply ? Array(developer.lazy.filter { $0.step != .feedback }.prefix(DeveloperLog.limit)) : []
+        var numbers = [Int: Int]()
+        for index in developerLogs.indices.reversed() {
+            guard let key = developerLogs[index].operation else { continue }
+            if numbers[key] == nil { numbers[key] = numbers.count + 1 }
+            developerLogs[index].operation = numbers[key]
+        }
         let style = Date.ISO8601FormatStyle(includingFractionalSeconds: true)
         let times = (logs.map(\.at) + developerLogs.map(\.at)).compactMap { try? style.parse($0) }
         guard let first = times.min() else { logs = []; developerLogs = []; return }
@@ -132,6 +138,16 @@ struct FeedbackDraft {
         }
         for i in logs.indices { logs[i].at = relative(logs[i].at) }
         for i in developerLogs.indices { developerLogs[i].at = relative(developerLogs[i].at) }
+    }
+
+    // The exact value shown for review is also the value retried on failure.
+    // Parsing and rebasing up to 4,000 timestamps stays off the main actor.
+    func snapshot(activity: [DiagnosticLog], developer: [DeveloperEntry]) async -> FeedbackReport {
+        await Task.detached(priority: .userInitiated) {
+            var copy = self
+            copy.attachLogs(activity, developer)
+            return copy.report
+        }.value
     }
 
     static func elapsed(_ value: String) -> String {
@@ -377,6 +393,7 @@ struct SupportAPI: Sendable {
     }
 
     func encountered(_ issue: AppIssue) {
+        DeveloperLog.shared.log(.problem, .failed, issue: issue)
         count(.errors)
         count(.failure(issue))
     }

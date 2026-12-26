@@ -36,6 +36,7 @@ struct NightComparison: View {
             .onPreferenceChange(ComparisonHeights.self) { rowHeights = $0 }
             .background(Color(uiColor: .systemGroupedBackground))
             .navigationTitle("Compare nights").navigationBarTitleDisplayMode(.inline)
+        .onAppear { DeveloperLog.shared.log(.compare, .ready) }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }

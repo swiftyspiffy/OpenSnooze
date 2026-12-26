@@ -115,17 +115,22 @@ struct AirMiniView: View {
             guard !photos.isEmpty else { return }
             processed = 0
             problem = nil
+            let operation = DeveloperLog.shared.begin(.miniOCR, count: photos.count)
             var results = [AirMiniDashboard]()
+            var unreadable = 0
             let date = today
             for item in photos {
                 let data = try? await item.loadTransferable(type: Data.self)
                 let value = await Task.detached(priority: .userInitiated) {
                     data.flatMap { try? AirMiniDashboard.readScreenshot($0, today: date) }
                 }.value
-                guard !Task.isCancelled else { return }
+                guard !Task.isCancelled else { DeveloperLog.shared.finish(operation, .cancelled); return }
+                if value == nil { unreadable += 1 }
                 results.append(value ?? AirMiniDashboard())
                 processed += 1
             }
+            DeveloperLog.shared.finish(operation, unreadable == 0 ? .succeeded : unreadable == results.count ? .invalidReport : .partial,
+                                       count: results.count - unreadable)
             entries = results
             index = 0
             draft = results[0]
@@ -191,12 +196,14 @@ struct AirMiniView: View {
                 do {
                     if entries.isEmpty { entries = [draft] }
                     entries[index] = draft
+                    DeveloperLog.shared.log(.miniCheck, .verifying, count: entries.count)
                     var seen = Set<Day>()
                     for (i, entry) in entries.enumerated() {
                         do { _ = try entry.report(addingTo: nil, zone: zone) }
                         catch { select(i); throw error }
                         if let day = entry.day, !seen.insert(day).inserted {
                             select(i)
+                            DeveloperLog.shared.log(.miniCheck, .ambiguous)
                             problem = String(localized: "Two screenshots have the same date. Correct one or skip a duplicate.")
                             return
                         }
@@ -204,6 +211,7 @@ struct AirMiniView: View {
                     received(try AirMiniDashboard.batch(entries, zone: zone))
                     ActivityHistory.shared.log(.mini, .succeeded)
                 } catch {
+                    DeveloperLog.shared.log(.miniCheck, .failure(error))
                     ActivityHistory.shared.log(.mini, .invalid, issue: .format)
                     problem = (error as? LocalizedError)?.errorDescription ?? String(localized: "Check the date and numbers.")
                     if let issue = error as? AirMiniDashboard.Problem, issue == .points || issue == .values { pointsExpanded = true }

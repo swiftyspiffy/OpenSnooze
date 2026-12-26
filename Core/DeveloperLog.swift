@@ -38,6 +38,63 @@ enum DeveloperStep: String, Codable, CaseIterable, Sendable {
     case hms = "HMS-CPAP · Read history"
     case mini = "AirMini · Dashboard"
 
+    case launch = "App · Launch"
+    case foreground = "App · Foreground"
+    case background = "App · Background"
+    case protectedFiles = "App · Protected files"
+    case memory = "App · Memory warning"
+    case power = "App · Low Power Mode"
+    case thermal = "App · Thermal state"
+    case lock = "App · App lock"
+    case problem = "App · Reported problem"
+    case pairing = "AirSense · Pairing"
+    case monitor = "AirSense · Monitoring"
+    case stream = "AirSense · Live readings"
+    case sync = "AirSense · Sync"
+    case services = "AirSense · Check services"
+    case characteristics = "AirSense · Check characteristics"
+    case microLink = "Transcend · Bluetooth link"
+    case microRead = "Transcend · Receive log"
+    case microDecode = "Transcend · Decode history"
+    case miniOCR = "AirMini · Read screenshots"
+    case miniCheck = "AirMini · Check dates"
+    case hmsLive = "HMS-CPAP · Live readings"
+    case sd = "AirSense · SD card import"
+    case flow = "Reports · Airflow chart"
+    case review = "Reports · Review import"
+    case added = "Reports · New nights"
+    case changed = "Reports · Updated nights"
+    case retained = "Reports · Unchanged nights"
+    case install = "Reports · Import"
+    case undo = "Reports · Undo import"
+    case history = "Reports · Machine history"
+    case export = "Reports · Export"
+    case pdf = "Reports · Create PDF"
+    case bookmark = "Reports · Appointment bookmarks"
+    case trip = "Reports · Travel review"
+    case journal = "Reports · Sleep journal"
+    case notebook = "Reports · Journal and equipment"
+    case equipment = "Reports · Equipment"
+    case compare = "Reports · Compare nights"
+    case bedside = "Reports · Bedside mode"
+    case watch = "Watch · Transfer"
+    case checkIn = "Watch · Morning check-in"
+    case removeWatch = "Watch · Clear data"
+    case widgets = "App · Widgets"
+    case liveActivity = "App · Live Activity"
+    case shortcut = "App · Shortcuts"
+    case pulse = "Apple Health · Heart rate"
+    case oxygen = "Apple Health · Blood oxygen"
+    case sleepAccess = "Apple Health · Request access"
+    case alerts = "Notifications · Permission"
+    case home = "Smart home · Setup"
+    case qr = "Smart home · Setup scanner"
+    case delivery = "Smart home · Retry"
+    case nearbyBrowse = "Nearby · Discovery"
+    case nearbyConnect = "Nearby · Connection"
+    case nearbyTurn = "Nearby · Exchange"
+    case nearbyBackground = "Nearby · Background refresh"
+
     var category: String { rawValue.components(separatedBy: " · ")[0] }
 }
 
@@ -48,26 +105,29 @@ struct DeveloperEntry: Codable, Equatable, Sendable {
     let screen: AppScreen?
     let count: Int?
     let elapsedMS: Int?
+    var operation: Int?
+    var issue: AppIssue?
 
     var isProblem: Bool {
-        switch detail {
+        if issue != nil { return true }
+        return switch detail {
         case .failed, .denied, .unavailable, .timedOut, .interrupted, .rejected, .malformed,
              .storage, .partial, .ambiguous, .mismatch, .zone, .offline, .dns, .unreachable, .lost,
              .tls, .blocked, .transport, .invalid, .html, .unconfirmed, .tooLarge, .rateLimited,
-             .invalidReport, .expired: true
+             .invalidReport, .expired, .noHistory: true
         default: false
         }
     }
 
     var summary: String {
-        [detail.localizedTitle, screen?.localizedTitle, count.map { String(localized: "Count \($0)") }, elapsedMS.map { String(localized: "\($0) ms") }]
+        [operation.map { "#\($0)" }, detail.localizedTitle, issue?.localizedTitle, screen?.localizedTitle, count.map { String(localized: "Count \($0)") }, elapsedMS.map { String(localized: "\($0) ms") }]
             .compactMap { $0 }.joined(separator: " · ")
     }
 }
 
 @MainActor @Observable final class DeveloperLog {
     static let shared = DeveloperLog()
-    static let limit = 2_000
+    nonisolated static let limit = 2_000
     enum Length: Int, CaseIterable {
         case short = 900, hour = 3600, overnight = 43_200
         var label: String {
@@ -84,6 +144,12 @@ struct DeveloperEntry: Codable, Equatable, Sendable {
         var entries = [DeveloperEntry]()
         var rolled = false
     }
+    // Recent events exist only in this process. A timed capture is the only
+    // way to persist detailed events. Never merge the two for a submission.
+    static let recentSeconds: TimeInterval = 2 * 3600
+    private var recent = [(date: Date, entry: DeveloperEntry)]()
+    private var nextOperation = 0
+    private var generation = 0
     private var capture = Capture()
     var entries: [DeveloperEntry] { capture.entries }
     var rolled: Bool { capture.rolled }
@@ -102,6 +168,8 @@ struct DeveloperEntry: Codable, Equatable, Sendable {
         guard let file = self.file else { return }
         do {
             capture = try JSONDecoder().decode(Capture.self, from: Data(contentsOf: file))
+            nextOperation = capture.entries.compactMap(\.operation).max() ?? 0
+            if !(0...1_000_000).contains(nextOperation) { nextOperation = 0 }
         } catch CocoaError.fileReadNoSuchFile {
         } catch { storageError = true }
     }
@@ -110,6 +178,33 @@ struct DeveloperEntry: Codable, Equatable, Sendable {
         guard let until else { return false }
         let remaining = until.timeIntervalSince(now)
         return remaining > 0 && remaining <= Double(Length.overnight.rawValue)
+    }
+
+    func recentEntries(at now: Date = .now) -> [DeveloperEntry] {
+        recent.reversed().compactMap {
+            let age = now.timeIntervalSince($0.date)
+            return age >= 0 && age < Self.recentSeconds ? $0.entry : nil
+        }
+    }
+
+    // Operation numbers group concurrent requests locally. Feedback renumbers
+    // the numbers starting at one, scoped to the selected snapshot.
+    struct Operation {
+        fileprivate let number: Int
+        fileprivate let generation: Int
+        fileprivate let step: DeveloperStep
+        fileprivate let start: ContinuousClock.Instant
+    }
+
+    func begin(_ step: DeveloperStep, count: Int? = nil) -> Operation {
+        nextOperation = nextOperation % 1_000_000 + 1
+        let operation = Operation(number: nextOperation, generation: generation, step: step, start: .now)
+        log(step, .requested, count: count, operation: operation)
+        return operation
+    }
+
+    func finish(_ operation: Operation, _ detail: ActivityDetail, count: Int? = nil, issue: AppIssue? = nil) {
+        log(operation.step, detail, count: count, since: operation.start, operation: operation, issue: issue)
     }
 
     func start(_ length: Length, now: Date = .now) {
@@ -124,21 +219,35 @@ struct DeveloperEntry: Codable, Equatable, Sendable {
     }
 
     func clear() {
+        recent.removeAll()
+        generation &+= 1
         capture = Capture()
         save()
         flush()
     }
 
     func log(_ step: DeveloperStep, _ detail: ActivityDetail, screen: AppScreen? = nil, count: Int? = nil,
-             since: ContinuousClock.Instant? = nil, now: Date = .now) {
-        guard isRecording(at: now) else { return }
+             since: ContinuousClock.Instant? = nil, now: Date = .now, operation: Operation? = nil,
+             issue: AppIssue? = nil) {
+        if let operation, operation.generation != generation { return }
+        // Repeated idle Bluetooth updates must not evict the preceding failure.
+        if step == .state, detail == .unchanged, let last = recent.last,
+           last.entry.step == step, last.entry.detail == detail, now >= last.date,
+           now.timeIntervalSince(last.date) < 60 { return }
         let elapsed = since.map {
             let time = $0.duration(to: .now).components
             return max(0, min(86_400_000, Int(time.seconds * 1000 + time.attoseconds / 1_000_000_000_000_000)))
         }
         let entry = DeveloperEntry(at: now.ISO8601Format(Date.ISO8601FormatStyle(includingFractionalSeconds: true)),
-                                   step: step, detail: detail, screen: screen,
-                                   count: count.flatMap { (0...100_000).contains($0) ? $0 : nil }, elapsedMS: elapsed)
+                                   step: step, detail: detail, screen: step == .screen ? screen : nil,
+                                   count: count.flatMap { (0...100_000).contains($0) ? $0 : nil }, elapsedMS: elapsed, operation: operation?.number, issue: issue)
+        // No disk writes, per-sample timers or OS log scraping on this path.
+        if let first = recent.first, now.timeIntervalSince(first.date) >= Self.recentSeconds || now < first.date {
+            recent.removeAll { $0.date > now || now.timeIntervalSince($0.date) >= Self.recentSeconds }
+        }
+        if recent.count == Self.limit { recent.removeFirst() }
+        recent.append((now, entry))
+        guard isRecording(at: now) else { return }
         capture.entries.insert(entry, at: 0)
         if capture.entries.count > Self.limit {
             capture.entries.removeLast()

@@ -51,6 +51,7 @@ struct EquipmentView: View {
             ReplacementSection(archive: archive, scope: library.reminderScope)
         }
         .navigationTitle("Equipment").navigationBarTitleDisplayMode(.inline)
+        .onAppear { DeveloperLog.shared.log(.equipment, .ready) }
         .helpTools(.equipment)
     }
 }

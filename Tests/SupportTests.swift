@@ -475,3 +475,104 @@ private func json(_ request: URLRequest) throws -> [String: Any] {
     history.log(.sleep, .failed, issue: .sleep)
     #expect(history.records.map(\.kind) == [.sleep, .connected])
 }
+
+@Test @MainActor func recentDiagnosticsAreVolatileBoundedAndSeparateFromSavedRecordings() throws {
+    let dir = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: dir) }
+    let file = dir.appending(path: "debug.json")
+    let log = DeveloperLog(file: file)
+    let start = Date.now
+    log.log(.miniOCR, .invalidReport, now: start)
+    log.flush()
+    #expect(!FileManager.default.fileExists(atPath: file.path))
+    #expect(log.entries.isEmpty)
+    #expect(log.recentEntries(at: start.addingTimeInterval(7199)).count == 1)
+    #expect(log.recentEntries(at: start.addingTimeInterval(7200)).isEmpty)
+    for i in 0...DeveloperLog.limit {
+        log.log(.sd, .ready, count: i, now: start.addingTimeInterval(1))
+    }
+    let recent = log.recentEntries(at: start.addingTimeInterval(2))
+    #expect(recent.count == DeveloperLog.limit && recent.last?.count == 1)
+    log.start(.hour)
+    let transfer = log.begin(.review, count: 1)
+    log.finish(transfer, .ready)
+    log.stop()
+    log.log(.checkIn, .rejected)
+    log.flush()
+    let restored = DeveloperLog(file: file)
+    #expect(restored.recentEntries().isEmpty)
+    #expect(restored.entries == log.entries)
+    #expect(!restored.entries.contains { $0.step == .checkIn || $0.step == .sd })
+    let next = restored.begin(.install)
+    #expect(restored.recentEntries().first?.operation != log.entries.first { $0.step == .review }?.operation)
+    restored.clear()
+    restored.finish(next, .saved)
+    #expect(restored.entries.isEmpty && restored.recentEntries().isEmpty)
+    #expect(DeveloperLog(file: file).entries.isEmpty)
+}
+
+@Test @MainActor func reviewedOperationsAreLocalToOneSubmissionAndFrozenForRetry() async throws {
+    let log = DeveloperLog()
+    _ = log.begin(.launch)
+    let first = log.begin(.review)
+    let second = log.begin(.write)
+    log.finish(first, .ready, count: 0)
+    let error = URLError(.timedOut, userInfo: [NSLocalizedDescriptionKey: "PRIVATE", NSURLErrorFailingURLStringErrorKey: "https://private.invalid"])
+    log.finish(second, .failure(error), issue: .save)
+    log.log(.feedback, .failed)
+    var draft = FeedbackDraft(category: .problem, context: context, app: details, screens: [.sleep])
+    draft.message = "Synthetic"
+    let events = Array(log.recentEntries().dropLast())
+    let off = await draft.snapshot(activity: [], developer: events)
+    #expect(off.developerLogs == nil && off.logs == nil && off.recentScreens == nil)
+    draft.includeDeveloperLogs = true
+    let review = await draft.snapshot(activity: [], developer: events)
+    let rows = try #require(review.developerLogs)
+    #expect(rows.map(\.operation) == [2, 1, 2, 1])
+    #expect(rows.first?.issue == .save && rows.first?.detail == .timedOut)
+    #expect(rows.first?.isProblem == true && rows[1].count == 0)
+    #expect(rows.allSatisfy { $0.at.hasPrefix("1970-01-01T") && $0.step != .feedback })
+    log.log(.sleep, .failed)
+    draft.includeDeveloperLogs = false
+    let edited = await draft.snapshot(activity: [], developer: log.recentEntries())
+    #expect(edited.developerLogs == nil)
+    let recorder = Recorder()
+    try await recorder.api.submit(review)
+    try await recorder.api.submit(review)
+    let sent = await recorder.requests
+    for request in sent {
+        let data = try #require(request.httpBody)
+        #expect(!String(decoding: data, as: UTF8.self).lowercased().contains("private"))
+        let payload = try json(request)
+        let logs = try #require(payload["developerLogs"] as? [[String: Any]])
+        #expect(logs.count == 4 && logs.first?["operation"] as? Int == 2)
+        #expect(payload["logs"] == nil && payload["email"] == nil)
+    }
+    draft.includeDeveloperLogs = true
+    draft.wantsReply = true
+    draft.email = "synthetic@example.org"
+    let reply = await draft.snapshot(activity: [], developer: events)
+    #expect(reply.developerLogs == nil && reply.logs == nil && reply.app == nil && reply.context == nil)
+}
+
+@Test @MainActor func repeatedStatusUpdatesPreserveFailuresAndStillTrackChanges() {
+    let log = DeveloperLog()
+    let start = Date.now
+    log.log(.link, .failed, now: start)
+    for i in 0..<2000 {
+        log.log(.state, .unchanged, now: start.addingTimeInterval(Double(i)/100))
+    }
+    log.log(.state, .pending, now: start.addingTimeInterval(20))
+    #expect(log.recentEntries(at: start.addingTimeInterval(21)).map(\.detail) == [.pending, .unchanged, .failed])
+}
+
+@Test func diagnosticsClassifyFailuresWithoutDescriptions() {
+    #expect(ActivityDetail.failure(AirSenseCard.Problem.overlap) == .ambiguous)
+    #expect(ActivityDetail.failure(AirSenseCard.Problem.size) == .tooLarge)
+    #expect(ActivityDetail.failure(HMS.Failure.empty) == .noHistory)
+    #expect(ActivityDetail.failure(TranscendLog.Problem.invalid) == .invalidReport)
+    #expect(ActivityDetail.failure(MyAirAccount.Problem.damaged) == .malformed)
+    #expect(ActivityDetail.failure(NearbyFailure.interrupted) == .interrupted)
+    #expect(ActivityDetail.failure(CocoaError(.fileReadNoPermission)) == .denied)
+    #expect(ActivityDetail.failure(CocoaError(.fileWriteOutOfSpace)) == .storage)
+}

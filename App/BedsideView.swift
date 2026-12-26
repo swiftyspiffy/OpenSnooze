@@ -150,6 +150,8 @@ struct BedsideView: View {
         .background(Color.black.ignoresSafeArea())
         .preferredColorScheme(.dark)
         .recordingNotice()
+        .onAppear { DeveloperLog.shared.log(.bedside, .enabled) }
+        .onDisappear { DeveloperLog.shared.log(.bedside, .disabled) }
         .onChange(of: tent) { hidden = false; interaction = .now }
         #if OVERNIGHT_TEST
         .overlay(alignment: .topTrailing) {

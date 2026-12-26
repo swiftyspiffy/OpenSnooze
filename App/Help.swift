@@ -210,7 +210,7 @@ private struct PrivacyView: View {
                     Text("OpenSnooze keeps the last 2,000 activity events on this device. You can clear them under Connection & activity. Choose Include app logs to share events such as session changes, connection types and errors. Shared logs show elapsed time and leave out feedback deliveries.")
                 }
                 Section("Messages to the developer") {
-                    Text("Under About → Troubleshooting you can record extra steps for up to 12 hours. The latest 2,000 steps stay on this device until cleared. To share them, select Include developer logs and review your message.")
+                    Text("About → Troubleshooting can save up to 2,000 steps during a timed recording. Select Include detailed logs to review recent steps or a saved recording.")
                     Text("Feedback is separate from counts. You can request a reply by email or attach technical details and a screenshot. You review everything before sending. Reports and Apple Health records are never attached automatically.")
                     ReportButton(screen: .privacy, issue: nil)
                 }

@@ -10,7 +10,10 @@ import AppIntents
               UIApplication.shared.applicationState == .active else { return }
         let content = ActivityContent(state: SessionAttributes.ContentState(start: start),
                                       staleDate: start.addingTimeInterval(8 * 3600))
-        do { _ = try Activity.request(attributes: SessionAttributes(), content: content) }
+        do {
+            _ = try Activity.request(attributes: SessionAttributes(), content: content)
+            DeveloperLog.shared.log(.liveActivity, .enabled)
+        }
         catch { ActivityHistory.shared.log(.liveActivity, .failed) }
     }
 
@@ -35,6 +38,7 @@ import AppIntents
             guard let library, library.watchShared, UIApplication.shared.isProtectedDataAvailable,
                   let check = try? JSONDecoder().decode(MorningCheckIn.self, from: data),
                   check.valid(for: PersonalSnapshot(library.archive)) else {
+                DeveloperLog.shared.log(.checkIn, .rejected)
                 reply.send(Data([0]))
                 return
             }
@@ -43,6 +47,7 @@ import AppIntents
                 entry.rested = check.rested
                 book.save(entry)
             }
+            DeveloperLog.shared.log(.checkIn, saved ? .saved : .storage)
             reply.send(Data([saved ? 1 : 0]))
         }
     }
@@ -67,6 +72,7 @@ import AppIntents
             let removal = defaults.string(forKey: Self.removalKey) ?? UUID().uuidString
             defaults.set(removal, forKey: Self.removalKey)
             value["remove"] = removal
+            DeveloperLog.shared.log(.removeWatch, .pending)
         }
         context = value
         let session = WCSession.default
@@ -80,7 +86,13 @@ import AppIntents
 
     private func flush() {
         let session = WCSession.default
-        guard let context, session.activationState == .activated, session.isPaired, session.isWatchAppInstalled else { return }
+        guard let context else { return }
+        guard session.activationState == .activated, session.isPaired, session.isWatchAppInstalled else {
+            if context["shared"] as? Bool == true || context["remove"] != nil {
+                DeveloperLog.shared.log(.watch, session.activationState == .activated ? .unavailable : .deferred)
+            }
+            return
+        }
         do {
             try session.updateApplicationContext(context)
             if context["shared"] as? Bool == true { defaults.set(true, forKey: "watch.sent") }
@@ -100,6 +112,7 @@ import AppIntents
               WCSession.default.receivedApplicationContext["removed"] as? String == id else { return }
         defaults.removeObject(forKey: Self.removalKey)
         defaults.removeObject(forKey: "watch.sent")
+        DeveloperLog.shared.log(.removeWatch, .removed)
     }
 
     nonisolated func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
@@ -117,7 +130,9 @@ struct LastNightIntent: AppIntent {
     static let description = IntentDescription("Returns a text summary of the latest night shared with Shortcuts.")
     static let authenticationPolicy: IntentAuthenticationPolicy = .requiresLocalDeviceAuthentication
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
-        guard let night = shortcutNight() else {
+        let night = shortcutNight()
+        await DeveloperLog.shared.log(.shortcut, night == nil ? .unavailable : .ready)
+        guard let night else {
             return .result(value: "", dialog: "Unlock your iPhone or iPad, save a report and enable Shortcuts in Settings.")
         }
         var parts = [night.day.label, night.partial ? String(localized: "Partial report") : nil, night.duration].compactMap { $0 }
@@ -134,6 +149,7 @@ struct ConnectionsIntent: AppIntent {
     static let title: LocalizedStringResource = "Open connection status"
     static let openAppWhenRun = true
     @MainActor func perform() async throws -> some IntentResult {
+        DeveloperLog.shared.log(.shortcut, .requested)
         UserDefaults.standard.set(true, forKey: "open.connections")
         return .result()
     }
@@ -183,7 +199,9 @@ struct NightMetricIntent: AppIntent {
     }
 
     func perform() async throws -> some IntentResult & ReturnsValue<Double> {
-        guard let night = shortcutNight() else { throw Problem.disabled }
+        let night = shortcutNight()
+        await DeveloperLog.shared.log(.shortcut, night == nil ? .unavailable : .ready)
+        guard let night else { throw Problem.disabled }
         // A number-only shortcut cannot convey a chart estimate or a different reporting period.
         if night.estimated && (metric == .usage || (metric == .ahi && night.ahi != nil)) { throw Problem.chartEstimate }
         if night.scope == .machineDay && metric == .ahi && night.ahi != nil { throw Problem.split }

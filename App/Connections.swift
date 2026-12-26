@@ -339,11 +339,21 @@ struct ImportOptions: View {
 
     private func prepare(_ selected: Choice) async {
         let book = library.book, pairing = library.newPairing, dashboard = library.dashboardEntry, report = item
+        let operation = DeveloperLog.shared.begin(.review, count: report.nights.count)
         let preview = await Task.detached(priority: .userInitiated) {
             try? book.preview(report, pairing: pairing, target: selected.target,
                               newProfile: selected.separate, dashboard: dashboard, reviewedBatch: dashboard && report.nights.count > 1)
         }.value
-        guard !Task.isCancelled, choice == selected else { return }
+        guard !Task.isCancelled, choice == selected else {
+            DeveloperLog.shared.finish(operation, Task.isCancelled ? .cancelled : .superseded)
+            return
+        }
+        if let preview {
+            DeveloperLog.shared.log(.added, .ready, count: preview.added, operation: operation)
+            DeveloperLog.shared.log(.changed, .ready, count: preview.updated, operation: operation)
+            DeveloperLog.shared.log(.retained, .unchanged, count: preview.unchanged, operation: operation)
+        }
+        DeveloperLog.shared.finish(operation, preview?.detail ?? .invalidReport)
         plan = preview
         prepared = selected
     }

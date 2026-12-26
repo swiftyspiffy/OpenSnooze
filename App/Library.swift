@@ -95,10 +95,14 @@ import WidgetKit
     }
 
     private func loadReport() throws {
-        let start = ContinuousClock.now
-        DeveloperLog.shared.log(.load, .requested)
-        defer { DeveloperLog.shared.log(.load, archive == nil ? .failed : .restored, count: book.machines.count, since: start) }
-        book = try MachineLibrary.decode(Data(contentsOf: file))
+        let load = DeveloperLog.shared.begin(.load)
+        do {
+            book = try MachineLibrary.decode(Data(contentsOf: file))
+            DeveloperLog.shared.finish(load, .restored, count: book.machines.count)
+        } catch {
+            DeveloperLog.shared.finish(load, .failure(error), issue: .open)
+            throw error
+        }
         ActivityHistory.shared.log(.library, .restored)
         if let pairing = airSense.historyID {
             var repaired = book
@@ -141,6 +145,7 @@ import WidgetKit
 
     func shareWatch(_ on: Bool) {
         if watchShared && !on { UserDefaults.standard.set(true, forKey: "watch.sent") }
+        DeveloperLog.shared.log(.watch, on ? .enabled : .disabled)
         watchShared = on
         UserDefaults.standard.set(on, forKey: "night.watch")
         WatchBridge.shared.update(on ? PersonalSnapshot(archive) : nil)
@@ -172,16 +177,21 @@ import WidgetKit
     }
 
     private func commit(_ next: MachineLibrary, fromPeer: Bool = false) throws {
-        let start = ContinuousClock.now
-        var written = false
-        DeveloperLog.shared.log(.write, .requested, count: next.machines.count)
-        defer { DeveloperLog.shared.log(.write, written ? .saved : .failed, since: start) }
-        guard (!saved || !book.machines.isEmpty), let current = next.current else { throw Transfer.Problem.invalid }
-        try prepareDirectory()
-        try JSONEncoder().encode(next).write(to: file, options: nearby.reportOptions)
-        written = true
+        let operation = DeveloperLog.shared.begin(.write, count: next.machines.count)
+        guard (!saved || !book.machines.isEmpty), let current = next.current else {
+            DeveloperLog.shared.finish(operation, .invalidReport, issue: .save)
+            throw Transfer.Problem.invalid
+        }
+        do {
+            try prepareDirectory()
+            try JSONEncoder().encode(next).write(to: file, options: nearby.reportOptions)
+            DeveloperLog.shared.finish(operation, .saved)
+        } catch {
+            DeveloperLog.shared.finish(operation, .failure(error), issue: .save)
+            throw error
+        }
         if DeveloperLog.shared.isRecording() {
-            DeveloperLog.shared.log(.project, .ready, count: current.nights.filter { $0.noonAdjustment?.end != nil }.count)
+            DeveloperLog.shared.log(.project, .ready, count: current.nights.filter { $0.noonAdjustment?.end != nil }.count, operation: operation)
         }
         if book.machines.contains(where: { previous in
             next.machines.first { $0.id == previous.id }?.archive.supplies != previous.archive.supplies
@@ -346,8 +356,7 @@ import WidgetKit
 
     func read(_ url: URL) async {
         guard !reading else { return }
-        let start = ContinuousClock.now
-        DeveloperLog.shared.log(.file, .requested)
+        let operation = DeveloperLog.shared.begin(.file)
         ActivityHistory.shared.log(.file, .requested)
         reading = true
         defer { reading = false }
@@ -360,9 +369,9 @@ import WidgetKit
                 return try Transfer.read(stream.read(upToCount: Transfer.limit+1) ?? Data())
             }.value
             ActivityHistory.shared.log(.file, .ready)
-            DeveloperLog.shared.log(.file, .ready, count: candidate?.nights.count, since: start)
+            DeveloperLog.shared.finish(operation, .ready, count: candidate?.nights.count)
         } catch {
-            DeveloperLog.shared.log(.file, .failure(error), since: start)
+            DeveloperLog.shared.finish(operation, .failure(error), issue: .file(error))
             failed(.files, .file(error), (error as? LocalizedError)?.errorDescription ??
                    String(localized: "Cannot open that file. Download it in Files and try again."))
         }
@@ -373,7 +382,11 @@ import WidgetKit
     }
 
     func install(_ plan: MachineLibrary.ImportPlan, revision reviewed: UUID, shareWithHome: Bool) -> Bool {
-        guard reviewed == revision, let record = candidate, !record.isSample, !record.nights.isEmpty else { return false }
+        let operation = DeveloperLog.shared.begin(.install)
+        guard reviewed == revision, let record = candidate, !record.isSample, !record.nights.isEmpty else {
+            DeveloperLog.shared.finish(operation, .superseded)
+            return false
+        }
         do {
             let key = importKey
             let previous = book
@@ -400,10 +413,12 @@ import WidgetKit
                                         queued: Set(destinations.flatMap { $0.pendingNightIDs }).subtracting(prior))
             }
         } catch {
+            DeveloperLog.shared.finish(operation, .failure(error), issue: .save)
             ActivityHistory.shared.log(.error, issue: .save)
             support.encountered(.save)
             return false
         }
+        DeveloperLog.shared.finish(operation, .saved, count: plan.added + plan.updated)
         candidate = nil
         return true
     }
@@ -411,6 +426,7 @@ import WidgetKit
     func undoLastImport() {
         guard let undo = undoImport, !reading, candidate == nil, incoming == nil,
               UIApplication.shared.isProtectedDataAvailable else { return }
+        let operation = DeveloperLog.shared.begin(.undo)
         let removed = Set(book.machines.map { $0.id }).subtracting(undo.previous.machines.map { $0.id })
         do {
             if undo.previous.machines.isEmpty {
@@ -437,7 +453,9 @@ import WidgetKit
             }
             undoImport = nil
             receipt = Receipt(message: String(localized: "Import undone"))
+            DeveloperLog.shared.finish(operation, .succeeded)
         } catch {
+            DeveloperLog.shared.finish(operation, .failure(error), issue: .save)
             failed(.library, .save, String(localized: "Couldn’t undo the import. Your saved report is still here."))
         }
     }

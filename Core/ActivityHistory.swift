@@ -56,6 +56,22 @@ enum ActivityDetail: String, Codable, CaseIterable {
             case .appTransportSecurityRequiresSecureConnection, .dataNotAllowed: .blocked
             default: .transport
             }
+        case AirSenseCard.Problem.size, Transfer.Problem.tooLarge, MyAirImport.Problem.tooLarge,
+             NearbyFailure.tooLarge, HMS.Failure.tooLarge: .tooLarge
+        case AirSenseCard.Problem.empty, TranscendLog.Problem.empty, MyAirImport.Problem.empty, HMS.Failure.empty: .noHistory
+        case AirSenseCard.Problem.overlap, MyAirAccount.Problem.duplicate, NearbyFailure.conflict: .ambiguous
+        case is DecodingError, MyAirAccount.Problem.damaged, HMS.Failure.response: .malformed
+        case is Transfer.Problem, is AirSenseCard.Problem, is TranscendLog.Problem, is AirMiniDashboard.Problem,
+             is AirMiniLog.Problem, is MyAirImport.Problem, is MyAirPDF.Problem, is MyAirAccount.Problem: .invalidReport
+        case HMS.Failure.address: .invalid
+        case NearbyFailure.interrupted: .interrupted
+        case NearbyFailure.unavailable: .unavailable
+        case NearbyFailure.busy: .deferred
+        case NearbyFailure.keyChanged, NearbyFailure.incompatible: .mismatch
+        case NearbyFailure.invalid: .invalidReport
+        case CocoaError.fileReadNoPermission, CocoaError.fileWriteNoPermission: .denied
+        case CocoaError.fileNoSuchFile, CocoaError.fileReadNoSuchFile: .unavailable
+        case CocoaError.fileWriteOutOfSpace, is EncodingError: .storage
         case AirSenseError.noHistory: .noHistory
         case AirSenseError.malformed: .malformed
         case AirSenseError.lostFragment: .interrupted
@@ -173,7 +189,7 @@ struct ActivityRecord: Codable, Identifiable, Sendable {
 
 @MainActor @Observable final class ActivityHistory {
     static let shared = ActivityHistory()
-    static let limit = 2_000
+    nonisolated static let limit = 2_000
     private(set) var records = [ActivityRecord]()
     private(set) var storageError = false
     private let file: URL?
@@ -206,18 +222,37 @@ struct ActivityRecord: Codable, Identifiable, Sendable {
              destination: String? = nil, skipReason: ActivityRecord.SkipReason? = nil, subject: DeliverySubject? = nil, issue: AppIssue? = nil, http: Int? = nil,
              error: Error? = nil, delay: Int? = nil) {
         if needsLoad { load() }
+        let outcome = detail ?? error.map(ActivityDetail.failure)
+        func event(_ step: DeveloperStep, _ fallback: ActivityDetail = .ready) {
+            DeveloperLog.shared.log(step, outcome ?? fallback, issue: issue)
+        }
         switch kind {
-        case .launched, .foreground, .background, .unlocked:
-            DeveloperLog.shared.log(.lifecycle, kind == .background ? .deferred : kind == .launched ? .requested : .ready)
-            return // Lifecycle events belong only to explicit, timed troubleshooting sessions.
+        case .launched: event(.launch, .requested); return
+        case .foreground: event(.foreground); return
+        case .background: event(.background, .deferred); return
+        case .unlocked: event(.protectedFiles); return
         case .bluetooth, .reconnect, .connected, .disconnected:
-            DeveloperLog.shared.log(.link, detail ?? error.map(ActivityDetail.failure) ??
-                (kind == .connected ? .ready : kind == .disconnected ? .lost : .connecting))
-        case .micro: DeveloperLog.shared.log(.micro, detail ?? .failed)
-        case .server: DeveloperLog.shared.log(.hms, detail ?? error.map(ActivityDetail.failure) ?? .failed)
-        case .mini: DeveloperLog.shared.log(.mini, detail ?? .failed)
-        case .sleep: DeveloperLog.shared.log(.sleep, detail ?? .failed)
-        default: break
+            event(.link, kind == .connected ? .ready : kind == .disconnected ? .lost : .connecting)
+        case .pairing: event(.pairing)
+        case .monitor: event(.monitor)
+        case .stream, .unavailable: event(.stream, kind == .unavailable ? .unavailable : .ready)
+        case .sync, .recovered, .synced, .readFailed: event(.sync, kind == .readFailed ? .failed : .succeeded)
+        case .history: event(.history)
+        case .micro: event(.micro)
+        case .mini: event(.mini)
+        case .export: event(.export)
+        case .widget: event(.widgets)
+        case .watch: event(.watch)
+        case .liveActivity: event(.liveActivity)
+        case .home, .simulation: event(.home)
+        case .qr: event(.qr)
+        case .alerts:
+            // Scheduling and test notifications already have a timed event.
+            if outcome != .scheduled && outcome != .test { event(issue == .notification ? .schedule : .alerts) }
+        case .lock: event(.lock)
+        case .retry, .expired, .skipped, .failed:
+            event(.delivery, kind == .expired ? .expired : kind == .failed ? .failed : .deferred)
+        default: break // Other paths already emit their own timed operations.
         }
         // Keep actionable failures, but don't retain a history of routine user actions.
         switch kind {
@@ -228,7 +263,7 @@ struct ActivityRecord: Codable, Identifiable, Sendable {
         }
         let code = (error as? URLError)?.errorCode
         records.insert(.init(id: UUID(), date: .now, kind: kind, route: route,
-                             detail: detail ?? error.map(ActivityDetail.failure), subject: subject, issue: issue,
+                             detail: outcome, subject: subject, issue: issue,
                              http: http.flatMap { (100...599).contains($0) ? $0 : nil },
                              network: code.flatMap { (-9999..<0).contains($0) ? $0 : nil },
                              delay: delay.flatMap { (1...3600).contains($0) ? $0 : nil }, skipReason: skipReason, destination: destination), at: 0)

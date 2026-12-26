@@ -162,6 +162,10 @@ struct SleepLink: View {
 
     private func read(request: Bool) async {
         let id = UUID()
+        let operation = DeveloperLog.shared.begin(.sleep)
+        var outcome = ActivityDetail.cancelled
+        var issue: AppIssue?
+        defer { DeveloperLog.shared.finish(operation, outcome, issue: issue) }
         readingID = id
         let store = HKHealthStore()
         let type = HKCategoryType(.sleepAnalysis)
@@ -170,6 +174,7 @@ struct SleepLink: View {
         defer { if readingID == id { loading = false } }
         do {
             if request {
+                DeveloperLog.shared.log(.sleepAccess, .requested, operation: operation)
                 ActivityHistory.shared.log(.sleep, .requested)
                 try await store.requestAuthorization(toShare: [], read: [type])
             } else {
@@ -178,6 +183,7 @@ struct SleepLink: View {
                 guard status == .unnecessary else {
                     sources = [:]
                     needsAccess = true
+                    outcome = .deferred
                     return
                 }
             }
@@ -186,6 +192,7 @@ struct SleepLink: View {
                                                 sortDescriptors: [SortDescriptor(\.startDate)])
             let samples = try await query.result(for: store)
             guard !Task.isCancelled, readingID == id else { return }
+            outcome = .succeeded
             ActivityHistory.shared.log(.sleep, .succeeded)
             needsAccess = false
             sources = Dictionary(grouping: samples.filter {
@@ -204,6 +211,8 @@ struct SleepLink: View {
             guard !Task.isCancelled, readingID == id else { return }
             sources = [:]
             failed = true
+            outcome = .failure(error)
+            issue = .sleep
             ActivityHistory.shared.log(.sleep, .failed, issue: .sleep)
         }
     }
@@ -331,8 +340,12 @@ private struct HealthPoints: View {
                 defer { if !Task.isCancelled { loading = false; queried = true } }
                 let store = HKHealthStore()
                 let quantity = HKQuantityType(type)
+                // A completed Health query says nothing about permission or readings.
+                // Do not include sample counts, values, devices, time bounds or sources.
+                let operation = DeveloperLog.shared.begin(type == .heartRate ? .pulse : .oxygen)
                 do {
                     try await store.requestAuthorization(toShare: [], read: [quantity])
+                    DeveloperLog.shared.log(.sleepAccess, .ready, operation: operation)
                     let range = HKQuery.predicateForSamples(withStart: domain.lowerBound, end: domain.upperBound, options: .strictStartDate)
                     let query = HKSampleQueryDescriptor(predicates: [.quantitySample(type: quantity, predicate: range)],
                                                         sortDescriptors: [SortDescriptor(\.startDate)])
@@ -345,7 +358,11 @@ private struct HealthPoints: View {
                     }
                     names = samples.mapValues { $0.first?.sourceRevision.source.name ?? "" }
                     selected = samples.keys.sorted().max { (samples[$0]?.count ?? 0) < (samples[$1]?.count ?? 0) } ?? ""
-                } catch { if !Task.isCancelled { failed = true } }
+                    DeveloperLog.shared.finish(operation, .succeeded)
+                } catch {
+                    DeveloperLog.shared.finish(operation, Task.isCancelled ? .cancelled : .failure(error))
+                    if !Task.isCancelled { failed = true }
+                }
             }
         if enabled.wrappedValue {
             if loading { ProgressView() }

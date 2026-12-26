@@ -73,7 +73,7 @@ private struct AirSensePairing: Codable {
     private(set) var streamFailed = false
     private var streaming = false
     private var recovering = false
-    @ObservationIgnored private var readStart: ContinuousClock.Instant?
+    @ObservationIgnored private var readOperation: DeveloperLog.Operation?
     @ObservationIgnored private var fragments = 0
     private var checkNeeded = true
     private var confirmation: Task<Void, Never>?
@@ -302,6 +302,7 @@ private struct AirSensePairing: Codable {
     /// Discard every per-link value, including the cipher and partial spool.
     /// The saved pairing and the last observed therapy state survive a drop.
     private func resetLink() {
+        logRead(.interrupted)
         if listening && state.active == true && since != nil { interruptedAt = .now }
         if announced {
             ActivityHistory.shared.log(.disconnected)
@@ -528,7 +529,11 @@ private struct AirSensePairing: Codable {
     func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
         guard device === peripheral, discovering, phase == .connecting else { return }
         guard error == nil, let services = peripheral.services, !services.isEmpty
-        else { transportError(String(localized: "The AirSense Bluetooth service was unavailable.")); return }
+        else {
+            DeveloperLog.shared.log(.services, .unavailable)
+            transportError(String(localized: "The AirSense Bluetooth service was unavailable.")); return
+        }
+        DeveloperLog.shared.log(.services, .ready, count: services.count)
         servicesPending = services.count
         for candidate in services { peripheral.discoverCharacteristics([tx, rx], for: candidate) }
     }
@@ -540,9 +545,11 @@ private struct AirSensePairing: Codable {
               let output = chars.first(where: { $0.uuid == tx && $0.properties.contains(.write) }),
               let input = chars.first(where: { $0.uuid == rx && !$0.properties.intersection([.notify, .indicate]).isEmpty })
         else {
+            DeveloperLog.shared.log(.characteristics, servicesPending == 0 ? .unavailable : .deferred, count: servicesPending)
             if servicesPending == 0 { transportError(String(localized: "This device doesn’t support the expected AirSense connection.")) }
             return
         }
+        DeveloperLog.shared.log(.characteristics, .ready)
         receiver = input
         writer = output
         if input.isNotifying { authenticate() }
@@ -592,10 +599,9 @@ private struct AirSensePairing: Codable {
     func readNights() {
         guard phase == .connected, canRead else { return }
         phase = .reading
-        readStart = .now
         fragments = 0
-        DeveloperLog.shared.log(recovering ? .recovery : automaticRead == nil ? .manual : .automatic,
-                                .requested, count: automaticRead?.attempts)
+        readOperation = DeveloperLog.shared.begin(recovering ? .recovery : automaticRead == nil ? .manual : .automatic,
+                                                 count: automaticRead?.attempts)
         ActivityHistory.shared.log(.sync, recovering ? .recovery : automaticRead != nil ? .automatic : .manual)
         do { try handle(session.readNights(automatic: automaticRead != nil)) } catch { failed(error) }
     }
@@ -684,14 +690,16 @@ private struct AirSensePairing: Codable {
     }
 
     private func logRead(_ result: ActivityDetail) {
-        DeveloperLog.shared.log(recovering ? .recovery : automaticRead == nil ? .manual : .automatic,
-                                result, count: fragments, since: readStart)
+        guard let readOperation else { return }
+        DeveloperLog.shared.finish(readOperation, result, count: fragments)
+        self.readOperation = nil
     }
 
     private func receivedSummary(_ data: Data, incomplete: Bool) throws {
         guard let historyID = saved?.historyID else { throw AirSenseError.storage }
         let attempt = automaticRead
         let wasRecovery = recovering
+        let operation = readOperation
         logRead(incomplete ? .partial : .ready)
         finishReading()
         let start = ContinuousClock.now
@@ -708,19 +716,19 @@ private struct AirSensePairing: Codable {
             }
         }
         catch {
-            DeveloperLog.shared.log(.decode, .failure(error), since: start)
+            DeveloperLog.shared.log(.decode, .failure(error), since: start, operation: operation, issue: .deviceRead)
             ActivityHistory.shared.log(.readFailed, error: error)
             if attempt == nil { syncMessage = error.localizedDescription }
             return
         }
         archive.incomplete = incomplete
-        DeveloperLog.shared.log(.decode, .succeeded, count: archive.nights.count, since: start)
+        DeveloperLog.shared.log(.decode, .succeeded, count: archive.nights.count, since: start, operation: operation)
         if DeveloperLog.shared.isRecording() {
             let view = AirSenseSummary.nightly(archive)
             let joined = view.nights.filter { $0.noonAdjustment?.end != nil }
-            DeveloperLog.shared.log(.project, joined.isEmpty ? .unchanged : .succeeded, count: joined.count)
+            DeveloperLog.shared.log(.project, joined.isEmpty ? .unchanged : .succeeded, count: joined.count, operation: operation)
             let rounded = joined.filter { $0.noonAdjustment?.gap != nil }.count
-            if rounded > 0 { DeveloperLog.shared.log(.boundary, .succeeded, count: rounded) }
+            if rounded > 0 { DeveloperLog.shared.log(.boundary, .succeeded, count: rounded, operation: operation) }
         }
         ActivityHistory.shared.log(.sync, incomplete ? .partial : .ready)
         if recordGraph { graph.attach(to: &archive, for: historyID) }
@@ -755,11 +763,11 @@ private struct AirSensePairing: Codable {
             let ahead = (archive.latestForAlert?.intervals.last?.end ?? .distantPast) > attempt.latest
             guard next.accept(archive, for: attempt) else {
                 let reason = next.reasonToWait(archive, for: attempt) ?? .deferred
-                DeveloperLog.shared.log(ahead ? .clock : .match, reason, count: attempt.attempts)
+                DeveloperLog.shared.log(ahead ? .clock : .match, reason, count: attempt.attempts, operation: operation)
                 ActivityHistory.shared.log(.sync, reason, delay: max(0, Int(attempt.next.timeIntervalSinceNow.rounded())))
                 return
             }
-            DeveloperLog.shared.log(ahead ? .clock : .match, .succeeded, count: attempt.attempts)
+            DeveloperLog.shared.log(ahead ? .clock : .match, .succeeded, count: attempt.attempts, operation: operation)
             if attempt.summaryOnly == true {
                 guard update(next) else { return }
                 NotificationSettings.shared.receivedNight(archive, pairing: historyID, saved: false, observed: attempt.session)
@@ -771,7 +779,7 @@ private struct AirSensePairing: Codable {
                 // Keep the completed night on the dashboard and widget.
                 while archive.nights.last?.availableForAlert == false { archive.nights.removeLast() }
                 try library.stage(AirSenseReport(historyID: historyID, archive: archive))
-                DeveloperLog.shared.log(.stage, .staged, count: archive.nights.count, since: start)
+                DeveloperLog.shared.log(.stage, .staged, count: archive.nights.count, since: start, operation: operation)
                 next.lastSync = .now
                 next.lastCheck = .now
                 guard update(next) else { return }
@@ -781,7 +789,7 @@ private struct AirSensePairing: Codable {
                 syncMessage = String(localized: "Saved your night at \(archive.created.formatted(date: .omitted, time: .shortened)).")
                 library.collectNights()
             } catch {
-                DeveloperLog.shared.log(.stage, .failure(error), since: start)
+                DeveloperLog.shared.log(.stage, .failure(error), since: start, operation: operation, issue: .save)
                 NotificationSettings.shared.receivedNight(archive, pairing: historyID, saved: false, observed: attempt.session)
                 ActivityHistory.shared.log(.sync, .failed, issue: .save)
                 syncMessage = String(localized: "Couldn’t save the new night. Check your device’s free space.")

@@ -242,6 +242,8 @@ struct TherapyReport: Transferable {
     }
 
     @MainActor private func pdf() -> Data {
+        let operation = DeveloperLog.shared.begin(.pdf, count: nights.count)
+        defer { DeveloperLog.shared.finish(operation, .succeeded) }
         ActivityHistory.shared.log(.export, .requested)
         let page = CGRect(x: 0, y: 0, width: 612, height: 792)
         let ink = UIColor(red: 0.055, green: 0.16, blue: 0.25, alpha: 1)

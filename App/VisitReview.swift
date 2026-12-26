@@ -193,6 +193,7 @@ struct TripReview: View {
                 }
             }
         }.navigationTitle("Review travel nights")
+        .onAppear { DeveloperLog.shared.log(.trip, .ready) }
             .modifier(NotebookAccess(store: notebook))
     }
 }
