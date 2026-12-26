@@ -206,7 +206,9 @@ struct AirSenseView: View {
         .helpTools(.airSense, issue: reader.issue, placement: .topBarLeading)
         .onAppear { reader.checkPairing() }
         .modifier(BedsidePresenter(reader: reader, presented: $bedside,
-                                   available: reader.phase == .connected && reader.report == nil, inConnection: true))
+                                   available: reader.report == nil &&
+                                       (reader.phase == .connected || NotificationSettings.shared.pending == .bedside),
+                                   inConnection: true))
         .onDisappear { if !bedside { reader.closeSheet() } }
         .onChange(of: reader.phase) { if reader.phase == .idle { choice = nil } }
         .onChange(of: reader.report) { if let report = reader.report { received(report) } }

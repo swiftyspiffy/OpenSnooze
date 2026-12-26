@@ -11,9 +11,22 @@ struct BedsidePresenter: ViewModifier {
     @AppStorage(BedsideLaunch.key) private var enabled = true
 
     func body(content: Content) -> some View {
-        let session = available && phase == .active ? reader.bedsideSession : nil
+        let ready = available && phase == .active
+        let session = ready ? reader.bedsideSession : nil
+        let openedAlert = ready && NotificationSettings.shared.pending == .bedside
         content
             .fullScreenCover(isPresented: $presented) { BedsideView(reader: reader) }
+            .task(id: openedAlert) {
+                // A tap is a manual visit, even after Done or before Bluetooth reconnects.
+                guard openedAlert else { return }
+                while !presented && !canPresent {
+                    do { try await Task.sleep(for: .milliseconds(250)) } catch { return }
+                }
+                guard !Task.isCancelled, NotificationSettings.shared.pending == .bedside else { return }
+                NotificationSettings.shared.pending = nil
+                _ = reader.bedsideLaunch.claim(reader.bedsideSession, enabled: false)
+                presented = true
+            }
             .task(id: session) {
                 guard let session, reader.bedsideLaunch.handled != session else { return }
                 // A child may be showing its own editor, picker or feedback form.
@@ -109,6 +122,7 @@ struct BedsideView: View {
         let library = BedsideScreens.load(stored)
         let screen = library.current
         let ink = Color(bedside: screen.tint)
+        let controlsInk = BedsideColorInput.needsLightInk(screen.tint) ? Color.white : ink
         let immersive = (screen.fadeControls ?? true) && active && !editing && phase == .active && !voiceOver && !switchControl
         let fade = hidden && immersive
         let conserve = lowPower || thermalState == .serious || thermalState == .critical
@@ -181,7 +195,7 @@ struct BedsideView: View {
             .opacity(fade ? 0 : 1).allowsHitTesting(!fade).accessibilityHidden(fade)
         }
         .padding(.vertical, 8)
-        .foregroundStyle(ink).tint(ink)
+        .foregroundStyle(controlsInk).tint(controlsInk)
         .background { BedsideSky(sky: tent ? .black : screen.sky, living: !tent && (screen.livingSky ?? true)).ignoresSafeArea() }
         .contentShape(Rectangle())
         .simultaneousGesture(TapGesture().onEnded { interaction = .now; hidden = false })
@@ -198,6 +212,10 @@ struct BedsideView: View {
         .preferredColorScheme(.dark)
         .recordingNotice()
         .onAppear { DeveloperLog.shared.log(.bedside, .enabled) }
+        // Night can present Bedside directly, independently of the automatic presenter.
+        .onChange(of: phase == .active && NotificationSettings.shared.pending == .bedside, initial: true) { _, opened in
+            if opened { NotificationSettings.shared.pending = nil; hidden = false; interaction = .now }
+        }
         .onChange(of: reader.bedsideSession, initial: true) {
             _ = reader.bedsideLaunch.claim(reader.bedsideSession, enabled: false)
         }

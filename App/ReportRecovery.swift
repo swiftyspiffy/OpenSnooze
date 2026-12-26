@@ -127,7 +127,7 @@ struct MissingReportRouting: ViewModifier {
             }
             .onChange(of: canOpen, initial: true) {
                 guard canOpen, !location.waiting, settings.pendingMissing else { return }
-                settings.pendingMissing = false
+                settings.pending = nil
                 if let machine = library.recoveryMachine { library.recoverReport(from: machine) }
                 else { library.connection = .status }
             }

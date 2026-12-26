@@ -47,6 +47,7 @@
 		39B3BC4BECBB1600A6044D88 /* HomeSharing.swift in Sources */ = {isa = PBXBuildFile; fileRef = B774ADC2900215AD144450B6 /* HomeSharing.swift */; };
 		3B8F1C7FE34D9D60B8B3367F /* ReviewTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7945D7476F7BAF8BAAD22603 /* ReviewTools.swift */; };
 		3CFD397CF87DA5BD7DCD8A52 /* NotificationPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABF8C3A919A17B9C9C84F4A4 /* NotificationPlan.swift */; };
+		416C934B252087FCF4C5AF90 /* BedsideColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = F111CF3A5DC4DA284D19D954 /* BedsideColors.swift */; };
 		457006B418A3488AF7B0298C /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = CE7C436E8ABC3A18568657A6 /* AppShortcuts.xcstrings */; };
 		46E9999CE185EC5579EB4990 /* Machines.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB90B646011F980C6479F312 /* Machines.swift */; };
 		4B64FD0FFBC4BCD5D55C4156 /* Transfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8AC08B612B5611BC2C0E70A /* Transfer.swift */; };
@@ -326,6 +327,7 @@
 		EB42F3926E1096A1D9FBB199 /* AirMiniGATT.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirMiniGATT.swift; sourceTree = "<group>"; };
 		EB47BD17FC1CD6C64FA95E75 /* ActivityHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityHistory.swift; sourceTree = "<group>"; };
 		F04E1152775D366AE596FE73 /* Notebook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notebook.swift; sourceTree = "<group>"; };
+		F111CF3A5DC4DA284D19D954 /* BedsideColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BedsideColors.swift; sourceTree = "<group>"; };
 		F493BD66BC3368A050E1B623 /* NightInsights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightInsights.swift; sourceTree = "<group>"; };
 		F5D71DA2FE92CCB501782136 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		F76C804C9D6EE43CA07A8CAC /* MachineStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MachineStyle.swift; sourceTree = "<group>"; };
@@ -362,6 +364,7 @@
 				86BD2524F6CAC55B3D29D9EC /* Assets.xcassets */,
 				C81CBFEF3E50BBFF98528F17 /* BedsideArt.swift */,
 				4CD6A4C2B378838B94C38AE5 /* BedsideBattery.swift */,
+				F111CF3A5DC4DA284D19D954 /* BedsideColors.swift */,
 				3F9B4D30D8EEEAFB9CC71527 /* BedsideEditor.swift */,
 				17D67651AB8A108BA936588D /* BedsideFace.swift */,
 				29ADD2AA2324365C9AFE74E3 /* BedsideOptions.swift */,
@@ -786,6 +789,7 @@
 				4CB5E4C684788C3E4999725B /* Bedside.swift in Sources */,
 				7798C5B1423528430101FFCF /* BedsideArt.swift in Sources */,
 				6C45962A7DEEA06CBF79B404 /* BedsideBattery.swift in Sources */,
+				416C934B252087FCF4C5AF90 /* BedsideColors.swift in Sources */,
 				AE4065D4D15B17F98C2E63F1 /* BedsideEditor.swift in Sources */,
 				66C1F22F700FCAB57198644B /* BedsideFace.swift in Sources */,
 				C55766588722EFDFB6BDB5E8 /* BedsideOptions.swift in Sources */,

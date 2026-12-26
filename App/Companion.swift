@@ -237,7 +237,7 @@ struct Root: View {
         !bedside && library.support.reviewPending && phase == .active && (selection == 0 || selection == 3) &&
         !StoreCapture.enabled && library.archive?.isSample != true && library.support.consent != .undecided &&
         !askingForMetrics && !reviewingImport && !library.showingNearby && !library.picking && !library.reading && !removing &&
-        !openConnections && !NotificationSettings.shared.pendingMissing && library.incoming == nil && library.candidate == nil && library.connection == nil &&
+        !openConnections && NotificationSettings.shared.pending == nil && library.incoming == nil && library.candidate == nil && library.connection == nil &&
         library.problem == nil && reporting == nil && destination == nil
     }
 
@@ -261,7 +261,8 @@ struct Root: View {
         guard phase == .active, library.saved, library.archive != nil, !askingForMetrics,
               journal.draft == nil, library.connection == nil, !reviewingImport, !library.showingNearby,
               !library.reading, !library.picking, library.candidate == nil, reporting == nil else { return nil }
-        return NotificationSettings.shared.pendingDestination
+        guard case .report(let target) = NotificationSettings.shared.pending else { return nil }
+        return target
     }
 
     @Environment(\.scenePhase) private var phase
@@ -357,7 +358,7 @@ struct Root: View {
         .modifier(JournalPresenter(store: library.notebook, enabled: destination == nil))
         .onChange(of: pendingDestination, initial: true) { _, target in
             guard let target else { return }
-            NotificationSettings.shared.pendingDestination = nil
+            NotificationSettings.shared.pending = nil
             destination = target
         }
         .diagnosticSheet(item: $destination) { target in

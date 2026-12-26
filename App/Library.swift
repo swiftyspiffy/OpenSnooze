@@ -483,8 +483,7 @@ import WidgetKit
             }
             if nearby.enabled { nearby.setEnabled(false) }
             UserDefaults.standard.removeObject(forKey: Self.pendingSurfaces)
-            NotificationSettings.shared.pendingDestination = nil
-            NotificationSettings.shared.pendingMissing = false
+            NotificationSettings.shared.pending = nil
             NotificationSettings.shared.removeReportAndReminders()
             HomeHub.shared.cancel()
             ActivityHistory.shared.clear()

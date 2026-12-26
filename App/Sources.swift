@@ -52,6 +52,7 @@ struct ConnectionButtons: View {
 }
 
 struct ConnectionSheet: View {
+    @State private var bedside = false
     let connection: Connection
     let library: Library
     @Environment(\.dismiss) private var dismiss
@@ -72,6 +73,11 @@ struct ConnectionSheet: View {
                 case .home: SmartHomeView(library: library)
                 }
             }
+            // AirSense and Connection Status already have their own Bedside presenters.
+            // Other connection sheets, including HMS, only open it on an explicit tap.
+            .modifier(BedsidePresenter(reader: library.airSense, presented: $bedside,
+                available: connection != .airSense && connection != .status && NotificationSettings.shared.pending == .bedside,
+                inConnection: true))
             .navigationTitle(connection.localizedTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement:.confirmationAction) { Button("Done") { dismiss() } } }

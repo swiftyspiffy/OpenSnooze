@@ -25,6 +25,58 @@ enum BedsideBrightness {
     }
 }
 
+/// Keep partial edits visible while the preview uses the last valid sRGB color.
+struct BedsideColorInput {
+    private(set) var rgb: Int
+    private(set) var hex: String
+    private(set) var channels: [String]
+    private(set) var valid = true
+
+    init(_ rgb: Int) {
+        self.rgb = rgb
+        hex = Self.code(rgb)
+        channels = Self.components(rgb)
+    }
+
+    static func code(_ rgb: Int) -> String { String(format: "#%06X", rgb) }
+
+    private static func components(_ rgb: Int) -> [String] {
+        [16, 8, 0].map { String((rgb >> $0) & 255) }
+    }
+
+    mutating func setHex(_ text: String) {
+        hex = text
+        var digits = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if digits.first == "#" { digits.removeFirst() }
+        guard digits.utf8.count == 6, digits.allSatisfy(\.isHexDigit), let value = Int(digits, radix: 16)
+        else { valid = false; return }
+        rgb = value
+        channels = Self.components(value)
+        valid = true
+    }
+
+    mutating func setChannel(_ index: Int, to text: String) {
+        channels[index] = text
+        var value = 0
+        for channel in channels {
+            guard channel.utf8.count <= 3, channel.utf8.allSatisfy({ (48...57).contains($0) }),
+                  let part = UInt8(channel) else { valid = false; return }
+            value = value << 8 | Int(part)
+        }
+        rgb = value
+        hex = Self.code(value)
+        valid = true
+    }
+
+    static func needsLightInk(_ rgb: Int) -> Bool {
+        func linear(_ shift: Int) -> Double {
+            let v = Double(rgb >> shift & 255) / 255
+            return v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4)
+        }
+        return 0.2126 * linear(16) + 0.7152 * linear(8) + 0.0722 * linear(0) < 0.179
+    }
+}
+
 /// Local presentation preferences only. No session data or machine settings.
 struct BedsideScreens: Equatable, Codable {
     static let key = "bedside.screens.v1"
@@ -166,6 +218,7 @@ struct BedsideScreen: Codable, Equatable, Identifiable {
     var fadeControls: Bool?
     var livingSky: Bool?
     var tint: Int
+    private var customColors: [Int]?
     var dial: Dial = .rounded
     var position: Position = .middle
     var seconds = true
@@ -199,13 +252,62 @@ struct BedsideScreen: Codable, Equatable, Identifiable {
         }
     }
 
-    // Quick colors are a subset of the editor palette. Preserve per-item overrides.
+    // Older designs only saved the active tint. Keep it in the rotation even
+    // if it was one of the editor-only swatches, such as Rose or Honey.
+    private static let defaults = [0x89F0DC, 0x92DEFF, 0xC2B3FF, 0xFF837D, 0xFFAB76, 0xFFFFFF]
+    var colors: [Int] {
+        var choices = customColors ?? Self.defaults
+        if !choices.contains(tint) { choices.append(tint) }
+        return choices
+    }
+
+    mutating func selectColor(_ rgb: Int) {
+        let choices = colors
+        guard choices.contains(rgb) else { return }
+        if customColors == nil && choices != Self.defaults { customColors = choices }
+        tint = rgb
+    }
+
     mutating func cycleTint() {
-        let colors = [0x89F0DC, 0x92DEFF, 0xC2B3FF, 0xFF837D, 0xFFAB76, 0xFFFFFF]
-        tint = colors[((colors.firstIndex(of: tint) ?? -1) + 1) % colors.count]
+        let choices = colors
+        guard let index = choices.firstIndex(of: tint) else { return }
+        selectColor(choices[(index + 1) % choices.count])
+    }
+
+    mutating func saveColor(_ rgb: Int, adding: Bool) {
+        var choices = colors
+        guard (0...0xFFFFFF).contains(rgb), !choices.contains(rgb) else { return }
+        if adding { choices.append(rgb) }
+        else if let index = choices.firstIndex(of: tint) { choices[index] = rgb }
+        customColors = choices
+        tint = rgb
+    }
+
+    mutating func removeColor() {
+        var choices = colors
+        guard choices.count > 1, let index = choices.firstIndex(of: tint) else { return }
+        choices.remove(at: index)
+        customColors = choices
+        tint = choices[index % choices.count]
+    }
+
+    mutating func moveColor(forward: Bool) {
+        var choices = colors
+        guard let index = choices.firstIndex(of: tint) else { return }
+        let next = index + (forward ? 1 : -1)
+        guard choices.indices.contains(next) else { return }
+        choices.swapAt(index, next)
+        customColors = choices
+    }
+
+    mutating func resetColors() {
+        customColors = nil
+        tint = BedsideScreen(style: style).tint
     }
 
     var valid: Bool {
+        let choices = colors
+        return choices.allSatisfy { (0...0xFFFFFF).contains($0) } && Set(choices).count == choices.count &&
         !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
         Set(items.map(\.kind)).count == items.count &&
         (contains(.clock) || contains(.elapsed)) &&

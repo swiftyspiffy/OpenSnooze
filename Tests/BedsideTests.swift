@@ -172,3 +172,87 @@ import Testing
     library.current.cycleTint()
     #expect(colors.contains(library.current.tint))
 }
+
+@Test func bedsideEditsReordersAndCyclesOnlySavedColors() throws {
+    var library = BedsideScreens()
+    let original = library.current
+    library.add(original)
+    library.current.items[0].color = original.tint
+    library.current.saveColor(0x0123AB, adding: false)
+    #expect(library.current.colors.first == 0x0123AB)
+    library.current.saveColor(0x440022, adding: true)
+    #expect(library.current.colors.last == 0x440022)
+    #expect(library.current.tint == 0x440022)
+    library.current.moveColor(forward: false)
+    #expect(library.current.colors.suffix(2) == [0x440022, 0xFFFFFF])
+    library.current.cycleTint()
+    #expect(library.current.tint == 0xFFFFFF)
+    library.current.removeColor()
+    #expect(library.current.tint == 0x0123AB)
+    #expect(!library.current.colors.contains(0xFFFFFF))
+    #expect(library.screens.first == original)
+    #expect(BedsideScreens.load(try JSONEncoder().encode(library)) == library)
+    library.current.resetColors()
+    #expect(library.current.colors == original.colors)
+    #expect(library.current.items[0].color == original.tint)
+    #expect(library.current.name != original.name)
+}
+
+@Test func bedsidePaletteProtectsTheLastColorAndSkipsDuplicates() {
+    var screen = BedsideScreen(style: .quiet)
+    let original = screen
+    screen.saveColor(0xFFFFFF, adding: false)
+    screen.saveColor(screen.tint, adding: true)
+    screen.saveColor(-1, adding: false)
+    screen.saveColor(0x1000000, adding: true)
+    #expect(screen == original)
+    for _ in 0..<10 { screen.removeColor() }
+    let last = screen.tint
+    screen.cycleTint()
+    #expect(screen.colors == [last])
+    #expect(screen.tint == last)
+    screen.saveColor(0, adding: false)
+    #expect(screen.colors == [0])
+}
+
+@Test func bedsideRetainsLegacySwatchesAcrossTapsAndReloads() throws {
+    var library = BedsideScreens()
+    library.current.tint = 0xFFADCF
+    let data = try JSONEncoder().encode(library)
+    #expect(!String(decoding: data, as: UTF8.self).contains("customColors"))
+    library = BedsideScreens.load(data)
+    let colors = library.current.colors
+    for _ in colors {
+        library.current.cycleTint()
+        library = BedsideScreens.load(try JSONEncoder().encode(library))
+        #expect(library.current.colors == colors)
+    }
+    #expect(library.current.tint == 0xFFADCF)
+}
+
+@Test func bedsideColorInputHandlesPartialValuesAndExactSRGB() {
+    var color = BedsideColorInput(0x00FF10)
+    #expect(color.hex == "#00FF10")
+    #expect(color.channels == ["0", "255", "16"])
+    for invalid in ["", "#12345", "##123456", "#ABCDEF80", "-00001", "00gg11"] {
+        color.setHex(invalid)
+        #expect(!color.valid)
+        #expect(color.rgb == 0x00FF10)
+    }
+    color.setHex("  #01aBcD\n")
+    #expect(color.valid && color.rgb == 0x01ABCD)
+    #expect(color.channels == ["1", "171", "205"])
+    for invalid in ["", "-1", "256", "1234", "A0"] {
+        color.setChannel(0, to: invalid)
+        #expect(!color.valid)
+        #expect(color.rgb == 0x01ABCD)
+    }
+    color.setChannel(2, to: "0")
+    #expect(!color.valid)
+    color.setChannel(0, to: "255")
+    #expect(color.valid && color.hex == "#FFAB00")
+    color.setHex("000000")
+    #expect(color.valid && color.rgb == 0)
+    #expect(BedsideColorInput.needsLightInk(0))
+    #expect(!BedsideColorInput.needsLightInk(0xFFFFFF))
+}

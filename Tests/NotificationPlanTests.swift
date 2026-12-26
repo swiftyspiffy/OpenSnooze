@@ -240,3 +240,15 @@ private func report(_ nights: [Night], sample: Bool = false) throws -> Archive {
     #expect(ReportDestination.resolve(identifier: "stock-invalid", data: nil) == nil)
     #expect(ReportDestination.resolve(identifier: "test", data: Data()) == nil)
 }
+
+@Test func tappingOnlyTheRealSessionStartOpensBedside() throws {
+    let report = ReportDestination.part(UUID())
+    let data = try PropertyListEncoder().encode(report)
+    #expect(AlertDestination.resolve(identifier: "notify.started", data: nil, opened: true) == .bedside)
+    #expect(AlertDestination.resolve(identifier: "notify.started", data: nil, opened: false) == nil)
+    for id in ["notify.test", "notify.stopped", "notify.started.test", "notify.bedtime", "notify.imported"] {
+        #expect(AlertDestination.resolve(identifier: id, data: nil, opened: true) == nil)
+    }
+    #expect(AlertDestination.resolve(identifier: "notify.missing.1", data: nil, opened: true) == .missing)
+    #expect(AlertDestination.resolve(identifier: "schedule.1", data: data, opened: true) == .report(report))
+}

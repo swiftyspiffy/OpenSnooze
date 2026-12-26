@@ -1,36 +1,17 @@
 import SwiftUI
 
-private struct BedsidePalette: View {
-    @Binding var color: Int
-    private static let colors = [
-        (String(localized: "Mint"), 0x89F0DC), (String(localized: "Ice"), 0x92DEFF), (String(localized: "Lilac"), 0xC2B3FF), (String(localized: "Rose"), 0xFFADCF),
-        (String(localized: "Coral"), 0xFF837D), (String(localized: "Peach"), 0xFFAB76), (String(localized: "Honey"), 0xFFD6A3), (String(localized: "White"), 0xFFFFFF)
-    ]
-
-    var body: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 4), spacing: 4) {
-            ForEach(Self.colors, id: \.1) { name, rgb in
-                Button { color = rgb } label: {
-                    RoundedRectangle(cornerRadius: 14).fill(Color(bedside: rgb))
-                        .overlay(RoundedRectangle(cornerRadius: 14).stroke(.gray.opacity(0.35)))
-                        .overlay {
-                            if color == rgb { Image(systemName: "checkmark").font(.headline).foregroundStyle(.black) }
-                        }
-                        .frame(height: 44)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(name)
-                .accessibilityAddTraits(color == rgb ? .isSelected : [])
-            }
-        }
-    }
-}
-
 struct BedsideStyleOptions: View {
     @Binding var screen: BedsideScreen
     @Environment(\.dynamicTypeSize) private var type
 
     var body: some View {
+        Section {
+            BedsidePalette(screen: $screen)
+        } header: {
+            Text("Main color")
+        } footer: {
+            Text("Swipe up or down for brightness. Tap to change color.")
+        }
         Section("Background") {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: type.isAccessibilitySize ? 1 : 2), spacing: 10) {
                 ForEach(BedsideScreen.Sky.allCases, id: \.self) { sky in
@@ -54,7 +35,6 @@ struct BedsideStyleOptions: View {
                 }
             }
         }
-        Section("Main color") { BedsidePalette(color: $screen.tint) }
         if screen.contains(.clock) || screen.contains(.elapsed) || screen.contains(.moon) {
             Section {
                 if screen.contains(.clock) {
@@ -63,7 +43,6 @@ struct BedsideStyleOptions: View {
                     }
                 }
                 Toggle("Fade controls after 8 seconds", isOn: Binding(get: { screen.fadeControls ?? true }, set: { screen.fadeControls = $0 }))
-                Text("Swipe up or down for brightness. Tap to change color.").font(.footnote).foregroundStyle(Color.detailText)
                 if screen.sky != .black {
                     Toggle("Sky changes through the night", isOn: Binding(get: { screen.livingSky ?? true }, set: { screen.livingSky = $0 }))
                 }
@@ -150,8 +129,8 @@ struct BedsideLayoutOptions: View {
         Toggle("Use main color", isOn: Binding(get: { binding.wrappedValue.color == nil },
             set: { binding.wrappedValue.color = $0 ? nil : screen.tint }))
         if binding.wrappedValue.color != nil {
-            BedsidePalette(color: Binding(get: { binding.wrappedValue.color ?? screen.tint },
-                                         set: { binding.wrappedValue.color = $0 }))
+            BedsideItemColor(screen: screen, color: Binding(get: { binding.wrappedValue.color ?? screen.tint },
+                                                             set: { binding.wrappedValue.color = $0 }))
         }
         if screen.canHide(kind) {
             Button("Hide \(kind.localizedTitle)", systemImage: "eye.slash") {

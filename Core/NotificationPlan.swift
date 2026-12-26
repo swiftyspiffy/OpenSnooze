@@ -1,5 +1,17 @@
 import Foundation
 
+/// Only an explicit tap on a delivered alert can request navigation.
+enum AlertDestination: Equatable, Sendable {
+    case bedside, missing, report(ReportDestination)
+
+    static func resolve(identifier: String, data: Data?, opened: Bool) -> Self? {
+        guard opened else { return nil }
+        if identifier == AlertEvent.started.key { return .bedside }
+        if identifier.hasPrefix(AlertEvent.missing.key + ".") { return .missing }
+        return ReportDestination.resolve(identifier: identifier, data: data).map(Self.report)
+    }
+}
+
 // A local navigation hint, never the readings or a copy of the report.
 enum ReportDestination: Codable, Hashable, Identifiable, Sendable {
     case night(Day, machine: UUID?)

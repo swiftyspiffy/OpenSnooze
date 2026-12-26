@@ -225,16 +225,23 @@ struct TentFace: View {
                     .monospacedDigit().lineLimit(1).minimumScaleFactor(0.35)
                 Text(snapshot.now, format: .dateTime.weekday(.wide).month(.abbreviated).day())
                     .font(.headline).lineLimit(1).minimumScaleFactor(0.6)
-            }.frame(maxWidth: .infinity)
+                    .foregroundStyle(color(for: .date))
+            }.foregroundStyle(color(for: .clock)).frame(maxWidth: .infinity)
             Rectangle().fill(tint.opacity(0.28)).frame(width: 1, height: height * 0.6)
             VStack(spacing: 6) {
                 if let duration = snapshot.therapyTime(seconds: false) {
                     Text(duration).font(.system(size: max(30, scale * 0.65), weight: .medium, design: .rounded))
                         .monospacedDigit().lineLimit(1).minimumScaleFactor(0.52)
+                        .foregroundStyle(color(for: .elapsed))
                 }
                 Label(snapshot.status, systemImage: snapshot.warning ? "antenna.radiowaves.left.and.right.slash" : "moon.stars.fill")
                     .font(.headline).lineLimit(2).minimumScaleFactor(0.65)
+                    .foregroundStyle(color(for: .status))
             }.frame(maxWidth: .infinity)
         }
+    }
+
+    private func color(for kind: BedsideScreen.Kind) -> Color {
+        Color(bedside: screen.items.first { $0.kind == kind }?.color ?? screen.tint)
     }
 }

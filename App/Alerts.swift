@@ -8,12 +8,12 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
     // Finish both callbacks explicitly on main, after handling the notification.
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
                                 withCompletionHandler completionHandler: @escaping @Sendable () -> Void) {
-        let missing = response.notification.request.identifier.hasPrefix(AlertEvent.missing.key + ".")
         let request = response.notification.request
-        let destination = ReportDestination.resolve(identifier: request.identifier, data: request.content.userInfo["destination"] as? Data)
+        let target = AlertDestination.resolve(identifier: request.identifier,
+            data: request.content.userInfo["destination"] as? Data,
+            opened: response.actionIdentifier == UNNotificationDefaultActionIdentifier)
         DispatchQueue.main.async {
-            if let destination { NotificationSettings.shared.pendingDestination = destination }
-            if missing { NotificationSettings.shared.pendingMissing = true }
+            if let target { NotificationSettings.shared.pending = target }
             completionHandler()
         }
     }
@@ -31,8 +31,8 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
 
 @MainActor @Observable final class NotificationSettings {
     static let shared = NotificationSettings()
-    var pendingDestination: ReportDestination?
-    var pendingMissing = false
+    var pending: AlertDestination?
+    var pendingMissing: Bool { pending == .missing }
     private let center = UNUserNotificationCenter.current()
     private var enabled = Set<AlertEvent>()
     private(set) var extra = (try? JSONDecoder().decode([AlertRule].self,
