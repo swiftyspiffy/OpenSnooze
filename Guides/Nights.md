@@ -4,7 +4,7 @@
 
 ## Reading a night
 
-Swipe across the score card or use the date arrows to move between recorded nights. Tap the date for the calendar. The rings show scores out of 100. If the report has no scores, the tiles show therapy time. Tap the score to see its breakdown. The sky follows the local time on your device.
+Swipe across the score card or use the date arrows to move between recorded nights. Tap **Latest** to return to your most recent report. Tap the date for the calendar. Switch between **Score** and **Hours** when scores are available. The rings show scores out of 100. If the report has no scores, the tiles show therapy time. Tap the score to see its breakdown. The sky follows the local time on your device.
 
 Tap the score for an animated breakdown when all four components are available. Small graphs beside the four measurements cover seven reporting dates, leaving gaps for missing readings. Calendar tiles use a dashed outline for partial nights, plain dim dates for missing reports and a plane for use of a travel machine. A plane means the source was an AirMini or Transcend Micro, even if you were at home.
 
@@ -14,7 +14,7 @@ Slide along **Nightly timeline** or tap **Next event** to see what happened at t
 
 **Night details** shows up to three highlights. For AirSense 11, these are the typical (median) breathing rate, mask leak and mask pressure when available. The mask seal score still uses the 95th percentile leak. Tap the card for therapy minutes by hour, available live or imported signals and the complete list of readings. Only sessions with known start and end times contribute to the hourly graph.
 
-Open **Night → … → Compare nights** and tap either date to change it. **Customize Night** lets you drag cards into order or tap one to pin or hide it. The layout stays on this device. **Milestones** shows awards earned from completed nights in the selected machine history, alongside imported milestones. OpenSnooze keeps the dates, writes its own titles and descriptions, and uses a general message for milestones it doesn’t recognize. This applies to saved histories and new exports, too. A travel night means a recorded night on a Transcend Micro or AirMini.
+Open **Night → … → Compare nights** and tap either date to change it. Signed changes show how the second night differs from the first when readings are comparable. **Customize Night** lets you drag cards into order or tap one to pin or hide it. The layout stays on this device. **Milestones** shows awards earned from completed nights in the selected machine history, alongside imported milestones. OpenSnooze keeps the dates, writes its own titles and descriptions, and uses a general message for milestones it doesn’t recognize. This applies to saved histories and new exports, too. A travel night means a recorded night on a Transcend Micro or AirMini.
 
 On iPad, a wide window keeps the calendar beside the report. Use Command–Left and Command–Right to move through nights. History gives charts extra space, and Settings and Equipment use two columns when they fit. Narrow windows return to a single reading order. For the same history on both devices, turn on nearby sync or transfer an OpenSnooze JSON backup. Each device keeps its own copy.
 
@@ -35,8 +35,8 @@ On the Night screen and in History, the ring fills in proportion to the score. T
 
 ## Journal and equipment
 
-- **Night → … → Sleep journal** saves tags and a note for the chosen date across machines. In **History → Journal & comparisons**, select a tag to compare completed therapy nights with other journal entries. Unlogged dates are excluded.
-- **Equipment → Equipment log & spares** records first use and replacements by machine. Enter the date shown on the first report using that part. Usage counts all recorded minutes on that machine from the latest replacement, including partial nights. Expand the part and tap a date to compare up to 14 completed therapy nights before and after it. The change date counts as after. You can also compare any date from History.
+- **Night → … → Sleep journal** saves tags and a note for the chosen date across machines. In **History → Journal & comparisons**, use **+** to pick a date and write or edit its entry. Drafts survive app lock and sync, but closing the app can discard them. In **History → Journal & comparisons**, select a tag to compare completed therapy nights with other journal entries. Unlogged dates are excluded.
+- **Equipment → Equipment log & spares** records first use and replacements by machine. Enter the date shown on the first report using that part. Usage counts all recorded minutes on that machine from the latest replacement, including partial nights. Expand the part and tap a date to compare up to 14 completed therapy nights before and after it. The change date counts as after. If you log a replacement by mistake, tap **Undo replacement** to restore the previous dates and spare count. You can also compare any date from History.
 - Expand a part and tap **Spares & usage goal** to count the extras you have on hand. Choose **Notify when low** for a reminder at your chosen level. When recording a replacement, leave **Take one from my spares** on if you used one. Entering the same date twice uses only one spare.
 - The journal and equipment log stay on this device in a protected file excluded from backups, report exports, feedback and nearby sync. Deleting all reports clears both. Deleting one machine removes its parts and keeps shared journal entries.
 
@@ -68,7 +68,7 @@ Dashed lines give context. The [adult sleep study reference](https://pmc.ncbi.nl
 
 ### Notifications
 
-Open **Settings → Notifications** or **Help & feedback → Notifications** on the welcome screen. Each alert is optional. Choose one, edit the title, message and sound, then tap **Turn on**. **Send this preview as a test** sends a one-time test without enabling the schedule. Anyone who can see Lock Screen previews may see the message and numbers. New alerts keep results private. Turn on **Show my numbers** to choose readings, or turn it off to omit dates and numbers. Existing selections are preserved. Check your custom text too.
+Open **Settings → Notifications** or **Help & feedback → Notifications** on the welcome screen. Each alert is optional. Choose one, edit the title, message and sound, then tap **Turn on**. **Send this preview as a test** sends a one-time test without enabling the schedule. Anyone who can see Lock Screen previews may see the message and numbers. New alerts keep results private. Turn on **Show my numbers** to choose readings, or turn it off to omit dates and numbers. Existing selections are preserved. Check your custom text too. Tap a summary to open its night, a recap to open its seven-day chart, or a low-stock alert to see the part. Unlock the app first if prompted.
 
 - **Add summary** and **Add recap** let you set up to four additional schedules, each with separate days, timing, wording, readings and sound. Open an additional schedule to edit or remove it.
 - **Missing report** checks yesterday’s reporting date in the selected view. Choose a time after your usual wake-up. Tap the reminder for connection status, then **Connect or recover nights** to read AirSense history. Reminders are planned one week ahead and refreshed as you open the app and save reports.

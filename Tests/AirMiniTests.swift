@@ -143,3 +143,27 @@ private let channel = AirMiniLog.Channel.self
         try Transfer.read(Data(input.replacingOccurrences(of: "2024-05-14", with: "bad").utf8))
     }
 }
+
+@Test func explicitShorterDashboardCorrectionSurvivesAMergeAndNearbySync() throws {
+    var draft = try dashboard()
+    let first = try draft.report(addingTo: nil)
+    var library = MachineLibrary()
+    try library.add(first)
+    draft.day = mayNight.advanced(1)
+    try library.add(draft.report(addingTo: nil))
+    let before = try #require(library.current)
+    draft.day = mayNight
+    draft.hours = "4"
+    let shorter = try draft.report(addingTo: nil)
+    let routine = try library.preview(shorter)
+    #expect(routine.updated == 0 && routine.unchanged == 1 && routine.replacing == nil)
+    let plan = try library.preview(shorter, dashboard: true)
+    #expect(plan.replacing?.minutes == 360 && plan.updated == 1)
+    let after = plan.machine.archive
+    #expect(after.nights.map(\.minutes) == [240, 360])
+    #expect(try NearbyReport.merge(before, after) == after)
+    #expect(try NearbyReport.merge(after, before) == after)
+    #expect(try plan.book.preview(shorter, dashboard: true).unchanged == 1)
+    #expect(try plan.book.preview(first).updated == 0)
+    #expect(throws: Transfer.Problem.invalid) { try library.preview(before, dashboard: true) }
+}

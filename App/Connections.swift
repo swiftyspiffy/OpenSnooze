@@ -5,6 +5,13 @@ enum SessionTiming {
     static var grace: Int { UserDefaults.standard.integer(forKey: "session.grace") }
 }
 
+extension AirSenseReader {
+    var latestSync: Date? {
+        let recent = ActivityHistory.shared.records.first { $0.kind == .synced || ($0.kind == .recovered && $0.detail == .saved) }
+        return [recent?.date, lastSync].compactMap { $0 }.max()
+    }
+}
+
 struct ConnectionStatus: View {
     @Environment(\.walkthrough) private var guide
 
@@ -13,6 +20,7 @@ struct ConnectionStatus: View {
     @AppStorage("session.minimum") private var minimum = 0
     @AppStorage("session.grace") private var grace = 0
     @State private var clearing = false
+    @State private var filter = ActivityRecord.Filter.all
     @State private var bedside = false
 
     private var status: String {
@@ -48,7 +56,7 @@ struct ConnectionStatus: View {
                 Button("Bedside mode", systemImage: "bed.double.fill") { bedside = true }
                 let records = history.records
                 dated(String(localized: "Last contact"), reader.lastContact ?? records.first { $0.kind == .connected }?.date)
-                dated(String(localized: "Last sync"), records.first { $0.kind == .synced }?.date ?? reader.lastSync)
+                dated(String(localized: "Last sync"), reader.latestSync)
                 let count = records.filter { $0.kind == .reconnect && Date.now.timeIntervalSince($0.date) < 86400 }.count
                 LabeledContent("Reconnects in 24 hours", value: String(count))
                 let waiting = HomeHub.shared.destinations.reduce(0) { $0 + $1.queued }
@@ -70,9 +78,18 @@ struct ConnectionStatus: View {
                 Text("Ignore quick mask checks or a short break during the night. This affects alerts and smart home routines. A delayed change needs confirmation from the machine. Locking your screen can delay confirmation or skip a routine.")
             }
             Section {
+                Picker("Filter", selection: $filter) {
+                    Text("All").tag(ActivityRecord.Filter.all)
+                    Text("Errors").tag(ActivityRecord.Filter.errors)
+                    Text("Bluetooth").tag(ActivityRecord.Filter.bluetooth)
+                    Text("Sync").tag(ActivityRecord.Filter.sync)
+                    Text("Smart home").tag(ActivityRecord.Filter.home)
+                }
+                let filtered = history.records.filter(filter.includes)
                 if history.records.isEmpty { Text("Connection, session and delivery events will appear here.") }
+                else if filtered.isEmpty { Text("No matching activity").foregroundStyle(Color.detailText) }
                 if history.storageError { Text("Couldn’t save activity on this device.") }
-                ForEach(history.records) { record in
+                ForEach(filtered) { record in
                     VStack(alignment: .leading, spacing: 4) {
                         Text(record.title).font(.body.weight(.medium))
                         Text([record.diagnostic.summary, record.date.formatted(date: .abbreviated, time: .standard)]
@@ -84,7 +101,7 @@ struct ConnectionStatus: View {
                 HStack {
                     Text("Recent activity")
                     Spacer()
-                    Button("Clear") { clearing = true }.disabled(history.records.isEmpty)
+                    Button("Clear all") { clearing = true }.disabled(history.records.isEmpty)
                 }
             } footer: { Text("Only the last 2,000 events are kept on this device. No addresses or readings.") }
         }
@@ -228,6 +245,20 @@ struct ImportOptions: View {
     let item: Archive
     @Binding var share: Bool
     let finish: () -> Void
+    @State private var failed = false
+    @State private var replacing = false
+    @State private var plan: MachineLibrary.ImportPlan?
+    @State private var prepared: Choice?
+
+    private struct Choice: Equatable {
+        let revision: UUID
+        let target: UUID?
+        let separate: Bool
+    }
+
+    private var choice: Choice {
+        Choice(revision: library.revision, target: library.importTarget, separate: library.makeNew)
+    }
 
     var body: some View {
         if item.isSample {
@@ -238,38 +269,92 @@ struct ImportOptions: View {
                 library.candidate = nil
             }.disabled(library.saved)
         } else {
-            if HomeHub.shared.nightly.contains(where: { settings in
-                HomeEvent(archive: item, fields: settings.fields)?.routed(settings, key: library.importKey)?.summary.isEmpty == false
-            }) {
-                Section {
-                    Toggle("Send this night to my smart home", isOn: $share)
-                    ForEach(HomeHub.shared.nightly, id: \.channel) { settings in
-                        if let event = HomeEvent(archive: item, fields: settings.fields)?.routed(settings, key: library.importKey), !event.summary.isEmpty {
-                            let host = (try? settings.destination().host) ?? settings.route.localizedTitle
-                            Text([settings.label, host, event.date].compactMap { $0 }.joined(separator: " · ") + "\n" + event.summary.joined(separator: " · "))
-                                .font(.footnote)
+            let matches = library.matches
+            let needsChoice = !library.makeNew && matches.count > 1 && !matches.contains { $0.id == library.importTarget }
+            Section {
+                if !matches.isEmpty && library.newPairing == nil {
+                    Toggle("Save as a different machine", isOn: $library.makeNew)
+                }
+                if !library.makeNew && matches.count > 1 {
+                    Picker("Add to", selection: $library.importTarget) {
+                        Text("Choose a machine").tag(UUID?.none)
+                        ForEach(matches) { Text($0.name).tag(Optional($0.id)) }
+                    }
+                }
+                if !needsChoice {
+                    if prepared != choice {
+                        ProgressView().task(id: choice) { await prepare(choice) }
+                    } else if let plan {
+                        LabeledContent("Machine", value: plan.machine.name)
+                        LabeledContent("New nights", value: "\(plan.added)")
+                        LabeledContent("Updated nights", value: "\(plan.updated)")
+                        LabeledContent("Unchanged nights", value: "\(plan.unchanged)")
+                        if plan.updated + plan.added == 0 {
+                            Label("No changes to saved nights", systemImage: "checkmark.circle")
                         }
+                        if let prior = plan.replacing, let night = item.nights.first {
+                            Label("Replace this night?", systemImage: "exclamationmark.triangle")
+                            Text("\(prior.usageLabel) → \(night.usageLabel)").monospacedDigit()
+                        }
+                    } else {
+                        Text("We couldn’t prepare this report.")
                     }
                 }
             }
-            Section {
-                if !library.matches.isEmpty && library.newPairing == nil {
-                    Toggle("Save as a different machine", isOn: $library.makeNew)
-                    if !library.makeNew {
-                        Picker("Add to", selection: $library.importTarget) {
-                            ForEach(library.matches) { Text($0.name).tag(Optional($0.id)) }
-                        }.onAppear { if library.importTarget == nil { library.importTarget = library.matches.first?.id } }
+            if let plan, prepared == choice, !needsChoice {
+                sharingOptions
+                Section {
+                    Button("Save nights") {
+                        if plan.replacing != nil { replacing = true }
+                        else { save(plan) }
+                    }
+                    .confirmationDialog("Replace this night?", isPresented: $replacing, titleVisibility: .visible) {
+                        Button("Replace", role: .destructive) { save(plan) }
+                    }
+                    .alert("Could not save the report. Check the device’s free space and try again.", isPresented: $failed) {
+                        Button("Retry") { save(plan) }
+                        Button("Cancel", role: .cancel) {}
+                    }
+                } footer: {
+                    if item.source == MyAirAccount.source {
+                        Text("Adds your myAir history alongside your other machines. Each date counts once in All machines.")
+                    } else {
+                        Text("Your current machine selection will stay the same.")
                     }
                 }
-                Button("Save nights") {
-                    finish()
-                    library.install(shareWithHome: share)
-                }
-            } footer: {
-                if item.source == MyAirAccount.source {
-                    Text("Adds your myAir history alongside your other machines. Each date counts once in All machines.")
-                } else {
-                    Text("Adds new dates and keeps your other machines. A longer or complete night can update an earlier reading. All machines will be shown together, including on any surfaces you’ve enabled.")
+            }
+        }
+    }
+
+    private func prepare(_ selected: Choice) async {
+        let book = library.book, pairing = library.newPairing, dashboard = library.dashboardEntry, report = item
+        let preview = await Task.detached(priority: .userInitiated) {
+            try? book.preview(report, pairing: pairing, target: selected.target,
+                              newProfile: selected.separate, dashboard: dashboard)
+        }.value
+        guard !Task.isCancelled, choice == selected else { return }
+        plan = preview
+        prepared = selected
+    }
+
+    private func save(_ plan: MachineLibrary.ImportPlan) {
+        guard let prepared, prepared == choice else { return }
+        if library.install(plan, revision: prepared.revision, shareWithHome: share) { finish() }
+        else { failed = true }
+    }
+
+    @ViewBuilder private var sharingOptions: some View {
+        if HomeHub.shared.nightly.contains(where: { settings in
+            HomeEvent(archive: item, fields: settings.fields)?.routed(settings, key: library.importKey)?.summary.isEmpty == false
+        }) {
+            Section {
+                Toggle("Send this night to my smart home", isOn: $share)
+                ForEach(HomeHub.shared.nightly, id: \.channel) { settings in
+                    if let event = HomeEvent(archive: item, fields: settings.fields)?.routed(settings, key: library.importKey), !event.summary.isEmpty {
+                        let host = (try? settings.destination().host) ?? settings.route.localizedTitle
+                        Text([settings.label, host, event.date].compactMap { $0 }.joined(separator: " · ") + "\n" + event.summary.joined(separator: " · "))
+                            .font(.footnote)
+                    }
                 }
             }
         }

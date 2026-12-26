@@ -127,7 +127,7 @@ struct MetricDetails: View {
                     Label(trend.name, systemImage: trend.icon).foregroundStyle(Color.seafoam).font(.headline)
                     Text(trend.labeledValue(for: night))
                         .font(.system(.largeTitle, design: .rounded, weight: .bold)).monospacedDigit()
-                    Text(night.day.label + (night.provisional == true ? String(localized: " · In progress") : ""))
+                    Text(night.day.label + (night.provisional == true ? String(localized: " · Partial") : ""))
                     if let change = trend.difference(night, from: previous), let previous {
                         Text("\(change) since \(previous.day.short)").fontWeight(.semibold).foregroundStyle(Color.seafoam)
                     }

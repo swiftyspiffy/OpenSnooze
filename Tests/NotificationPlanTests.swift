@@ -223,3 +223,20 @@ private func report(_ nights: [Night], sample: Bool = false) throws -> Archive {
         #expect(AlertField.score.detail([night, other]) == nil)
     }
 }
+
+@Test func notificationDestinationsKeepReportDatesAndResolveRestockIDs() throws {
+    let monday = try timestamp("2026-12-21T07:00:00Z")
+    let day = Day(local: monday, zone: .gmt)
+    let archive = try report([Night(day: day.advanced(-3), minutes: 410)])
+    let weekly = AlertRule(.weekly).clockSummaries(archive, now: monday, calendar: Day.calendar)
+    #expect(weekly.first?.through == day.advanced(-1))
+    let id = UUID()
+    let targets: [ReportDestination] = [.night(day, machine: id), .session(ended: monday, machine: nil), .week(day, machine: nil)]
+    for target in targets {
+        let data = try PropertyListEncoder().encode(target)
+        #expect(ReportDestination.resolve(identifier: "schedule.test.3", data: data) == target)
+    }
+    #expect(ReportDestination.resolve(identifier: "stock-\(id)", data: nil) == .part(id))
+    #expect(ReportDestination.resolve(identifier: "stock-invalid", data: nil) == nil)
+    #expect(ReportDestination.resolve(identifier: "test", data: Data()) == nil)
+}

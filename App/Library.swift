@@ -14,10 +14,15 @@ import WidgetKit
     var walkthrough: GuideExample?
     var airSenseReview: AirSenseReport?
     private(set) var book = MachineLibrary()
+    var dashboardEntry = false
     var importTarget: UUID?
     var makeNew = false
     var newPairing: UUID? { airSenseReview?.archive == candidate ? airSenseReview?.historyID : nil }
-    var matches: [MachineProfile] { candidate.map { book.backupMatches($0) } ?? [] }
+    var matches: [MachineProfile] {
+        guard let candidate else { return [] }
+        if let newPairing { return book.matching(candidate, pairing: newPairing) }
+        return book.backupMatches(candidate)
+    }
     var importKey: String? {
         if let newPairing { return newPairing.uuidString }
         guard !makeNew else { return nil }
@@ -36,6 +41,7 @@ import WidgetKit
     struct Receipt {
         let date = Date()
         let message: String
+        var imported: ReportDestination?
     }
     private(set) var receipt: Receipt?
     // Value snapshots share unchanged arrays. No second medical record is written to disk.
@@ -123,7 +129,7 @@ import WidgetKit
         }
         refreshSurfaces()
         if pending, let archive {
-            NotificationSettings.shared.refreshCalendar(archive)
+            NotificationSettings.shared.refreshCalendar(archive, machine: book.selected)
             UserDefaults.standard.removeObject(forKey: Self.pendingSurfaces)
         }
     }
@@ -182,7 +188,7 @@ import WidgetKit
         ActivityHistory.shared.log(.library, .saved)
         if UIApplication.shared.isProtectedDataAvailable {
             refreshSurfaces()
-            NotificationSettings.shared.refreshCalendar(current)
+            NotificationSettings.shared.refreshCalendar(current, machine: next.selected)
             NotificationSettings.shared.refreshMissing(current)
         } else {
             revision = UUID()
@@ -361,34 +367,39 @@ import WidgetKit
         support.didConnectMachine(isSample: archive?.isSample == true)
     }
 
-    func install(shareWithHome: Bool) {
-        guard let record = candidate, !record.isSample, !record.nights.isEmpty else { return }
+    func install(_ plan: MachineLibrary.ImportPlan, revision reviewed: UUID, shareWithHome: Bool) -> Bool {
+        guard reviewed == revision, let record = candidate, !record.isSample, !record.nights.isEmpty else { return false }
         do {
-            var next = book
             let key = importKey
-            let decision = try next.add(record, pairing: newPairing, to: importTarget, newProfile: makeNew && newPairing == nil)
-            ActivityHistory.shared.log(.history, decision)
-            next.selected = nil
             let previous = book
+            let next = plan.book
             try commit(next)
+            ActivityHistory.shared.log(.history, plan.detail)
             ActivityHistory.shared.log(newPairing == nil ? .imported : .synced)
             support.didSaveImport(isSample: false)
             receipt = Receipt(message: record.incomplete ? String(localized: "Available nights saved") :
                                 newPairing == nil ? String(localized: "Report saved") : String(localized: "You’re all caught up!"))
+            if let day = (AirSenseSummary.nightly(record).latestForAlert ?? record.nights.last)?.day {
+                receipt?.imported = .night(day, machine: plan.machine.id)
+            }
             if record.source != MyAirAccount.source, record.nights.last?.readingScope != .pdfChart {
-                NotificationSettings.shared.receivedNight(record, pairing: newPairing)
+                NotificationSettings.shared.receivedNight(record, pairing: newPairing, machine: plan.machine.id)
             }
             let destinations = HomeHub.shared.destinations
             let prior = Set(destinations.flatMap { $0.pendingNightIDs })
             if shareWithHome { HomeHub.shared.installed(record, key: key) }
+            undoImport = nil
             if next.machines != previous.machines {
                 undoImport = UndoImport(previous: previous, source: record.device ?? record.source, count: record.nights.count,
                                         queued: Set(destinations.flatMap { $0.pendingNightIDs }).subtracting(prior))
             }
         } catch {
-            failed(.review, .save, String(localized: "Could not save the report. Check the device’s free space and try again."))
+            ActivityHistory.shared.log(.error, issue: .save)
+            support.encountered(.save)
+            return false
         }
         candidate = nil
+        return true
     }
 
     func undoLastImport() {
@@ -415,7 +426,7 @@ import WidgetKit
             for home in HomeHub.shared.destinations { home.withdrawNights(undo.queued) }
             NotificationSettings.shared.withdrewImport()
             if let archive {
-                NotificationSettings.shared.refreshCalendar(archive)
+                NotificationSettings.shared.refreshCalendar(archive, machine: book.selected)
                 NotificationSettings.shared.refreshMissing(archive)
             }
             undoImport = nil
@@ -448,6 +459,7 @@ import WidgetKit
             }
             if nearby.enabled { nearby.setEnabled(false) }
             UserDefaults.standard.removeObject(forKey: Self.pendingSurfaces)
+            NotificationSettings.shared.pendingDestination = nil
             NotificationSettings.shared.removeReportAndReminders()
             HomeHub.shared.cancel()
             ActivityHistory.shared.clear()

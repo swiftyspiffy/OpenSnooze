@@ -147,16 +147,75 @@ struct MachineLibrary: Codable, Equatable, Sendable {
     @discardableResult
     mutating func add(_ archive: Archive, pairing: UUID? = nil, to target: UUID? = nil,
                       newProfile: Bool = false) throws -> ActivityDetail {
+        try merge(archive, pairing: pairing, to: target, newProfile: newProfile, dashboard: false).detail
+    }
+
+    struct ImportPlan: Sendable {
+        let book: MachineLibrary
+        let machine: MachineProfile
+        let detail: ActivityDetail
+        let added: Int
+        let updated: Int
+        let unchanged: Int
+        let replacing: Night?
+    }
+
+    // Review and commit use the same merge result. No save, alert or delivery during preview.
+    func preview(_ report: Archive, pairing: UUID? = nil, target: UUID? = nil,
+                 newProfile: Bool = false, dashboard: Bool = false) throws -> ImportPlan {
+        guard !dashboard || (AirMiniDashboard.canExtend(report) && report.nights.count == 1) else {
+            throw Transfer.Problem.invalid
+        }
+        if !newProfile {
+            let matches = pairing == nil ? backupMatches(report) : matching(report, pairing: pairing)
+            if let target {
+                guard matches.contains(where: { $0.id == target }) else { throw Transfer.Problem.invalid }
+            } else if matches.count > 1 { throw Transfer.Problem.invalid }
+        }
+        var next = self
+        let result = try next.merge(report, pairing: pairing, to: target, newProfile: newProfile, dashboard: dashboard)
+        guard let machine = next.machines.first(where: { $0.id == result.id }) else { throw Transfer.Problem.invalid }
+        let before = machines.first { $0.id == result.id }?.archive.nights ?? []
+        let old = Dictionary(uniqueKeysWithValues: before.map { ($0.day, $0) })
+        let days = Set(report.nights.map(\.day))
+        var added = 0, updated = 0
+        for night in machine.archive.nights where days.contains(night.day) {
+            if let prior = old[night.day] {
+                if prior != night { updated += 1 }
+            } else { added += 1 }
+        }
+        return ImportPlan(book: next, machine: machine, detail: result.detail, added: added, updated: updated,
+                          unchanged: days.count - added - updated,
+                          replacing: dashboard && updated > 0 ? before.first { days.contains($0.day) } : nil)
+    }
+
+    private mutating func merge(_ archive: Archive, pairing: UUID?, to target: UUID?,
+                                newProfile: Bool, dashboard: Bool) throws -> (detail: ActivityDetail, id: UUID) {
         guard !archive.isSample else { throw Transfer.Problem.invalid }
         let archive = try Transfer.validated(archive)
         let choices = matching(archive, pairing: pairing)
         let match = target.flatMap { id in choices.first { $0.id == id } } ?? (choices.count == 1 ? choices.first : nil)
         if !newProfile, let match, let index = machines.firstIndex(where: { $0.id == match.id }) {
             let previous = match.archive
-            var merged = previous.created > archive.created ? previous : archive
+            var merged = dashboard || previous.created > archive.created ? previous : archive
+            if dashboard { merged.created = archive.created }
             var byDay = Dictionary(uniqueKeysWithValues: previous.nights.map { ($0.day, $0) })
             for var night in archive.nights {
                 if let old = byDay[night.day] {
+                    if dashboard {
+                        night.dashboardEdit = old.dashboardEdit
+                        if night != old {
+                            night.dashboardEdit = archive.created
+                            byDay[night.day] = night
+                        }
+                        continue
+                    }
+                    if AirMiniDashboard.canExtend(archive), old.dashboardEdit != night.dashboardEdit {
+                        if (night.dashboardEdit ?? .distantPast) > (old.dashboardEdit ?? .distantPast) {
+                            byDay[night.day] = night
+                        }
+                        continue
+                    }
                     if old.readingScope == .pdfChart && night.readingScope == .pdfChart {
                         if night.ahi == nil && old.minutes == night.minutes { night.ahi = old.ahi }
                         if old.minutes == night.minutes && old.ahi == nil && night.ahi != nil {
@@ -176,7 +235,7 @@ struct MachineLibrary: Codable, Equatable, Sendable {
             }
             merged.nights = byDay.values.sorted { $0.day < $1.day }
             machines[index].archive = try Transfer.validated(merged)
-            return .matched
+            return (.matched, match.id)
         } else {
             let candidates = machines.indices.filter {
                 !newProfile && choices.isEmpty && machines[$0].keepSeparate != true &&
@@ -186,7 +245,7 @@ struct MachineLibrary: Codable, Equatable, Sendable {
                 let reason: ActivityDetail = pairing == nil ? .matched : machines[index].pairing == nil ? .legacy : .newPairing
                 machines[index].archive = try Self.union(machines[index].archive, archive)
                 if let pairing { machines[index].pairing = pairing }
-                return reason
+                return (reason, machines[index].id)
             }
             let label = (archive.device ?? archive.source).trimmingCharacters(in: .whitespacesAndNewlines)
             let base = label.isEmpty ? "Machine" : String(label.prefix(60))
@@ -197,11 +256,14 @@ struct MachineLibrary: Codable, Equatable, Sendable {
                 suffix += 1
             }
             let sameSource = machines.filter { $0.archive.source == archive.source && $0.archive.device == archive.device }
-            machines.append(MachineProfile(name: name, pairing: pairing, archive: archive, keepSeparate: newProfile ? true : nil))
-            if newProfile { return .separate }
-            if candidates.count > 1 || choices.count > 1 { return .ambiguous }
-            if sameSource.isEmpty { return .newMachine }
-            return sameSource.contains { $0.archive.zone == archive.zone } ? .mismatch : .zone
+            let profile = MachineProfile(name: name, pairing: pairing, archive: archive, keepSeparate: newProfile ? true : nil)
+            machines.append(profile)
+            let detail: ActivityDetail
+            if newProfile { detail = .separate }
+            else if candidates.count > 1 || choices.count > 1 { detail = .ambiguous }
+            else if sameSource.isEmpty { detail = .newMachine }
+            else { detail = sameSource.contains { $0.archive.zone == archive.zone } ? .mismatch : .zone }
+            return (detail, profile.id)
         }
     }
 
@@ -265,6 +327,17 @@ struct MachineLibrary: Codable, Equatable, Sendable {
 
     var current: Archive? { report(joinNoon: true) }
 
+    // Resolve a one-off view without changing the selection published to Watch and widgets.
+    func viewing(_ machine: UUID?) -> Self? {
+        var copy = self
+        if let machine {
+            let matches = machines.filter { $0.reportIDs.contains(machine) || $0.pairing == machine }
+            guard matches.count == 1 else { return nil }
+            copy.selected = matches[0].id
+        } else { copy.selected = nil }
+        return copy
+    }
+
     // Build 29 could publish the imported row even after Bluetooth had moved
     // the noon interval. Match that snapshot once so an upgrade keeps the opt-in.
     func matchesLegacyWidget(_ widget: ScoreSnapshot) -> Bool {
@@ -320,7 +393,11 @@ struct MachineLibrary: Codable, Equatable, Sendable {
             }
             let used = entries.filter { $0.1.minutes > 0 }
             // If the same night was imported twice, never double the usage.
-            guard let (profile, main) = entries.max(by: { $0.1.minutes < $1.1.minutes }) else { return nil }
+            // A blank partial day must not hide another machine’s confirmed zero.
+            guard let (profile, main) = entries.max(by: { left, right in
+                if left.1.hasRecordedUsage != right.1.hasRecordedUsage { return right.1.hasRecordedUsage }
+                return left.1.minutes < right.1.minutes
+            }) else { return nil }
             var result = main
             result.origin = profile.name
             result.originZone = profile.archive.zone

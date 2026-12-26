@@ -142,17 +142,12 @@ struct AirMiniView: View {
                 number(String(localized: "Events out of 5"), $draft.eventPoints)
                 number(String(localized: "Mask on/off out of 5"), $draft.maskPoints)
             }
-            if let current, draft.day != nil, AirMiniDashboard.canExtend(current) {
-                if current.nights.contains(where: { $0.day == draft.day }) {
-                    Label("This date is already saved. Importing will replace that night and keep your other AirMini nights.", systemImage: "exclamationmark.triangle")
-                } else {
-                    Text("This night will be added to your AirMini report.")
-                }
-            }
             SetupAction(title: String(localized: "Review import"), icon: "checkmark.circle") {
                 typing = false
                 do {
-                    received(try draft.report(addingTo: current))
+                    // Send only the entered date. The review screen chooses the destination.
+                    let zone = current.flatMap { AirMiniDashboard.canExtend($0) ? TimeZone(identifier: $0.zone) : nil }
+                    received(try draft.report(addingTo: nil, zone: zone ?? .current))
                     ActivityHistory.shared.log(.mini, .succeeded)
                 } catch {
                     ActivityHistory.shared.log(.mini, .invalid, issue: .format)

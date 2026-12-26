@@ -1,6 +1,11 @@
 import Foundation
 
 enum Transfer {
+    static func filename(from start: Day, through end: Day, extension suffix: String) -> String {
+        let dates = start == end ? start.iso : "\(start.iso) to \(end.iso)"
+        return "OpenSnooze \(dates).\(suffix)"
+    }
+
     enum Problem: LocalizedError {
         case invalid, invalidCSV, cloud, tooLarge
         var errorDescription: String? {
@@ -90,7 +95,7 @@ enum Transfer {
                 let label = MyAirImport.reportLabel(origin)
                 if label != origin { archive.nights[index].origin = label }
             }
-            guard validDay(n.day), n.originZone.map({ TimeZone(identifier: $0) != nil }) ?? true, last.map({ $0 < n.day }) ?? true, (0...1500).contains(n.minutes),
+            guard n.dashboardEdit.map(valid) ?? true, validDay(n.day), n.originZone.map({ TimeZone(identifier: $0) != nil }) ?? true, last.map({ $0 < n.day }) ?? true, (0...1500).contains(n.minutes),
                   (0...100).contains(n.score ?? 0), (0...100_000).contains(n.pairs ?? 0),
                   (0...70).contains(n.usagePoints ?? 0), (0...20).contains(n.sealPoints ?? 0),
                   (0...5).contains(n.eventPoints ?? 0), (0...5).contains(n.maskPoints ?? 0),

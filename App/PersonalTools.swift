@@ -39,7 +39,7 @@ import AppIntents
         var value: [String: Any] = ["shared": false]
         if let snapshot, let data = try? JSONEncoder().encode(snapshot) {
             defaults.removeObject(forKey: Self.removalKey)
-            value = ["shared": true, "report": data]
+            value = ["shared": true, PersonalSnapshot.reportKey: data]
         } else if defaults.bool(forKey: "watch.sent") || defaults.string(forKey: Self.removalKey) != nil {
             let removal = defaults.string(forKey: Self.removalKey) ?? UUID().uuidString
             defaults.set(removal, forKey: Self.removalKey)

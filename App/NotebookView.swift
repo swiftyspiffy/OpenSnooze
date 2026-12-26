@@ -60,14 +60,47 @@ private struct NotebookAccess: ViewModifier {
     }
 }
 
-struct JournalEditor: View {
-    let store: NotebookStore
-    @State private var draft: JournalEntry
-    @Environment(\.dismiss) private var dismiss
-    init(store: NotebookStore, day: Day) {
-        self.store = store
-        _draft = State(initialValue: store.book.entries.first { $0.day == day } ?? JournalEntry(day: day))
+// Per-window and in memory only. The protected root survives locking and report refreshes.
+@MainActor @Observable final class JournalSession {
+    var draft: JournalEntry?
+    private(set) var original: JournalEntry?
+
+    func begin(_ day: Day, in store: NotebookStore) {
+        original = store.book.entries.first { $0.day == day } ?? JournalEntry(day: day)
+        draft = original
     }
+
+    func close() { draft = nil; original = nil }
+}
+
+struct JournalPresenter: ViewModifier {
+    let store: NotebookStore
+    var enabled = true
+    @Environment(JournalSession.self) private var journal
+
+    func body(content: Content) -> some View {
+        @Bindable var journal = journal
+        content.diagnosticSheet(isPresented: Binding(get: { enabled && journal.draft != nil }, set: { visible in
+            if !visible && journal.draft == journal.original { journal.close() }
+        })) {
+            if let draft = Binding($journal.draft) {
+                NavigationStack { JournalEditor(store: store, draft: draft) }
+            }
+        }
+    }
+}
+
+private struct JournalEditor: View {
+    let store: NotebookStore
+    @Binding var draft: JournalEntry
+    @Environment(JournalSession.self) private var journal
+    @State private var leaving = false
+    private var edited: Bool { draft != journal.original }
+
+    private func save() {
+        if store.update({ $0.save(draft) }) { journal.close() }
+    }
+
     var body: some View {
         Form {
             Section {
@@ -90,9 +123,24 @@ struct JournalEditor: View {
             }
         }
         .navigationTitle("Sleep journal")
-        .toolbar { Button("Save") { if store.update({ $0.save(draft) }) { dismiss() } }.disabled(store.unavailable) }
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Cancel") {
+                    if edited { leaving = true } else { journal.close() }
+                }
+            }
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Save", action: save).disabled(store.unavailable)
+            }
+        }
+        .interactiveDismissDisabled(edited)
+        .confirmationDialog("Save changes?", isPresented: $leaving, titleVisibility: .visible) {
+            Button("Save", action: save)
+            Button("Discard", role: .destructive) { journal.close() }
+            Button("Keep editing", role: .cancel) {}
+        }
         .onChange(of: store.unavailable) { _, locked in
-            if !locked, let saved = store.book.entries.first(where: { $0.day == draft.day }) { draft = saved }
+            if !locked && !edited { journal.begin(draft.day, in: store) }
         }
         .modifier(NotebookAccess(store: store))
     }
@@ -102,6 +150,9 @@ struct JournalView: View {
     let store: NotebookStore
     let archive: Archive
     @State private var tag = JournalEntry.suggestions[0]
+    @Environment(JournalSession.self) private var journal
+    @State private var choosing = false
+    @State private var pending: Day?
     var body: some View {
         List {
             Section {
@@ -117,13 +168,13 @@ struct JournalView: View {
                 if store.book.entries.isEmpty {
                     EmptyHint(title: String(localized: "Start your journal"), detail: String(localized: "Jot down how you felt or what changed. These notes stay on this device."), icon: "book.closed.fill")
                     if let latest = archive.latestForAlert {
-                        NavigationLink { JournalEditor(store: store, day: latest.day) } label: {
+                        Button { journal.begin(latest.day, in: store) } label: {
                             Label(String(localized: "Write about ") + latest.day.short, systemImage: "square.and.pencil")
                         }
                     }
                 }
                 ForEach(store.book.entries) { entry in
-                    NavigationLink { JournalEditor(store: store, day: entry.day) } label: {
+                    Button { journal.begin(entry.day, in: store) } label: {
                         VStack(alignment: .leading, spacing: 5) {
                             Text(entry.day.label).font(.headline)
                             if !entry.tags.isEmpty { Text(entry.tags.sorted().map(\.localizedLabel).joined(separator: " · ")).foregroundStyle(Color.lagoon) }
@@ -133,6 +184,18 @@ struct JournalView: View {
                 }
             }
         }.navigationTitle("Sleep journal").modifier(NotebookAccess(store: store))
+        .toolbar {
+            Button("Add entry", systemImage: "plus") { choosing = true }.disabled(store.unavailable)
+        }
+        .diagnosticSheet(isPresented: $choosing, onDismiss: {
+            if let pending { journal.begin(pending, in: store); self.pending = nil }
+        }) {
+            if let latest = archive.latestUsable {
+                NightPicker(title: String(localized: "Choose a night"), nights: archive.nights, selected: latest.day) {
+                    pending = $0.day
+                }
+            }
+        }
     }
 }
 
@@ -179,14 +242,31 @@ private struct ChangeView: View {
 struct EquipmentLog: View {
     let library: Library
     private var store: NotebookStore { library.notebook }
+    var focusedPart: UUID?
+    @State private var undo: SupplyLog.Replacement?
     @State private var editing: SupplyLog?
     @State private var deleting: SupplyLog?
     @State private var restocking: SupplyLog?
     var body: some View {
         List {
-            ForEach(library.book.machines) { machine in
+            if let undo, store.book.supplies.contains(undo.after) {
+                Button("Undo replacement", systemImage: "arrow.uturn.backward") {
+                    if store.update({ undo.undo(in: &$0) }) {
+                        if !undo.before.isLow || undo.before.alertOnLow != true {
+                            let ids = ["stock-" + undo.before.id.uuidString]
+                            let center = UNUserNotificationCenter.current()
+                            center.removePendingNotificationRequests(withIdentifiers: ids)
+                            center.removeDeliveredNotifications(withIdentifiers: ids)
+                        }
+                        self.undo = nil
+                    }
+                }
+            }
+            ForEach(library.book.machines.filter { machine in
+                focusedPart == nil || store.book.supplies.contains { $0.machine == machine.id && $0.id == focusedPart }
+            }) { machine in
                 Section(machine.name) {
-                    ForEach(store.book.supplies.filter { $0.machine == machine.id }) { item in
+                    ForEach(store.book.supplies.filter { $0.machine == machine.id && (focusedPart == nil || $0.id == focusedPart) }) { item in
                         DisclosureGroup {
                             Button("Log a replacement") { editing = item }
                             Button("Spares & usage goal") { restocking = item }
@@ -221,7 +301,9 @@ struct EquipmentLog: View {
         }
         .navigationTitle("Equipment log")
         .modifier(NotebookAccess(store: store))
-        .diagnosticSheet(item: $editing) { item in SupplyEditor(store: store, draft: item) }
+        .diagnosticSheet(item: $editing) { item in
+            SupplyEditor(store: store, draft: item, replaced: { undo = $0 })
+        }
         .diagnosticSheet(item: $restocking) { item in SupplyEditor(store: store, draft: item, stockOnly: true) }
         .confirmationDialog("Delete this part and its history?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), presenting: deleting) { item in
             Button("Delete part", role: .destructive) { store.update { $0.supplies.removeAll { $0.id == item.id } } }
@@ -233,6 +315,7 @@ private struct SupplyEditor: View {
     let store: NotebookStore
     @State var draft: SupplyLog
     var stockOnly = false
+    var replaced: (SupplyLog.Replacement) -> Void = { _ in }
     @State private var useSpare = true
     @State private var denied = false
     @State private var saving = false
@@ -297,6 +380,10 @@ private struct SupplyEditor: View {
             book.supplies.removeAll { $0.id == part.id }
             book.supplies.append(part)
         }) else { return }
+        // Permission denial can change the saved part again before the sheet closes.
+        defer {
+            if let old, let change = SupplyLog.Replacement(before: old, after: part) { replaced(change) }
+        }
         let center = UNUserNotificationCenter.current()
         let id = "stock-" + part.id.uuidString
         if !part.isLow || part.alertOnLow != true { center.removeDeliveredNotifications(withIdentifiers: [id]) }
@@ -311,9 +398,9 @@ private struct SupplyEditor: View {
                     try await center.add(UNNotificationRequest(identifier: id, content: content, trigger: nil))
                 }
             } catch {
-                store.update { book in
-                    if let i = book.supplies.firstIndex(where: { $0.id == part.id }) { book.supplies[i].alertOnLow = false }
-                }
+                if store.update({ book in
+                    if let i = book.supplies.firstIndex(of: part) { book.supplies[i].alertOnLow = false }
+                }) { part.alertOnLow = false }
                 denied = true
                 return
             }

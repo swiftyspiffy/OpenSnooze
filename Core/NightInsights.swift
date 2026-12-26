@@ -1,16 +1,37 @@
 import Foundation
 
 extension Archive {
+    var latestUsable: Night? { nights.last(where: \.hasRecordedUsage) ?? nights.last }
+
+    func refreshedNight(_ selected: Day, previousLatest: Day?) -> Night? {
+        if selected != previousLatest, let same = nights.first(where: { $0.day == selected }) { return same }
+        return latestUsable
+    }
+
+    func missingLastNight(now: Date, after minute: Int) -> Bool {
+        guard !isSample, !nights.isEmpty, let zone = TimeZone(identifier: zone) else { return false }
+        var calendar = Day.calendar
+        calendar.timeZone = zone
+        let localMinute = calendar.component(.hour, from: now) * 60 + calendar.component(.minute, from: now)
+        let yesterday = Day(local: now, zone: zone).advanced(-1)
+        return localMinute >= minute && !nights.contains { $0.day >= yesterday && $0.hasRecordedUsage }
+    }
+
     func previousUse(before night: Night) -> Night? {
         nights.last { $0.day < night.day && $0.minutes > 0 }
     }
 }
 
 extension Trend {
+    func comparison(_ second: Night, relativeTo first: Night) -> String? {
+        guard (first.readingScope == .pdfChart) == (second.readingScope == .pdfChart) else { return nil }
+        return difference(second, from: first)
+    }
+
     static let sessions = Trend.reading("Sessions", "")
 
     func difference(_ night: Night, from previous: Night?) -> String? {
-        guard night.minutes > 0, let previous, previous.minutes > 0,
+        guard let previous, self == .summary(.usage) || (night.minutes > 0 && previous.minutes > 0),
               let now = value(night), let then = value(previous) else { return nil }
         if self == .summary(.score), night.scoreName != previous.scoreName { return nil }
         let delta = now - then

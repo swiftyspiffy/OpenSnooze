@@ -233,13 +233,19 @@ struct Night: Codable, Identifiable, Sendable, Equatable {
         case machineDay = "noon_machine_day"
         case pdfChart = "pdf_chart"
     }
+    // Only a confirmed AirMini Dashboard edit can supersede a longer reading.
+    var dashboardEdit: Date?
     var importedScope: ReadingScope?
     var readingScope: ReadingScope? {
         guard let noonAdjustment else { return importedScope }
         return noonAdjustment.weightedRates ? .weightedNoon : .machineDay
     }
+    // A newly opened reporting day may precede the first session.
+    var hasRecordedUsage: Bool { minutes > 0 || provisional != true }
+
     var usageLabel: String {
-        (readingScope == .pdfChart ? String(localized: "Est. ") : "") + Measure.usage.format(Double(minutes))
+        guard hasRecordedUsage else { return "—" }
+        return (readingScope == .pdfChart ? String(localized: "Est. ") : "") + Measure.usage.format(Double(minutes))
     }
 
     static func mixedScores(_ nights: [Night]) -> Bool {
@@ -334,7 +340,7 @@ enum Measure: String, CaseIterable, Identifiable, Sendable {
     }
     func value(_ night: Night) -> Double? {
         switch self {
-        case .usage: Double(night.minutes)
+        case .usage: night.hasRecordedUsage ? Double(night.minutes) : nil
         case .score: night.score.map(Double.init)
         case .events: night.ahi
         case .mask: night.pairs.map(Double.init)

@@ -9,7 +9,10 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
                                 withCompletionHandler completionHandler: @escaping @Sendable () -> Void) {
         let missing = response.notification.request.identifier.hasPrefix(AlertEvent.missing.key + ".")
+        let request = response.notification.request
+        let destination = ReportDestination.resolve(identifier: request.identifier, data: request.content.userInfo["destination"] as? Data)
         DispatchQueue.main.async {
+            if let destination { NotificationSettings.shared.pendingDestination = destination }
             if missing { UserDefaults.standard.set(true, forKey: "open.connections") }
             completionHandler()
         }
@@ -28,6 +31,7 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
 
 @MainActor @Observable final class NotificationSettings {
     static let shared = NotificationSettings()
+    var pendingDestination: ReportDestination?
     private let center = UNUserNotificationCenter.current()
     private var enabled = Set<AlertEvent>()
     private(set) var extra = (try? JSONDecoder().decode([AlertRule].self,
@@ -117,7 +121,7 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
             do {
                 if on {
                     let matches = anchor?.pairing == nil || anchor?.pairing?.uuidString == selectedKey
-                    try await schedule(rule, archive: matches ? archive : nil, anchor: anchor)
+                    try await schedule(rule, archive: matches ? archive : nil, anchor: anchor, machine: selectedKey.flatMap(UUID.init(uuidString:)))
                 }
             } catch {
                 cancel(rule)
@@ -226,7 +230,7 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
 
     // A read just for a wake-up message must never count as an import or
     // change calendar notifications, missing-report reminders or saved data.
-    func receivedNight(_ archive: Archive, pairing: UUID? = nil, saved: Bool = true,
+    func receivedNight(_ archive: Archive, pairing: UUID? = nil, machine: UUID? = nil, saved: Bool = true,
                        observed: SessionEnd? = nil, now: Date = .now) {
         guard !archive.isSample else { return }
         perform(overnight: true) { [self] in
@@ -234,7 +238,7 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
             if saved, isOn(.missing) { await clearFound(report) }
             for summary in summaries where !summary.usesClock {
                 if summary.timing == .saved {
-                    if saved { try await schedule(summary, archive: report, anchor: Anchor(start: now)) }
+                    if saved { try await schedule(summary, archive: report, anchor: Anchor(start: now), machine: machine ?? pairing) }
                     continue
                 }
                 guard !summary.fields.isEmpty else { continue }
@@ -258,17 +262,17 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
                     continue
                 }
                 DeveloperLog.shared.log(.wake, pending == nil ? .superseded : .ready)
-                try await schedule(summary, archive: nil, anchor: anchor, wakeNight: night, passive: pending == nil)
+                try await schedule(summary, archive: nil, anchor: anchor, wakeNight: night, passive: pending == nil, machine: machine ?? pairing)
             }
             if saved, isOn(.imported) { try await add(AlertEvent.imported.key, rule(.imported).text(), rule(.imported).sound) }
         }
     }
 
-    func refreshCalendar(_ archive: Archive) {
+    func refreshCalendar(_ archive: Archive, machine: UUID?) {
         perform { [self] in
             for rule in summaries where rule.usesClock {
                 cancel(rule)
-                try await schedule(rule, archive: archive)
+                try await schedule(rule, archive: archive, machine: machine)
             }
         }
     }
@@ -351,7 +355,7 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
     }
 
     private func schedule(_ rule: AlertRule, archive: Archive?, anchor: Anchor? = nil,
-                          wakeNight: Night? = nil, passive: Bool = false) async throws {
+                          wakeNight: Night? = nil, passive: Bool = false, machine: UUID? = nil) async throws {
         let event = rule.event
         if event == .missing {
             for (date, day) in rule.missingDates(archive, now: .now) {
@@ -378,16 +382,22 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
                 let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .weekday], from: delivery.date)
                 guard let day = parts.weekday else { continue }
                 try await add("\(rule.key).\(day)", delivery.text, rule.sound,
-                              trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))
+                              trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false),
+                              destination: event == .weekly ? .week(delivery.through, machine: machine)
+                                                            : .night(delivery.through, machine: machine))
             }
         } else if var anchor, let date = rule.afterEvent(at: anchor.start) {
             let text: AlertText
+            let destination: ReportDestination
+            let id = machine ?? anchor.pairing
             if rule.timing == .saved {
                 guard let night = archive?.latestForAlert else { return }
+                destination = .night(night.day, machine: id)
                 text = rule.text(nights: [night])
             } else {
                 let stop = anchor.stop ?? anchor.start
                 let night = wakeNight ?? AlertRule.wakeNight(archive, source: anchor.source, ended: stop)
+                destination = night.map { .night($0.day, machine: id) } ?? .session(ended: stop, machine: id)
                 anchor.waiting = night == nil && !rule.fields.isEmpty
                 if !rule.fields.contains(.duration) { anchor.minutes = nil }
                 text = rule.text(nights: night.map { [$0] } ?? [], observedMinutes: anchor.minutes, stopped: stop)
@@ -395,17 +405,20 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
             let seconds = date.timeIntervalSinceNow
             let trigger = seconds > 0 ? UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false) : nil
             if passive { center.removeDeliveredNotifications(withIdentifiers: [rule.key]) }
-            try await add(rule.key, text, rule.sound, trigger: passive ? nil : trigger, anchor: anchor, passive: passive)
+            try await add(rule.key, text, rule.sound, trigger: passive ? nil : trigger, anchor: anchor, passive: passive,
+                          destination: destination)
         }
     }
 
     private func add(_ id: String, _ text: AlertText, _ sound: Bool, trigger: UNNotificationTrigger? = nil, expected: String? = nil,
-                     anchor: Anchor? = nil, passive: Bool = false, skipped: Date? = nil) async throws {
+                     anchor: Anchor? = nil, passive: Bool = false, skipped: Date? = nil,
+                     destination: ReportDestination? = nil) async throws {
         let content = UNMutableNotificationContent()
         content.title = text.title
         content.body = text.body
         if passive { content.interruptionLevel = .passive }
         else if sound { content.sound = .default }
+        if let destination { content.userInfo["destination"] = try PropertyListEncoder().encode(destination) }
         if let skipped { content.userInfo["skipped"] = skipped }
         if let expected { content.userInfo["expected"] = expected }
         if let anchor { content.userInfo["anchor"] = try PropertyListEncoder().encode(anchor) }

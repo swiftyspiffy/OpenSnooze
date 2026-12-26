@@ -223,3 +223,20 @@ private actor SentEvents {
     let current = BedsideScreens.load(old)
     #expect(current == screens)
 }
+
+@Test func undoReplacementRestoresDateAndSpareWithoutOverwritingLaterChanges() throws {
+    let day = try #require(Day("2026-12-20"))
+    let part = SupplyLog(machine: UUID(), part: "Filter", dates: [day], spares: 2)
+    var next = part
+    next.replace(on: day.advanced(1), useSpare: true)
+    let change = try #require(SupplyLog.Replacement(before: part, after: next))
+    var book = Notebook(supplies: [next])
+    #expect(book.supplies.first?.spares == 1)
+    change.undo(in: &book)
+    #expect(book.supplies == [part])
+    next.spares = 5
+    book.supplies = [next]
+    change.undo(in: &book)
+    #expect(book.supplies == [next])
+    #expect(SupplyLog.Replacement(before: part, after: part) == nil)
+}

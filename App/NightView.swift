@@ -13,7 +13,7 @@ struct Dashboard: View {
     @State private var focusedStage: String?
     @State private var showingEvents = false
     @State private var checkingTonight = false
-    @State private var writingNote = false
+    @Environment(JournalSession.self) private var journal
     @State private var collection: Milestones?
     @State private var celebration: Day?
     @AppStorage("celebration.haptics") private var haptics = true
@@ -21,6 +21,7 @@ struct Dashboard: View {
     @AppStorage("morningGreeting") private var showGreeting = true
     @AppStorage(DashboardLayout.key) private var stored = Data()
     @Environment(Library.self) private var library
+    @Environment(\.reportBook) private var reportBook
     @Environment(\.dynamicTypeSize) private var size
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.layoutDirection) private var direction
@@ -55,7 +56,7 @@ struct Dashboard: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     if !archive.isSample {
-                        Button("Sleep journal", systemImage: "book.closed") { writingNote = true }
+                        Button("Sleep journal", systemImage: "book.closed") { journal.begin(selected.day, in: library.notebook) }
                     }
                     Button("Ready for tonight", systemImage: "checkmark.circle") { checkingTonight = true }
                     Button("Customize Night", systemImage: "slider.horizontal.3") { customizing = true }
@@ -68,7 +69,6 @@ struct Dashboard: View {
             }
         }
         .navigationDestination(isPresented: $checkingTonight) { Tonight(library: library) }
-        .navigationDestination(isPresented: $writingNote) { JournalEditor(store: library.notebook, day: selected.day) }
         .navigationDestination(isPresented: $showingEvents) {
             EventList(events: selected.timeline ?? [], zone: zone)
         }
@@ -84,8 +84,12 @@ struct Dashboard: View {
             }
         }
         .fullScreenCover(isPresented: $bedside) { BedsideView(reader: library.airSense) }
-        .task {
-            if collection == nil { collection = Milestones(archive: archive, book: library.book) }
+        .task(id: library.revision) { collection = Milestones(archive: archive, book: reportBook ?? library.book) }
+        .onChange(of: archive) { old, updated in
+            if let night = updated.refreshedNight(selected.day, previousLatest: old.latestUsable?.day) {
+                if night.day == selected.day { selected = night }
+                else { select(night) }
+            }
         }
         .task(id: phase == .active && selected.day == collection?.latest && groups.contains([.score])) {
             guard !archive.isSample, phase == .active, groups.contains([.score]),
@@ -121,6 +125,12 @@ struct Dashboard: View {
                     }
                     Spacer(minLength: 0)
                     step(1)
+                }
+                if let latest = archive.latestUsable, latest.day != selected.day {
+                    Button("Latest", systemImage: "arrow.right.to.line") { select(latest) }
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                } else if !archive.isSample, reportBook == nil {
+                    MissingNight(library: library, archive: archive)
                 }
                 if showGreeting, selected.day == archive.latestForAlert?.day || (archive.isSample && selected.day == archive.nights.last?.day),
                    selected.provisional != true, selected.minutes > 0 {
@@ -177,7 +187,7 @@ struct Dashboard: View {
             }
         } detail: { mode in
             cards(rest, mode: mode, linked: mode == .continuous ? nil : linked)
-            if selected.minutes == 0 {
+            if selected.minutes == 0 && selected.hasRecordedUsage {
                 Text("This report records zero minutes of usage. No session is assumed.").font(.callout).panel()
             }
             if mode == .continuous { source }
@@ -230,8 +240,8 @@ struct Dashboard: View {
 
     private var source: some View {
         VStack(spacing: 5) {
-            if let profile = library.book.profile(for: selected) { MachineBadge(machine: profile).font(.callout) }
-            Text((selected.origin ?? archive.source).localizedLabel + "  ·  " + archive.created.formatted(date: .abbreviated, time: .omitted))
+            if let profile = (reportBook ?? library.book).profile(for: selected) { MachineBadge(machine: profile).font(.callout) }
+            Text((selected.displayOrigin ?? archive.source.localizedLabel) + "  ·  " + archive.created.formatted(date: .abbreviated, time: .omitted))
                 .foregroundStyle(Color.detailText).font(.caption).frame(maxWidth: .infinity)
         }
     }
@@ -257,6 +267,34 @@ struct Dashboard: View {
         }.accessibilityLabel(amount < 0 ? String(localized: "Previous recorded night") : String(localized: "Next recorded night"))
             .disabled(!archive.nights.indices.contains(index + amount))
             .keyboardShortcut(amount < 0 ? .leftArrow : .rightArrow, modifiers: [.command])
+    }
+}
+
+private struct MissingNight: View {
+    let library: Library
+    let archive: Archive
+
+    var body: some View {
+        let reader = library.airSense
+        let settings = NotificationSettings.shared
+        let minute = settings.isOn(.missing) ? settings.rule(.missing).minute : 8 * 60
+        if !reader.readingAutomatically, reader.state.active != true,
+           let id = reader.historyID, library.book.machines.contains(where: {
+               $0.pairing == id && (library.book.selected == nil || library.book.selected == $0.id)
+           }) {
+            TimelineView(.everyMinute) { tick in
+                if archive.missingLastNight(now: tick.date, after: minute) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("Missing report", systemImage: "calendar.badge.exclamationmark").font(.headline)
+                        LabeledContent("Last sync", value: reader.latestSync?.formatted(date: .abbreviated, time: .shortened) ?? "—")
+                            .font(.subheadline)
+                        Button("Connect or recover nights", systemImage: "arrow.triangle.2.circlepath") {
+                            library.connection = .airSense
+                        }.buttonStyle(.bordered)
+                    }.panel()
+                }
+            }
+        }
     }
 }
 
@@ -358,7 +396,7 @@ struct ScoreCard: View {
                 ChangeLabel(trend: .summary(.score), night: night, previous: previous).foregroundStyle(Color.seafoam)
                 Text("\(Measure.usage.format(Double(night.minutes))) used").font(.subheadline.weight(.medium))
             } else {
-                Text(Measure.usage.format(Double(night.minutes))).font(.system(.largeTitle,design:.rounded,weight:.bold))
+                Text(night.hasRecordedUsage ? Measure.usage.format(Double(night.minutes)) : "—").font(.system(.largeTitle,design:.rounded,weight:.bold))
                     .lineLimit(1).minimumScaleFactor(0.65)
                 if let ahi = night.ahi {
                     Text(String(localized: "AHI  ") + Measure.events.format(ahi,showUnit:false)).font(.headline)
@@ -368,7 +406,7 @@ struct ScoreCard: View {
                 let date = Day(local: end, zone: TimeZone(identifier: zone) ?? .current)
                 Label("Ended \(date.short) at \(clock(end, zone))", systemImage: "clock").font(.caption.bold())
             } else if night.provisional == true {
-                Label("In progress", systemImage: "clock").font(.caption.bold())
+                Label("Partial report", systemImage: "clock").font(.caption.bold())
             }
         }.frame(maxWidth:.infinity,alignment:.leading)
     }

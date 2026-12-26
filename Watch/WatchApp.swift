@@ -48,7 +48,11 @@ import WatchConnectivity
         let value = session.receivedApplicationContext
         guard let shared = value["shared"] as? Bool else { return }
         do {
-            if shared, let data = value[String(localized: "report")] as? Data {
+            if shared {
+                guard let data = value[PersonalSnapshot.reportKey] as? Data else {
+                    error = true
+                    return
+                }
                 if paused { try erase(); error = false; return }
                 let snapshot = try JSONDecoder().decode(PersonalSnapshot.self, from: data)
                 guard !snapshot.rows.isEmpty, snapshot.rows.count <= 14 else { return }

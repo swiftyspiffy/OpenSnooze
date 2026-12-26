@@ -79,6 +79,7 @@ struct ConnectionSheet: View {
         if (connection == .micro || connection == .hms) && !archive.isSample && !archive.incomplete {
             library.didConnectMachine()
         }
+        library.dashboardEntry = connection == .airMini && AirMiniDashboard.canExtend(archive)
         library.incoming = archive
         dismiss()
     }
@@ -296,7 +297,10 @@ private struct BackupExport: Transferable {
                 throw error
             }
         }
-            .suggestedFileName("OpenSnooze.json")
+            .suggestedFileName { report in
+                guard let start = report.archive.nights.first?.day, let end = report.archive.nights.last?.day else { return "OpenSnooze.json" }
+                return Transfer.filename(from: start, through: end, extension: "json")
+            }
     }
 }
 
@@ -308,7 +312,10 @@ private struct CSVExport: Transferable {
             await ActivityHistory.shared.log(.export, .ready)
             return data
         }
-            .suggestedFileName("OpenSnooze nights.csv")
+            .suggestedFileName { report in
+                guard let start = report.archive.nights.first?.day, let end = report.archive.nights.last?.day else { return "OpenSnooze nights.csv" }
+                return Transfer.filename(from: start, through: end, extension: "csv")
+            }
     }
 }
 

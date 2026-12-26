@@ -3,10 +3,11 @@ import SwiftUI
 struct MilestoneLink: View {
     let archive: Archive
     @Environment(Library.self) private var library
+    @Environment(\.reportBook) private var reportBook
 
     var body: some View {
         NavigationLink {
-            Achievements(archive: archive, collection: Milestones(archive: archive, book: library.book))
+            Achievements(archive: archive, collection: Milestones(archive: archive, book: reportBook ?? library.book))
         } label: {
             HStack(spacing: 12) {
                 Image(systemName: "medal.fill").font(.title2).foregroundStyle(Color.chartAmber)

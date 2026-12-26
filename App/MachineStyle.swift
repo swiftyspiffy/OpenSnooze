@@ -90,7 +90,15 @@ extension MachineLibrary {
         if machines.count == 1 { return machines.first }
         if let selected { return machines.first { $0.id == selected } }
         guard let origin = night.origin else { return nil }
-        let matches = machines.filter { origin == $0.name || origin == $0.name + String(localized: " · longest report") }
+        let matches = machines.filter { origin == $0.name || origin == $0.name + " · longest report" }
         return matches.count == 1 ? matches.first : nil
+    }
+}
+
+extension Night {
+    var displayOrigin: String? {
+        let suffix = " · longest report"
+        guard let origin, origin.hasSuffix(suffix) else { return origin }
+        return String(origin.dropLast(suffix.count)) + String(localized: " · longest report")
     }
 }

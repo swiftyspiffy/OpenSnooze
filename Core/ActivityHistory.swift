@@ -135,6 +135,31 @@ struct ActivityRecord: Codable, Identifiable, Sendable {
     var skipReason: SkipReason?
     var destination: String?
 
+    enum Filter: CaseIterable {
+        case all, errors, bluetooth, sync, home
+
+        func includes(_ entry: ActivityRecord) -> Bool {
+            switch self {
+            case .all: return true
+            case .errors:
+                if entry.issue != nil || entry.network != nil || (entry.http ?? 0) >= 400 { return true }
+                if [.error, .readFailed, .failed, .retry, .unavailable, .expired].contains(entry.kind) { return true }
+                guard let detail = entry.detail else { return false }
+                return [.failed, .denied, .timedOut, .interrupted, .rejected, .malformed, .storage, .offline, .dns,
+                        .unreachable, .lost, .tls, .blocked, .transport, .invalid, .html, .unconfirmed, .tooLarge,
+                        .rateLimited, .invalidReport, .unavailable, .expired].contains(detail)
+            case .bluetooth:
+                return [.connected, .reconnect, .disconnected, .bluetooth, .pairing, .monitor, .status,
+                        .stream, .micro, .unavailable, .readFailed].contains(entry.kind)
+            case .sync:
+                return [.sync, .synced, .recovered, .readFailed, .watch, .history, .library, .imported].contains(entry.kind)
+            case .home:
+                return entry.route != nil || [.home, .queued, .sending, .sent, .skipped, .retry, .failed,
+                                              .expired, .simulation, .response, .qr].contains(entry.kind)
+            }
+        }
+    }
+
     var title: String {
         kind == .failed && detail == .unconfirmed ? String(localized: "Delivery unconfirmed") : kind.localizedTitle
     }

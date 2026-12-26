@@ -84,6 +84,7 @@ struct ProtectedRoot: View {
     @State private var lock: AppLock
     @State private var selection = 0
     @State private var syncWindow = UUID()
+    @State private var journal = JournalSession()
     @Environment(\.scenePhase) private var phase
 
     init(library: Library, settings: AppLock.Settings) {
@@ -99,6 +100,8 @@ struct ProtectedRoot: View {
                 Root(library: library, selection: $selection).environment(lock).recordingNotice()
             }
         }
+        .environment(journal)
+        .onChange(of: library.saved) { if !library.saved { journal.close() } }
         .background { if lock.enabled && !lock.locked { SnapshotCover() } }
         .onChange(of: phase == .active && !lock.locked, initial: true) { _, active in
             library.nearby.window(syncWindow, active: active)

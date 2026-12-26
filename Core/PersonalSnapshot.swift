@@ -2,6 +2,9 @@ import Foundation
 
 /// Explicitly opt in on each surface. Never transfer machine, pairing or profile identifiers.
 struct PersonalSnapshot: Codable, Equatable, Sendable {
+    // WatchConnectivity dictionary keys are part of the wire format.
+    static let reportKey = "report"
+
     struct Row: Codable, Equatable, Sendable, Identifiable {
         let day: Day
         let minutes: Int
@@ -38,7 +41,7 @@ struct PersonalSnapshot: Codable, Equatable, Sendable {
     init?(_ archive: Archive?) {
         guard let archive, !archive.isSample,
               let last = archive.nights.last(where: { $0.provisional != true || $0.minutes > 0 }) else { return nil }
-        rows = archive.period(ending: last.day, days: 14).map {
+        rows = archive.period(ending: last.day, days: 14).filter(\.hasRecordedUsage).map {
             Row(day: $0.day, minutes: $0.minutes, score: $0.score, source: $0.score == nil ? nil : $0.scoreSource, ahi: $0.ahi, leak: $0.leak,
                 total: $0.totalLeak == true, partial: $0.provisional == true || archive.incomplete, mask: $0.pairs, scope: $0.readingScope)
         }

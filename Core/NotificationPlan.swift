@@ -1,5 +1,22 @@
 import Foundation
 
+// A local navigation hint, never the readings or a copy of the report.
+enum ReportDestination: Codable, Hashable, Identifiable, Sendable {
+    case night(Day, machine: UUID?)
+    case session(ended: Date, machine: UUID?)
+    case week(Day, machine: UUID?)
+    case part(UUID)
+    var id: Self { self }
+
+    static func resolve(identifier: String, data: Data?) -> Self? {
+        if identifier.hasPrefix("stock-"), let id = UUID(uuidString: String(identifier.dropFirst(6))) {
+            return .part(id)
+        }
+        guard let data else { return nil }
+        return try? PropertyListDecoder().decode(Self.self, from: data)
+    }
+}
+
 enum AlertEvent: String, Codable, CaseIterable, Identifiable, Sendable {
     case summary, weekly, bedtime, care, started, stopped, imported, missing
     var id: Self { self }
@@ -197,6 +214,7 @@ struct AlertRule: Codable, Equatable, Sendable {
     struct Delivery: Equatable, Sendable {
         var date: Date
         var text: AlertText
+        var through: Day
     }
 
     func clockDates(after now: Date, calendar: Calendar = .current) -> [Date] {
@@ -238,7 +256,7 @@ struct AlertRule: Codable, Equatable, Sendable {
             } while !weekdays.contains(calendar.component(.weekday, from: start))
             guard let night = archive.latestForAlert, night.day <= today,
                   night.day >= Day(local: start, zone: calendar.timeZone) else { return [] }
-            return [Delivery(date: first, text: text(nights: [night]))]
+            return [Delivery(date: first, text: text(nights: [night]), through: night.day)]
         }
 
         // A rolling recap uses the seven reporting dates before each chosen morning.
@@ -247,7 +265,7 @@ struct AlertRule: Codable, Equatable, Sendable {
         return dates.compactMap { date in
             let last = Day(local: date, zone: calendar.timeZone).advanced(-1)
             let nights = archive.period(ending: last, days: 7).filter { $0.day <= today && $0.availableForAlert }
-            return nights.isEmpty ? nil : Delivery(date: date, text: text(nights: nights))
+            return nights.isEmpty ? nil : Delivery(date: date, text: text(nights: nights), through: last)
         }
     }
 
@@ -267,7 +285,7 @@ struct AlertRule: Codable, Equatable, Sendable {
 
 extension Night {
     // Some machines append a blank record as soon as the new reporting day begins.
-    var availableForAlert: Bool { provisional != true || minutes > 0 }
+    var availableForAlert: Bool { hasRecordedUsage }
 }
 
 extension Archive {

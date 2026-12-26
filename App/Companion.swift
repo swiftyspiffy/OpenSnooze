@@ -137,6 +137,8 @@ struct Root: View {
     @AppStorage("open.connections") private var openConnections = false
     @State private var removing = false
     @State private var reporting: ReportContext?
+    @State private var destination: ReportDestination?
+    @Environment(JournalSession.self) private var journal
     @State private var reviewingImport = false
     @State private var shareThisImport = true
     @State private var askingForMetrics = false
@@ -148,13 +150,13 @@ struct Root: View {
         !StoreCapture.enabled && library.archive?.isSample != true && library.support.consent != .undecided &&
         !askingForMetrics && !reviewingImport && !library.showingNearby && !library.picking && !library.reading && !removing &&
         !openConnections && library.incoming == nil && library.candidate == nil && library.connection == nil &&
-        library.problem == nil && reporting == nil
+        library.problem == nil && reporting == nil && destination == nil
     }
 
     @MainActor private func requestReviewWhenReady() async {
         guard reviewReady else { return }
         // Let the save confirmation finish. A system sheet can outlive its SwiftUI binding.
-        do { try await Task.sleep(for: .seconds(4)) } catch { return }
+        do { try await Task.sleep(for: .seconds(library.receipt?.imported == nil ? 4 : 11)) } catch { return }
         for _ in 0..<60 {
             guard !Task.isCancelled, reviewReady else { return }
             let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
@@ -165,6 +167,13 @@ struct Root: View {
             }
             do { try await Task.sleep(for: .seconds(1)) } catch { return }
         }
+    }
+
+    private var pendingDestination: ReportDestination? {
+        guard phase == .active, library.saved, library.archive != nil, !askingForMetrics,
+              journal.draft == nil, library.connection == nil, !reviewingImport, !library.showingNearby,
+              !library.reading, !library.picking, library.candidate == nil, reporting == nil else { return nil }
+        return NotificationSettings.shared.pendingDestination
     }
 
     @Environment(\.scenePhase) private var phase
@@ -190,13 +199,13 @@ struct Root: View {
                 TabView(selection: $selection) {
                     Tab("Night", systemImage: "moon.stars", value: 0) {
                         NavigationStack {
-                            Dashboard(archive: archive, selected: archive.latestForAlert ?? last)
+                            Dashboard(archive: archive, selected: archive.latestUsable ?? last)
                                 .toolbar { ToolbarItem(placement: .topBarLeading) { MachinePicker(library: library).labelsHidden() } }
                         }
                     }
                     Tab("History", systemImage: "chart.bar", value: 1) {
                         NavigationStack {
-                            HistoryView(archive: archive, end: last.day)
+                            HistoryView(archive: archive, end: archive.latestUsable?.day ?? last.day)
                                 .toolbar { ToolbarItem(placement: .topBarLeading) { MachinePicker(library: library).labelsHidden() } }
                         }
                     }
@@ -208,13 +217,13 @@ struct Root: View {
                     }
                 }
                 .tabViewStyle(.sidebarAdaptable)
-                .id(library.revision)
+                .id(library.book.selected)
             } else {
                 Welcome(library: library, removing: $removing, showingPrompt: askingForMetrics)
             }
         }
-        .overlay(alignment: .bottom) {
-            SaveNotice(receipt: library.receipt)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            SaveNotice(library: library) { destination = $0 }
         }
         .overlay {
             if library.reading {
@@ -239,6 +248,16 @@ struct Root: View {
             NearbyView(sync: library.nearby).environment(\.walkthrough, library.walkthrough)
         }
         .diagnosticSheet(isPresented: $askingForMetrics) { MetricsWelcome() }
+        .modifier(JournalPresenter(store: library.notebook, enabled: destination == nil))
+        .onChange(of: pendingDestination, initial: true) { _, target in
+            guard let target else { return }
+            NotificationSettings.shared.pendingDestination = nil
+            destination = target
+        }
+        .diagnosticSheet(item: $destination) { target in
+            OpenReport(library: library, target: target)
+                .modifier(JournalPresenter(store: library.notebook))
+        }
         .task(id: reviewReady) { await requestReviewWhenReady() }
         .fileImporter(isPresented: $library.picking, allowedContentTypes: [.json, .commaSeparatedText, .pdf, .zip]) { result in
             switch result {
@@ -259,6 +278,7 @@ struct Root: View {
             library.importTarget = nil
             library.makeNew = false
             library.airSenseReview = nil
+            library.dashboardEntry = false
             library.collectNights()
         }) {
             if let item = library.candidate {
@@ -326,6 +346,53 @@ struct Root: View {
             Button("Remove and stop sharing", role: .destructive) { library.clear(stopSharing: true); selection = 0 }
             Button("Cancel", role: .cancel) {}
         } message: { Text("This deletes your journal, equipment log, local history, saved AirSense nights, widget data and reminders. It turns off nearby sync, automatic night saves, scheduled summaries, bedtime and equipment reminders. Remove keeps Bluetooth listening and live smart home sharing as configured. Choose Remove and stop sharing to turn both off. Other devices keep their copies. Your source file and machine stay unchanged.") }
+    }
+}
+
+extension EnvironmentValues {
+    @Entry var reportBook: MachineLibrary?
+}
+
+// A report opened from a notification can belong to a different machine than the selected one.
+private struct OpenReport: View {
+    let library: Library
+    let target: ReportDestination
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                switch target {
+                case .night(let date, let id):
+                    if let book = library.book.viewing(id), let report = book.current,
+                       let night = report.nights.first(where: { $0.day == date }) {
+                        Dashboard(archive: report, selected: night).environment(\.reportBook, book)
+                    } else { missing }
+                case .session(let stop, let id):
+                    if let book = library.book.viewing(id), let report = book.current,
+                       let night = report.nights.last(where: { night in
+                           night.intervals.contains { abs($0.end.timeIntervalSince(stop)) <= 120 }
+                       }) {
+                        Dashboard(archive: report, selected: night).environment(\.reportBook, book)
+                    } else {
+                        ContentUnavailableView("Your report isn’t ready yet.", systemImage: "clock")
+                    }
+                case .week(let end, let id):
+                    if let book = library.book.viewing(id), let report = book.current, !report.period(ending: end, days: 7).isEmpty {
+                        HistoryView(archive: report, end: end, range: 7).environment(\.reportBook, book)
+                    } else { missing }
+                case .part(let id):
+                    if library.notebook.book.supplies.contains(where: { $0.id == id }) {
+                        EquipmentLog(library: library, focusedPart: id)
+                    } else { missing }
+                }
+            }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        }
+    }
+
+    private var missing: some View {
+        ContentUnavailableView("No record", systemImage: "calendar.badge.exclamationmark")
     }
 }
 

@@ -25,6 +25,23 @@ struct SupplyLog: Identifiable, Equatable, Codable {
         guard dates.insert(date).inserted, useSpare, let spares, spares > 0 else { return }
         self.spares = spares - 1
     }
+    struct Replacement: Equatable {
+        let before: SupplyLog
+        let after: SupplyLog
+
+        init?(before: SupplyLog, after: SupplyLog) {
+            guard before.id == after.id, after.dates.isStrictSuperset(of: before.dates) else { return nil }
+            self.before = before
+            self.after = after
+        }
+
+        // Refuse to roll back a later restock, edit or deletion.
+        func undo(in book: inout Notebook) {
+            guard let i = book.supplies.firstIndex(of: after) else { return }
+            book.supplies[i] = before
+        }
+    }
+
     static let parts = ["Mask", "Cushion", "Filter", "Hose", "Water chamber", "Headgear"]
 
     func usage(in nights: [Night]) -> Int? {

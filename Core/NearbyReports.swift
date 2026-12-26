@@ -95,7 +95,9 @@ struct NearbyReport: Codable, Sendable {
                  n.timeline?.count ?? 0, (n.metrics?.count ?? 0) + (n.score == nil ? 0 : 1))
             }
             let useNew: Bool
-            if rank(old) != rank(night) { useNew = rank(old) < rank(night) }
+            if AirMiniDashboard.canExtend(result), old.dashboardEdit != night.dashboardEdit {
+                useNew = (night.dashboardEdit ?? .distantPast) > (old.dashboardEdit ?? .distantPast)
+            } else if rank(old) != rank(night) { useNew = rank(old) < rank(night) }
             else if a.created != b.created { useNew = preferRight }
             else { useNew = try encoder.encode(old).lexicographicallyPrecedes(encoder.encode(night)) }
             var best = useNew ? night : old

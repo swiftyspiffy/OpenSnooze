@@ -40,6 +40,10 @@ struct NightComparison: View {
                                     reading(trend, night: first, maximum: maxValue, color: .lagoon)
                                     reading(trend, night: second, maximum: maxValue, color: .indigo)
                                 }
+                                if let delta = trend.comparison(second, relativeTo: first) {
+                                    Text("\(second.day.short) · \(delta)").font(.subheadline.weight(.medium))
+                                        .monospacedDigit().foregroundStyle(Color.detailText)
+                                }
                             }
                         }
                     }.panel()
@@ -93,8 +97,8 @@ struct NightComparison: View {
                 } else {
                     Text("No score").font(.headline)
                 }
-                if let origin = night.origin ?? archive.device { Text(origin).font(.subheadline) }
-                if night.provisional == true { Text("In progress").font(.footnote.bold()) }
+                if let origin = night.displayOrigin ?? archive.device { Text(origin).font(.subheadline) }
+                if night.provisional == true { Text("Partial report").font(.footnote.bold()) }
             }
             .frame(maxWidth: .infinity).padding(12).foregroundStyle(.white)
             .background { NightSky().overlay(color.opacity(0.22)) }

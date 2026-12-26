@@ -5,9 +5,10 @@ import UniformTypeIdentifiers
 struct HistoryView: View {
     let archive: Archive
     @Environment(Library.self) private var library
+    @Environment(\.reportBook) private var reportBook
     @State var end: Day
     @AppStorage("comfortable") private var comfortable = false
-    @State private var range = 30
+    @State var range = 30
     @State private var measure = Trend.summary(.usage)
     @State private var selecting = false
     @State private var focus: Date?
@@ -23,7 +24,12 @@ struct HistoryView: View {
     }
 
     private var endButton: some View {
-        Button { selecting = true } label: { Label("Ends \(end.short)", systemImage: "calendar") }
+        HStack {
+            Button { selecting = true } label: { Label("Ends \(end.short)", systemImage: "calendar") }
+            if let latest = archive.latestUsable, latest.day != end {
+                Button("Latest") { end = latest.day; focus = nil }
+            }
+        }
     }
 
     var body: some View {
@@ -152,9 +158,9 @@ struct HistoryView: View {
                                 .frame(minWidth: 42, minHeight: 42).background(Color.lagoon.opacity(0.09), in: .circle)
                                 .accessibilityLabel(night.score.map { "\(archive.isSample ? (StoreCapture.enabled ? String(localized: "Nightly score") : String(localized: "Sample score")) : night.scoreSource.label) \($0)" } ?? String(localized: "Score unavailable"))
                             VStack(alignment: .leading, spacing: 3) {
-                                if let machine = library.book.profile(for: night) {
+                                if let machine = (reportBook ?? library.book).profile(for: night) {
                                     MachineBadge(machine: machine).font(.caption.bold())
-                                } else if let origin = night.origin { Text(origin).font(.caption.bold()).foregroundStyle(Color.lagoon) }
+                                } else if let origin = night.displayOrigin { Text(origin).font(.caption.bold()).foregroundStyle(Color.lagoon) }
                                 Text((night.day.relative(to: Day(local: .now, zone: TimeZone(identifier: night.originZone ?? archive.zone) ?? .current)).map { $0 + " · " } ?? "") + night.day.label + (night.provisional == true ? String(localized: " · Partial") : "")).font(.headline)
                                 if night.score != nil {
                                     Text(archive.isSample ? (StoreCapture.enabled ? String(localized: "Nightly score") : String(localized: "Sample score")) : night.scoreSource.label)
@@ -184,6 +190,13 @@ struct HistoryView: View {
             if let night = archive.nights.first(where: { $0.day == day }) {
                 Dashboard(archive: archive, selected: night)
             }
+        }
+        .onChange(of: archive) { old, updated in
+            if end == old.latestUsable?.day, let latest = updated.latestUsable { end = latest.day }
+            if let focus, !updated.period(ending: end, days: range).contains(where: { $0.day == Day(local: focus, zone: .gmt) }) {
+                self.focus = nil
+            }
+            if !Trend.available(in: updated.nights).contains(measure) { measure = .summary(.usage) }
         }
         .onChange(of: range) { focus = nil }
         .onChange(of: measure) { focus = nil }
@@ -229,7 +242,7 @@ struct TherapyReport: Transferable {
     let end: Day
     static var transferRepresentation: some TransferRepresentation {
         DataRepresentation(exportedContentType: .pdf) { report in await report.pdf() }
-            .suggestedFileName("Therapy report.pdf")
+            .suggestedFileName { Transfer.filename(from: $0.start, through: $0.end, extension: "pdf") }
     }
 
     @MainActor private func pdf() -> Data {

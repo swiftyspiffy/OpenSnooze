@@ -6,7 +6,9 @@
 
 From a saved report, use **Settings → Machines** to connect a machine or **Settings → Reports & files → Import from Files** to open a file.
 
-**Picked the wrong file?** Open **Settings → Reports & files → Undo last import** to restore the previous reports on this device. Undo lasts until the app closes or the saved machine records change. It also removes equipment entries for machines added by that import. Copies already sent or synced can’t be recalled and may sync back.
+When several machines match, choose the destination before saving. Check the counts of new, updated and unchanged nights. If a save fails, tap **Retry** to use the same report. Saving keeps your machine selection. Tap **View imported nights** on the confirmation to open the imported history.
+
+**Picked the wrong file?** Tap **Undo** on the confirmation or open **Settings → Reports & files → Undo last import** to restore the previous reports on this device. Undo lasts until the app closes or the saved machine records change. It also removes equipment entries for machines added by that import. Copies already sent or synced can’t be recalled and may sync back.
 
 If you don’t see your machine, app or file type, tap **Request** in **Supported Machines** or **Supported Software & Files** on the welcome screen. Enter the brand and model or the software name and review your request before sending.
 
@@ -58,7 +60,7 @@ Summaries include usage, mask intervals, respiratory indices, leak in L/min, pre
 
 In ResMed’s AirMini app, let the machine sync, then choose a date on the [Dashboard](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=13). Take a screenshot showing the date, score and four score rows. In OpenSnooze, choose the screenshot and check every field before saving. Apple Vision reads English screenshots locally. OpenSnooze keeps only the values you approve. You can enter the numbers yourself for other languages. If the date lacks a year, OpenSnooze suggests a date only when its weekday, month and day match a night in the last 30 days.
 
-Saving adds or updates one date in the current AirMini Dashboard report. Other machines remain in **Settings → Machines**. A mask seal score is never treated as a measured leak rate.
+Saving adds or updates one date in the chosen AirMini Dashboard report. If the saved time is too long, enter the corrected time and confirm **Replace**. Other machines remain in **Settings → Machines**. A mask seal score is never treated as a measured leak rate.
 
 For more detail, use **Import from Files** with the [airmini-sync](https://github.com/adityachandak287/airmini-sync) sleep_data.json file. OpenSnooze groups completed mask sessions by start time from local noon to noon. It calculates events per hour from recorded apnea and hypopnea endings and time in those sessions. The leak statistic uses the 95th percentile of available one-minute samples. Pressure, leak and breathing events appear when available. There are no live session alerts for AirMini.
 

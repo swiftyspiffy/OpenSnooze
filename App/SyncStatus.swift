@@ -45,7 +45,11 @@ struct SyncStatus: View {
 
 /// Only a committed import can issue this acknowledgement. A successful read still needs review.
 struct SaveNotice: View {
-    let receipt: Library.Receipt?
+    let library: Library
+    let open: (ReportDestination) -> Void
+    private var receipt: Library.Receipt? { library.receipt }
+    @State private var undoing = false
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @State private var visible = false
     @State private var confirmed = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -53,20 +57,45 @@ struct SaveNotice: View {
     var body: some View {
         ZStack {
             if visible, let receipt {
-                Label {
-                    Text(receipt.message)
-                } icon: {
-                    Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.seafoam)
-                        .symbolEffect(.bounce, options: .nonRepeating, value: confirmed)
+                VStack(spacing: 6) {
+                    HStack {
+                        Label {
+                            Text(receipt.message)
+                        } icon: {
+                            Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.seafoam)
+                                .symbolEffect(.bounce, options: .nonRepeating, value: confirmed)
+                        }.font(.headline)
+                        if receipt.imported != nil {
+                            Spacer(minLength: 4)
+                            Button("Close", systemImage: "xmark.circle.fill") { visible = false }
+                                .labelStyle(.iconOnly).frame(width: 44, height: 44)
+                        }
+                    }
+                    if let target = receipt.imported {
+                        HStack(spacing: 16) {
+                            Button("View imported nights") { visible = false; open(target) }
+                            if let undo = library.undoImport {
+                                Spacer(minLength: 0)
+                                Button("Undo") { undoing = true }
+                                    .confirmationDialog("Undo the last import from \(undo.source.localizedLabel)?",
+                                                        isPresented: $undoing, titleVisibility: .visible) {
+                                        Button("Undo import", role: .destructive) { library.undoLastImport() }
+                                    } message: {
+                                        Text("Restore the reports on this device to just before this import. This removes equipment entries for newly added machines. Copies already sent or synced can’t be recalled and may sync back.")
+                                    }
+                            }
+                        }.frame(minHeight: 44).font(.subheadline.bold()).tint(.seafoam)
+                    }
                 }
-                    .font(.headline).foregroundStyle(.white)
-                    .padding(.vertical, 13).padding(.horizontal, 20)
-                    .background(Color.dusk, in: .rect(cornerRadius: 22)).shadow(radius: 5, y: 2)
-                    .padding(.horizontal).padding(.bottom, 12)
-                    .transition(reduceMotion ? .opacity : .scale(scale: 0.9).combined(with: .opacity))
+                .foregroundStyle(.white).tint(.white)
+                .padding(.vertical, receipt.imported == nil ? 13 : 5).padding(.horizontal, 18)
+                .frame(maxWidth: receipt.imported == nil ? nil : 440)
+                .background(Color.dusk, in: .rect(cornerRadius: 22)).shadow(radius: 5, y: 2)
+                .padding(.horizontal).padding(.bottom, 12)
+                .transition(reduceMotion ? .opacity : .scale(scale: 0.9).combined(with: .opacity))
             }
         }
-        .allowsHitTesting(false)
+        .allowsHitTesting(visible && receipt?.imported != nil)
         .task(id: receipt?.date) {
             visible = false
             confirmed = false
@@ -78,7 +107,9 @@ struct SaveNotice: View {
             try? await Task.sleep(for: .milliseconds(240))
             guard !Task.isCancelled else { return }
             if !reduceMotion { confirmed = true }
-            try? await Task.sleep(for: .seconds(3))
+            if voiceOver && receipt.imported != nil { return }
+            try? await Task.sleep(for: .seconds(receipt.imported == nil ? 3 : 9))
+            if undoing { return }
             if !Task.isCancelled { withAnimation { visible = false } }
         }
     }

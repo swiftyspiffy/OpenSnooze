@@ -102,7 +102,10 @@ struct NightCalendar: View {
     @Binding var month: Day
     let index: CalendarIndex
     @Environment(Library.self) private var library
+    @Environment(\.reportBook) private var reportBook
     @State private var travel = Set<Day>()
+    @AppStorage("calendar.hours") private var showHours = false
+    private var scores: Bool { index.usesScores && !showHours }
     let selected: Day
     let choose: (Night) -> Void
     @Environment(\.calendar) private var localeCalendar
@@ -110,6 +113,12 @@ struct NightCalendar: View {
     var body: some View {
         VStack(spacing: 12) {
             monthBar
+            if index.usesScores {
+                Picker("Measure", selection: $showHours) {
+                    Text("Score").tag(false)
+                    Text("Hours").tag(true)
+                }.pickerStyle(.segmented)
+            }
             monthGrid
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 112), alignment: .leading)], alignment: .leading, spacing: 6) {
                 Label("Complete", systemImage: "square.fill")
@@ -119,12 +128,13 @@ struct NightCalendar: View {
             }.font(.footnote).foregroundStyle(Color.lagoon)
             .task(id: library.revision) {
                 guard library.archive?.isSample == false else { travel = []; return }
-                travel = Set(library.book.machines.filter {
-                    (library.book.selected == nil || library.book.selected == $0.id) &&
+                let book = reportBook ?? library.book
+                travel = Set(book.machines.filter {
+                    (book.selected == nil || book.selected == $0.id) &&
                     ($0.archive.device == "Transcend Micro" || $0.archive.device == AirMiniDashboard.device)
                 }.flatMap { $0.archive.nights.filter { $0.minutes > 0 }.map(\.day) })
             }
-            Text(index.usesScores
+            Text(scores
                  ? String(localized: "Rings show scores out of 100. A dash means no score. Dimmed dates have no report.")
                  : String(localized: "Each date shows hours and minutes of use. Deeper colors mean more time."))
                 .font(.footnote).foregroundStyle(Color.detailText)
@@ -143,18 +153,18 @@ struct NightCalendar: View {
     }
 
     private func cell(_ night: Night, number: Int) -> some View {
-        let tint = night.score.map(tone) ?? Color.lagoon
-        let strength = index.usesScores ? Double(night.score ?? 0) / 100 : min(1, Double(night.minutes) / 480)
+        let tint = scores ? night.score.map(tone) ?? Color.lagoon : Color.lagoon
+        let strength = scores ? Double(night.score ?? 0) / 100 : min(1, Double(night.minutes) / 480)
         return VStack(spacing: 3) {
             ZStack {
-                if let score = night.score {
+                if scores, let score = night.score {
                     Circle().stroke(tint.opacity(0.15), lineWidth: 2.5)
                     Circle().trim(from: 0, to: CGFloat(score) / 100)
                         .stroke(tint, lineWidth: 2.5).rotationEffect(.degrees(-90))
                 }
                 Text("\(number)").font(.subheadline.weight(.semibold))
             }.frame(width: 29, height: 29)
-            Text(index.usesScores ? night.score.map(String.init) ?? "—" : String(format: night.readingScope == .pdfChart ? "≈%d:%02d" : "%d:%02d", night.minutes/60, night.minutes%60))
+            Text(valueLabel(night))
                 .font(.caption2.monospacedDigit().bold())
         }
         .lineLimit(1).minimumScaleFactor(0.65)
@@ -175,6 +185,12 @@ struct NightCalendar: View {
             }
         }
         .contentShape(Rectangle())
+    }
+
+    private func valueLabel(_ night: Night) -> String {
+        if scores { return night.score.map(String.init) ?? "—" }
+        guard night.hasRecordedUsage else { return "—" }
+        return String(format: night.readingScope == .pdfChart ? "≈%d:%02d" : "%d:%02d", night.minutes/60, night.minutes%60)
     }
 
     private func spoken(_ night: Night) -> String {
@@ -272,7 +288,7 @@ struct CalendarRail: View {
         }
         .fitVerticalScroll()
         .background(Color(uiColor: .secondarySystemGroupedBackground))
-        .task { if index == nil { index = CalendarIndex(nights) } }
+        .task(id: nights) { index = CalendarIndex(nights) }
         .onChange(of: selected) { month = ReportMonth(containing: selected, firstWeekday: 1).first }
     }
 }

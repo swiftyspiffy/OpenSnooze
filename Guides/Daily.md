@@ -91,7 +91,7 @@ The first page shows averages and usage and event charts. The following pages sh
 3. On the new device, choose **Import from Files**. Review the dates and destination machine. If you see **Send this night to my smart home**, turn it off to keep the restore private. Tap **Save nights** for each file.
 4. Compare the earliest and latest dates with the old device before deleting anything. Set up connections, reminders and sharing separately on the new device.
 
-Keep these files private. The exports are unencrypted. A CSV contains nightly totals and a PDF is for reading. Use JSON to restore detailed reports.
+Export filenames include the report dates. Keep these files private. The exports are unencrypted. A CSV contains nightly totals and a PDF is for reading. Use JSON to restore detailed reports.
 
 ---
 

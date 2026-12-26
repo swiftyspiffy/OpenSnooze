@@ -563,3 +563,92 @@ private func airHistory(_ days: Range<Int>) -> Archive {
     wake.fields = []
     #expect(!wake.text(nights: [chart]).body.contains("Est."))
 }
+
+@Test func importPreviewRequiresAnUnambiguousTargetAndPreservesSelection() throws {
+    var book = MachineLibrary()
+    let original = example(nights: [timed(400)])
+    try book.add(original)
+    let first = try #require(book.machines.first?.id)
+    book.selected = first
+    try book.add(original, newProfile: true)
+    let second = try #require(book.machines.last?.id)
+    var incoming = original
+    incoming.nights = [timed(410), Night(day: day.advanced(1), minutes: 222)]
+    #expect(throws: Transfer.Problem.invalid) { try book.preview(incoming) }
+    #expect(throws: Transfer.Problem.invalid) { try book.preview(incoming, target: UUID()) }
+    let plan = try book.preview(incoming, target: second)
+    #expect(plan.added == 1 && plan.updated == 1 && plan.unchanged == 0)
+    #expect(plan.machine.id == second && plan.book.selected == first)
+    #expect(plan.book.viewing(second)?.current?.nights == incoming.nights)
+    #expect(plan.book.viewing(nil)?.selected == nil)
+    #expect(plan.book.selected == first)
+    #expect(plan.book.viewing(UUID()) == nil)
+    #expect(book.machines.last?.archive == original)
+    #expect(plan.book.machines.first?.archive == original)
+    let repeated = try plan.book.preview(incoming, target: second)
+    #expect(repeated.unchanged == 2 && repeated.added == 0 && repeated.updated == 0)
+    let separate = try book.preview(incoming, newProfile: true)
+    #expect(separate.book.machines.count == 3 && separate.added == 2)
+    #expect(separate.machine.keepSeparate == true)
+    let shorter = try plan.book.preview(original, target: second)
+    #expect(shorter.unchanged == 1 && shorter.updated == 0)
+    #expect(throws: Transfer.Problem.invalid) { try book.preview(original, target: second, dashboard: true) }
+}
+
+@Test func watchReportKeyAndBlankPartialDays() throws {
+    #expect(PersonalSnapshot.reportKey == "report")
+    let nights = [Night(day: day.advanced(-2), minutes: 0), Night(day: day.advanced(-1), minutes: 0, provisional: true),
+                  timed(420), Night(day: day.advanced(1), minutes: 0, provisional: true)]
+    let report = example(nights: nights)
+    #expect(Measure.usage.average(nights) == 210)
+    #expect(Trend.summary(.usage).average(nights) == 210)
+    #expect(report.latestUsable?.day == day)
+    let snapshot = try #require(PersonalSnapshot(report))
+    #expect(snapshot.rows.map(\.minutes) == [0, 420])
+    #expect(snapshot.weeklyAverage == "3h 30m")
+    #expect(try Transfer.read(Transfer.backup(report)) == report)
+
+    var book = MachineLibrary()
+    try book.add(report)
+    try book.add(example("Travel", nights: [Night(day: day.advanced(1), minutes: 0)]))
+    let combined = try #require(book.current)
+    #expect(combined.latestUsable?.day == day.advanced(1))
+    #expect(Measure.usage.average(combined.nights) == 140)
+}
+
+@Test func refreshFollowsLatestButRetainsOlderSelectionsAndCorrections() {
+    let next = day.advanced(1)
+    let latest = Night(day: next, minutes: 500)
+    let updated = example(nights: [timed(350), latest])
+    #expect(updated.refreshedNight(day, previousLatest: day) == latest)
+    #expect(updated.refreshedNight(day, previousLatest: next)?.minutes == 350)
+    #expect(updated.refreshedNight(day.advanced(-2), previousLatest: next) == latest)
+    #expect(!updated.missingLastNight(now: next.advanced(1).value, after: 480))
+    #expect(!updated.missingLastNight(now: next.advanced(2).value, after: 780))
+    #expect(updated.missingLastNight(now: next.advanced(2).value, after: 480))
+    let blank = example(nights: [Night(day: day, minutes: 0, provisional: true)])
+    #expect(blank.missingLastNight(now: next.value, after: 480))
+}
+
+@Test func compareOnlyCompatibleReadingsAndNameExportsByDate() {
+    let first = Night(day: day, minutes: 400, ahi: 2, leak: 5)
+    var second = Night(day: day.advanced(1), minutes: 442, leak: 12, totalLeak: true)
+    #expect(Trend.summary(.usage).comparison(second, relativeTo: first) == "+42 min")
+    #expect(Trend.summary(.leak).comparison(second, relativeTo: first) == nil)
+    #expect(Trend.summary(.events).comparison(second, relativeTo: first) == nil)
+    second.importedScope = .pdfChart
+    #expect(Trend.summary(.usage).comparison(second, relativeTo: first) == nil)
+    #expect(Transfer.filename(from: day, through: second.day, extension: "pdf") == "OpenSnooze 2026-12-20 to 2026-12-21.pdf")
+    #expect(Transfer.filename(from: day, through: day, extension: "json") == "OpenSnooze 2026-12-20.json")
+}
+
+@Test func activityFiltersIncludeOverlappingFailures() {
+    let issue = ActivityRecord(id: UUID(), date: .now, kind: .pairing, route: nil, detail: .rejected)
+    let home = ActivityRecord(id: UUID(), date: .now, kind: .response, route: .assistant, http: 503)
+    let ok = ActivityRecord(id: UUID(), date: .now, kind: .synced, route: nil, detail: .saved)
+    let records = [issue, home, ok]
+    #expect(records.filter(ActivityRecord.Filter.errors.includes).map(\.id) == [issue.id, home.id])
+    #expect(records.filter(ActivityRecord.Filter.bluetooth.includes).map(\.id) == [issue.id])
+    #expect(records.filter(ActivityRecord.Filter.home.includes).map(\.id) == [home.id])
+    #expect(records.filter(ActivityRecord.Filter.sync.includes).map(\.id) == [ok.id])
+}
