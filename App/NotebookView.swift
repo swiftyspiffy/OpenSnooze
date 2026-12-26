@@ -62,15 +62,25 @@ private struct NotebookAccess: ViewModifier {
 
 // Per-window and in memory only. The protected root survives locking and report refreshes.
 @MainActor @Observable final class JournalSession {
-    var draft: JournalEntry?
-    private(set) var original: JournalEntry?
+    // The editor keeps its own reference while SwiftUI dismisses the sheet.
+    @MainActor @Observable final class Draft {
+        let original: JournalEntry
+        var entry: JournalEntry
+        var edited: Bool { entry != original }
 
-    func begin(_ day: Day, in store: NotebookStore) {
-        original = store.book.entries.first { $0.day == day } ?? JournalEntry(day: day)
-        draft = original
+        init(_ entry: JournalEntry) {
+            original = entry
+            self.entry = entry
+        }
     }
 
-    func close() { draft = nil; original = nil }
+    private(set) var draft: Draft?
+
+    func begin(_ day: Day, in store: NotebookStore) {
+        draft = Draft(store.book.entries.first { $0.day == day } ?? JournalEntry(day: day))
+    }
+
+    func close() { draft = nil }
 }
 
 struct JournalPresenter: ViewModifier {
@@ -79,11 +89,10 @@ struct JournalPresenter: ViewModifier {
     @Environment(JournalSession.self) private var journal
 
     func body(content: Content) -> some View {
-        @Bindable var journal = journal
         content.diagnosticSheet(isPresented: Binding(get: { enabled && journal.draft != nil }, set: { visible in
-            if !visible && journal.draft == journal.original { journal.close() }
+            if !visible && journal.draft?.edited == false { journal.close() }
         })) {
-            if let draft = Binding($journal.draft) {
+            if let draft = journal.draft {
                 NavigationStack { JournalEditor(store: store, draft: draft) }
             }
         }
@@ -92,55 +101,54 @@ struct JournalPresenter: ViewModifier {
 
 private struct JournalEditor: View {
     let store: NotebookStore
-    @Binding var draft: JournalEntry
+    @Bindable var draft: JournalSession.Draft
     @Environment(JournalSession.self) private var journal
     @State private var leaving = false
-    private var edited: Bool { draft != journal.original }
 
     private func save() {
-        if store.update({ $0.save(draft) }) { journal.close() }
+        if store.update({ $0.save(draft.entry) }) { journal.close() }
     }
 
     var body: some View {
         Form {
             Section {
-                TextField("What was different?", text: $draft.note, axis: .vertical).lineLimit(3...10)
-            } header: { Text(draft.day.label) } footer: {
+                TextField("What was different?", text: $draft.entry.note, axis: .vertical).lineLimit(3...10)
+            } header: { Text(draft.entry.day.label) } footer: {
                 Text("One entry per date across machines. Stays on this device and is excluded from sharing and sync.")
             }
             Section("Tags") {
                 ForEach(JournalEntry.suggestions, id: \.self) { tag in
                     Button {
-                        if !draft.tags.insert(tag).inserted { draft.tags.remove(tag) }
+                        if !draft.entry.tags.insert(tag).inserted { draft.entry.tags.remove(tag) }
                     } label: {
-                        Label(tag.localizedLabel, systemImage: draft.tags.contains(tag) ? "checkmark.circle.fill" : "circle")
+                        Label(tag.localizedLabel, systemImage: draft.entry.tags.contains(tag) ? "checkmark.circle.fill" : "circle")
                             .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
-                    }.accessibilityValue(draft.tags.contains(tag) ? String(localized: "Selected") : String(localized: "Unselected"))
+                    }.accessibilityValue(draft.entry.tags.contains(tag) ? String(localized: "Selected") : String(localized: "Unselected"))
                 }
             }
-            if store.book.entries.contains(where: { $0.day == draft.day }) {
-                Button("Clear this entry", role: .destructive) { draft = JournalEntry(day: draft.day) }
+            if store.book.entries.contains(where: { $0.day == draft.entry.day }) {
+                Button("Clear this entry", role: .destructive) { draft.entry = JournalEntry(day: draft.entry.day) }
             }
         }
         .navigationTitle("Sleep journal")
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Cancel") {
-                    if edited { leaving = true } else { journal.close() }
+                    if draft.edited { leaving = true } else { journal.close() }
                 }
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Save", action: save).disabled(store.unavailable)
             }
         }
-        .interactiveDismissDisabled(edited)
+        .interactiveDismissDisabled(draft.edited)
         .confirmationDialog("Save changes?", isPresented: $leaving, titleVisibility: .visible) {
             Button("Save", action: save)
             Button("Discard", role: .destructive) { journal.close() }
             Button("Keep editing", role: .cancel) {}
         }
         .onChange(of: store.unavailable) { _, locked in
-            if !locked && !edited { journal.begin(draft.day, in: store) }
+            if !locked && !draft.edited { journal.begin(draft.entry.day, in: store) }
         }
         .modifier(NotebookAccess(store: store))
     }
