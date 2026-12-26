@@ -387,7 +387,8 @@ import WidgetKit
             if let day = (AirSenseSummary.nightly(record).latestForAlert ?? record.nights.last)?.day {
                 receipt?.imported = .night(day, machine: plan.machine.id)
             }
-            if record.source != MyAirAccount.source, record.nights.last?.readingScope != .pdfChart {
+            if record.source != MyAirAccount.source, record.nights.last?.readingScope != .pdfChart,
+               record.source != AirSenseCard.source, !(dashboardEntry && record.nights.count > 1) {
                 NotificationSettings.shared.receivedNight(record, pairing: newPairing, machine: plan.machine.id)
             }
             let destinations = HomeHub.shared.destinations

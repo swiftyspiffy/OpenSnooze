@@ -107,9 +107,13 @@ struct NearbyReport: Codable, Sendable {
             } else if best.traces == nil && best.minutes == other.minutes && best.timeline == other.timeline {
                 best.traces = other.traces
             }
+            if best.airflow == nil && best.recordedIntervals == other.recordedIntervals {
+                best.airflow = other.airflow
+            }
             days[night.day] = best
         }
         result.nights = days.values.sorted { $0.day < $1.day }
+        if result.source == AirSenseCard.source { _ = try Transfer.backup(result) }
         return try Transfer.validated(result)
     }
 }

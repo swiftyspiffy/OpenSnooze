@@ -27,6 +27,7 @@ import UserNotifications
         _ = InstallConsent.needsReset("monitor")
         _ = InstallConsent.needsReset("home")
         ActivityHistory.shared.log(.launched)
+        WatchBridge.shared.library = library
         library.nearby.registerBackgroundRefresh()
         UNUserNotificationCenter.current().delegate = Alerts.shared
         HomeHub.shared.resume()
@@ -559,6 +560,9 @@ private struct WelcomeSources: View {
                 }
             }
             sources(String(localized: "Supported Software & Files"), request: .software) {
+                source(String(localized: "AirSense 11 SD card"), detail: String(localized: "Recorded airflow"), icon: "sdcard") {
+                    library.connection = .card
+                }
                 source(String(localized: "Import from Files"), detail: String(localized: "myAir PDF or ZIP, AirMini, Micro, backup or CSV"), icon: "doc.badge.plus") {
                     library.picking = true
                 }
@@ -728,6 +732,7 @@ struct SettingsView: View {
                     }
                     ExportSection(archive: archive)
                     Section {
+                        Button { library.connection = .card } label: { Label("AirSense 11 SD card", systemImage: "sdcard") }
                         Button { library.picking = true } label: { Label("Import from Files", systemImage: "doc.badge.plus") }
                         if library.saved {
                             Button("Remove all reports and reminders", role: .destructive) { removing = true }

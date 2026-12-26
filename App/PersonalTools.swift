@@ -23,6 +23,29 @@ import AppIntents
 
 @MainActor final class WatchBridge: NSObject, WCSessionDelegate {
     static let shared = WatchBridge()
+    weak var library: Library?
+
+    // WatchConnectivity allows an asynchronous, single reply on any queue.
+    private struct CheckInReply: @unchecked Sendable { let send: (Data) -> Void }
+
+    nonisolated func session(_ session: WCSession, didReceiveMessageData data: Data,
+                             replyHandler: @escaping (Data) -> Void) {
+        let reply = CheckInReply(send: replyHandler)
+        Task { @MainActor in
+            guard let library, library.watchShared, UIApplication.shared.isProtectedDataAvailable,
+                  let check = try? JSONDecoder().decode(MorningCheckIn.self, from: data),
+                  check.valid(for: PersonalSnapshot(library.archive)) else {
+                reply.send(Data([0]))
+                return
+            }
+            let saved = library.notebook.update { book in
+                var entry = book.entries.first { $0.day == check.day } ?? JournalEntry(day: check.day)
+                entry.rested = check.rested
+                book.save(entry)
+            }
+            reply.send(Data([saved ? 1 : 0]))
+        }
+    }
     private var context: [String: Any]?
     private var active = false
 

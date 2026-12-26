@@ -4,7 +4,7 @@
 
 ## Build and test
 
-Open OpenSnooze.xcodeproj in Xcode. The app uses HealthKit. The iOS app and widget extension use group.com.swiftyspiffy.OpenSnooze. The embedded Watch app has bundle ID com.swiftyspiffy.OpenSnooze.watchkitapp and needs its own signing profile for distribution. XcodeGen regenerates the project from project.yml when the file list or build settings change. Only synthetic data belongs in this repository.
+Open OpenSnooze.xcodeproj in Xcode. The app uses HealthKit. The iOS app, widget, Watch app and complication use group.com.swiftyspiffy.OpenSnooze. Enable the group for the Watch app (com.swiftyspiffy.OpenSnooze.watchkitapp) and its WidgetKit extension (com.swiftyspiffy.OpenSnooze.watchkitapp.NightComplication). Both need distribution profiles. XcodeGen regenerates the project from project.yml when the file list or build settings change. Only synthetic data belongs in this repository.
 
 The owner can run [Source guard](https://github.com/swiftyspiffy/OpenSnooze/actions/workflows/manual-source-guard.yml) on `main` with **Run workflow**. Each check needs a fresh request. The dedicated Linux runner checks committed history for ignored files and common credential patterns, then validates translations. Keep real therapy data out of every commit. The reviewed synthetic CSV is the only exception for ignored files.
 
@@ -88,3 +88,9 @@ The service uses the network address in memory for throttling. It retains only d
   <strong>English</strong>&nbsp; <a href="../Languages/bg/Guides/Development.md">Български</a>&nbsp; <a href="../Languages/de/Guides/Development.md">Deutsch</a>&nbsp; <a href="../Languages/es/Guides/Development.md">Español</a>&nbsp; <a href="../Languages/fr/Guides/Development.md">Français</a>&nbsp; <a href="../Languages/it/Guides/Development.md">Italiano</a>&nbsp; <a href="../Languages/ja/Guides/Development.md">日本語</a><br>
   <a href="../Languages/ko/Guides/Development.md">한국어</a>&nbsp; <a href="../Languages/pt/Guides/Development.md">Português&nbsp;(Brasil)</a>&nbsp; <a href="../Languages/ru/Guides/Development.md">Русский</a>&nbsp; <a href="../Languages/fi/Guides/Development.md">Suomi</a>&nbsp; <a href="../Languages/uk/Guides/Development.md">Українська</a>&nbsp; <a href="../Languages/zh-Hans/Guides/Development.md">简体中文</a>
 </p>
+
+## Card verification before distribution
+
+The reader follows the [EDF header and record layout](https://www.edfplus.info/specs/edf.html) and [EDF+ annotations](https://www.edfplus.info/specs/edfplus.html). See also the community notes on [AirSense 11 signals](https://github.com/m-kozlowski/airbreak-plus/blob/master/docs/as11/edf_signals.md) and [event records](https://github.com/m-kozlowski/airbreak-plus/blob/master/docs/as11/edf_annotations.md). The reader validates sizes and ZIP checksums. It does not validate the device-specific Crc16 signal. Tests build synthetic files in memory.
+
+Before relying on the experimental import, compare a privately held AirSense 11 recording against OSCAR and the corresponding manufacturer report. Check recording start and stop times, time zone, flow sign and scale, event time and duration, missing events and a night with several sessions. Review discrepancies in usage and event rate separately. Confirm that reimporting the same dates leaves usage unchanged. Do not commit patient data.

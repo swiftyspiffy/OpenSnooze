@@ -78,8 +78,9 @@ def check_compiler(root, catalogs):
 
 
 def check_bundle(app, catalogs):
-    # Match the resources that actually ship, including both embedded targets.
-    for bundle in [app, app / "PlugIns/ScoreWidget.appex", app / "Watch/OpenSnoozeWatch.app"]:
+    # Check the app, widget, watch app and its complication.
+    watch = app / "Watch/OpenSnoozeWatch.app"
+    for bundle in [app, app / "PlugIns/ScoreWidget.appex", watch, watch / "PlugIns/NightComplication.appex"]:
         for lang in LANGUAGES:
             folder = bundle / f"{lang}.lproj"
             if not folder.is_dir():

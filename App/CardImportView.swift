@@ -1,0 +1,145 @@
+import Charts
+import SwiftUI
+import UniformTypeIdentifiers
+
+struct CardImportView: View {
+    let received: (Archive) -> Void
+    @AppStorage("card.zone") private var zone = TimeZone.current.identifier
+    @State private var through = Day(local: .now).value
+    @State private var picking = false
+    @State private var file: URL?
+    @State private var problem: String?
+
+    var body: some View {
+        let end = Day(local: through, zone: .gmt)
+        Form {
+            Section {
+                Picker("Time zone", selection: $zone) {
+                    ForEach(TimeZone.knownTimeZoneIdentifiers, id: \.self) { Text($0) }
+                }
+                DatePicker("Through", selection: $through, in: ...Day(local: .now).advanced(1).value, displayedComponents: .date)
+                    .environment(\.timeZone, .gmt)
+                LabeledContent("From", value: end.advanced(-6).label)
+            } footer: {
+                Text("Choose the time zone used by the machine. Each week is grouped by the date the session started, with a noon cutoff.")
+            }
+            Section {
+                Button { picking = true } label: { Label("Choose folder or ZIP", systemImage: "sdcard") }
+                if file != nil { ProgressView() }
+                if let problem { Text(problem).foregroundStyle(.secondary) }
+            } footer: {
+                Text("Select the AirSense 11 DATALOG folder or a ZIP containing it. Usage and event rates are calculated from recorded airflow and event files. They may differ from the machine summary.")
+            }
+        }
+        .disabled(file != nil)
+        .fileImporter(isPresented: $picking, allowedContentTypes: [.folder, .zip]) { result in
+            do { file = try result.get() } catch { problem = error.localizedDescription }
+        }
+        .task(id: file) {
+            guard let file, let zone = TimeZone(identifier: zone) else { return }
+            problem = nil
+            let job = Task.detached(priority: .userInitiated) {
+                try AirSenseCard.read(file, zone: zone, through: end)
+            }
+            let result = await withTaskCancellationHandler { await job.result } onCancel: { job.cancel() }
+            guard !Task.isCancelled else { return }
+            self.file = nil
+            switch result {
+            case .success(let archive): received(archive)
+            case .failure(let error): problem = error.localizedDescription
+            }
+        }
+    }
+}
+
+struct BreathReview: View {
+    let night: Night
+    let zone: String
+    let recordings: [FlowRecording]
+    @Binding var focus: Date?
+    let notebook: NotebookStore
+    let machine: UUID?
+    @State private var seconds = 30
+    @State private var marking = false
+
+    private var index: Int {
+        guard let focus else { return 0 }
+        return recordings.firstIndex { $0.start <= focus && focus < $0.end } ?? 0
+    }
+
+    var body: some View {
+        let flow = recordings[index]
+        let length = flow.end.timeIntervalSince(flow.start)
+        let events = (night.timeline ?? []).filter { $0.kind.breathing && $0.time >= flow.start && $0.time < flow.end }
+        let offset = min(length, max(0, (focus ?? flow.start).timeIntervalSince(flow.start)))
+        let sample = min(flow.count-1, Int(offset * Double(flow.hz)))
+        let date = flow.start.addingTimeInterval(Double(sample) / Double(flow.hz))
+        let left = max(0, min(length-Double(seconds), offset-Double(seconds)/2))
+        let first = Int(left * Double(flow.hz))
+        let last = min(flow.count, first + seconds * flow.hz)
+        List {
+            Section {
+                Picker("Session", selection: Binding(get: { index }, set: { focus = recordings[$0].start })) {
+                    ForEach(recordings.indices, id: \.self) { i in
+                        Text(clock(recordings[i].start, zone) + " – " + clock(recordings[i].end, zone)).tag(i)
+                    }
+                }
+                Picker("Recorded airflow", selection: $seconds) {
+                    ForEach([10, 30, 60], id: \.self) { Text("\($0) seconds").tag($0) }
+                }.pickerStyle(.segmented)
+                Chart {
+                    ForEach(first..<last, id: \.self) { i in
+                        LineMark(x: .value("Time", flow.start.addingTimeInterval(Double(i) / Double(flow.hz))),
+                                 y: .value("L/min", flow.value(i))).lineStyle(StrokeStyle(lineWidth: 1.4))
+                            .foregroundStyle(Color.lagoon)
+                    }
+                    ForEach(events.indices, id: \.self) { i in
+                        let event = events[i]
+                        if (left...left + Double(seconds)).contains(event.time.timeIntervalSince(flow.start)) {
+                            RuleMark(x: .value("Time", event.time)).foregroundStyle(Color.chartRose)
+                        }
+                    }
+                    RuleMark(x: .value("Time", date)).foregroundStyle(Color.primary)
+                }
+                .chartXAxis { AxisMarks(values: .automatic(desiredCount: 3)) { _ in
+                    AxisGridLine()
+                    AxisValueLabel(format: .dateTime.minute().second())
+                }}
+                .chartXSelection(value: Binding(get: { date }, set: { if let time = $0 { focus = time } }))
+                .environment(\.timeZone, TimeZone(identifier: zone) ?? .gmt)
+                .frame(height: 210)
+                LabeledContent(clock(date, zone, seconds: true), value: flow.value(sample).formatted(.number.precision(.fractionLength(1))) + " L/min")
+                    .monospacedDigit()
+                HStack {
+                    Button("Previous", systemImage: "backward.fill") {
+                        focus = flow.start.addingTimeInterval(max(0, offset-Double(seconds)/2))
+                    }.disabled(first == 0 && sample == 0)
+                    Slider(value: Binding(get: { offset }, set: { focus = flow.start.addingTimeInterval($0) }),
+                           in: 0...max(0.001, length - 1 / Double(flow.hz)))
+                        .accessibilityLabel("Recorded airflow")
+                    Button("Next", systemImage: "forward.fill") {
+                        focus = flow.start.addingTimeInterval(min(length - 1 / Double(flow.hz), offset + Double(seconds)/2))
+                    }.disabled(sample == flow.count - 1)
+                }.labelStyle(.iconOnly).buttonStyle(.borderless)
+                Button("Add bookmark", systemImage: "bookmark") { marking = true }
+            } footer: {
+                Text(zone + " · \(flow.hz) Hz")
+            }
+            Section("Breathing") {
+                if night.ahi == nil && events.isEmpty { Text("No event file") }
+                else if events.isEmpty { Text("No matches") }
+                ForEach(events.indices, id: \.self) { i in
+                    let event = events[i]
+                    Button { focus = event.time } label: {
+                        LabeledContent(event.kind.title, value: clock(event.time, zone, seconds: true))
+                    }.tint(Color.chartRose)
+                }
+            }
+        }
+        .navigationTitle("Breath by breath")
+        .navigationBarTitleDisplayMode(.inline)
+        .diagnosticSheet(isPresented: $marking) {
+            BookmarkEditor(store: notebook, machine: machine, day: night.day, time: date, zone: zone)
+        }
+    }
+}

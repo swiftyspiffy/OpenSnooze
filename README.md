@@ -42,13 +42,13 @@ OpenSnooze is a community project. We’re independent of ResMed and Transcend a
 | | Feature |
 | :---: | --- |
 | 📡 | Connect by Bluetooth to an **AirSense 11** or, after therapy, a **Transcend Micro**. |
-| 📥 | Import **myAir** reports, **AirMini** Dashboard screenshots or **HMS-CPAP** data. |
+| 📥 | Import **myAir** reports, **AirMini** screenshots in batches, **AirSense 11** SD card recordings or **HMS-CPAP** data. |
 | 🌙 | See how usage, mask seal, events per hour and mask removals add up to your score. |
-| 📈 | Track a year of trends and compare therapy times with **Apple Health** sleep stages. |
+| 📈 | Compare therapy with **Apple Health** sleep, heart rate and blood oxygen. Review travel dates and prepare a custom appointment PDF. |
 | 🛏️ | Customize a dim bedside clock with the readings you want to see during therapy. |
 | 🔔 | Choose when to get a morning summary, a weekly recap or a reminder to replace supplies. |
 | 🏠 | Send events by machine to **Home Assistant**, **Node-RED**, **n8n** or an **MQTT** broker. |
-| ⌚ | Check your latest results on **Apple Watch**, add a widget or ask **Siri**. |
+| ⌚ | Check your latest night on the **Apple Watch** face, rate your rest, add a widget or ask **Siri**. |
 | 🔄 | Sync reports directly between a nearby iPhone and iPad. |
 | 📄 | Create a PDF for an appointment, export readings as CSV or back up reports as JSON. |
 

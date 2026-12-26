@@ -135,6 +135,13 @@ struct HistoryView: View {
                     Spacer()
                     Button { sharing = true } label: { Label("Report", systemImage: "square.and.arrow.up") }
                 }.padding(.horizontal, 4).reportAnchor(.records)
+                if !archive.isSample {
+                    NavigationLink {
+                        TripReview(book: reportBook ?? library.book, notebook: library.notebook, start: start, end: end)
+                    } label: {
+                        Label("Review travel nights", systemImage: "airplane")
+                    }
+                }
                 let highlighted = focus.map { Day(local: $0, zone: .gmt) }
                 if mode != .continuous, let highlighted, let current = nights.first(where: { $0.day == highlighted }) {
                     NavigationLink {
@@ -207,30 +214,7 @@ struct HistoryView: View {
             }
         }
         .diagnosticSheet(isPresented: $sharing) {
-            NavigationStack {
-                List {
-                    Section("Report dates") {
-                        LabeledContent("From", value: start.label)
-                        LabeledContent("Through", value: end.label)
-                        LabeledContent("Recorded nights", value: "\(nights.count)")
-                    }
-                    Section("Nightly averages") {
-                        ForEach(Measure.allCases) { item in
-                            LabeledContent(item.localizedTitle, value: item.format(item.average(nights)))
-                        }
-                    }
-                    Section {
-                        ShareLink(item: TherapyReport(archive: archive, nights: nights, start: start, end: end),
-                                  preview: SharePreview(String(localized: "Therapy report"))) { Label("Share PDF", systemImage: "doc") }
-                    } footer: {
-                        Text("This PDF contains personal therapy information for the selected dates. Share it only with someone you trust. It is an independent summary.")
-                    }
-                }
-                .fitVerticalScroll()
-                .navigationTitle("Therapy report").navigationBarTitleDisplayMode(.inline)
-                .helpTools(.pdf, placement: .topBarLeading)
-                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { sharing = false } } }
-            }
+            VisitReview(archive: archive, book: reportBook ?? library.book, notebook: library.notebook, first: start.value, last: end.value)
         }
     }
 }
@@ -250,6 +234,8 @@ struct TherapyReport: Transferable {
     let nights: [Night]
     let start: Day
     let end: Day
+    var goal: String? = nil
+    var bookmarks: [VisitBookmark] = []
     static var transferRepresentation: some TransferRepresentation {
         DataRepresentation(exportedContentType: .pdf) { report in await report.pdf() }
             .suggestedFileName { Transfer.filename(from: $0.start, through: $0.end, extension: "pdf") }
@@ -270,7 +256,8 @@ struct TherapyReport: Transferable {
         let leak = mixed ? String(localized: "Leak¹") : nights.first { $0.leak != nil }?.leakLabel ?? String(localized: "Leak")
         let hasEstimates = nights.contains { $0.readingScope == .pdfChart }
         let perPage = 24
-        let pages = 1 + (nights.count + perPage - 1) / perPage
+        let mainPages = 1 + (nights.count + perPage - 1) / perPage
+        let pages = mainPages + (bookmarks.count + 6) / 7
         let span = max(1, 1 + Int(end.value.timeIntervalSince(start.value) / 86400))
         return UIGraphicsPDFRenderer(bounds: page).pdfData { context in
             func text(_ value: String, _ x: CGFloat, _ y: CGFloat, _ face: UIFont, _ color: UIColor, _ width: CGFloat = 540) {
@@ -334,6 +321,7 @@ struct TherapyReport: Transferable {
                 text(metric.format(metric.average(nights), showUnit: false), x+8, 174, .boldSystemFont(ofSize: 16), teal, 86)
                 text(String(localized: "\(nights.compactMap(metric.value).count) values"), x+8, 202, small, muted, 86)
             }
+            if let goal { text(goal, 36, 238, heading, teal) }
             graph(.usage, y: 260, title: String(localized: "Therapy time"), unit: String(localized: "Hours per date"), color: teal)
             graph(.events, y: 434, title: String(localized: "Breathing events"), unit: String(localized: "AHI · events per hour"), color: ink)
             text(String(localized: "Reading this report"), 36, 615, heading, teal)
@@ -373,6 +361,14 @@ struct TherapyReport: Transferable {
                 text(String(localized: "* Partial report   ·   est. = OpenSnooze estimate   ·   AHI is events per hour   ·   A dash means no value"), 36, 681, small, muted)
                 if hasEstimates { text(String(localized: "~ Estimate from a daily PDF chart."), 36, 718, small, muted) }
                 if mixed { text(String(localized: "¹ T marks total leak including vent flow."), 36, 700, small, muted) }
+            }
+            for (i, mark) in bookmarks.enumerated() {
+                if i.isMultiple(of: 7) { begin(mainPages + 1 + i / 7, String(localized: "Appointment bookmarks")) }
+                let y = CGFloat(123 + i % 7 * 84)
+                text(mark.label, 36, y, heading, teal)
+                let cleaned = mark.question.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+                (cleaned as NSString).draw(in: CGRect(x: 36, y: y+19, width: 540, height: 61),
+                                           withAttributes: [.font: font, .foregroundColor: ink])
             }
         }
     }

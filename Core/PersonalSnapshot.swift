@@ -91,3 +91,41 @@ struct SessionAttributes: ActivityAttributes {
     struct ContentState: Codable, Hashable { var start: Date }
 }
 #endif
+
+struct MorningCheckIn: Codable, Sendable {
+    let day: Day
+    let rested: Int
+    func valid(for snapshot: PersonalSnapshot?) -> Bool {
+        guard let latest = snapshot?.rows.last else { return false }
+        return latest.day == day && !latest.partial && (1...5).contains(rested)
+    }
+}
+
+#if os(watchOS)
+struct WatchGlance: Codable {
+    let day: Day
+    let minutes: Int
+    let partial: Bool
+    let estimated: Bool
+
+    static var file: URL? {
+        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.com.swiftyspiffy.OpenSnooze")?
+            .appending(path: "Watch/latest.json")
+    }
+    static func publish(_ row: PersonalSnapshot.Row?) throws {
+        guard let url = file else { throw CocoaError(.fileWriteNoPermission) }
+        guard let row else {
+            do { try FileManager.default.removeItem(at: url) }
+            catch let e as CocoaError where e.code == .fileNoSuchFile {}
+            return
+        }
+        var dir = url.deletingLastPathComponent()
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        var attrs = URLResourceValues()
+        attrs.isExcludedFromBackup = true
+        try dir.setResourceValues(attrs)
+        let value = Self(day: row.day, minutes: row.minutes, partial: row.partial, estimated: row.estimated)
+        try JSONEncoder().encode(value).write(to: url, options: [.atomic, .completeFileProtection])
+    }
+}
+#endif

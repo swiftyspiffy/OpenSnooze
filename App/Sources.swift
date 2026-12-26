@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 
 enum Connection: String, Identifiable {
     case airSense = "AirSense 11", hms = "HMS-CPAP", micro = "Transcend Micro", alerts = "Notifications"
+    case card = "AirSense 11 SD card"
     case airMini = "AirMini"
     case home = "Smart home", status = "Connection & activity"
     var id: Self { self }
@@ -43,6 +44,7 @@ struct ConnectionButtons: View {
     let library: Library
     var body: some View {
         AirSenseButton(library: library)
+        Button { library.connection = .card } label: { Label("AirSense 11 SD card", systemImage: "sdcard") }
         AirMiniButton(library: library)
         Button { library.connection = .hms } label: { Label("HMS-CPAP", systemImage:"server.rack") }
         MicroButton(library: library)
@@ -61,6 +63,7 @@ struct ConnectionSheet: View {
                     library.airSenseReview = result
                     review(result.archive)
                 }
+                case .card: CardImportView(received: review)
                 case .airMini: AirMiniView(current: library.archive, received: review)
                 case .hms: ServerView(connected: library.didConnectMachine, received: review)
                 case .micro: MicroView(received: review)

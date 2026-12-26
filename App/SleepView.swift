@@ -127,6 +127,10 @@ struct SleepLink: View {
             if let crosshair {
                 Text(clock(crosshair, zone) + " · " + (currentStage ?? String(localized: "No stage recorded"))).font(.headline)
             }
+            if let coverage {
+                LabeledContent("Asleep outside recorded therapy", value: Measure.usage.format(coverage.outside/60))
+                    .font(.subheadline.bold())
+            }
             let stages = Stage.allCases.filter { stage in sleep.contains { $0.stage == stage } }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 95), alignment: .leading)], alignment: .leading, spacing: 8) {
                 ForEach(stages) { stage in
@@ -147,17 +151,7 @@ struct SleepLink: View {
         NavigationStack {
             Group {
                 if loading { ProgressView("Reading sleep stages…") }
-                else if sources.isEmpty {
-                    ContentUnavailableView {
-                        Label("No sleep stages", systemImage: "bed.double")
-                    } description: {
-                        Text(failed ? String(localized: "Unable to read Apple Health. Check access and try again.") : String(localized: "No readings are available to this app for this night. Check sleep data and access in Health."))
-                    } actions: {
-                        if failed { ReportButton(screen: .sleep, issue: .sleep) }
-                    }
-                } else {
-                    results
-                }
+                else { results }
             }.navigationTitle("Sleep Stages").navigationBarTitleDisplayMode(.inline)
                 .helpTools(.sleep, issue: failed ? .sleep : nil, placement: .topBarLeading)
                 .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { show = false } } }
@@ -214,6 +208,11 @@ struct SleepLink: View {
         }
     }
 
+    private var coverage: SleepCoverage? {
+        let asleep = segments.filter { $0.stage != .awake && $0.stage != .therapy }.map(\.span)
+        return SleepCoverage(night: night, asleep: asleep, window: window)
+    }
+
     private var results: some View {
         let list = segments
         let traces = night.traces ?? []
@@ -222,9 +221,14 @@ struct SleepLink: View {
         let domain = start...max(end, start.addingTimeInterval(60))
         return List {
             Section(night.day.label) {
-                Picker("Source", selection: $chosen) {
-                    ForEach(sources.keys.sorted(), id: \.self) { id in
-                        Text(sources[id]?.first?.sourceRevision.source.name ?? id).tag(id)
+                if sources.isEmpty {
+                    Text(failed ? String(localized: "Unable to read Apple Health. Check access and try again.") : String(localized: "No readings are available to this app for this night. Check sleep data and access in Health on this device."))
+                    if failed { ReportButton(screen: .sleep, issue: .sleep) }
+                } else {
+                    Picker("Source", selection: $chosen) {
+                        ForEach(sources.keys.sorted(), id: \.self) { id in
+                            Text(sources[id]?.first?.sourceRevision.source.name ?? id).tag(id)
+                        }
                     }
                 }
                 VStack(alignment: .leading, spacing: 12) {
@@ -261,6 +265,22 @@ struct SleepLink: View {
                     AlignedSignals(traces: traces, zone: zone, domain: domain, focus: cursor)
                 }.padding(.vertical, 6)
             }
+            if let coverage {
+                Section("Recorded sleep") {
+                    LabeledContent("During therapy", value: Measure.usage.format(coverage.during/60))
+                    LabeledContent("Before therapy", value: Measure.usage.format(coverage.before/60))
+                    LabeledContent("Between sessions", value: Measure.usage.format(coverage.between/60))
+                    LabeledContent("After therapy", value: Measure.usage.format(coverage.after/60))
+                }
+            } else if !sources.isEmpty {
+                Text("A complete session timeline and recorded sleep are needed to compare time outside therapy.")
+            }
+            Section {
+                HealthPoints(type: .heartRate, domain: domain, zone: zone, focus: $crosshair)
+                HealthPoints(type: .oxygenSaturation, domain: domain, zone: zone, focus: $crosshair)
+            } footer: {
+                Text("Optional Apple Health samples stay on this device. Dots show individual measurements. Gaps have no readings.")
+            }
             Section {
                 ForEach(Stage.allCases) { stage in
                     let total = list.filter { $0.stage == stage }.reduce(0.0) { $0 + $1.span.duration }
@@ -273,5 +293,96 @@ struct SleepLink: View {
             }
         }
         .fitVerticalScroll()
+    }
+}
+
+private struct HealthPoints: View {
+    let type: HKQuantityTypeIdentifier
+    let domain: ClosedRange<Date>
+    let zone: String
+    @Binding var focus: Date?
+    @State private var samples = [String: [HKQuantitySample]]()
+    @State private var selected = ""
+    @State private var names = [String: String]()
+    @State private var queried = false
+    @State private var loading = false
+    @State private var failed = false
+    @AppStorage("health.pulse") private var pulse = false
+    @AppStorage("health.oxygen") private var oxygen = false
+
+    private var enabled: Binding<Bool> { type == .heartRate ? $pulse : $oxygen }
+    private var title: String { type == .heartRate ? String(localized: "Heart rate") : String(localized: "Blood oxygen") }
+    private var unit: HKUnit { type == .heartRate ? HKUnit.count().unitDivided(by: .minute()) : .percent() }
+    private var suffix: String { type == .heartRate ? "bpm" : "%" }
+    private func value(_ sample: HKQuantitySample) -> Double {
+        sample.quantity.doubleValue(for: unit) * (type == .heartRate ? 1 : 100)
+    }
+
+    var body: some View {
+        Toggle(title, isOn: enabled)
+            .task(id: enabled.wrappedValue ? domain : nil) {
+                samples = [:]
+                selected = ""
+                names = [:]
+                queried = false
+                failed = false
+                guard enabled.wrappedValue else { return }
+                loading = true
+                defer { if !Task.isCancelled { loading = false; queried = true } }
+                let store = HKHealthStore()
+                let quantity = HKQuantityType(type)
+                do {
+                    try await store.requestAuthorization(toShare: [], read: [quantity])
+                    let range = HKQuery.predicateForSamples(withStart: domain.lowerBound, end: domain.upperBound, options: .strictStartDate)
+                    let query = HKSampleQueryDescriptor(predicates: [.quantitySample(type: quantity, predicate: range)],
+                                                        sortDescriptors: [SortDescriptor(\.startDate)])
+                    let result = try await query.result(for: store)
+                    try Task.checkCancellation()
+                    // Do not combine devices or count repeated imports twice.
+                    samples = Dictionary(grouping: result) { $0.sourceRevision.source.bundleIdentifier }.mapValues { rows in
+                        var seen = Set<Date>()
+                        return rows.filter { seen.insert($0.startDate).inserted }
+                    }
+                    names = samples.mapValues { $0.first?.sourceRevision.source.name ?? "" }
+                    selected = samples.keys.sorted().max { (samples[$0]?.count ?? 0) < (samples[$1]?.count ?? 0) } ?? ""
+                } catch { if !Task.isCancelled { failed = true } }
+            }
+        if enabled.wrappedValue {
+            if loading { ProgressView() }
+            else if let points = samples[selected], !points.isEmpty {
+                Picker("Source", selection: $selected) {
+                    ForEach(samples.keys.sorted(), id: \.self) { key in Text(names[key] ?? key).tag(key) }
+                }
+                Chart {
+                    ForEach(points, id: \.uuid) { sample in
+                        PointMark(x: .value("Time", sample.startDate), y: .value(suffix, value(sample)))
+                            .symbolSize(12).foregroundStyle(type == .heartRate ? Color.chartRose : Color.lagoon)
+                    }
+                    if let focus { RuleMark(x: .value("Time", focus)).foregroundStyle(Color.primary) }
+                }
+                .chartXScale(domain: domain, range: .plotDimension(startPadding: 0, endPadding: 0))
+                .chartXSelection(value: $focus)
+                .chartXAxis { AxisMarks(values: .automatic(desiredCount: 3)) { _ in
+                    AxisGridLine()
+                    AxisValueLabel(format: .dateTime.hour().minute())
+                }}
+                .environment(\.timeZone, TimeZone(identifier: zone) ?? .gmt)
+                .frame(height: 135)
+                if points.count > 1 {
+                    let gaps = zip(points, points.dropFirst()).map { $1.startDate.timeIntervalSince($0.startDate) }.sorted()
+                    let gap = Duration.seconds(gaps[gaps.count/2]).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .abbreviated))
+                    LabeledContent("Median sample interval", value: gap).font(.caption)
+                }
+                if let focus, let closest = points.min(by: {
+                    abs($0.startDate.timeIntervalSince(focus)) < abs($1.startDate.timeIntervalSince(focus))
+                }), abs(closest.startDate.timeIntervalSince(focus)) <= 60 {
+                    Text(clock(closest.startDate, zone) + " · " + value(closest).formatted(.number.precision(.fractionLength(0...1))) + " " + suffix)
+                } else {
+                    Text("\(points.count) samples · \(suffix)").font(.caption)
+                }
+            } else if queried {
+                Text(failed ? String(localized: "Unable to read Apple Health. Check access and try again.") : String(localized: "No readings are available to this app for this night. Check sleep data and access in Health on this device."))
+            }
+        }
     }
 }

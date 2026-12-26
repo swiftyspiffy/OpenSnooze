@@ -299,23 +299,27 @@ struct ImportOptions: View {
                         if plan.updated + plan.added == 0 {
                             Label("No changes to saved nights", systemImage: "checkmark.circle")
                         }
-                        if let prior = plan.replacing, let night = item.nights.first {
-                            Label("Replace this night?", systemImage: "exclamationmark.triangle")
-                            Text("\(prior.usageLabel) → \(night.usageLabel)").monospacedDigit()
+                        ForEach(plan.replacements) { prior in
+                            if let next = item.nights.first(where: { $0.day == prior.day }) {
+                                Label(prior.day.label, systemImage: "exclamationmark.triangle")
+                                Text("\(prior.usageLabel) → \(next.usageLabel)").monospacedDigit()
+                            }
                         }
                     } else {
-                        Text("We couldn’t prepare this report.")
+                        if item.source == AirSenseCard.source && !matches.isEmpty && !library.makeNew {
+                            Text("This card history could not be merged. Save as a different machine to keep each backup under 128 MB.")
+                        } else { Text("We couldn’t prepare this report.") }
                     }
                 }
             }
             if let plan, prepared == choice, !needsChoice {
-                sharingOptions
+                if !historical { sharingOptions }
                 Section {
                     Button("Save nights") {
                         if plan.replacing != nil { replacing = true }
                         else { save(plan) }
                     }
-                    .confirmationDialog("Replace this night?", isPresented: $replacing, titleVisibility: .visible) {
+                    .confirmationDialog("Replace the listed nights?", isPresented: $replacing, titleVisibility: .visible) {
                         Button("Replace", role: .destructive) { save(plan) }
                     }
                     .alert("Could not save the report. Check the device’s free space and try again.", isPresented: $failed) {
@@ -337,7 +341,7 @@ struct ImportOptions: View {
         let book = library.book, pairing = library.newPairing, dashboard = library.dashboardEntry, report = item
         let preview = await Task.detached(priority: .userInitiated) {
             try? book.preview(report, pairing: pairing, target: selected.target,
-                              newProfile: selected.separate, dashboard: dashboard)
+                              newProfile: selected.separate, dashboard: dashboard, reviewedBatch: dashboard && report.nights.count > 1)
         }.value
         guard !Task.isCancelled, choice == selected else { return }
         plan = preview
@@ -346,8 +350,12 @@ struct ImportOptions: View {
 
     private func save(_ plan: MachineLibrary.ImportPlan) {
         guard let prepared, prepared == choice else { return }
-        if library.install(plan, revision: prepared.revision, shareWithHome: share) { finish() }
+        if library.install(plan, revision: prepared.revision, shareWithHome: !historical && share) { finish() }
         else { failed = true }
+    }
+
+    private var historical: Bool {
+        item.source == AirSenseCard.source || (library.dashboardEntry && item.nights.count > 1)
     }
 
     @ViewBuilder private var sharingOptions: some View {

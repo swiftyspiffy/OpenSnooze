@@ -43,7 +43,7 @@ import UserNotifications
     }
 }
 
-private struct NotebookAccess: ViewModifier {
+struct NotebookAccess: ViewModifier {
     @Bindable var store: NotebookStore
     func body(content: Content) -> some View {
         Group {
@@ -108,7 +108,13 @@ private struct JournalEditor: View {
     @State private var leaving = false
 
     private func save() {
-        if store.update({ $0.save(draft.entry) }) { journal.close() }
+        if store.update({ book in
+            var entry = draft.entry
+            if entry.rested == draft.original.rested {
+                entry.rested = book.entries.first { $0.day == entry.day }?.rested
+            }
+            book.save(entry)
+        }) { journal.close() }
     }
 
     private func summary(_ night: Night) -> some View {
@@ -131,6 +137,11 @@ private struct JournalEditor: View {
     private var fields: some View {
         Form {
             Section {
+                Picker("Morning check-in", selection: $draft.entry.rested) {
+                    Text("Not rated").tag(Int?.none)
+                    ForEach(1...5, id: \.self) { Text("\($0) / 5").tag(Optional($0)) }
+                }
+                Text("1 = exhausted · 5 = well rested").font(.caption)
                 TextField("What was different?", text: $draft.entry.note, axis: .vertical).lineLimit(3...10)
             } header: { Text(draft.entry.day.label) } footer: {
                 Text("One entry per date across machines. Stays on this device and is excluded from sharing and sync.")
@@ -215,6 +226,7 @@ struct JournalView: View {
                     Button { journal.begin(entry.day, in: store, night: archive.nights.first { $0.day == entry.day }) } label: {
                         VStack(alignment: .leading, spacing: 5) {
                             Text(entry.day.label).font(.headline)
+                            if let rating = entry.rested { Text("\(rating) / 5").foregroundStyle(Color.lagoon) }
                             if !entry.tags.isEmpty { Text(entry.tags.sorted().map(\.localizedLabel).joined(separator: " · ")).foregroundStyle(Color.lagoon) }
                             if !entry.note.isEmpty { Text(entry.note).lineLimit(2) }
                         }

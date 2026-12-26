@@ -19,13 +19,15 @@ You need an iPhone or iPad running iOS or iPadOS 18 or later. The optional Apple
 
 AirSense 11 summaries include usage, mask intervals, pressure, leak and events per hour when available. OpenSnooze can [estimate a score](Guides/Nights.md#opensnooze-estimate) from these readings. To collect graphs during future sessions, enable **Live readings** and **Save overnight graphs**.
 
+[Read an AirSense 11 SD card](Guides/Machines.md#airsense-11-sd-card) from a DATALOG folder or ZIP. This experimental reader covers completed, uncompressed BRP EDF records at 25 Hz, with optional EVE events and PLD signals. It still needs comparison with physical cards and matching manufacturer reports.
+
 ### Transcend Micro
 
 [Read completed sessions over Bluetooth](Guides/Machines.md#getting-data-in) after therapy. Your machine’s firmware determines which readings are available. Live session updates aren’t available.
 
 ### ResMed AirMini
 
-[Import an English Dashboard screenshot](Guides/Machines.md#airmini), enter the values yourself or use an airmini-sync JSON file. OpenSnooze doesn’t connect directly to the AirMini over Bluetooth or receive live updates from it.
+[Import up to 30 English Dashboard screenshots](Guides/Machines.md#airmini), enter the values yourself or use an airmini-sync JSON file. OpenSnooze doesn’t connect directly to the AirMini over Bluetooth or receive live updates from it.
 
 ### HMS-CPAP and CpapDash
 
@@ -43,7 +45,7 @@ Choose **Import from Files** on the welcome screen or under **Settings → Repor
 
 ## What else can I connect?
 
-- [Apple Health](Guides/Daily.md#sleep-stages) adds sleep stages to a saved night when the times overlap. It can’t supply a CPAP report by itself.
+- [Apple Health](Guides/Daily.md#sleep-stages) can show recorded sleep inside and outside timed sessions, heart rate and blood oxygen. It can’t supply a CPAP report by itself.
 - [Nearby sync](Guides/Devices.md#sync-iphone--ipad) lets an iPhone and iPad share saved reports without pairing both devices to the same machine.
 - [Home Assistant](Guides/HomeAssistant.md), [MQTT, Node-RED and n8n](Guides/Workflows.md) can receive selected readings or events. Live events require a live source. Delivery can be delayed or missed.
 

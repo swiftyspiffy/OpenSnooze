@@ -5413,6 +5413,170 @@
         }
       }
     },
+    "%lld / 160": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 160"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 160"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 160"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 160"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 160"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 160"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 160"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 160"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 160"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 160"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 160"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 160"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 160"
+          }
+        }
+      }
+    },
+    "%lld / 5": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 5"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 5"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 5"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 5"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 5"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 5"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 5"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 5"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 5"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 5"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 5"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 5"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / 5"
+          }
+        }
+      }
+    },
     "%lld dates": {
       "localizations": {
         "bg": {
@@ -7863,6 +8027,88 @@
         }
       }
     },
+    "%lld samples · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld samples · %@"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld семпли. %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Stichproben · %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld muestras · %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld näytettä · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld échantillons · %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld campioni · %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 件の測定値 · %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld개의 샘플 · %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld amostras · %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld образцов · %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld зразків · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个样本 · %@"
+          }
+        }
+      }
+    },
     "%lld seconds": {
       "localizations": {
         "bg": {
@@ -8511,6 +8757,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 等待发送"
+          }
+        }
+      }
+    },
+    "%lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
           }
         }
       }
@@ -9823,6 +10151,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "0 小时 10 分钟"
+          }
+        }
+      }
+    },
+    "1 = exhausted · 5 = well rested": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 = exhausted · 5 = well rested"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 = изтощен · 5 = добре отпочинал"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 = erschöpft · 5 = gut ausgeruht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 = agotado · 5 = bien descansado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 = uupunut · 5 = hyvin levännyt"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 = épuisé · 5 = bien reposé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 = esausto · 5 = riposato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 = 疲労困憊、5 = ぐっすり休養"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 = 매우 피곤함 · 5 = 충분히 휴식을 취함"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 = exausto · 5 = bem descansado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 = крайне уставший · 5 = хорошо отдохнувший"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 = відчуваю сильну втому · 5 = добре відпочив"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 = 极度疲惫 · 5 = 休息良好"
           }
         }
       }
@@ -11632,6 +12042,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "一个治疗时间日历，更明亮的日期更能使用。一个切符标记缺少数据。"
+          }
+        }
+      }
+    },
+    "A complete session timeline and recorded sleep are needed to compare time outside therapy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A complete session timeline and recorded sleep are needed to compare time outside therapy."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Необходим е пълен график на сеансите и информация за съня, за да може да се направи сравнение на времето, прекарано извън терапията."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um die Zeit außerhalb der Therapie vergleichen zu können, sind ein vollständiger Zeitplan der Sitzungen sowie Aufzeichnungen über den Schlaf erforderlich."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se necesita un registro completo del cronograma de la sesión y de los patrones de sueño para poder comparar el tiempo que se pasa fuera de la terapia."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarvitaan täydellinen aikataulu hoidon sessioista sekä tietoja unen laadusta, jotta voidaan vertailla aikaa, joka kuluu hoidon ulkopuolella."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour pouvoir comparer le temps passé en dehors des séances de thérapie, il est nécessaire de disposer d'un calendrier complet des séances et d'un enregistrement du sommeil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È necessario disporre di una cronologia completa delle sessioni e di dati registrati sul sonno per poter confrontare il tempo trascorso al di fuori delle sedute terapeutiche."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療以外の時間帯を比較するためには、セッション全体のタイムラインと睡眠記録が完全に揃っている必要があります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 외 시간을 비교하려면, 전체 세션 일정과 수면 기록이 모두 필요합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "É necessário um cronograma completo das sessões e um registro do sono para comparar o tempo gasto fora da terapia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для сравнения времени, проведенного вне сеансов терапии, необходима полная хронология сеансов и данные о качестве сна."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для порівняння часу, проведеного поза терапевтичними сеансами, необхідний повний графік сеансів та дані про якість сну."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为了比较治疗期间以外的时间，需要完整的治疗过程时间表以及睡眠记录。"
           }
         }
       }
@@ -14180,6 +14672,88 @@
         }
       }
     },
+    "Add bookmark": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add bookmark"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавяне на отметка"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesezeichen hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir marcador"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisää kirjanmerkki"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter un marque-page"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi un segnalibro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ブックマークを追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "북마크 추가"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar marcador"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить закладку"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додати закладку"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加书签"
+          }
+        }
+      }
+    },
     "Add entry": {
       "localizations": {
         "bg": {
@@ -16068,6 +16642,88 @@
         }
       }
     },
+    "After therapy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After therapy"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "След терапията"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach der Therapie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Después de la terapia"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoidon jälkeen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après la thérapie"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopo la terapia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療後"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 후"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Após a terapia"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После терапии"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Після терапії"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治疗结束后"
+          }
+        }
+      }
+    },
     "After your session, keep your AirMini plugged in and nearby. If it’s already connected in Bluetooth settings, leave it connected.": {
       "localizations": {
         "bg": {
@@ -16971,6 +17627,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "AirSense 11"
+          }
+        }
+      }
+    },
+    "AirSense 11 SD card": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 11 SD card"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SD карта на AirSense 11"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 11 SD-Karte"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarjeta SD de AirSense 11"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 11 ‑SD-kortti"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carte SD AirSense 11"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scheda SD AirSense 11"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 11 SDカード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 11 SD 카드"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartão SD do AirSense 11"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SD-карта AirSense 11"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SD-карта AirSense 11"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 11 SD 卡"
           }
         }
       }
@@ -19945,6 +20683,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "所有的CPAP设备都将夜晚与日期相结合 AHI 如果时间重叠或缺失，我们会显示更长的报告。选择一个CPAP设备来查看其原始的读数，设备和分数。"
+          }
+        }
+      }
+    },
+    "All machines. Overlapping or untimed reports use the longest record. Check the originals below.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All machines. Overlapping or untimed reports use the longest record. Check the originals below."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Всички апарати. При застъпване или липсващи часове се използва най-дългата продължителност. Вижте оригиналите по-долу."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Geräte. Bei Überschneidungen oder fehlenden Uhrzeiten zählt die längste Nutzungsdauer. Originale siehe unten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos los equipos. Si los registros se solapan o faltan horas de inicio y fin, se usa la mayor duración. Consulta los originales abajo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaikki laitteet. Jos ajat puuttuvat tai ovat päällekkäisiä, käytetään pisintä käyttöaikaa. Tarkista alkuperäiset tiedot alta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les appareils. En cas de chevauchement ou d’horaires manquants, la durée la plus longue est retenue. Vérifiez les originaux ci-dessous."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutti i dispositivi. In caso di sovrapposizioni o orari mancanti si usa la durata maggiore. Controlla gli originali qui sotto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての機器。時間帯が重なる場合や時刻がない場合は最長の使用時間を採用します。以下の元データを確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 기기. 시간이 겹치거나 시각 정보가 없으면 가장 긴 사용 시간을 적용합니다. 아래에서 원본을 확인하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos os aparelhos. Quando houver sobreposição ou faltarem horários, será usada a maior duração. Confira os originais abaixo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все аппараты. При пересечении сеансов или отсутствии времени начала и конца используется наибольшая длительность. Проверьте исходные данные ниже."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Усі апарати. Якщо час сеансів збігається або бракує часових позначок, береться найбільша тривалість. Перевірте дані нижче."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有设备。记录重叠或缺少起止时间时，采用最长使用时长。请查看下方原始记录。"
           }
         }
       }
@@ -23571,6 +24391,88 @@
         }
       }
     },
+    "Appointment bookmarks": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appointment bookmarks"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отметки за прегледа"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesezeichen für den Arzttermin"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcadores para la consulta"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vastaanoton kirjanmerkit"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signets pour la consultation"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segnalibri per la visita"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受診用ブックマーク"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "진료용 북마크"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcadores para a consulta"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закладки для приёма"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закладки для візиту до лікаря"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "就诊书签"
+          }
+        }
+      }
+    },
     "Area": {
       "extractionState": "manual",
       "localizations": {
@@ -23978,6 +24880,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "要求一个 HTTPS 您的服务 Home Assistant 显示一个 HTTP 使用可信的代码 HTTPS 与原始网络连接路径相同的服务器地址。"
+          }
+        }
+      }
+    },
+    "Asleep outside recorded therapy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asleep outside recorded therapy"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сън извън записаните периоди на терапия"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlaf außerhalb der erfassten Therapiezeiten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sueño fuera de los períodos de terapia registrados"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uni kirjattujen hoitojaksojen ulkopuolella"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sommeil en dehors des périodes de traitement enregistrées"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonno al di fuori dei periodi di terapia registrati"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記録された治療時間外の睡眠"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록된 치료 시간 외의 수면"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono fora dos períodos de terapia registrados"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сон вне зарегистрированных сеансов терапии"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сон поза зареєстрованими сеансами терапії"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已记录治疗时段以外的睡眠"
           }
         }
       }
@@ -27103,6 +28087,88 @@
         }
       }
     },
+    "Before therapy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before therapy"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Преди терапията"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vor der Therapie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes de la terapia"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ennen terapiaa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant la thérapie"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prima della terapia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療前"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 시작 전"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes da terapia"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До начала терапии"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До початку терапії"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治疗前"
+          }
+        }
+      }
+    },
     "Below 24 L/min for a nasal mask or 36 L/min for a full-face mask. These lines refer to unintended leak. Your mask and care team may use a different limit.": {
       "localizations": {
         "bg": {
@@ -27185,6 +28251,88 @@
         }
       }
     },
+    "Below goal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Below goal"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Под целта"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unter dem Ziel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por debajo del objetivo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle tavoitteen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En dessous de l’objectif"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sotto l’obiettivo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目標未達"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목표 미달"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abaixo da meta"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ниже цели"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нижче цілі"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未达标"
+          }
+        }
+      }
+    },
     "Between 6 AM and 1 PM": {
       "localizations": {
         "bg": {
@@ -27263,6 +28411,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "在凌晨6点到下午1点之间"
+          }
+        }
+      }
+    },
+    "Between sessions": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Between sessions"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Между сесиите"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwischen den Sitzungen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entre sesiones"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Istuntojen välillä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entre les séances"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tra una sessione e l'altra"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セッション間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세션 사이에"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entre as sessões"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Между занятиями"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Між заняттями"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在会议期间的间隙"
           }
         }
       }
@@ -27592,6 +28822,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "图表中的空白日期没有价值。基线上的短标可以代表零。"
+          }
+        }
+      }
+    },
+    "Blood oxygen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blood oxygen"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ниво на кислорода в кръвта"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauerstoffgehalt im Blut"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oxígeno en la sangre"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veren happipitoisuus"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saturation en oxygène du sang"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ossigenazione del sangue"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "血液中の酸素濃度"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "혈중 산소 포화도"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oxigênio no sangue"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Содержание кислорода в крови"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рівень насичення крові киснем"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "血液氧气"
           }
         }
       }
@@ -29074,6 +30386,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "比你的补贴还要短"
+          }
+        }
+      }
+    },
+    "Breath by breath": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breath by breath"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дъх по дъх"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einzelne Atemzüge"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respiración a respiración"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hengitys kerrallaan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respiration par respiration"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respiro per respiro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "呼吸ごとの波形"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "호흡별 파형"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respiração por respiração"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По отдельным вдохам"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кожен вдих"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "逐次呼吸波形"
           }
         }
       }
@@ -33267,6 +34661,88 @@
         }
       }
     },
+    "Check overlap": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check overlap"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверете за припокриване"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überlappung prüfen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificar superposición"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista päällekkäisyydet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier les chevauchements"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificare le sovrapposizioni"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重複を確認する"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "겹침 여부 확인"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificar sobreposição"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте наличие пересечений"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірити наявність перекриттів"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查重叠情况"
+          }
+        }
+      }
+    },
     "Check partly complete": {
       "localizations": {
         "bg": {
@@ -36219,6 +37695,88 @@
         }
       }
     },
+    "Check-in saved": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check-in saved"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оценката е запазена"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewertung gespeichert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valoración guardada"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arvio tallennettu"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilan enregistré"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valutazione salvata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "評価を保存しました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "평가 저장됨"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaliação salva"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оценка сохранена"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оцінку збережено"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存评分"
+          }
+        }
+      }
+    },
     "Checked %@": {
       "localizations": {
         "bg": {
@@ -38764,6 +40322,88 @@
         }
       }
     },
+    "Choose a smaller folder or ZIP.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a smaller folder or ZIP."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете по-малка папка или ZIP архив."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wählen Sie einen kleineren Ordner oder eine kleinere ZIP-Datei."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elija una carpeta o un archivo ZIP de menor tamaño."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse pienempi kansio tai ZIP-tiedosto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un dossier de taille plus petite ou un fichier ZIP."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli una cartella più piccola o un file ZIP."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "より小さなフォルダやZIPファイルを選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "더 작은 폴더나 ZIP 파일을 선택하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha uma pasta menor ou um arquivo ZIP."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите папку меньшего размера или ZIP-архив."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оберіть меншу папку або ZIP-архів."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择一个较小的文件夹或压缩文件。"
+          }
+        }
+      }
+    },
     "Choose a time after waking up. Tap a reminder to open the last machine you used. You can set a home radius in Machines.": {
       "localizations": {
         "bg": {
@@ -39584,6 +41224,170 @@
         }
       }
     },
+    "Choose folder or ZIP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose folder or ZIP"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете папка или ZIP архив"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner oder ZIP-Datei auswählen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elija carpeta o archivo ZIP"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse kansio tai ZIP-tiedosto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un dossier ou un fichier ZIP"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegliere una cartella o un file ZIP"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダまたはZIPファイルを選択してください"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폴더 또는 ZIP 파일을 선택하세요"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha a pasta ou o arquivo ZIP"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите папку или ZIP-архив"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оберіть папку або ZIP-архів"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择文件夹或 ZIP 文件"
+          }
+        }
+      }
+    },
+    "Choose screenshots": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose screenshots"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете снимки на екрана"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wählen Sie Screenshots aus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccione las capturas de pantalla"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse kuvakaappaukset"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez les captures d'écran"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegliere le schermate"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクリーンショットを選択してください"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면 캡처 선택"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha as capturas de tela"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите скриншоты"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оберіть скріншоти"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择截图"
+          }
+        }
+      }
+    },
     "Choose the Micro to read its stored nights.": {
       "localizations": {
         "bg": {
@@ -39908,6 +41712,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "在 myAir中选择原始帐户ZIP。它必须包含SLEEP_RECORD.csv，并没有密码打开。"
+          }
+        }
+      }
+    },
+    "Choose the time zone used by the machine. Each week is grouped by the date the session started, with a noon cutoff.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the time zone used by the machine. Each week is grouped by the date the session started, with a noon cutoff."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете часовата зона, която се използва от устройството. Всяка седмица е групирана според датата, на която е започнала сесията, като се използва като отправна точка обяд."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wählen Sie die Zeitzone, die von dem Gerät verwendet wird. Jede Woche wird nach dem Startdatum der Sitzung gruppiert, wobei um Mittag herum eine Unterteilung erfolgt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccione la zona horaria utilizada por el dispositivo. Cada semana se agrupa según la fecha de inicio de la sesión, con un límite a las 12:00 del mediodía."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse koneen käyttämä aikavyöhyke. Jokainen viikko on ryhmitelty sen mukaan, milloin istunto on alkanut, ja kunkin viikon loppu määräytyy keskipäivän mukaan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez le fuseau horaire utilisé par la machine. Chaque semaine est regroupée en fonction de la date de début de la session, avec une limite à midi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selezionare il fuso orario utilizzato dalla macchina. Ogni settimana è raggruppata in base alla data di inizio della sessione, con un limite fissato a mezzogiorno."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "機械が使用しているタイムゾーンを選択してください。各週は、セッションが開始された日付に基づいてグループ分けされており、正午を基準としています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기가 사용하는 시간대를 선택하세요. 각 주차는 세션이 시작된 날짜를 기준으로 분류되며, 정오를 기준으로 묶입니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha o fuso horário utilizado pela máquina. Cada semana é agrupada pela data em que a sessão começou, com um limite às 12h."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите часовой пояс, используемый сервером. Каждая неделя сгруппирована по дате начала сеанса, с учетом времени полудня."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть часовий пояс, який використовується сервером. Кожен тиждень згруповано за датою початку сесії, з урахуванням обіду (12:00)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择机器使用的时区。每周的数据按照会话开始的日期进行分组，并以中午12点为界限。"
           }
         }
       }
@@ -48787,6 +50673,88 @@
         }
       }
     },
+    "Couldn’t read the AirSense 11 EDF records. Check the card and try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t read the AirSense 11 EDF records. Check the card and try again."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не успях да прочета данните от устройството AirSense 11 EDF. Проверете картата и опитайте отново."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Aufzeichnungen des AirSense 11 EDF-Geräts konnten nicht gelesen werden. Bitte überprüfen Sie die Speicherkarte und versuchen Sie es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron leer los registros del dispositivo AirSense 11. Verifique la tarjeta y vuelva a intentarlo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pystynyt lukemaan AirSense 11 EDF -laitteen tallennustietoja. Tarkista muistikortti ja yritä uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il n'a pas été possible de lire les données de l'appareil AirSense 11. Vérifiez la carte et réessayez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stato possibile leggere i dati registrati dal dispositivo AirSense 11 EDF. Verificare la scheda e riprovare."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 11 EDFの記録を読み取れませんでした。カードを確認し、再度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 11 EDF 기록을 읽을 수 없습니다. 카드에 문제가 있을 수 있으니 확인 후 다시 시도해 주세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível ler os registros do AirSense 11 EDF. Verifique o cartão e tente novamente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось прочитать записи прибора AirSense 11 EDF. Проверьте карту памяти и попробуйте еще раз."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося прочитати записи приладу AirSense 11 EDF. Перевірте карту пам'яті та спробуйте ще раз."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取 AirSense 11 EDF 记录。请检查存储卡，然后重试。"
+          }
+        }
+      }
+    },
     "Couldn’t receive data from the Micro. Make sure MySleepDash is closed.": {
       "localizations": {
         "bg": {
@@ -55927,6 +57895,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "在治疗期间"
+          }
+        }
+      }
+    },
+    "During therapy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "During therapy"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По време на терапията"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Während der Therapie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durante la terapia"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoidon aikana"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendant la thérapie"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durante la terapia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療期間中"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 과정 동안"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durante a terapia"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Во время терапии"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Під час терапії"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在治疗过程中"
           }
         }
       }
@@ -67100,6 +69150,88 @@
         }
       }
     },
+    "Goal reached": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goal reached"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Целта е постигната"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel erreicht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objetivo alcanzado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tavoite saavutettu"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objectif atteint"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obiettivo raggiunto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目標達成"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목표 달성"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objetivo alcançado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цель достигнута"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мета досягнута"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标已达成"
+          }
+        }
+      }
+    },
     "Good afternoon": {
       "localizations": {
         "bg": {
@@ -68246,6 +70378,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "头盔"
+          }
+        }
+      }
+    },
+    "Heart rate": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart rate"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сърдечен ритъм"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herzfrequenz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frecuencia cardíaca"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sykkeet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fréquence cardiaque"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frequenza cardiaca"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "心拍数"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "심박수"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frequência cardíaca"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Частота сердечных сокращений"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Частота серцевих скорочень"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "心率"
           }
         }
       }
@@ -74989,6 +77203,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "只有初始状态"
+          }
+        }
+      }
+    },
+    "Insufficient data": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insufficient data"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Недостатъчно данни"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unzureichende Daten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos insuficientes"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riittämätön datamäärä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données insuffisantes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dati insufficienti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "データが不足しています"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "데이터 부족"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dados insuficientes"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Недостаточно данных"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Недостатньо даних"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数据不足"
           }
         }
       }
@@ -84611,6 +86907,88 @@
         }
       }
     },
+    "Manufacturer reports": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manufacturer reports"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доклади от производители"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herstellerberichte"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informes de los fabricantes"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valmistajan raportit"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapports des fabricants"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapporti dei produttori"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メーカーからの報告書"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제조업체 보고서"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relatórios de fabricantes"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отчеты производителей"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звіти виробників"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "制造商报告"
+          }
+        }
+      }
+    },
     "Marketing guidelines": {
       "localizations": {
         "bg": {
@@ -87496,6 +89874,88 @@
         }
       }
     },
+    "Median sample interval": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Median sample interval"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Медиана на интервалите между измерванията"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Median der Messabstände"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mediana del intervalo entre mediciones"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittausvälien mediaani"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intervalle médian entre les mesures"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intervallo mediano tra misurazioni"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測定間隔の中央値"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "측정 간격 중앙값"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mediana dos intervalos entre medições"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Медианный интервал измерений"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Медіанний інтервал вимірювань"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测量间隔中位数"
+          }
+        }
+      }
+    },
     "Medication change": {
       "extractionState": "manual",
       "localizations": {
@@ -89640,6 +92100,88 @@
         }
       }
     },
+    "Morning check-in": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morning check-in"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сутрешна оценка"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morgendliche Bewertung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valoración matutina"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aamuarvio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilan du matin"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valutazione al risveglio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "朝の体調チェック"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아침 컨디션 평가"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaliação ao acordar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Утренняя оценка"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ранкова оцінка"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "晨间自评"
+          }
+        }
+      }
+    },
     "Morning greeting": {
       "localizations": {
         "bg": {
@@ -90294,6 +92836,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "我的星期"
+          }
+        }
+      }
+    },
+    "MySleepDash": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MySleepDash"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MySleepDash"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MySleepDash"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MySleepDash"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MySleepDash"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MySleepDash"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MySleepDash"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MySleepDash"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MySleepDash"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MySleepDash"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MySleepDash"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MySleepDash"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MySleepDash"
           }
         }
       }
@@ -95804,6 +98428,88 @@
         }
       }
     },
+    "No event file": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No event file"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Няма файл със събитие"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Ereignisdatei vorhanden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontró ningún archivo de evento"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ei tapahtumatiedostoa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun fichier d'événement"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun file di evento"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "イベントファイルが見つかりません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이벤트 파일이 없습니다"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arquivo de evento inexistente"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отсутствует файл события"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відсутній файл події"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有事件文件"
+          }
+        }
+      }
+    },
     "No history available": {
       "extractionState": "manual",
       "localizations": {
@@ -96539,6 +99245,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "没有阅读"
+          }
+        }
+      }
+    },
+    "No readings are available to this app for this night. Check sleep data and access in Health on this device.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No readings are available to this app for this night. Check sleep data and access in Health on this device."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Няма налични данни за тази нощ за това приложение. Проверете данните за съня и достъпете ги в приложението \"Здраве\" на това устройство."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für diese App stehen für diesen Abend keine Messwerte zur Verfügung. Überprüfen Sie die Schlafdaten und greifen Sie im Bereich \"Gesundheit\" auf diesem Gerät darauf zu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay datos disponibles para esta aplicación para esta noche. Consulte los datos del sueño y acceda a ellos en la aplicación Salud de este dispositivo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tälle sovellukselle ei ole saatavilla mittaustietoja tälle yölle. Tarkista unen seuranta -tiedot ja pääsy niihin Terveys-sovelluksesta tällä laitteella."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune donnée de sommeil n'est disponible pour cette application pour cette nuit. Veuillez consulter les données de sommeil et accéder aux informations dans l'application Santé de cet appareil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non sono disponibili dati di monitoraggio per questa applicazione per la notte in questione. Controllare i dati del sonno e accedere alle informazioni tramite l'app \"Salute\" su questo dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアプリで、今夜の睡眠データは利用できません。このデバイスの「ヘルス」アプリで睡眠データを確認し、アクセスしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 앱에서는 해당 날짜의 수면 데이터 측정을 지원하지 않습니다. 이 기기의 \"건강\" 앱에서 수면 데이터를 확인하고 관련 기능에 접속해 보세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não há leituras disponíveis para este aplicativo para esta noite. Verifique os dados do sono e acesse as informações no aplicativo Saúde deste dispositivo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "К сожалению, для данного приложения нет данных за эту ночь. Проверьте данные о сне и настройте доступ к ним в приложении \"Здоровье\" на этом устройстве."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для цього застосунку немає доступних даних за цю ніч. Перевірте дані про сон та отримайте доступ до них у розділі \"Здоров'я\" на цьому пристрої."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该应用目前无法提供该晚的睡眠数据。请在设备的“健康”应用中查看睡眠数据。"
           }
         }
       }
@@ -98672,6 +101460,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "我没有听到"
+          }
+        }
+      }
+    },
+    "Not rated": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not rated"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без оценка"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht bewertet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin valorar"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ei arvioitu"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans évaluation"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senza valutazione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未評価"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "평가 안 함"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem avaliação"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без оценки"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без оцінки"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未评分"
           }
         }
       }
@@ -102048,6 +104918,88 @@
         }
       }
     },
+    "Only checked bookmarks will appear in this PDF.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only checked bookmarks will appear in this PDF."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Само отметнатите отметки ще бъдат показани в този PDF документ."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur die Lesezeichen, die als gültig markiert wurden, werden in dieser PDF-Datei angezeigt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo aparecerán en este documento PDF los marcadores que hayan sido verificados."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vain tarkistetut kirjanmerkit näkyvät tässä PDF-tiedostossa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuls les signets vérifiés apparaîtront dans ce document PDF."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo i segnalibri verificati saranno visualizzati in questo file PDF."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このPDFファイルには、チェックマークが付いたブックマークのみが表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 PDF 파일에는 북마크 기능이 활성화된 항목만 표시됩니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apenas os marcadores que foram verificados aparecerão neste arquivo PDF."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В этом PDF-файле будут отображаться только закладки, которые были отмечены как проверенные."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У цьому PDF-файлі будуть відображені лише закладки, які були правильно додані."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有已标记为“已检查”的书签才会出现在这个PDF文件中。"
+          }
+        }
+      }
+    },
     "Only entries available on this device can be included. Check them before sending.": {
       "localizations": {
         "bg": {
@@ -102950,6 +105902,88 @@
         }
       }
     },
+    "Open Library in myAir and download your sleep therapy report.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Library in myAir and download your sleep therapy report."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отворете секцията \"Библиотека\" в приложението myAir и изтеглете отчета за вашата терапия за сън."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnen Sie die Bibliothek in myAir und laden Sie Ihren Bericht zur Schlaftherapie herunter."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceda a la biblioteca de contenido en myAir y descargue su informe de terapia para el sueño."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaa \"MyAir\"-sovelluksen sisäänrakennettu kirjasto ja lataa uniterapiaraporttisi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accédez à la bibliothèque Open Library via votre compte myAir et téléchargez votre rapport de suivi du sommeil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accedere alla libreria di contenuti tramite myAir e scaricare il rapporto sulla terapia del sonno."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAirのオープンライブラリで、睡眠療法レポートをダウンロードしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAir 앱에서 \"오픈 라이브러리\"를 열고 수면 치료 보고서를 다운로드하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra a biblioteca na sua conta myAir e baixe o relatório da sua terapia do sono."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откройте библиотеку в приложении myAir и скачайте отчет о вашей терапии для улучшения сна."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрийте розділ \"Бібліотека\" у вашому додатку myAir та завантажте звіт про вашу терапію сну."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 myAir 应用程序中打开“睡眠库”，下载您的睡眠疗法报告。"
+          }
+        }
+      }
+    },
     "Open Night": {
       "localizations": {
         "bg": {
@@ -103110,6 +106144,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "打开通知，点击设备护理，选择一天和时间，比如星期天早上9点。"
+          }
+        }
+      }
+    },
+    "Open OpenSnooze on iPhone and try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open OpenSnooze on iPhone and try again."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отворете приложението OpenSnooze на вашия iPhone и опитайте отново."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnen Sie die App \"OpenSnooze\" auf Ihrem iPhone und versuchen Sie es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra la aplicación OpenSnooze en su iPhone e inténtelo de nuevo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaa sovellus OpenSnooze iPhonessa ja yritä uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez l'application OpenSnooze sur votre iPhone et réessayez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aprire l'applicazione OpenSnooze su iPhone e riprovare."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhoneでOpenSnoozeアプリを開き、もう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone에서 OpenSnooze 앱을 열고 다시 시도해 보세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra o aplicativo OpenSnooze no seu iPhone e tente novamente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откройте приложение OpenSnooze на вашем iPhone и попробуйте еще раз."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрийте програму OpenSnooze на вашому iPhone і спробуйте ще раз."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在 iPhone 上打开 OpenSnooze 应用，然后重试。"
           }
         }
       }
@@ -106641,6 +109757,88 @@
         }
       }
     },
+    "Optional Apple Health samples stay on this device. Dots show individual measurements. Gaps have no readings.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional Apple Health samples stay on this device. Dots show individual measurements. Gaps have no readings."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Примерните данни от приложението Apple Health, които са избрани за показване, се съхраняват на това устройство. Точките показват отделни измервания. Липсващите участъци означават, че няма налични данни."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optionale Apple Health-Daten werden auf diesem Gerät gespeichert. Punkte zeigen einzelne Messwerte an. Lücken bedeuten, dass keine Messwerte vorliegen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las muestras opcionales de Apple Health se almacenan en este dispositivo. Los puntos indican las mediciones individuales. Los espacios indican que no se registraron datos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valinnaiset Apple Health -tiedot säilytetään tällä laitteella. Pisteet osoittavat yksittäisiä mittaustuloksia. Välit tarkoittavat, että niihin ei ole tallennettu mitään tietoja."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les échantillons facultatifs de données Apple Health restent stockés sur cet appareil. Les points indiquent les mesures individuelles. Les espaces vides indiquent l'absence de données."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I campioni opzionali di Apple Health rimangono memorizzati su questo dispositivo. I punti indicano le misurazioni individuali. Gli spazi vuoti indicano che non sono state effettuate letture."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オプションのApple Healthのデータは、このデバイスに保存されます。点（ドット）は個々の測定値を示しており、空白の部分にはデータが記録されていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택 사항인 Apple Health 데이터는 이 장치에 저장됩니다. 점들은 개별 측정값을 나타냅니다. 빈 공간은 측정값이 없는 부분을 의미합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As amostras opcionais de dados do Apple Health permanecem neste dispositivo. Os pontos indicam as medições individuais. Os espaços em branco indicam que não há leituras disponíveis."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Примеры данных, полученных с приложения Apple Health, сохраняются на этом устройстве. Точки на графике отображают отдельные значения. Пробелы указывают на отсутствие данных."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зразки даних Apple Health, які ви обрали, зберігаються на цьому пристрої. Точки відображають окремі вимірювання. Пробіли означають відсутність даних."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可选的 Apple Health 数据会存储在这个设备上。点表示各个测量值。空白区域表示没有记录。"
+          }
+        }
+      }
+    },
     "Optional tip for Cole. All features are free.": {
       "localizations": {
         "bg": {
@@ -107707,6 +110905,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "在你的觉醒过器外"
+          }
+        }
+      }
+    },
+    "Overlapping sessions found. Choose one machine and check its time zone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overlapping sessions found. Choose one machine and check its time zone."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открити са припокриващи се сесии. Моля, изберете един компютър и проверете неговата часова зона."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es wurden überlappende Sitzungen gefunden. Bitte wählen Sie einen Computer aus und überprüfen Sie dessen Zeitzone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se han encontrado sesiones superpuestas. Elija una máquina y verifique su zona horaria."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ylikirjoittuvia istuntoja on havaittu. Valitse yksi laite ja tarkista sen aikavyöhyke."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des sessions chevauchantes ont été détectées. Veuillez choisir un appareil et vérifier son fuseau horaire."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono state rilevate sessioni sovrapposte. Selezionare una macchina e verificare il suo fuso orario."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重複するセッションが検出されました。いずれかのデバイスを選択し、そのタイムゾーンを確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "중복된 세션이 발견되었습니다. 사용할 기기를 하나 선택하고 해당 기기의 시간대를 확인하십시오."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foram encontradas sessões sobrepostas. Selecione uma máquina e verifique seu fuso horário."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обнаружены пересекающиеся сеансы. Выберите один компьютер и проверьте его часовой пояс."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виявлено перекриття сеансів. Будь ласка, виберіть один пристрій і перевірте його часовий пояс."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检测到时间冲突的会话。请选择一台机器，并检查其时区设置。"
           }
         }
       }
@@ -109926,6 +113206,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "个人目标 · %lld个小时"
+          }
+        }
+      }
+    },
+    "Personal usage goal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personal usage goal"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лична цел за използване"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Persönliches Nutzungsziel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objetivo personal de uso"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oma käyttötavoite"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objectif personnel d’utilisation"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obiettivo personale di utilizzo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "個人の使用目標"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개인 사용 목표"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meta pessoal de uso"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Личная цель использования"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Особиста ціль використання"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "个人使用目标"
           }
         }
       }
@@ -113378,6 +116740,88 @@
         }
       }
     },
+    "Question for my appointment": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Question for my appointment"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Въпрос за прегледа"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frage für meinen Arzttermin"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pregunta para mi consulta"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kysymys vastaanotolle"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Question pour ma consultation"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domanda per la visita"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受診時に聞きたいこと"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "진료 시 물어볼 질문"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pergunta para a consulta"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вопрос для врача"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запитання для лікаря"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "就诊时想问的问题"
+          }
+        }
+      }
+    },
     "Quiet clock": {
       "extractionState": "manual",
       "localizations": {
@@ -114774,6 +118218,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "生成报告…"
+          }
+        }
+      }
+    },
+    "Reading screenshots…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading screenshots…"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зареждане на снимки на екрана…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesen von Screenshots…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leyendo capturas de pantalla…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luetaan kuvakaappauksia…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture des captures d'écran…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lettura degli screenshot…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクリーンショットを読み込んでいます…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면 캡처 이미지 읽는 중…"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lendo capturas de tela…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузка скриншотов…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зчитування знімків екрана…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在读取屏幕截图…"
           }
         }
       }
@@ -116749,6 +120275,88 @@
         }
       }
     },
+    "Recorded airflow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorded airflow"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Измерено въздушно налягане"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemessener Luftstrom"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flujo de aire registrado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitattu ilmavirta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débit d'air enregistré"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flusso d'aria misurato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記録された空気の流れ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록된 공기 흐름"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluxo de ar registrado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зарегистрированный поток воздуха"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зареєстрований потік повітря"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记录的空气流量"
+          }
+        }
+      }
+    },
     "Recorded intervals and breathing events": {
       "localizations": {
         "bg": {
@@ -116991,6 +120599,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "已记录的夜间"
+          }
+        }
+      }
+    },
+    "Recorded sleep": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorded sleep"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записан сън"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufgezeichneter Schlaf"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sueño registrado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tallennettu uni"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement du sommeil"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonno registrato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠記録"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수면 기록"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono monitorado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записанный сон"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записаний сон"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠记录"
           }
         }
       }
@@ -119453,6 +123143,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "取代Bluetooth的配对?"
+          }
+        }
+      }
+    },
+    "Replace the listed nights?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace the listed nights?"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Да се заменят ли изброените нощи?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufgeführte Nächte ersetzen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Reemplazar las noches indicadas?"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korvataanko luetellut yöt?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplacer les nuits indiquées ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sostituire le notti elencate?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一覧の夜の記録を置き換えますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목록의 기록을 교체할까요?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Substituir as noites listadas?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заменить указанные ночи?"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Замінити вказані ночі?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "替换列出的夜晚记录？"
           }
         }
       }
@@ -124637,6 +128409,88 @@
         }
       }
     },
+    "Review travel nights": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review travel nights"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Преглед на нощите при пътуване"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reisenächte prüfen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar noches de viaje"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista matkan yöt"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier les nuits en voyage"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esamina le notti in viaggio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "旅行中の夜を確認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여행 중 기록 검토"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar noites de viagem"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить ночи в поездке"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переглянути ночі в подорожі"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看旅行期间的夜晚"
+          }
+        }
+      }
+    },
     "Review your replacement dates in the app.": {
       "localizations": {
         "bg": {
@@ -129645,6 +133499,88 @@
         }
       }
     },
+    "Screenshots": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshots"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Снимки на екрана"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildschirmfotos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capturas de pantalla"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näyttökuvat"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captures d'écran"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schermate"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクリーンショット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스크린샷"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capturas de tela"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скриншоты"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Знімки екрану"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屏幕截图"
+          }
+        }
+      }
+    },
     "Search again": {
       "localizations": {
         "bg": {
@@ -130545,6 +134481,170 @@
           "stringUnit": {
             "state": "translated",
             "value": "见你的夜晚"
+          }
+        }
+      }
+    },
+    "Select the AirSense 11 DATALOG folder or a ZIP containing it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select the AirSense 11 DATALOG folder or a ZIP containing it."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете папката \"AirSense 11 DATALOG\" или ZIP архив, който я съдържа."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wählen Sie den Ordner \"AirSense 11 DATALOG\" oder eine ZIP-Datei, die diesen Ordner enthält."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccione la carpeta \"AirSense 11 DATALOG\" o un archivo ZIP que la contenga."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse AirSense 11 DATALOG -kansio tai ZIP-tiedosto, joka sisältää sen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez le dossier AirSense 11 DATALOG ou un fichier ZIP qui le contient."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selezionare la cartella AirSense 11 DATALOG oppure un file ZIP che la contiene."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 11のデータログフォルダ、またはそのフォルダを含むZIPファイルを、選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 11 DATALOG 폴더 또는 해당 폴더를 포함하는 ZIP 파일을 선택하십시오."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecione a pasta \"AirSense 11 DATALOG\" ou um arquivo ZIP que a contenha."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите папку AirSense 11 DATALOG или ZIP-архив, содержащий эту папку."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть папку AirSense 11 DATALOG або ZIP-архів, що її містить."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择“AirSense 11 DATALOG”文件夹，或者包含该文件夹的 ZIP 文件。"
+          }
+        }
+      }
+    },
+    "Select the AirSense 11 DATALOG folder or a ZIP containing it. Usage and event rates are calculated from recorded airflow and event files. They may differ from the machine summary.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select the AirSense 11 DATALOG folder or a ZIP containing it. Usage and event rates are calculated from recorded airflow and event files. They may differ from the machine summary."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете папката \"AirSense 11 DATALOG\" или ZIP архив, съдържащ я. Данните за употребата и честотата на събитията се изчисляват въз основа на записаните файлове за въздушния поток и събитията. Те могат да се различават от обобщената информация, предоставена от устройството."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wählen Sie den Ordner \"AirSense 11 DATALOG\" oder eine ZIP-Datei, die diesen Ordner enthält. Die Nutzungs- und Ereignisraten werden anhand der aufgezeichneten Luftstrom- und Ereignisdateien berechnet. Diese Werte können von den Angaben in der Maschinenübersicht abweichen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccione la carpeta \"AirSense 11 DATALOG\" o un archivo ZIP que la contenga. Las tasas de uso y de eventos se calculan a partir de los archivos de flujo de aire y de eventos registrados. Estas tasas pueden ser diferentes a las que se muestran en el resumen del dispositivo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse AirSense 11 DATALOG -kansio tai ZIP-tiedosto, joka sisältää sen. Käyttö- ja tapahtumatietojen määrät lasketaan tallennettujen ilmavirta- ja tapahtumatiedostojen perusteella. Nämä tiedot voivat poiketa laitteen yhteenvetoraporteista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez le dossier AirSense 11 DATALOG ou un fichier ZIP qui le contient. Les taux d'utilisation et les événements sont calculés à partir des fichiers d'enregistrement du débit d'air et des événements. Ils peuvent différer des informations résumées affichées par l'appareil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selezionare la cartella AirSense 11 DATALOG oppure un file ZIP che la contiene. Le statistiche sull'utilizzo e sugli eventi vengono calcolate a partire dai file registrati relativi al flusso d'aria e agli eventi. Potrebbero differire dai dati riepilogativi del dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「AirSense 11 DATALOG」というフォルダ、またはそのフォルダを含むZIPファイルを指定してください。使用状況やイベント発生率は、記録された空気流量データとイベントファイルに基づいて計算されます。これらの数値は、機器の概要表示と異なる場合があります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"AirSense 11 DATALOG\" 폴더 또는 해당 폴더를 포함하는 ZIP 파일을 선택하십시오. 사용량 및 이벤트 발생률은 기록된 공기 흐름 데이터 및 이벤트 파일로부터 계산됩니다. 이러한 값은 기기 요약 정보와 다를 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecione a pasta \"AirSense 11 DATALOG\" ou um arquivo ZIP que a contenha. As taxas de uso e de eventos são calculadas a partir dos arquivos de fluxo de ar e de eventos registrados. Elas podem ser diferentes do resumo do equipamento."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите папку AirSense 11 DATALOG или ZIP-архив, содержащий ее. Показатели использования и частота событий рассчитываются на основе записанных файлов данных о воздушном потоке и событий. Они могут отличаться от сводной информации, отображаемой на устройстве."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть папку AirSense 11 DATALOG або ZIP-архів, що її містить. Дані про використання та частоту подій обчислюються на основі записаних файлів про потік повітря та події. Вони можуть відрізнятися від загальної інформації, що відображається на пристрої."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择“AirSense 11 DATALOG”文件夹，或者包含该文件夹的 ZIP 文件。 使用情况和事件发生率是根据记录的空气流量和事件文件计算得出的，它们可能与机器的总体统计数据有所不同。"
           }
         }
       }
@@ -136955,6 +141055,88 @@
         }
       }
     },
+    "Show on watch face": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show on watch face"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показване на часовника"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anzeige auf der Uhr"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar en la esfera del reloj"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytä tiedot kellotaulussa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher sur le cadran"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra sul quadrante dell'orologio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字盤に表示する"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시계 화면에 표시"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exibir no mostrador do relógio"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отображать на циферблате"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відображати на циферблаті"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示在表盘上"
+          }
+        }
+      }
+    },
     "Show only this machine": {
       "localizations": {
         "bg": {
@@ -137853,6 +142035,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "跳过测试活动"
+          }
+        }
+      }
+    },
+    "Skip this screenshot": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip this screenshot"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пропуснете този екранен кадър"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überspringen Sie diesen Screenshot"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitir esta captura de pantalla"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohita tämä kuvakaappaus"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer cette capture d'écran"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salta questa schermata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このスクリーンショットはスキップしてください"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 스크린샷은 건너뛰세요"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pule esta captura de tela"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пропустить этот скриншот"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пропустити цей знімок екрана"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳过此截图"
           }
         }
       }
@@ -144436,6 +148700,88 @@
         }
       }
     },
+    "Sync in AirMini, check the Dashboard dates and ask your provider about a report from AirView.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync in AirMini, check the Dashboard dates and ask your provider about a report from AirView."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронизирайте устройството AirMini, проверете датите в таблото за управление и попитайте вашия доставчик за доклад от системата AirView."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisieren Sie Ihr Gerät mit AirMini, überprüfen Sie die Daten im Dashboard und fragen Sie Ihren Anbieter nach einem Bericht von AirView."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronice su dispositivo AirMini, revise las fechas en el panel de control y consulte con su proveedor sobre la posibilidad de obtener un informe de AirView."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synkronoi laite AirMini-sovellukseen, tarkista kojelaudan päivämäärät ja kysy palveluntarjoajaltasi AirView-raporttia koskevia tietoja."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisez votre appareil AirMini, vérifiez les dates affichées sur le tableau de bord et renseignez-vous auprès de votre fournisseur sur la possibilité d'obtenir un rapport provenant d'AirView."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizzate il dispositivo AirMini, verificate le date visualizzate nella schermata principale e chiedete al vostro fornitore informazioni su un rapporto generato da AirView."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMiniに接続し、ダッシュボードの日付を確認してください。また、AirViewからのレポートについて、サービスプロバイダーにお問い合わせください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini 기기와 동기화하고, 대시보드에 표시된 날짜를 확인하세요. 또한, AirView에서 제공하는 보고서에 대해 서비스 제공업체에 문의하십시오."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronize o dispositivo AirMini, verifique as datas no painel de controle e pergunte ao seu fornecedor sobre um relatório do AirView."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронизируйте устройство AirMini, проверьте даты на панели управления и обратитесь к вашему поставщику услуг, чтобы узнать о возможности получения отчета из системы AirView."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронізуйте пристрій AirMini, перевірте дати на панелі керування та зверніться до вашого постачальника послуг, щоб отримати звіт від AirView."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 AirMini 设备上进行同步，查看仪表盘上的日期，并向您的服务提供商咨询关于 AirView 报告的信息。"
+          }
+        }
+      }
+    },
     "Sync my iPhone and iPad": {
       "localizations": {
         "bg": {
@@ -144928,6 +149274,88 @@
         }
       }
     },
+    "Sync with MySleepDash or use Transcend desktop software to select a date range and export a report.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync with MySleepDash or use Transcend desktop software to select a date range and export a report."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронизирайте се с MySleepDash или използвайте настолната програма Transcend, за да изберете период от време и да експортирате доклад."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisieren Sie das Gerät mit MySleepDash oder verwenden Sie die Transcend-Desktop-Software, um einen Zeitraum auszuwählen und einen Bericht zu erstellen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puede sincronizar con MySleepDash o utilizar el software de escritorio Transcend para seleccionar un rango de fechas y exportar un informe."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synkronoi laite MySleepDash-sovelluksen kanssa tai käytä Transcendin tietokoneohjelmistoa valitaksesi ajanjakson ja luodaksesi raportin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisez votre appareil avec MySleepDash ou utilisez le logiciel Transcend pour ordinateur afin de sélectionner une période et d'exporter un rapport."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizzate il dispositivo con MySleepDash oppure utilizzate il software desktop Transcend per selezionare un intervallo di date e generare un rapporto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MySleepDashと連携するか、Transcendのデスクトップソフトウェアを使用して、日付範囲を選択し、レポートをエクスポートすることができます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MySleepDash와 동기화하거나 Transcend 데스크톱 소프트웨어를 사용하여 날짜 범위를 선택하고 보고서를 내보낼 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronize com o MySleepDash ou utilize o software Transcend para desktop para selecionar um período de datas e exportar um relatório."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронизируйтесь с приложением MySleepDash или используйте настольное программное обеспечение Transcend, чтобы выбрать период времени и экспортировать отчет."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронізуйтеся з MySleepDash або використовуйте десктопне програмне забезпечення Transcend, щоб вибрати діапазон дат і експортувати звіт."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您可以与 MySleepDash 应用同步，或者使用 Transcend 的桌面软件，选择一个日期范围，然后导出报告。"
+          }
+        }
+      }
+    },
     "Synced %@": {
       "localizations": {
         "bg": {
@@ -145335,6 +149763,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "系统连接"
+          }
+        }
+      }
+    },
+    "Tag recorded nights as Travel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag recorded nights as Travel"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отбелязване на записаните нощи като пътуване"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erfasste Nächte als Reise markieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcar las noches registradas como viaje"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merkitse kirjatut yöt matkaöiksi"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marquer les nuits enregistrées comme voyage"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contrassegna le notti registrate come viaggio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記録のある夜に旅行タグを付ける"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록된 밤에 여행 태그 추가"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcar noites registradas como viagem"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отметить записанные ночи как поездку"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позначити записані ночі як подорож"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将有记录的夜晚标为旅行"
           }
         }
       }
@@ -147714,6 +152224,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "如果您不确定哪个设备是您的，请暂时不要对。"
+          }
+        }
+      }
+    },
+    "Target %lld nights · %lld met · %lld below · %lld unknown": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target %lld nights · %lld met · %lld below · %lld unknown"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цел %lld нощи · %lld достигнати · %lld под целта · %lld неизвестни"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel %lld Nächte · %lld erreicht · %lld darunter · %lld unbekannt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objetivo %lld noches · %lld alcanzadas · %lld por debajo · %lld desconocidas"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tavoite %lld yötä · %lld täyttyi · %lld alle tavoitteen · %lld ei tiedossa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objectif %lld nuits · %lld atteintes · %lld en dessous · %lld inconnues"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obiettivo %lld notti · %lld raggiunte · %lld sotto · %lld sconosciute"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目標 %lld 夜 · 達成 %lld 夜 · 未達 %lld 夜 · 不明 %lld 夜"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목표 %lld일 · 달성 %lld일 · 미달 %lld일 · 미확인 %lld일"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meta de %lld noites · %lld atingidas · %lld abaixo · %lld desconhecidas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цель %lld ночей · %lld достигнуто · %lld ниже · %lld неизвестно"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ціль %lld ночей · %lld досягнуто · %lld нижче · %lld невідомо"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标 %lld 晚 · 达标 %lld 晚 · 未达标 %lld 晚 · 未知 %lld 晚"
           }
         }
       }
@@ -155273,6 +159865,88 @@
         }
       }
     },
+    "This card history could not be merged. Save as a different machine to keep each backup under 128 MB.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This card history could not be merged. Save as a different machine to keep each backup under 128 MB."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Историята на тази карта не можа да бъде обединена. Запазете я като различен файл, за да поддържате всеки резервен файл под 128 MB."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Kartengeschichte konnte nicht zusammengeführt werden. Speichern Sie sie als separate Datei, um sicherzustellen, dass jede Sicherungskopie eine Größe von unter 128 MB hat."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo combinar el historial de esta tarjeta. Guarde el archivo como un archivo diferente para mantener cada copia de seguridad por debajo de 128 MB."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tätä kortin historiaa ei voitu yhdistää. Tallenna tiedot eri tiedostoon, jotta jokainen varmuuskopio pysyy alle 128 megatavun kokoisena."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'historique de cette carte ne peut pas être fusionné. Veuillez enregistrer le fichier sous un nom différent pour conserver chaque sauvegarde en dessous de 128 Mo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile unire la cronologia di questa scheda. Salvare come file separato per mantenere ogni copia di backup al di sotto dei 128 MB."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このカードの履歴を統合できませんでした。各バックアップファイルを128MB以下に保つため、別の場所に保存してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 카드 정보는 병합할 수 없습니다. 각 백업 파일의 크기를 128MB 이하로 유지하기 위해 다른 저장 장치에 저장하십시오."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este histórico do cartão não pôde ser combinado. Salve-o em um dispositivo diferente para manter cada cópia de segurança com menos de 128 MB."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "История использования этой карты не может быть объединена. Сохраните ее как отдельный файл, чтобы каждый резервный экземпляр занимал не более 128 МБ."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Історія використання цієї картки не може бути об'єднана. Збережіть її як окремий файл, щоб кожен резервний копій був меншим за 128 МБ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此卡片历史无法合并。请另存为不同的文件，以确保每个备份文件的大小不超过 128MB。"
+          }
+        }
+      }
+    },
     "This changes the display only. To see your own readings during therapy, turn on Live readings in Settings → Connection & activity. This uses more battery.": {
       "localizations": {
         "bg": {
@@ -161760,6 +166434,88 @@
         }
       }
     },
+    "Transcend": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcend"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcend"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcend"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcend"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcend"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcend"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcend"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcend"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcend"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcend"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcend"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcend"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcend"
+          }
+        }
+      }
+    },
     "Transcend Micro": {
       "localizations": {
         "bg": {
@@ -164879,6 +169635,88 @@
         }
       }
     },
+    "Two screenshots have the same date. Correct one or skip a duplicate.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two screenshots have the same date. Correct one or skip a duplicate."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Два от екранните снимки имат една и съща дата. Коригирайте едната или пропуснете дубликата."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwei Screenshots haben das gleiche Datum. Bitte korrigieren Sie eines davon oder überspringen Sie den doppelten Eintrag."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dos capturas de pantalla tienen la misma fecha. Corrija una de ellas o elimine la duplicada."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kahdella kuvakaappauksella on sama päivämäärä. Korjaa toinen tai ohita kaksoiskappaus."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux captures d'écran ont la même date. Veuillez corriger l'une d'entre elles ou supprimer le doublon."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due schermate hanno la stessa data. Correggere una delle due o eliminare la copia duplicata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2つのスクリーンショットが同じ日付で登録されています。どちらか一方を修正するか、重複しているものを削除してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "두 개의 스크린샷이 같은 날짜를 가지고 있습니다. 중복된 항목을 하나 삭제하거나, 둘 다 유지할지 선택하십시오."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duas capturas de tela têm a mesma data. Corrija uma delas ou ignore a duplicidade."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Два скриншота имеют одинаковую дату. Исправьте один из них или пропустите дубликат."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Два скріншоти мають однакову дату. Виправте один з них або пропустіть дублікат."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这两个截图的日期相同。请修正一个，或者跳过重复的截图。"
+          }
+        }
+      }
+    },
     "Two weeks": {
       "localizations": {
         "bg": {
@@ -166518,6 +171356,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "意料之外的HTML响应"
+          }
+        }
+      }
+    },
+    "Unknown includes missing, partial, estimated and conflicting dates. This is a personal goal, not proof of compliance.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown includes missing, partial, estimated and conflicting dates. This is a personal goal, not proof of compliance."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Неизвестно\" включва липсващи, непълни, приблизителни и противоречиви дати. Това е лична цел, а не доказателство за съответствие."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Unbekannt\" umfasst fehlende, unvollständige, geschätzte und widersprüchliche Daten. Dies ist ein persönliches Ziel und keine Nachweis für die Einhaltung von Vorschriften."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Desconocido\" incluye fechas faltantes, parciales, estimadas y contradictorias. Esto es un objetivo personal, no una prueba de cumplimiento."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Tuntematon\" sisältää puuttuvat, osittaiset, arvioidut ja ristiriitaiset päivämäärät. Tämä on henkilökohtainen tavoite, eikä se todista vaatimustenmukaisuutta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Inconnu\" comprend les informations manquantes, partielles, estimées et contradictoires concernant les dates. Il s'agit d'un objectif personnel, et non d'une preuve de conformité."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Sconosciuto\" include dati mancanti, parziali, stimati o contrastanti. Si tratta di un obiettivo personale, non di una prova di conformità."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「不明」には、情報が欠落している、不完全である、推定値である、または矛盾する日付などが含まれます。これは、コンプライアンス（法令遵守）を証明するものではなく、あくまで個人的な目標です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"알 수 없음\"에는 누락된 날짜, 부분적으로만 알려진 날짜, 추정된 날짜, 그리고 상충되는 날짜 등이 포함됩니다. 이는 준수 여부를 증명하는 것이 아니라, 개인적인 목표입니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Desconhecido\" inclui informações faltantes, parciais, estimativas e datas conflitantes. Este é um objetivo pessoal, e não uma comprovação de conformidade."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Неизвестно\" включает в себя пропущенные, неполные, приблизительные и противоречивые даты. Это личная цель, а не подтверждение соответствия требованиям."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Невідомо\" включає відсутні, неповні, приблизні та суперечливі дати. Це особиста мета, а не підтвердження відповідності вимогам."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“未知”包括缺失、不完整、估算以及相互矛盾的日期。这只是一个个人目标，并非合规性的证明。"
           }
         }
       }
@@ -183683,6 +188603,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "mqtts://broker.example.com:8883"
+          }
+        }
+      }
+    },
+    "myAir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAir"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAir"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAir"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAir"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAir"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAir"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAir"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAir"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAir"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAir"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAir"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAir"
           }
         }
       }

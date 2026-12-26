@@ -58,6 +58,10 @@ For just one number, use **Get latest night measurement** in Apple Shortcuts and
 
 The therapy row needs recorded start and end times. A nightly total alone can’t show when the mask was on. If no stages appear, check the date and sleep access in Health on this device. [Nearby sync](Devices.md#sync-iphone--ipad) leaves Apple Health samples on the original device.
 
+With enough timing information, **Recorded sleep** separates time asleep during recorded therapy, before the first session, between sessions and after the final one. It combines overlapping sleep intervals within one selected source. Missing, partial or ambiguous timing can prevent the calculation. A gap in the record alone does not establish what happened.
+
+Enable **Heart rate** or **Blood oxygen** separately. Choose a source for each chart. Dots show individual readings, with the typical interval between readings below. Slide across the charts to compare times. The closest measurement is shown only within a minute of the cursor, with its actual time. No line connects readings across gaps.
+
 ## Missing night
 
 In **Settings → Notifications → Missing report**, choose a time after you normally wake up. Tap the reminder or the machine name on the Night card to recover a missing report. OpenSnooze suggests the machine with the most recent recorded use, even when you’re browsing a different history. On the same reporting date it uses the later session end when both are known. A new sync from an idle machine does not replace a travel night. Tap **Using another machine?** on the card to choose a different one.
@@ -81,8 +85,10 @@ For other machines, [check the import method](Machines.md#getting-data-in). If t
 
 1. If you have multiple machines, open **Settings → Machines**. Choose one machine or **All machines** for a combined history.
 2. Open **History**, choose **30d** and tap **Ends** to pick the last date.
-3. Beside **Recorded nights**, tap **Report**. Check **From**, **Through** and the number of recorded nights. A 30-day range can include gaps.
-4. Tap **Share PDF** and choose **Save to Files** or a trusted recipient.
+3. Beside **Recorded nights**, tap **Report**. Adjust **From** and **Through** independently. Check the number of recorded dates and open **Review travel nights** for the combined view.
+4. Optionally set **Personal usage goal** to a duration and percentage. The target rounds up to whole nights. Missing, partial, estimated and conflicting dates are unknown. A confirmed zero falls below the target. The PDF includes the goal only while the switch is on.
+5. To add a question, open **Night → … → Appointment bookmarks**. Select a point on a chart first to include the time. Return to the report for the same machine selection and check each bookmark you want to include. Other questions and journal entries stay private.
+6. Tap **Share PDF** and choose **Save to Files** or a trusted recipient. Use **Manufacturer reports** for device-specific instructions.
 
 The first page shows averages and usage and event charts. The following pages show individual dates, with an asterisk beside partial nights. The PDF contains personal information. It’s an independent summary. If you need an official compliance report, check what the recipient accepts.
 

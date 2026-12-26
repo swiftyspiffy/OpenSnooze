@@ -4,6 +4,7 @@ struct JournalEntry: Identifiable, Equatable, Codable {
     let day: Day
     var tags = Set<String>()
     var note = ""
+    var rested: Int?
     var id: Day { day }
     static let suggestions = ["Travel", "New mask", "Congestion", "Alcohol", "Medication change", "Late bedtime", "Felt rested"]
 }
@@ -55,15 +56,26 @@ struct Notebook: Codable, Equatable {
     var entries = [JournalEntry]()
     var supplies = [SupplyLog]()
     var machineArea: MachineArea?
+    var bookmarks: [VisitBookmark]?
 
     mutating func removeMachines(_ ids: Set<UUID>) {
+        bookmarks?.removeAll { mark in mark.machine.map(ids.contains) ?? false }
         supplies.removeAll { ids.contains($0.machine) }
         if let area = machineArea, ids.contains(area.home) || ids.contains(area.travel) { machineArea = nil }
     }
 
+    mutating func tagTravel(_ days: [Day]) {
+        var pending = Set(days)
+        for index in entries.indices where pending.remove(entries[index].day) != nil {
+            entries[index].tags.insert("Travel")
+        }
+        entries += pending.map { JournalEntry(day: $0, tags: ["Travel"]) }
+        entries.sort { $0.day > $1.day }
+    }
+
     mutating func save(_ entry: JournalEntry) {
         entries.removeAll { $0.day == entry.day }
-        if !entry.tags.isEmpty || !entry.note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+        if entry.rested != nil || !entry.tags.isEmpty || !entry.note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             entries.append(entry)
             entries.sort { $0.day > $1.day }
         }

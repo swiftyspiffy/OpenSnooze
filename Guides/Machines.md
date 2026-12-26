@@ -56,13 +56,27 @@ OpenSnooze registers for [Core Bluetooth state restoration](https://developer.ap
 
 Summaries include usage, mask intervals, respiratory indices, leak in L/min, pressure and other measurements when supplied. Dates use the reporting-day start and the time zone saved with this pairing. OpenSnooze uses a matching history’s time zone when available, otherwise the phone’s zone at the first read. If you change the machine’s clock, check the dates against its own display. A day still in progress is marked partial. The machine summary omits the myAir score, individual respiratory event times and continuous waveforms.
 
+## AirSense 11 SD card
+
+1. Choose **AirSense 11 SD card** on the welcome screen or in **Settings → Reports & files**. Set the machine’s time zone and the last reporting date. The selection covers seven reporting dates, each starting at local noon.
+2. In Files, pick the card, its **DATALOG** folder, a dated subfolder or a ZIP of those files. Check the proposed nights before saving. Choose a different machine for a different card. The reader never writes to the card.
+3. Open the SD history, select a night and tap **Breath by breath** on the timeline. Choose a session, drag the time slider or tap an event, and switch between 10, 30 and 60 seconds. A bookmark saves a time and optional question for a future report.
+
+The experimental reader uses 25 Hz flow from BRP records. It can show pressure and leak samples at one-minute intervals and flags from EVE. Usage comes from the length of the flow recordings. Event rates use recognized apneas and hypopneas. A missing event file leaves the rate unknown. These calculations can differ from machine reports. The reader does not use STR summaries, individual gzip files or encrypted ZIPs. The ZIP limit is 128 MB, with up to 64 MB of selected EDF data and 16 MB per file. Keep the original card files. If a growing history exceeds the JSON backup limit, save subsequent imports separately.
+
+**All machines** can display airflow alongside a Bluetooth or HMS summary when the date, usage and every recorded interval match. Overlapping records with uncertain timing keep their separate histories and use the longest duration in the combined view. Card imports and multi-night Dashboard imports skip new-night alerts and smart home deliveries.
+
 ## AirMini
 
 In ResMed’s AirMini app, let the machine sync, then choose a date on the [Dashboard](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=13). Take a screenshot showing the date, score and four score rows. In OpenSnooze, choose the screenshot and check every field before saving. Apple Vision reads English screenshots locally. OpenSnooze keeps only the values you approve. You can enter the numbers yourself for other languages. If the date lacks a year, OpenSnooze suggests a date only when its weekday, month and day match a night in the last 30 days.
 
-Saving adds or updates one date in the chosen AirMini Dashboard report. If the saved time is too long, enter the corrected time and confirm **Replace**. Other machines remain in **Settings → Machines**. A mask seal score is never treated as a measured leak rate.
+Choose the time zone and select up to 30 screenshots in order. Review each row, fill missing fields and correct or skip duplicate dates. Saving adds or updates only the listed dates in the chosen AirMini Dashboard report. If the saved time is too long, enter the corrected time and confirm **Replace**. Other machines remain in **Settings → Machines**. A mask seal score is never treated as a measured leak rate.
 
 For more detail, use **Import from Files** with the [airmini-sync](https://github.com/adityachandak287/airmini-sync) sleep_data.json file. OpenSnooze groups completed mask sessions by start time from local noon to noon. It calculates events per hour from recorded apnea and hypopnea endings and time in those sessions. The leak statistic uses the 95th percentile of available one-minute samples. Pressure, leak and breathing events appear when available. There are no live session alerts for AirMini.
+
+## Travel review
+
+Open **History → Review travel nights**. For a custom period use **History → Report**, set **From** and **Through**, then open **Review travel nights**. Check days recorded per machine and compare the originals on dates marked for review. **Tag recorded nights as Travel** adds the existing Travel tag to dates with recorded use and preserves other journal content. Remove individual tags in the sleep journal.
 
 ## Multiple machines
 

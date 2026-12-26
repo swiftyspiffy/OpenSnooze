@@ -110,9 +110,10 @@ enum MyAirAccount {
         guard !header.isEmpty else { throw Problem.table }
     }
 
-    // Only read exact top-level entries in a single-disk, classic ZIP. Never
+    // Read exact top-level tables or selected DATALOG files from a classic ZIP. Never
     // extract paths or allocate according to the size of an unrelated entry.
-    private static func tables(_ data: Data) throws -> [String: Data] {
+    static func tables(_ data: Data, cardDates: ClosedRange<String>? = nil) throws -> [String: Data] {
+        let card = cardDates != nil
         let limits = ["SLEEP_RECORD.csv": MyAirImport.byteLimit, "ACHIEVEMENT.csv": 1 << 20, "STREAK.csv": 1 << 20]
         let bytes = data[data.startIndex...]
         func u16(_ i: Int) -> Int {
@@ -127,22 +128,32 @@ enum MyAirAccount {
         guard data.count >= 22,
               let end = stride(from: data.count - 22, through: max(0, data.count - 65_557), by: -1)
                 .first(where: { u32($0) == 0x06054b50 && $0 + 22 + u16($0 + 20) == data.count }),
-              u32(end + 4) == 0, u16(end + 8) == u16(end + 10), (1...512).contains(u16(end + 10))
+              u32(end + 4) == 0, u16(end + 8) == u16(end + 10), (1...(card ? 30000 : 512)).contains(u16(end + 10))
         else { throw Problem.format }
         let directory = u32(end + 16)
         guard directory + u32(end + 12) == end else { throw Problem.damaged }
         var offset = directory
         var result = [String: Data]()
+        var remaining = card ? AirSenseCard.byteLimit : Transfer.limit
         for _ in 0..<u16(end + 10) {
             let entry = offset
             guard entry + 46 <= end, u32(entry) == 0x02014b50 else { throw Problem.damaged }
             let length = u16(entry + 28)
             offset += 46 + length + u16(entry + 30) + u16(entry + 32)
             guard offset <= end else { throw Problem.damaged }
-            guard length <= 64, let name = String(data: slice(entry + 46, length), encoding: .utf8),
-                  let limit = limits[name] else { continue }
+            guard length <= (card ? 1024 : 64),
+                  let name = String(data: slice(entry + 46, length), encoding: .utf8) else { continue }
+            let limit: Int
+            if let cardDates {
+                guard AirSenseCard.accepts(name), let leaf = name.split(separator: "/").last,
+                      cardDates.contains(String(leaf.prefix(8))) else { continue }
+                limit = AirSenseCard.fileLimit
+            } else if let maximum = limits[name] { limit = maximum }
+            else { continue }
             let local = u32(entry + 42), method = u16(entry + 10), flags = u16(entry + 8)
             let size = u32(entry + 24), packed = u32(entry + 20), crc = u32(entry + 16)
+            guard size <= remaining else { throw AirSenseCard.Problem.size }
+            remaining -= size
             guard result[name] == nil, u16(entry + 34) == 0, flags & ~0x080e == 0,
                   method == 0 || method == 8, size <= limit, packed <= limit + 65_536 else { throw Problem.format }
             guard local + 30 <= directory, u32(local) == 0x04034b50,

@@ -1,5 +1,6 @@
 import SwiftUI
 import WatchConnectivity
+import WidgetKit
 
 @MainActor @Observable final class WatchLibrary: NSObject, WCSessionDelegate {
     private(set) var report: PersonalSnapshot?
@@ -24,10 +25,49 @@ import WatchConnectivity
 
     private(set) var paused = UserDefaults.standard.bool(forKey: "watch.localPause")
 
+    private(set) var visible = UserDefaults.standard.bool(forKey: "watch.face")
+    var checkInResult: String?
+    var sending = false
+
+    func setFace(_ on: Bool) {
+        do {
+            try WatchGlance.publish(on ? report?.latest : nil)
+            visible = on
+            UserDefaults.standard.set(on, forKey: "watch.face")
+            WidgetCenter.shared.reloadAllTimelines()
+        } catch { self.error = true }
+    }
+
+    func checkIn(_ rating: Int) {
+        guard let row = report?.latest, !sending else { return }
+        let request = MorningCheckIn(day: row.day, rested: rating)
+        guard WCSession.default.isReachable, let data = try? JSONEncoder().encode(request) else {
+            checked(false)
+            return
+        }
+        sending = true
+        WCSession.default.sendMessageData(data) { reply in
+            Task { @MainActor in self.checked(reply == Data([1])) }
+        } errorHandler: { _ in
+            Task { @MainActor in self.checked(false) }
+        }
+    }
+
+    private func checked(_ ok: Bool) {
+        sending = false
+        checkInResult = ok ? String(localized: "Check-in saved") : String(localized: "Open OpenSnooze on iPhone and try again.")
+    }
+
     private func erase() throws {
         report = nil
         received = nil
+        checkInResult = nil
+        visible = false
+        UserDefaults.standard.removeObject(forKey: "watch.face")
+        defer { WidgetCenter.shared.reloadAllTimelines() }
+        let removal = Result { try WatchGlance.publish(nil) }
         if FileManager.default.fileExists(atPath: url.path) { try FileManager.default.removeItem(at: url) }
+        try removal.get()
     }
 
     func pauseAndClear() {
@@ -56,6 +96,10 @@ import WatchConnectivity
                 if paused { try erase(); error = false; return }
                 let snapshot = try JSONDecoder().decode(PersonalSnapshot.self, from: data)
                 guard !snapshot.rows.isEmpty, snapshot.rows.count <= 14 else { return }
+                if visible {
+                    try WatchGlance.publish(snapshot.latest)
+                    WidgetCenter.shared.reloadAllTimelines()
+                }
                 guard report != snapshot else { error = false; return }
                 var directory = url.deletingLastPathComponent()
                 try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -64,6 +108,7 @@ import WatchConnectivity
                 try directory.setResourceValues(fields)
                 let cache = Cache(report: snapshot, received: .now)
                 try JSONEncoder().encode(cache).write(to: url, options: [.atomic, .completeFileProtection])
+                checkInResult = nil
                 report = snapshot
                 received = cache.received
             } else {
@@ -99,6 +144,19 @@ import WatchConnectivity
                         NightFace(row: report.latest)
                             .listRowBackground(Color.clear)
                             .listRowInsets(EdgeInsets(top: 0, leading: 6, bottom: 0, trailing: 6))
+                        if !report.latest.partial {
+                            Section("Morning check-in") {
+                                Text("1 = exhausted · 5 = well rested").font(.caption2)
+                                HStack {
+                                    ForEach(1...5, id: \.self) { rating in
+                                        Button(String(rating)) { library.checkIn(rating) }
+                                            .buttonStyle(.borderless).frame(maxWidth: .infinity, minHeight: 36)
+                                    }
+                                }.disabled(library.sending)
+                                if let message = library.checkInResult { Text(message).font(.caption2) }
+                            }
+                        }
+                        Toggle("Show on watch face", isOn: Binding(get: { library.visible }, set: library.setFace))
                         Section("Last 7 days") {
                             VStack(alignment: .leading, spacing: 6) {
                                 Text(report.weeklyAverage).font(.title3.bold())

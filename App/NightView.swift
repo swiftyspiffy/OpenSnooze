@@ -14,6 +14,7 @@ struct Dashboard: View {
     @State private var cursor: Date?
     @State private var focusedStage: String?
     @State private var showingEvents = false
+    @State private var bookmarking = false
     @State private var checkingTonight = false
     @Environment(JournalSession.self) private var journal
     @State private var collection: Milestones?
@@ -67,6 +68,7 @@ struct Dashboard: View {
             ToolbarItem(placement: optionsPlacement) {
                 Menu {
                     if !archive.isSample {
+                        Button("Appointment bookmarks", systemImage: "bookmark") { bookmarking = true }
                         Button("Sleep journal", systemImage: "book.closed") { journal.begin(selected.day, in: library.notebook, night: selected) }
                     }
                     Button("Ready for tonight", systemImage: "checkmark.circle") { checkingTonight = true }
@@ -82,6 +84,10 @@ struct Dashboard: View {
         .navigationDestination(isPresented: $checkingTonight) { Tonight(library: library) }
         .navigationDestination(isPresented: $showingEvents) {
             EventList(events: selected.timeline ?? [], zone: zone)
+        }
+        .diagnosticSheet(isPresented: $bookmarking) {
+            BookmarkEditor(store: library.notebook, machine: (reportBook ?? library.book).selected,
+                           day: selected.day, time: cursor, zone: zone)
         }
         .diagnosticSheet(isPresented: $choosing) {
             NightPicker(title: String(localized: "Choose a night"), nights: archive.nights, selected: selected.day, pick: select)
@@ -247,6 +253,14 @@ struct Dashboard: View {
                     }
                 }
             case .timeline:
+                if let recordings = selected.airflow, !recordings.isEmpty {
+                    NavigationLink {
+                        BreathReview(night: selected, zone: zone, recordings: recordings, focus: $cursor,
+                                     notebook: library.notebook, machine: (reportBook ?? library.book).selected)
+                    } label: {
+                        Label("Breath by breath", systemImage: "waveform.path").font(.headline)
+                    }.buttonStyle(.bordered)
+                }
                 TimelinePanel(night: selected, zone: zone, stage: focusedStage, showSignals: linked == nil, cursor: $cursor, showingEvents: $showingEvents)
             case .details:
                 NightDetailsLink(night: selected, zone: zone, isAirSense: archive.source == AirSenseSummary.source)

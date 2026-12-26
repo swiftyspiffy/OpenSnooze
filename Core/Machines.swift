@@ -157,13 +157,14 @@ struct MachineLibrary: Codable, Equatable, Sendable {
         let added: Int
         let updated: Int
         let unchanged: Int
-        let replacing: Night?
+        let replacements: [Night]
+        var replacing: Night? { replacements.first }
     }
 
     // Review and commit use the same merge result. No save, alert or delivery during preview.
     func preview(_ report: Archive, pairing: UUID? = nil, target: UUID? = nil,
-                 newProfile: Bool = false, dashboard: Bool = false) throws -> ImportPlan {
-        guard !dashboard || (AirMiniDashboard.canExtend(report) && report.nights.count == 1) else {
+                 newProfile: Bool = false, dashboard: Bool = false, reviewedBatch: Bool = false) throws -> ImportPlan {
+        guard !dashboard || (AirMiniDashboard.canExtend(report) && (1...(reviewedBatch ? 30 : 1)).contains(report.nights.count)) else {
             throw Transfer.Problem.invalid
         }
         if !newProfile {
@@ -186,7 +187,10 @@ struct MachineLibrary: Codable, Equatable, Sendable {
         }
         return ImportPlan(book: next, machine: machine, detail: result.detail, added: added, updated: updated,
                           unchanged: days.count - added - updated,
-                          replacing: dashboard && updated > 0 ? before.first { days.contains($0.day) } : nil)
+                          replacements: dashboard ? machine.archive.nights.compactMap { row in
+                              guard days.contains(row.day), let prior = old[row.day], row != prior else { return nil }
+                              return prior
+                          } : [])
     }
 
     private mutating func merge(_ archive: Archive, pairing: UUID?, to target: UUID?,
@@ -216,6 +220,7 @@ struct MachineLibrary: Codable, Equatable, Sendable {
                         }
                         continue
                     }
+                    if old.airflow != nil && night.airflow == nil { continue }
                     if old.readingScope == .pdfChart && night.readingScope == .pdfChart {
                         if night.ahi == nil && old.minutes == night.minutes { night.ahi = old.ahi }
                         if old.minutes == night.minutes && old.ahi == nil && night.ahi != nil {
@@ -234,6 +239,7 @@ struct MachineLibrary: Codable, Equatable, Sendable {
                 byDay[night.day] = night
             }
             merged.nights = byDay.values.sorted { $0.day < $1.day }
+            if archive.source == AirSenseCard.source { _ = try Transfer.backup(merged) }
             machines[index].archive = try Transfer.validated(merged)
             return (.matched, match.id)
         } else {
@@ -391,6 +397,28 @@ struct MachineLibrary: Codable, Equatable, Sendable {
             if entries.contains(where: { $0.1.readingScope != .pdfChart && $0.1.minutes > 0 }) {
                 entries.removeAll { $0.1.readingScope == .pdfChart }
             }
+            // The same AirSense sessions can arrive over Bluetooth, HMS and SD.
+            // Require agreement on every interval before adding raw detail to a summary.
+            if let card = entries.first(where: { $0.0.archive.source == AirSenseCard.source && $0.1.airflow != nil }) {
+                let matches = entries.indices.filter { i in
+                    let (machine, night) = entries[i]
+                    guard [AirSenseSummary.source, HMS.source].contains(machine.archive.source),
+                          night.minutes == card.1.minutes, !night.recordedIntervals.isEmpty,
+                          night.recordedIntervals == card.1.recordedIntervals else { return false }
+                    return true
+                }
+                if matches.count == 1, let i = matches.first {
+                    var detailed = entries[i].1
+                    detailed.airflow = card.1.airflow
+                    if card.1.ahi != nil, detailed.noonAdjustment == nil { detailed.timeline = card.1.timeline }
+                    let signals = detailed.traces ?? []
+                    let names = Set(signals.map(\.name))
+                    let extra = (card.1.traces ?? []).filter { !names.contains($0.name) }
+                    if !extra.isEmpty { detailed.traces = signals + extra }
+                    entries[i].1 = detailed
+                    entries.removeAll { $0.0.id == card.0.id }
+                }
+            }
             let used = entries.filter { $0.1.minutes > 0 }
             // If the same night was imported twice, never double the usage.
             // A blank partial day must not hide another machine’s confirmed zero.
@@ -407,6 +435,7 @@ struct MachineLibrary: Codable, Equatable, Sendable {
             guard minutes <= 1500, used.allSatisfy({ _, n in
                 !n.intervals.isEmpty && abs(n.recordedIntervals.reduce(0) { $0 + $1.duration } / 60 - Double(n.minutes)) <= 1
             }), zip(spans, spans.dropFirst()).allSatisfy({ $0.end <= $1.start }) else {
+                result.ambiguousUsage = true
                 result.origin = profile.name + " · longest report"
                 return result
             }
@@ -418,7 +447,8 @@ struct MachineLibrary: Codable, Equatable, Sendable {
             return Night(day: day, minutes: minutes, ahi: ahi, timeline: events,
                          provisional: used.contains { $0.1.provisional == true },
                          origin: used.map { $0.0.name }.joined(separator: " + "), originZone: profile.archive.zone,
-                         noonAdjustment: used.compactMap { $0.1.noonAdjustment }.first { $0.end != nil })
+                         noonAdjustment: used.compactMap { $0.1.noonAdjustment }.first { $0.end != nil },
+                         airflow: used.compactMap { $0.1.airflow }.first)
         }
         return Archive(source: "All machines", created: machines.map(\.archive.created).max() ?? .now,
                        zone: TimeZone.current.identifier, nights: combined,

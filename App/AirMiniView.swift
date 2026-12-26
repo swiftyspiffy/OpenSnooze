@@ -11,9 +11,15 @@ struct AirMiniButton: View {
 struct AirMiniView: View {
     let current: Archive?
     let received: (Archive) -> Void
-    @State private var photo: PhotosPickerItem?
+    @State private var selectedZone = TimeZone.current.identifier
+    private var zone: TimeZone { TimeZone(identifier: selectedZone) ?? .current }
+    private var today: Day { Day(local: .now, zone: zone) }
+    @State private var photos: [PhotosPickerItem] = []
+    @State private var entries = [AirMiniDashboard]()
+    @State private var index = 0
+    @State private var processed = 0
+    @State private var draft: AirMiniDashboard = .init()
     @State private var checking = false
-    @State private var draft = AirMiniDashboard()
     @State private var problem: String?
     @State private var pointsExpanded = false
     @State private var choosingDay = false
@@ -22,6 +28,11 @@ struct AirMiniView: View {
 
     var body: some View {
         Form {
+            Section {
+                Picker("Time zone", selection: $selectedZone) {
+                    ForEach(TimeZone.knownTimeZoneIdentifiers, id: \.self) { Text($0) }
+                }.disabled(!photos.isEmpty)
+            }
             if checking {
                 review
             } else {
@@ -39,11 +50,13 @@ struct AirMiniView: View {
                         .font(.title2.bold()).accessibilityAddTraits(.isHeader)
                     Text("Open the **AirMini app** and let it sync. On **Dashboard**, tap the date above your score to choose a night.")
                     Text("Take a screenshot with the date, score and all four rows visible. Come back here to choose it.")
-                    if photo != nil {
-                        HStack { ProgressView(); Text("Reading your screenshot…") }
+                    if !photos.isEmpty {
+                        ProgressView(value: Double(processed), total: Double(photos.count)) {
+                            Text("Reading screenshots…")
+                        }
                     } else {
-                        PhotosPicker(selection: $photo, matching: .images) {
-                            Label("Choose a screenshot", systemImage: "photo").font(.headline).frame(minHeight: 44)
+                        PhotosPicker(selection: $photos, maxSelectionCount: 30, selectionBehavior: .ordered, matching: .images) {
+                            Label("Choose screenshots", systemImage: "photo").font(.headline).frame(minHeight: 44)
                         }
                         Button("Enter the numbers myself") { checking = true; problem = nil }
                     }
@@ -67,13 +80,16 @@ struct AirMiniView: View {
                 }
             }
         }
+        .onAppear {
+            if let current, AirMiniDashboard.canExtend(current), !checking, photos.isEmpty { selectedZone = current.zone }
+        }
         .fitVerticalScroll()
         .scrollDismissesKeyboard(.interactively)
         .helpTools(.airMini, issue: problem == nil ? nil : .format, placement: .topBarLeading)
         .diagnosticSheet(isPresented: $choosingDay) {
             NavigationStack {
                 DatePicker("Sleep night", selection: $selectedDate,
-                           in: Day("2008-01-01")!.value...Day(local: .now).value, displayedComponents: .date)
+                           in: Day("2008-01-01")!.value...today.value, displayedComponents: .date)
                     .datePickerStyle(.graphical)
                     .environment(\.timeZone, .gmt)
                     .padding(.horizontal)
@@ -95,35 +111,63 @@ struct AirMiniView: View {
                 Button("Done") { typing = false }
             }
         }
-        .task(id: photo) {
-            guard let photo else { return }
+        .task(id: photos) {
+            guard !photos.isEmpty else { return }
+            processed = 0
             problem = nil
-            do {
-                guard let data = try await photo.loadTransferable(type: Data.self) else { throw AirMiniDashboard.Problem.dashboard }
-                try Task.checkCancellation()
-                let values = try await Task.detached(priority: .userInitiated) {
-                    try AirMiniDashboard.readScreenshot(data, today: Day(local: .now))
+            var results = [AirMiniDashboard]()
+            let date = today
+            for item in photos {
+                let data = try? await item.loadTransferable(type: Data.self)
+                let value = await Task.detached(priority: .userInitiated) {
+                    data.flatMap { try? AirMiniDashboard.readScreenshot($0, today: date) }
                 }.value
-                try Task.checkCancellation()
-                ActivityHistory.shared.log(.mini, .ready)
-                draft = values
-                checking = true
-            } catch {
-                if !Task.isCancelled {
-                    ActivityHistory.shared.log(.mini, .failed, issue: .read)
-                    problem = AirMiniDashboard.Problem.dashboard.errorDescription
-                }
+                guard !Task.isCancelled else { return }
+                results.append(value ?? AirMiniDashboard())
+                processed += 1
             }
-            self.photo = nil
+            entries = results
+            index = 0
+            draft = results[0]
+            checking = true
+            ActivityHistory.shared.log(.mini, .ready)
+            photos = []
         }
     }
 
     @ViewBuilder private var review: some View {
+        if !entries.isEmpty {
+            Section("Screenshots") {
+                ForEach(entries.indices, id: \.self) { i in
+                    let entry = i == index ? draft : entries[i]
+                    Button {
+                        entries[index] = draft
+                        select(i)
+                    } label: {
+                        HStack {
+                            Image(systemName: i == index ? "pencil.circle.fill" : "photo")
+                            Text("\(i+1)").monospacedDigit()
+                            Text(entry.day?.label ?? String(localized: "Choose date"))
+                            Spacer()
+                            if let row = try? entry.report(addingTo: nil, zone: zone).nights.first {
+                                Text(row.usageLabel)
+                            } else { Image(systemName: "exclamationmark.triangle") }
+                        }
+                    }
+                }
+                if entries.count > 1 {
+                    Button("Skip this screenshot", role: .destructive) {
+                        entries.remove(at: index)
+                        select(min(index, entries.count-1))
+                    }
+                }
+            }
+        }
         Section {
             Text("Check the date and numbers against AirMini. You can correct any value. Leave missing numbers blank.")
             Button {
                 typing = false
-                selectedDate = (draft.day ?? Day(local: .now).advanced(-1)).value
+                selectedDate = (draft.day ?? today.advanced(-1)).value
                 choosingDay = true
             } label: {
                 LabeledContent("Sleep night", value: draft.day?.label ?? String(localized: "Choose date"))
@@ -145,9 +189,19 @@ struct AirMiniView: View {
             SetupAction(title: String(localized: "Review import"), icon: "checkmark.circle") {
                 typing = false
                 do {
-                    // Send only the entered date. The review screen chooses the destination.
-                    let zone = current.flatMap { AirMiniDashboard.canExtend($0) ? TimeZone(identifier: $0.zone) : nil }
-                    received(try draft.report(addingTo: nil, zone: zone ?? .current))
+                    if entries.isEmpty { entries = [draft] }
+                    entries[index] = draft
+                    var seen = Set<Day>()
+                    for (i, entry) in entries.enumerated() {
+                        do { _ = try entry.report(addingTo: nil, zone: zone) }
+                        catch { select(i); throw error }
+                        if let day = entry.day, !seen.insert(day).inserted {
+                            select(i)
+                            problem = String(localized: "Two screenshots have the same date. Correct one or skip a duplicate.")
+                            return
+                        }
+                    }
+                    received(try AirMiniDashboard.batch(entries, zone: zone))
                     ActivityHistory.shared.log(.mini, .succeeded)
                 } catch {
                     ActivityHistory.shared.log(.mini, .invalid, issue: .format)
@@ -157,11 +211,21 @@ struct AirMiniView: View {
             }.disabled(draft.day == nil)
             Button("Start again") {
                 checking = false
+                entries = []
+                index = 0
                 pointsExpanded = false
                 problem = nil
                 draft = AirMiniDashboard()
             }
         }
+    }
+
+    private func select(_ i: Int) {
+        typing = false
+        index = i
+        draft = entries[i]
+        pointsExpanded = false
+        problem = nil
     }
 
     private func number(_ label: String, _ binding: Binding<String>, decimal: Bool = false) -> some View {

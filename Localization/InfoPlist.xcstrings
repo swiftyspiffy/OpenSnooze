@@ -253,82 +253,82 @@
     "NSHealthShareUsageDescription": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read sleep stages and optional heart rate and blood oxygen to compare with therapy on this device. OpenSnooze never writes to Apple Health."
+          }
+        },
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Преглеждайте фазите на съня за избраната от вас нощ, за да ги сравните с вашите времена на терапия."
+            "value": "Прочетете информация за фазите на съня и, ако е избрано, за сърдечната честота и нивата на кислород в кръвта, за да я сравните с терапията, която се провежда с това устройство. OpenSnooze никога не записва данни в приложението Apple Health."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lesen Sie die Schlafphasen für den von Ihnen ausgewählten Tag, um sie mit Ihren CPAP-Therapiezeiten zu vergleichen."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Read sleep stages for the night you select to compare them with your PAP therapy times."
+            "value": "Lesen Sie die Schlafphasen und optional die Herzfrequenz und den Sauerstoffgehalt im Blut, um diese Werte mit der Behandlung auf diesem Gerät zu vergleichen. OpenSnooze schreibt niemals Daten in die Apple Health App."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revise las etapas del sueño de la noche que seleccione para compararlas con sus tiempos de terapia PAP."
+            "value": "Lea las etapas del sueño y, opcionalmente, la frecuencia cardíaca y la saturación de oxígeno para compararlos con los resultados obtenidos con este dispositivo. OpenSnooze nunca escribe datos en Apple Health."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lue valitsemasi yön unen vaiheet ja vertaa niitä CPAP-hoitojaksoihisi."
+            "value": "Lue unen vaiheet sekä, valinnaisesti, syke ja veren happisaturaatio, jotta voit verrata niitä tämän laitteen avulla annettavaan hoitoon. OpenSnooze -sovellus ei koskaan kirjoita tietoja Apple Health -palveluun."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consultez les phases de sommeil pour la nuit sélectionnée afin de les comparer avec vos périodes de thérapie PAP."
+            "value": "Lisez les différentes phases du sommeil, ainsi que, si vous le souhaitez, la fréquence cardiaque et le taux d'oxygène dans le sang, afin de les comparer aux résultats obtenus grâce à cet appareil. OpenSnooze n'écrit jamais de données dans l'application Apple Santé."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Visualizza le fasi del sonno per la notte selezionata per confrontarle con i tempi della tua terapia PAP."
+            "value": "Leggere le fasi del sonno e, opzionalmente, la frequenza cardiaca e la saturazione di ossigeno nel sangue, per confrontare i risultati con la terapia utilizzata con questo dispositivo. OpenSnooze non scrive mai dati su Apple Health."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "選択した日の睡眠段階を確認し、CPAP療法時間と比較します。"
+            "value": "このデバイスで実施する治療の効果を比較するために、睡眠段階、オプションで心拍数や血中酸素濃度を測定できます。OpenSnoozeは、Apple Healthにデータを書き込むことはありません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "선택한 날짜의 수면 단계를 확인하여 PAP 치료 시간과 비교해 보세요."
+            "value": "이 기기를 사용하여 수면 단계, 심박수(선택 사항), 그리고 혈중 산소 포화도를 측정하여 치료 효과를 비교해 보세요. OpenSnooze는 Apple Health에 어떠한 데이터도 기록하지 않습니다."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leia os estágios do sono da noite selecionada para comparar com seus horários de terapia PAP."
+            "value": "Leia os estágios do sono e, opcionalmente, a frequência cardíaca e a saturação de oxigênio no sangue para comparar com os resultados obtidos com este dispositivo. O OpenSnooze nunca grava dados no aplicativo Apple Health."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Просматривайте фазы сна за выбранную вами ночь, чтобы сравнить их с вашими сеансами PAP-терапии."
+            "value": "Просматривайте фазы сна, а также, при необходимости, данные о частоте сердечных сокращений и уровне насыщения крови кислородом, чтобы сравнить их с результатами терапии, проводимой с помощью этого устройства. Приложение OpenSnooze никогда не записывает данные в приложение Apple Health."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Перегляньте фази сну для вибраної вами ночі, щоб порівняти їх з вашими сеансами терапії."
+            "value": "Перегляньте фази сну, а також, за бажанням, частоту серцевих скорочень і рівень насичення крові киснем, щоб порівняти ці показники з результатами лікування, отриманими за допомогою цього пристрою. Програма OpenSnooze ніколи не записує дані в Apple Health."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "查看您选择的夜晚的睡眠阶段，并将其与您的 PAP 治疗时间进行比较。"
+            "value": "该设备可以读取睡眠阶段，以及可选的心率和血氧数据，以便与治疗效果进行比较。OpenSnooze 应用程序不会向 Apple Health 写入任何数据。"
           }
         }
       }
@@ -336,82 +336,82 @@
     "NSHealthUpdateUsageDescription": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read sleep stages and optional heart rate and blood oxygen to compare with therapy on this device. OpenSnooze never writes to Apple Health."
+          }
+        },
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenSnooze сравнява фазите на съня с терапевтичните сесии, когато избирате нощ. Той чете само данните за съня и никога не записва в Apple Health."
+            "value": "Прочетете информация за фазите на съня и, ако е избрано, за сърдечната честота и нивата на кислород в кръвта, за да я сравните с терапията, която се провежда с това устройство. OpenSnooze никога не записва данни в приложението Apple Health."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenSnooze vergleicht Ihre Schlafphasen mit den Therapiezeiten, wenn Sie einen Tag auswählen. Es liest nur Schlafdaten und schreibt niemals in Apple Health."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OpenSnooze compares your sleep stages with therapy sessions when you select a night. It only reads sleep data and never writes to Apple Health."
+            "value": "Lesen Sie die Schlafphasen und optional die Herzfrequenz und den Sauerstoffgehalt im Blut, um diese Werte mit der Behandlung auf diesem Gerät zu vergleichen. OpenSnooze schreibt niemals Daten in die Apple Health App."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenSnooze compara las etapas del sueño con las sesiones de terapia cuando selecciona una noche. Solo lee datos del sueño y nunca escribe en Apple Health."
+            "value": "Lea las etapas del sueño y, opcionalmente, la frecuencia cardíaca y la saturación de oxígeno para compararlos con los resultados obtenidos con este dispositivo. OpenSnooze nunca escribe datos en Apple Health."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenSnooze vertaa unen vaiheita hoitojaksoihin, kun valitset yön. Se lukee vain unidataa, eikä kirjoita Apple Healthiin."
+            "value": "Lue unen vaiheet sekä, valinnaisesti, syke ja veren happisaturaatio, jotta voit verrata niitä tämän laitteen avulla annettavaan hoitoon. OpenSnooze -sovellus ei koskaan kirjoita tietoja Apple Health -palveluun."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenSnooze compare vos phases de sommeil avec les sessions de thérapie lorsque vous sélectionnez une nuit. Il ne lit que les données de sommeil et n'écrit jamais dans Apple Health."
+            "value": "Lisez les différentes phases du sommeil, ainsi que, si vous le souhaitez, la fréquence cardiaque et le taux d'oxygène dans le sang, afin de les comparer aux résultats obtenus grâce à cet appareil. OpenSnooze n'écrit jamais de données dans l'application Apple Santé."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenSnooze confronta le fasi del sonno con le sessioni di terapia quando selezioni una notte. Legge solo i dati del sonno e non scrive su Apple Health."
+            "value": "Leggere le fasi del sonno e, opzionalmente, la frequenza cardiaca e la saturazione di ossigeno nel sangue, per confrontare i risultati con la terapia utilizzata con questo dispositivo. OpenSnooze non scrive mai dati su Apple Health."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenSnoozeは、選択した日の睡眠段階と療法セッションを比較します。睡眠データのみを読み込み、Apple Healthには書き込みません。"
+            "value": "このデバイスで実施する治療の効果を比較するために、睡眠段階、オプションで心拍数や血中酸素濃度を測定できます。OpenSnoozeは、Apple Healthにデータを書き込むことはありません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenSnooze는 선택한 날짜의 수면 단계를 치료 세션과 비교합니다. 수면 데이터만 읽으며 Apple Health에는 아무것도 쓰지 않습니다."
+            "value": "이 기기를 사용하여 수면 단계, 심박수(선택 사항), 그리고 혈중 산소 포화도를 측정하여 치료 효과를 비교해 보세요. OpenSnooze는 Apple Health에 어떠한 데이터도 기록하지 않습니다."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "O OpenSnooze compara seus estágios do sono com as sessões de terapia quando você seleciona uma noite. Ele lê apenas dados do sono e nunca grava no Apple Health."
+            "value": "Leia os estágios do sono e, opcionalmente, a frequência cardíaca e a saturação de oxigênio no sangue para comparar com os resultados obtidos com este dispositivo. O OpenSnooze nunca grava dados no aplicativo Apple Health."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenSnooze сравнивает фазы сна с сеансами терапии, когда вы выбираете ночь. Он только считывает данные о сне и никогда не записывает данные в Apple Health."
+            "value": "Просматривайте фазы сна, а также, при необходимости, данные о частоте сердечных сокращений и уровне насыщения крови кислородом, чтобы сравнить их с результатами терапии, проводимой с помощью этого устройства. Приложение OpenSnooze никогда не записывает данные в приложение Apple Health."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenSnooze порівнює фази сну з сеансами терапії, коли ви вибираєте ніч. Він лише зчитує дані про сон і ніколи не записує їх в Apple Health."
+            "value": "Перегляньте фази сну, а також, за бажанням, частоту серцевих скорочень і рівень насичення крові киснем, щоб порівняти ці показники з результатами лікування, отриманими за допомогою цього пристрою. Програма OpenSnooze ніколи не записує дані в Apple Health."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenSnooze 会将您的睡眠阶段与治疗时间进行比较，仅读取睡眠数据，并且不会写入 Apple Health。"
+            "value": "该设备可以读取睡眠阶段，以及可选的心率和血氧数据，以便与治疗效果进行比较。OpenSnooze 应用程序不会向 Apple Health 写入任何数据。"
           }
         }
       }

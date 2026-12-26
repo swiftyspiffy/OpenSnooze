@@ -119,3 +119,9 @@ private func zipData(_ entries: [(String, String)], deflated: Data? = nil) -> Da
     let otherWidget = try #require(ScoreSnapshot(archive: unrelated))
     #expect(!restored.matchesLegacyWidget(otherWidget))
 }
+
+@Test func cardZIPReadsOnlyTheChosenWeekAndSignals() throws {
+    let key = "DATALOG/20250101/20250101_000000_BRP.edf"
+    let file = zipData([(key, "flow"), ("20250501_000000_PLD.edf", "later"), ("DATALOG/PATIENT.csv", "unrelated")])
+    #expect(try MyAirAccount.tables(file, cardDates: "20241229"..."20250104") == [key: Data("flow".utf8)])
+}

@@ -103,6 +103,15 @@ enum Transfer {
                   (n.metrics ?? []).allSatisfy({ abs($0.value) < 10_000_000 })
             else { throw Problem.invalid }
             last = n.day
+            if let flow = n.airflow {
+                let intervals = n.recordedIntervals
+                guard !flow.isEmpty, flow.count <= 1440, flow.allSatisfy(\.valid),
+                      flow.allSatisfy({ recording in intervals.contains { interval in
+                          interval.start <= recording.start && recording.end <= interval.end
+                      }}),
+                      zip(flow, flow.dropFirst()).allSatisfy({ $0.end <= $1.start })
+                else { throw Problem.invalid }
+            }
             let events = n.timeline ?? []
             guard events.allSatisfy({ valid($0.time) }), zip(events, events.dropFirst()).allSatisfy({ $0.time <= $1.time })
             else { throw Problem.invalid }

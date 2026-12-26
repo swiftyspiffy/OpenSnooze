@@ -238,6 +238,8 @@ struct Night: Codable, Identifiable, Sendable, Equatable {
     // Only a confirmed AirMini Dashboard edit can supersede a longer reading.
     var dashboardEdit: Date?
     var importedScope: ReadingScope?
+    var ambiguousUsage: Bool?
+    var airflow: [FlowRecording]?
     var readingScope: ReadingScope? {
         guard let noonAdjustment else { return importedScope }
         return noonAdjustment.weightedRates ? .weightedNoon : .machineDay
@@ -420,5 +422,28 @@ extension Trace {
         }
         guard let closest, abs(closest.time.timeIntervalSince(time)) <= gapLimit / 2 else { return nil }
         return closest
+    }
+}
+
+/// Signed, little-endian EDF samples. Keep full resolution without generating
+/// hundreds of thousands of dates or chart marks per night.
+struct FlowRecording: Codable, Equatable, Sendable {
+    let start: Date
+    let hz: Int
+    let gain: Double
+    let offset: Double
+    let samples: Data
+
+    var count: Int { samples.count / 2 }
+    var end: Date { start.addingTimeInterval(Double(count) / Double(hz)) }
+    var valid: Bool {
+        (1...100).contains(hz) && !samples.isEmpty && samples.count.isMultiple(of: 2)
+            && count <= hz * 90000 && gain.isFinite && abs(gain) < 1000 && gain != 0
+            && abs(offset) < 100000 && (-2208988800...7321190400).contains(start.timeIntervalSince1970)
+    }
+    func value(_ index: Int) -> Double {
+        let i = samples.startIndex + index * 2
+        let raw = Int16(bitPattern: UInt16(samples[i]) | (UInt16(samples[i+1]) << 8))
+        return Double(raw) * gain + offset
     }
 }
