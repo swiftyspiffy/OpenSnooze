@@ -63,14 +63,12 @@ struct BedsideStyleOptions: View {
                     }
                 }
                 Toggle("Fade controls after 8 seconds", isOn: Binding(get: { screen.fadeControls ?? true }, set: { screen.fadeControls = $0 }))
-                Text("Tap anywhere to show controls during therapy.").font(.footnote).foregroundStyle(Color.detailText)
+                Text("Swipe up or down for brightness. Tap to change color.").font(.footnote).foregroundStyle(Color.detailText)
                 if screen.sky != .black {
                     Toggle("Sky changes through the night", isOn: Binding(get: { screen.livingSky ?? true }, set: { screen.livingSky = $0 }))
                 }
                 if screen.contains(.elapsed) { Toggle("Show seconds on the timer", isOn: $screen.seconds) }
                 if screen.contains(.moon) { Toggle("Gentle moon motion", isOn: $screen.motion) }
-            } footer: {
-                Text("Tap the screen name above to switch designs or make your own copy.")
             }
         }
     }

@@ -173,6 +173,7 @@ struct Root: View {
     @State private var lastAction: CGPoint?
     @State private var shareThisImport = true
     @State private var askingForMetrics = false
+    @State private var bedside = false
     @AppStorage("highContrast") private var highContrast = false
     @Environment(\.requestReview) private var requestReview
 
@@ -233,7 +234,7 @@ struct Root: View {
     }
 
     private var reviewReady: Bool {
-        library.support.reviewPending && phase == .active && (selection == 0 || selection == 3) &&
+        !bedside && library.support.reviewPending && phase == .active && (selection == 0 || selection == 3) &&
         !StoreCapture.enabled && library.archive?.isSample != true && library.support.consent != .undecided &&
         !askingForMetrics && !reviewingImport && !library.showingNearby && !library.picking && !library.reading && !removing &&
         !openConnections && !NotificationSettings.shared.pendingMissing && library.incoming == nil && library.candidate == nil && library.connection == nil &&
@@ -310,6 +311,12 @@ struct Root: View {
             }
         }
         .gesture(NoticeLocation(enabled: hinge != nil, point: $lastAction))
+        .modifier(BedsidePresenter(reader: library.airSense, presented: $bedside,
+            available: library.archive?.isSample != true && !StoreCapture.enabled &&
+                library.support.consent != .undecided && !askingForMetrics && !reviewingImport &&
+                library.connection == nil && !openConnections && library.candidate == nil &&
+                !library.reading && !library.picking && !library.showingNearby && !removing &&
+                destination == nil && reporting == nil && journal.draft == nil && library.problem == nil))
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if hinge == nil { SaveNotice(library: library) { destination = $0 } }
         }
@@ -707,6 +714,7 @@ struct SettingsView: View {
     @Binding var removing: Bool
     @State private var customizing = false
     @State private var editingBedside = false
+    @AppStorage(BedsideLaunch.key) private var autoBedside = true
     @State private var undoing = false
     @AppStorage("highContrast") private var highContrast = false
     @AppStorage("morningGreeting") private var greeting = true
@@ -766,14 +774,14 @@ struct SettingsView: View {
                             Button("Remove all reports and reminders", role: .destructive) { removing = true }
                         }
                     } footer: {
-                        Text("Choose your myAir account ZIP, Sleep therapy report PDF, JSON report or nightly CSV. You can open the ZIP as it is.")
+                        Text("Import a myAir ZIP, report PDF, JSON or CSV.")
                     }
                     Section("About this data") {
                         DisclosureGroup("How are nights grouped?") {
                             Text("The date is the reporting day supplied by the source. A night can include multiple sessions. Usage measures therapy time. Event times use the export’s time zone.")
                         }
                         DisclosureGroup("What does a dash mean?") {
-                            Text("A dash indicates a missing measurement. A recorded zero is shown as zero. Averages use only nights with a value for that measure.")
+                            Text("A dash means missing data. Averages include zeros and skip missing values.")
                         }
                         DisclosureGroup("Where is my data stored?") {
                             Text("This app saves a protected copy on this device, excluded from backups. Optional nearby sync transfers reports directly between your devices. It does not retain account details or the machine serial number. Copies of files you import or share are separate.")
@@ -787,6 +795,7 @@ struct SettingsView: View {
                 Button { customizing = true } label: {
                     row(String(localized: "Customize Night"), "rectangle.3.group", .purple)
                 }
+                Toggle("Open Bedside when therapy starts", isOn: $autoBedside)
                 Button { editingBedside = true } label: {
                     row(String(localized: "Customize Bedside"), "moon.stars.fill", .indigo)
                 }
@@ -816,7 +825,7 @@ struct SettingsView: View {
                     Section {
                         Toggle("Comfortable reading", isOn: $comfortable)
                     } footer: {
-                        Text("Larger, bolder text, roomier rows and simpler charts. Your larger system text sizes still apply.")
+                        Text("Bolder text, more space and simpler charts.")
                     }
                     Section {
                         Toggle("High contrast", isOn: $highContrast)

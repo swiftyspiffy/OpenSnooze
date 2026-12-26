@@ -12210,6 +12210,88 @@
         }
       }
     },
+    "A dash means missing data. Averages include zeros and skip missing values.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тире означава липсващи данни. Средните стойности включват нулите, но пропускат липсващите данни."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Strich zeigt fehlende Daten. Mittelwerte berücksichtigen Nullen und lassen fehlende Werte aus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A dash means missing data. Averages include zeros and skip missing values."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un guion indica que faltan datos. Los promedios incluyen los ceros y omiten los valores ausentes."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viiva tarkoittaa puuttuvaa tietoa. Keskiarvoon lasketaan nollat ja puuttuvat arvot ohitetaan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un tiret indique une donnée manquante. Les moyennes incluent les zéros et ignorent les valeurs manquantes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un trattino indica dati mancanti. Le medie includono gli zeri e ignorano i valori mancanti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダッシュはデータなしを示します。平均にはゼロを含め、欠測値は除外します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대시는 데이터가 없음을 뜻합니다. 평균에는 0을 포함하고 누락된 값은 제외합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um traço indica dado ausente. As médias incluem zeros e ignoram os valores ausentes."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочерк означает отсутствие данных. Средние значения учитывают нули и пропускают отсутствующие значения."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Риска означає відсутність даних. Середні значення враховують нулі й пропускають відсутні значення."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "短横线表示数据缺失。平均值包含零值，跳过缺失值。"
+          }
+        }
+      }
+    },
     "A dash means there was no reported value.": {
       "localizations": {
         "bg": {
@@ -29809,6 +29891,88 @@
         }
       }
     },
+    "Bedside opens when therapy starts. You can also open it from Night → •••.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нощният режим се отваря в началото на терапията или от Нощ → •••."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Nachtmodus öffnet sich bei Therapiebeginn oder über Nacht → •••."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedside opens when therapy starts. You can also open it from Night → •••."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El modo noche se abre al iniciar la terapia o desde Noche → •••."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yötila avautuu hoidon alkaessa tai valikosta Yö → •••."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le mode nuit s’ouvre en début de séance ou depuis Nuit → •••."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La modalità notte si apre a inizio terapia o da Notte → •••."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ベッドサイドモードは治療開始時に開きます。「夜 → •••」からも開けます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 시작 시 취침 모드가 열립니다. 밤 → •••에서도 열 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O modo de cabeceira abre ao iniciar a terapia ou em Noite → •••."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прикроватный режим открывается в начале терапии или через Ночь → •••."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нічний режим відкривається на початку терапії або через Ніч → •••."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "床头模式在治疗开始时打开，也可从“夜间 → •••”打开。"
+          }
+        }
+      }
+    },
     "Bedtime": {
       "localizations": {
         "bg": {
@@ -32112,6 +32276,88 @@
         }
       }
     },
+    "Bolder text, more space and simpler charts.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По-плътен шрифт, повече място и опростени графики."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fettere Schrift, mehr Platz und einfachere Diagramme."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bolder text, more space and simpler charts."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto en negrita, más espacio y gráficos más sencillos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lihavoitu teksti, enemmän tilaa ja selkeämmät kaaviot."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte en gras, plus d’espace et graphiques simplifiés."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testo in grassetto, più spazio e grafici semplificati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "太字表示、広い余白、シンプルなグラフ。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "굵은 글씨, 넓은 간격, 간단한 차트."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto em negrito, mais espaço e gráficos mais simples."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Более жирный шрифт, больше места и упрощённые графики."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жирніший текст, більше місця та простіші графіки."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加粗文字，留白更多，图表更简单。"
+          }
+        }
+      }
+    },
     "Both devices send and receive all saved machine histories, including names, dates, readings and graphs. Only a random pairing key goes into iCloud Keychain.": {
       "localizations": {
         "bg": {
@@ -33426,6 +33672,88 @@
         }
       }
     },
+    "Brightness": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Яркост"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helligkeit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brightness"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brillo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirkkaus"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luminosité"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luminosità"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "明るさ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "밝기"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brilho"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Яркость"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Яскравість"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "亮度"
+          }
+        }
+      }
+    },
     "Bring in a night": {
       "localizations": {
         "bg": {
@@ -34572,6 +34900,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法在“钥匙串”中访问配对信息。请解锁此设备并重试。"
+          }
+        }
+      }
+    },
+    "Capture the date, score and all four rows.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включете датата, резултата и четирите реда в снимката."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datum, Punktzahl und alle vier Zeilen im Screenshot erfassen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture the date, score and all four rows."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluye la fecha, la puntuación y las cuatro filas en la captura."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ota näyttökuva, jossa näkyvät päiväys, pisteet ja kaikki neljä riviä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluez la date, le score et les quatre lignes dans la capture."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Includi data, punteggio e tutte e quattro le righe nello screenshot."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日付、スコア、4行すべてをスクリーンショットに収めます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "날짜, 점수, 네 줄 모두 나오도록 화면을 캡처하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclua a data, a pontuação e as quatro linhas na captura."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На снимке должны быть дата, оценка и все четыре строки."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На знімку мають бути дата, оцінка й усі чотири рядки."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "截图需包含日期、得分和全部四行数据。"
           }
         }
       }
@@ -36051,6 +36461,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "重新检查"
+          }
+        }
+      }
+    },
+    "Check against AirMini. Leave missing values blank.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сверете с AirMini. Оставете липсващите стойности празни."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit AirMini abgleichen. Fehlende Werte leer lassen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check against AirMini. Leave missing values blank."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compara con AirMini. Deja en blanco los valores que falten."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertaa AirMiniin. Jätä puuttuvat arvot tyhjiksi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez avec AirMini. Laissez les valeurs manquantes vides."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confronta con AirMini. Lascia vuoti i valori mancanti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMiniと照合し、不明な値は空欄にします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini와 비교하고 누락된 값은 비워 두세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confira com o AirMini. Deixe em branco os valores ausentes."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сверьте с AirMini. Оставьте поля без данных пустыми."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звірте з AirMini. Залиште поля без даних порожніми."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "与 AirMini 核对，缺失值留空。"
           }
         }
       }
@@ -40728,6 +41220,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "检查每15秒钟，当这个屏幕开放和活跃时.警报跟踪通过现有服务器报告的治疗会话变化.锁定屏幕暂停检查.这不是医疗警报。"
+          }
+        }
+      }
+    },
+    "Checks the last 3 days after therapy and 14 days on reopening.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "След терапия проверява последните 3 дни, а при повторно отваряне – 14 дни."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüft nach der Therapie die letzten 3 Tage, beim erneuten Öffnen die letzten 14."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checks the last 3 days after therapy and 14 days on reopening."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa los últimos 3 días tras la terapia y 14 al volver a abrir la app."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkistaa hoidon jälkeen viimeiset 3 päivää ja uudelleen avattaessa 14 päivää."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifie les 3 derniers jours après la séance et les 14 derniers à la réouverture."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla gli ultimi 3 giorni dopo la terapia e 14 alla riapertura."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療後は過去3日分、再起動時は14日分を確認します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 후에는 최근 3일, 앱을 다시 열면 최근 14일을 확인합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica os últimos 3 dias após a terapia e 14 ao reabrir o app."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После терапии проверяет последние 3 дня, при повторном открытии — 14 дней."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Після терапії перевіряє останні 3 дні, після повторного відкриття — 14 днів."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治疗后检查最近 3 天，重新打开时检查最近 14 天。"
           }
         }
       }
@@ -60934,6 +61508,88 @@
         }
       }
     },
+    "Enable Live readings in Connection & activity.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включете „Текущи показания“ в „Връзка и активност“."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Live-Messwerte“ unter „Verbindung & Aktivität“ aktivieren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable Live readings in Connection & activity."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa «Lecturas en directo» en «Conexión y actividad»."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ota Reaaliaikaiset arvot käyttöön kohdassa Yhteys ja tapahtumat."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez « Mesures en direct » dans « Connexion et activité »."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attiva «Valori in tempo reale» in «Connessione e attività»."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「接続とアクティビティ」で「リアルタイム測定値」をオンにしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘연결 및 활동’에서 ‘실시간 측정값’을 켜세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ative “Leituras em tempo real” em “Conexão e atividade”."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включите «Текущие показания» в разделе «Подключение и события»."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увімкніть «Поточні показники» у розділі «З’єднання й активність»."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“连接与活动”中启用“实时读数”。"
+          }
+        }
+      }
+    },
     "Enable notifications for this app in Settings to schedule a reminder.": {
       "localizations": {
         "bg": {
@@ -69395,6 +70051,88 @@
         }
       }
     },
+    "For reference only. Check your machine’s report. Live readings use more battery.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Само за справка. Сверете с отчета на апарата. Текущите показания изразходват повече батерия."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur zur Orientierung. Mit dem Gerätebericht abgleichen. Live-Messwerte verbrauchen mehr Akku."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For reference only. Check your machine’s report. Live readings use more battery."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo como referencia. Compara con el informe del dispositivo. Las lecturas en directo consumen más batería."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vain viitteeksi. Tarkista laitteen raportista. Reaaliaikaiset arvot kuluttavat enemmän akkua."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À titre indicatif. Vérifiez le rapport de l’appareil. Les mesures en direct consomment plus de batterie."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo come riferimento. Verifica il report del dispositivo. I valori in tempo reale consumano più batteria."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参考値です。機器のレポートで確認してください。リアルタイム測定値の表示はバッテリー消費を増やします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "참고용입니다. 기기 보고서와 비교하세요. 실시간 측정값은 배터리를 더 소모합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apenas para referência. Confira o relatório do aparelho. Leituras em tempo real usam mais bateria."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для справки. Сверьте с отчётом аппарата. Текущие показания увеличивают расход заряда."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для довідки. Звірте зі звітом апарата. Поточні показники збільшують витрати заряду."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅供参考。请核对设备报告。实时读数会增加耗电量。"
+          }
+        }
+      }
+    },
     "For the score, enable Nightly score widget. For all other previews, enable Detailed widgets. Add OpenSnooze from the widget picker on your Home Screen or Lock Screen. Actual sizes and tint depend on your device.": {
       "localizations": {
         "bg": {
@@ -71442,6 +72180,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "早上好"
+          }
+        }
+      }
+    },
+    "Graphs add about one sample per minute to reports and JSON exports. Sync before closing to avoid losing samples. Smart home sharing is separate.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Графиките добавят около едно измерване в минута в отчетите и JSON. Синхронизирайте преди затваряне, за да не загубите данни. Споделянето с умен дом е отделно."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagramme ergänzen Berichte und JSON-Exporte um etwa einen Messwert pro Minute. Vor dem Schließen synchronisieren, damit keine Werte verloren gehen. Smart-Home-Freigabe ist separat."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graphs add about one sample per minute to reports and JSON exports. Sync before closing to avoid losing samples. Smart home sharing is separate."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los gráficos añaden una medición por minuto aproximadamente a los informes y archivos JSON. Sincroniza antes de cerrar para no perder datos. El envío al hogar inteligente es independiente."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaaviot lisäävät raportteihin ja JSON-vienteihin noin yhden mittauksen minuutissa. Synkronoi ennen sulkemista, jotta tiedot säilyvät. Jakaminen älykotiin on erillinen valinta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les graphiques ajoutent environ une mesure par minute aux rapports et exports JSON. Synchronisez avant de fermer pour éviter de perdre des mesures. Le partage domotique est distinct."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I grafici aggiungono circa un campione al minuto ai report e ai file JSON. Sincronizza prima di chiudere per evitare perdite. La condivisione con la casa smart è separata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グラフを有効にすると、レポートとJSONに毎分約1件の測定値が追加されます。データを失わないよう、閉じる前に同期してください。スマートホームとの共有は別設定です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그래프를 켜면 보고서와 JSON 파일에 분당 약 1개의 측정값이 추가됩니다. 데이터 손실을 막으려면 닫기 전에 동기화하세요. 스마트 홈 공유는 별도 설정입니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os gráficos adicionam cerca de uma amostra por minuto aos relatórios e arquivos JSON. Sincronize antes de fechar para evitar perdas. O envio à casa inteligente é separado."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Графики добавляют в отчёты и файлы JSON примерно одно измерение в минуту. Во избежание потери данных синхронизируйте их до закрытия. Передача в умный дом настраивается отдельно."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Графіки додають до звітів і файлів JSON приблизно один вимір на хвилину. Щоб не втратити дані, синхронізуйте їх перед закриттям. Передача в розумний дім налаштовується окремо."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启图表后，报告和 JSON 导出文件每分钟会增加约一条测量记录。关闭前请同步，以免丢失数据。智能家居共享需单独设置。"
           }
         }
       }
@@ -77037,6 +77857,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "立即"
+          }
+        }
+      }
+    },
+    "Import a myAir ZIP, report PDF, JSON or CSV.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортирайте данни от myAir (ZIP), доклад (PDF), или файл (JSON/CSV)."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAir-ZIP, PDF-Bericht, JSON oder CSV importieren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import a myAir ZIP, report PDF, JSON or CSV."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importe un archivo ZIP de myAir, un informe en PDF, JSON o CSV."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuo myAir-tiedosto (ZIP), raportti (PDF), tai data (JSON tai CSV)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer un fichier myAir (ZIP), un rapport (PDF), ou un fichier JSON/CSV."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa un file ZIP di myAir, un rapporto in PDF, JSON o CSV."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAirのデータ（ZIP形式）、レポート（PDF、JSON、CSV形式）をインポートします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAir 압축 파일, 보고서(PDF), JSON 또는 CSV 파일을 불러오세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importe um arquivo ZIP do myAir, um relatório em PDF, JSON ou CSV."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортируйте данные из файла myAir (ZIP), отчета (PDF, JSON или CSV)."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Імпортуйте файл myAir (ZIP), звіт (PDF), або дані у форматі JSON або CSV."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入 myAir 压缩包，或报告（PDF、JSON 或 CSV 格式）。"
           }
         }
       }
@@ -108690,6 +109592,88 @@
         }
       }
     },
+    "Open Bedside when therapy starts": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нощен режим при начало на терапията"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachtmodus bei Therapiebeginn öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Bedside when therapy starts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Modo noche al iniciar la terapia"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaa yötila hoidon alkaessa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir le mode nuit en début de séance"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri Modalità notte a inizio terapia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療開始時にベッドサイドモードを開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 시작 시 취침 모드 열기"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir modo de cabeceira ao iniciar a terapia"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открывать прикроватный режим в начале терапии"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкривати нічний режим на початку терапії"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治疗开始时打开床头模式"
+          }
+        }
+      }
+    },
     "Open History": {
       "localizations": {
         "bg": {
@@ -111807,6 +112791,88 @@
         }
       }
     },
+    "OpenSnooze reconnects nearby, even when locked. Reopen after force quitting.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze се свързва отново наблизо дори при заключен екран. При принудително затваряне отворете отново."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze verbindet sich in der Nähe auch bei gesperrtem Bildschirm erneut. Nach erzwungenem Beenden erneut öffnen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze reconnects nearby, even when locked. Reopen after force quitting."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze se reconecta cerca del equipo incluso con la pantalla bloqueada. Si fuerzas el cierre, vuelve a abrir la app."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze yhdistää lähellä uudelleen myös näytön ollessa lukittuna. Avaa sovellus uudelleen pakkosulun jälkeen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze se reconnecte à proximité, même écran verrouillé. Rouvrez l’app après une fermeture forcée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze si riconnette nelle vicinanze anche a schermo bloccato. Riapri dopo una chiusura forzata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnoozeはロック中も近くの機器に再接続します。強制終了した場合は開き直してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze는 잠금 상태에서도 근처 기기에 다시 연결합니다. 강제 종료했다면 다시 여세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O OpenSnooze se reconecta por perto mesmo com a tela bloqueada. Reabra após forçar o encerramento."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze подключается снова, когда аппарат рядом, даже при заблокированном экране. После принудительного закрытия откройте снова."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze відновлює зв’язок з апаратом поблизу навіть за заблокованого екрана. Після примусового закриття відкрийте знову."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze 会重新连接附近设备，锁屏时也一样。强制退出后请重新打开。"
+          }
+        }
+      }
+    },
     "OpenSnooze saves the readings and summaries. Your original PDF and personal details stay out of the import.": {
       "localizations": {
         "bg": {
@@ -114267,6 +115333,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "氧气下降"
+          }
+        }
+      }
+    },
+    "Pair only if you recognize your machine.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сдвоете само ако разпознавате апарата си."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur koppeln, wenn Sie Ihr Gerät erkennen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pair only if you recognize your machine."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enlaza solo si reconoces tu dispositivo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muodosta pari vain, jos tunnistat laitteesi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumelez uniquement si vous reconnaissez votre appareil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbina solo se riconosci il tuo dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ご自分の機器と確認できた場合のみペアリングしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "본인 기기인지 확인한 후에만 페어링하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparelhe apenas se reconhecer seu aparelho."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создавайте пару, только если узнали свой аппарат."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Створюйте пару, лише якщо впізнали свій апарат."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请确认是自己的设备后再配对。"
           }
         }
       }
@@ -133083,6 +134231,88 @@
         }
       }
     },
+    "Review nights before saving.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прегледайте нощите преди запис."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächte vor dem Speichern prüfen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review nights before saving."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa las noches antes de guardar."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista yöt ennen tallennusta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez les nuits avant d’enregistrer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla le notti prima di salvare."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存前に各夜の記録を確認します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장 전에 각 밤의 기록을 확인하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revise as noites antes de salvar."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте ночи перед сохранением."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірте ночі перед збереженням."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存前请核对每晚的记录。"
+          }
+        }
+      }
+    },
     "Review travel nights": {
       "localizations": {
         "en": {
@@ -138087,6 +139317,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "积分不可用"
+          }
+        }
+      }
+    },
+    "Score unavailable. Some readings are missing.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Резултатът не е наличен. Липсват някои данни."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Punktzahl. Einige Messwerte fehlen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Score unavailable. Some readings are missing."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puntuación no disponible. Falta información."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pisteitä ei voi laskea. Mittaustietoja puuttuu."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Score non disponible. Certaines données sont manquantes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punteggio non disponibile. Mancano alcuni dati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測定値の一部がないため、スコアを表示できません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "점수가 아직 없습니다. 일부 측정값이 누락되었습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pontuação indisponível. Algumas informações estão faltando."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оценка недоступна. Некоторые данные отсутствуют."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оцінка недоступна. Деякі показники відсутні."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "得分暂无。部分数据缺失。"
           }
         }
       }
@@ -143835,6 +145147,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "设置"
+          }
+        }
+      }
+    },
+    "Settings → Machines → AirSense 11 → Keep connected": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настройки → Апарати → AirSense 11 → Поддържане на връзката"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen → Geräte → AirSense 11 → Verbindung halten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings → Machines → AirSense 11 → Keep connected"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes → Dispositivos → AirSense 11 → Mantener conexión"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asetukset → Laitteet → AirSense 11 → Pidä yhteys"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages → Appareils → AirSense 11 → Rester connecté"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impostazioni → Dispositivi → AirSense 11 → Mantieni la connessione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定 → 機器 → AirSense 11 → 接続を維持"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 → 기기 → AirSense 11 → 연결 유지"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes → Aparelhos → AirSense 11 → Manter conexão"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настройки → Аппараты → AirSense 11 → Поддерживать связь"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Параметри → Апарати → AirSense 11 → Підтримувати зв’язок"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置 → 设备 → AirSense 11 → 保持连接"
           }
         }
       }
@@ -153374,6 +154768,88 @@
         }
       }
     },
+    "Swipe up or down for brightness. Tap to change color.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Плъзнете нагоре или надолу за яркост. Докоснете, за да промените цвета."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wischen Sie nach oben oder unten, um die Helligkeit zu ändern. Tippen Sie, um die Farbe zu ändern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe up or down for brightness. Tap to change color."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deslice hacia arriba o abajo para ajustar el brillo. Toque para cambiar el color."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaihda kirkkautta pyyhkäisemällä ylös tai alas. Napauta muuttaaksesi väriä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faites glisser vers le haut ou vers le bas pour régler la luminosité. Appuyez pour changer la couleur."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scorri verso l'alto o il basso per regolare la luminosità. Tocca per cambiare il colore."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "明るさの調整は、上にスワイプするか下にスワイプしてください。 色を変えるには、タップしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면 밝기를 조절하려면 위아래로 슬라이드 해주세요. 색상을 바꾸려면 터치해주세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arraste para cima ou para baixo para ajustar o brilho. Toque para mudar a cor."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проведите пальцем вверх или вниз, чтобы отрегулировать яркость. Нажмите, чтобы изменить цвет."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проведіть пальцем вгору або вниз, щоб змінити яскравість. Торкніться, щоб змінити колір."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上下滑动调节亮度。点击更改颜色。"
+          }
+        }
+      }
+    },
     "Switching this off stops future sends and clears unsent counts.": {
       "localizations": {
         "bg": {
@@ -154190,6 +155666,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "同步暂停"
+          }
+        }
+      }
+    },
+    "Sync the **AirMini app**. On **Dashboard**, tap the date to choose a night.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронизирайте **AirMini**. В **Dashboard** докоснете датата, за да изберете нощ."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die **AirMini-App** synchronisieren. Im **Dashboard** auf das Datum tippen und eine Nacht wählen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync the **AirMini app**. On **Dashboard**, tap the date to choose a night."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincroniza la **app AirMini**. Toca la fecha en **Dashboard** para elegir una noche."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synkronoi **AirMini-sovellus**. Valitse yö napauttamalla päivämäärää **Dashboard**-näkymässä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisez l’**app AirMini**. Dans **Dashboard**, touchez la date pour choisir une nuit."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizza l’**app AirMini**. In **Dashboard**, tocca la data per scegliere una notte."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**AirMiniアプリ**を同期し、**Dashboard**で日付をタップして夜を選択します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**AirMini 앱**을 동기화하세요. **Dashboard**에서 날짜를 눌러 밤을 선택하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronize o **app AirMini**. Em **Dashboard**, toque na data para escolher uma noite."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронизируйте **приложение AirMini**. В **Dashboard** нажмите на дату и выберите ночь."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронізуйте **програму AirMini**. У **Dashboard** торкніться дати, щоб вибрати ніч."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同步 **AirMini 应用**，在 **Dashboard** 中轻点日期选择夜晚。"
           }
         }
       }
@@ -163797,6 +165355,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "在几分钟内治疗时间"
+          }
+        }
+      }
+    },
+    "Therapy time is machine use. Ask your doctor before changing therapy.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Времето за терапия е времето, през което използвате апарата. Консултирайте се с Вашия лекар, преди да промените настройките."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Therapiezeit ist die Nutzungsdauer des Geräts. Fragen Sie Ihren Arzt, bevor Sie die Therapie ändern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Therapy time is machine use. Ask your doctor before changing therapy."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El tiempo de terapia es el tiempo que usa el aparato. Consulte a su médico antes de cambiar la terapia."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoidon kesto on laitteen käyttöaika. Kysy lääkäriltäsi ennen hoidon muuttamista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durée de la thérapie : temps d'utilisation de l'appareil. Demandez à votre médecin avant de modifier votre traitement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tempo di terapia indica quanto usi l'apparecchio. Chieda al suo medico prima di modificare la terapia."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療時間とは、CPAPの使用時間です。治療内容を変更する前に、必ず医師にご相談ください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 시간은 기기 사용 시간입니다. 치료 방법을 바꾸기 전에 의사 선생님과 상담하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo de terapia é o uso do aparelho. Consulte seu médico antes de alterar a terapia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Время терапии – это время работы аппарата. Пожалуйста, проконсультируйтесь с врачом, прежде чем изменять настройки терапии."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Час терапії – це час використання апарату. Порадьтеся з лікарем, перш ніж змінювати режим терапії."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治疗时长是机器的使用时间。请在更改治疗方案前咨询您的医生。"
           }
         }
       }

@@ -1,5 +1,30 @@
 import Foundation
 
+/// A confirmed start is stable through short radio interruptions and mask breaks.
+struct BedsideLaunch {
+    static let key = "bedside.openAutomatically"
+    private(set) var handled: Date?
+
+    static func session(_ filter: SessionFilter?, connected: Bool, active: Bool?) -> Date? {
+        guard connected, active == true, filter?.reported == true else { return nil }
+        return filter?.since
+    }
+
+    mutating func claim(_ session: Date?, enabled: Bool) -> Bool {
+        guard let session, session != handled else { return false }
+        handled = session
+        return enabled
+    }
+}
+
+/// Dim only the Bedside view. Half the height of the face covers the full range.
+enum BedsideBrightness {
+    static let dim = 0.6
+    static func level(from initial: Double, translation: Double, height: Double) -> Double {
+        min(1, max(0.08, initial - translation / max(120, height / 2)))
+    }
+}
+
 /// Local presentation preferences only. No session data or machine settings.
 struct BedsideScreens: Equatable, Codable {
     static let key = "bedside.screens.v1"
@@ -172,6 +197,12 @@ struct BedsideScreen: Codable, Equatable, Identifiable {
             dial = .analog
             items = [Item(.date), Item(.clock, .large), Item(.elapsed), Item(.status)]
         }
+    }
+
+    // Quick colors are a subset of the editor palette. Preserve per-item overrides.
+    mutating func cycleTint() {
+        let colors = [0x89F0DC, 0x92DEFF, 0xC2B3FF, 0xFF837D, 0xFFAB76, 0xFFFFFF]
+        tint = colors[((colors.firstIndex(of: tint) ?? -1) + 1) % colors.count]
     }
 
     var valid: Bool {

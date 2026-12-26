@@ -81,6 +81,11 @@ private struct AirSensePairing: Codable {
     private var refreshLink = false
     var historyID: UUID? { saved?.historyID ?? (try? AirSensePairing.load())?.historyID }
     var since: Date? { monitoring.filter?.since }
+    var bedsideSession: Date? {
+        BedsideLaunch.session(monitoring.filter, connected: phase == .connected || phase == .reading,
+                              active: state.active)
+    }
+    @ObservationIgnored var bedsideLaunch = BedsideLaunch()
     private(set) var interruptedAt: Date?
     var lastSync: Date? { monitoring.lastSync }
     @ObservationIgnored private var graph = AirSenseGraph()

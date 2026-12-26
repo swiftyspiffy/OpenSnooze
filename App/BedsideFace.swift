@@ -169,33 +169,72 @@ struct BedsideFace: View {
 
 /// An OLED-friendly glance view for the outer display when the phone stands on its edges.
 struct TentFace: View {
+    let screen: BedsideScreen
     let snapshot: BedsideSnapshot
     let tint: Color
 
     var body: some View {
         GeometryReader { proxy in
-            let scale = min(proxy.size.width / 6, proxy.size.height * 0.69)
-            HStack(spacing: 16) {
-                VStack(spacing: 3) {
-                    Text(snapshot.now, format: .dateTime.hour().minute())
-                        .font(.system(size: max(44,scale), weight: .medium, design: .rounded))
-                        .monospacedDigit().lineLimit(1).minimumScaleFactor(0.35)
-                    Text(snapshot.now, format: .dateTime.weekday(.wide).month(.abbreviated).day())
-                        .font(.headline).lineLimit(1).minimumScaleFactor(0.6)
-                }.frame(maxWidth: .infinity)
-                Rectangle().fill(tint.opacity(0.28)).frame(width: 1, height: proxy.size.height * 0.6)
-                VStack(spacing: 6) {
-                    if let duration = snapshot.therapyTime(seconds: false) {
-                        Text(duration).font(.system(size: max(30,scale * 0.55), weight: .medium, design: .rounded))
-                            .monospacedDigit().lineLimit(1).minimumScaleFactor(0.52)
+            let size = proxy.size
+            let item = screen.items.first { $0.kind == .readings }
+            let rowHeight = item == nil ? 0 : min(96, size.height * 0.37)
+            let clockHeight = max(0, size.height - rowHeight)
+            VStack(spacing: 0) {
+                clocks(width: size.width, height: clockHeight)
+                    .frame(height: clockHeight)
+                if let item {
+                    if let sample = snapshot.freshReadings {
+                        HStack(spacing: 6) {
+                            ForEach(screen.metrics) { metric in
+                                let number = metric.value(in: sample)
+                                VStack(spacing: 1) {
+                                    Text(metric.localizedTitle)
+                                        .font(.system(size: min(17, rowHeight * 0.21), weight: .medium))
+                                    Text(number?.formatted(.number.precision(.fractionLength(0...1))) ?? "—")
+                                        .font(.system(size: rowHeight * 0.39, weight: .semibold, design: .rounded))
+                                        .monospacedDigit()
+                                    Text(metric.unit.localizedLabel)
+                                        .font(.system(size: min(15, rowHeight * 0.2)))
+                                }
+                                .lineLimit(1).minimumScaleFactor(0.55)
+                                .frame(maxWidth: .infinity)
+                                .accessibilityElement(children: .combine)
+                            }
+                        }
+                        .foregroundStyle(Color(bedside: item.color ?? screen.tint))
+                        .frame(height: rowHeight)
+                    } else if !snapshot.warning {
+                        Text(snapshot.readingHint ?? String(localized: "Waiting for fresh readings"))
+                            .font(.callout).minimumScaleFactor(0.65).multilineTextAlignment(.center)
+                            .frame(height: rowHeight)
                     }
-                    Label(snapshot.status, systemImage: snapshot.warning ? "antenna.radiowaves.left.and.right.slash" : "moon.stars.fill")
-                        .font(.headline).lineLimit(2).minimumScaleFactor(0.65)
-                }.frame(maxWidth: .infinity)
+                }
             }
             .padding(.horizontal, 16)
             .foregroundStyle(tint)
-            .frame(width: proxy.size.width, height: proxy.size.height)
+            .frame(width: size.width, height: size.height)
+        }
+    }
+
+    private func clocks(width: CGFloat, height: CGFloat) -> some View {
+        let scale = min(width / 6, height * 0.62)
+        return HStack(spacing: 16) {
+            VStack(spacing: 3) {
+                Text(snapshot.now, format: .dateTime.hour().minute())
+                    .font(.system(size: max(32, scale), weight: .medium, design: .rounded))
+                    .monospacedDigit().lineLimit(1).minimumScaleFactor(0.35)
+                Text(snapshot.now, format: .dateTime.weekday(.wide).month(.abbreviated).day())
+                    .font(.headline).lineLimit(1).minimumScaleFactor(0.6)
+            }.frame(maxWidth: .infinity)
+            Rectangle().fill(tint.opacity(0.28)).frame(width: 1, height: height * 0.6)
+            VStack(spacing: 6) {
+                if let duration = snapshot.therapyTime(seconds: false) {
+                    Text(duration).font(.system(size: max(30, scale * 0.65), weight: .medium, design: .rounded))
+                        .monospacedDigit().lineLimit(1).minimumScaleFactor(0.52)
+                }
+                Label(snapshot.status, systemImage: snapshot.warning ? "antenna.radiowaves.left.and.right.slash" : "moon.stars.fill")
+                    .font(.headline).lineLimit(2).minimumScaleFactor(0.65)
+            }.frame(maxWidth: .infinity)
         }
     }
 }

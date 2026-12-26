@@ -108,3 +108,67 @@ import Testing
     #expect(BedsideSnapshot(now: noon, since: nil, status: "", warning: false).elapsed == nil)
     #expect(BedsideSnapshot(now: noon, since: noon.addingTimeInterval(1), status: "", warning: false).elapsed == nil)
 }
+
+@Test func bedsideOpensOnceForConfirmedTherapyAcrossBreaksAndReconnects() {
+    let start = Date(timeIntervalSince1970: 1_800_000_000)
+    var filter = SessionFilter()
+    var launch = BedsideLaunch()
+    func session(_ connected: Bool = true, _ state: AirSenseState = .therapy) -> Date? {
+        BedsideLaunch.session(filter, connected: connected, active: state.active)
+    }
+    filter.reset(false, at: start)
+    #expect(filter.observe(true, at: start, minimum: 30, grace: 60) == nil)
+    #expect(session() == nil)
+    #expect(filter.observe(true, at: start.addingTimeInterval(30), minimum: 30, grace: 60) == true)
+    #expect(session(false) == nil)
+    for state in [AirSenseState.maskFit, .testDrive, .unknown, .standby, .idle] {
+        #expect(session(true, state) == nil)
+    }
+    #expect(session() == start)
+    #expect(launch.claim(session(), enabled: true) == true)
+    #expect(launch.claim(session(true, .running), enabled: true) == false)
+    #expect(filter.observe(false, at: start.addingTimeInterval(90), minimum: 30, grace: 60) == nil)
+    #expect(session(true, .standby) == nil)
+    #expect(filter.observe(true, at: start.addingTimeInterval(100), minimum: 30, grace: 60) == nil)
+    #expect(launch.claim(session(), enabled: true) == false)
+    filter.reset(true, at: start.addingTimeInterval(200), interruptedAt: start.addingTimeInterval(170))
+    #expect(launch.claim(session(), enabled: true) == false)
+    #expect(filter.observe(false, at: start.addingTimeInterval(220), minimum: 0, grace: 0) == false)
+    #expect(filter.observe(true, at: start.addingTimeInterval(230), minimum: 0, grace: 0) == true)
+    #expect(launch.claim(session(), enabled: true) == true)
+}
+
+@Test func bedsideOptOutAndManualVisitsDoNotReopenMidSession() {
+    var launch = BedsideLaunch()
+    let start = Date.now
+    #expect(launch.claim(nil, enabled: true) == false)
+    #expect(launch.claim(start, enabled: false) == false)
+    #expect(launch.claim(start, enabled: true) == false)
+    #expect(launch.claim(start.addingTimeInterval(3600), enabled: true) == true)
+}
+
+@Test func bedsideBrightnessIsRelativeAndBounded() {
+    #expect(BedsideBrightness.level(from: 0.5, translation: -50, height: 400) == 0.75)
+    #expect(BedsideBrightness.level(from: 0.5, translation: 50, height: 400) == 0.25)
+    #expect(BedsideBrightness.level(from: 0.5, translation: 0, height: 0) == 0.5)
+    #expect(BedsideBrightness.level(from: 0.5, translation: -200, height: 240) == 1)
+    #expect(BedsideBrightness.level(from: 0.5, translation: 200, height: 240) == 0.08)
+}
+
+@Test func bedsideCyclesSixColorsWithoutChangingLayoutOrOverrides() throws {
+    var library = BedsideScreens()
+    library.current.items[0].color = 0xFFD6A3
+    library.current.show(.readings)
+    let original = library
+    var colors = Set<Int>()
+    for _ in 0..<6 {
+        library.current.cycleTint()
+        colors.insert(library.current.tint)
+        #expect(BedsideScreens.load(try JSONEncoder().encode(library)) == library)
+    }
+    #expect(colors.count == 6)
+    #expect(library == original)
+    library.current.tint = 0xFFADCF
+    library.current.cycleTint()
+    #expect(colors.contains(library.current.tint))
+}

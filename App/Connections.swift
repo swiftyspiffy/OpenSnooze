@@ -107,7 +107,7 @@ struct ConnectionStatus: View {
         }
         .fitVerticalScroll()
         .helpTools(.airSense, issue: reader.issue, placement: .topBarLeading)
-        .fullScreenCover(isPresented: $bedside) { BedsideView(reader: reader) }
+        .modifier(BedsidePresenter(reader: reader, presented: $bedside, available: !clearing, inConnection: true))
         .confirmationDialog("Clear activity history?", isPresented: $clearing, titleVisibility: .visible) {
             Button("Clear activity", role: .destructive) { history.clear() }
         }
@@ -141,10 +141,13 @@ struct LiveSection: View {
                             }.monospacedDigit()
                         }
                     }
-                } else { Text("Readings appear during therapy when your AirSense is connected.").foregroundStyle(Color.detailText) }
+                } else { Text("Readings appear during therapy.").foregroundStyle(Color.detailText) }
             }
         } header: { Text("Live AirSense data") } footer: {
-            Text("Use live readings for reference only. Compare them with your machine’s report. Live readings use more battery. If you turn on graphs, OpenSnooze keeps about one sample per minute until sync and includes it in your report and JSON exports. Keep connected and sync after use. Closing the app before sync can lose samples. Sharing is separate in Smart home.")
+            Text("For reference only. Check your machine’s report. Live readings use more battery.")
+            if reader.liveEnabled {
+                Text("Graphs add about one sample per minute to reports and JSON exports. Sync before closing to avoid losing samples. Smart home sharing is separate.")
+            }
         }
     }
     @ViewBuilder private func value(_ title: String, _ number: Double?, _ unit: String) -> some View {

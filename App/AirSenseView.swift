@@ -8,6 +8,7 @@ struct AirSenseView: View {
     @State private var choice: AirSenseReader.Machine?
     @State private var forgetting = false
     @State private var reconnectHelp = false
+    @State private var bedside = false
     @State private var codeHelp = false
     @FocusState private var enteringCode: Bool
 
@@ -89,7 +90,7 @@ struct AirSenseView: View {
         if !reader.machines.isEmpty {
             Section {
                 Text("Choose your AirSense").font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                Text("Tap your machine’s name. If you’re unsure which one is yours, don’t pair yet.")
+                Text("Pair only if you recognize your machine.")
                 ForEach(reader.machines) { machine in
                     Button { choice = machine } label: {
                         Label(machine.label, systemImage: "antenna.radiowaves.left.and.right")
@@ -103,7 +104,6 @@ struct AirSenseView: View {
             Section {
                 if live {
                     Label(title, systemImage: "waveform").font(.title2.bold())
-                    Text("Connected to your AirSense over Bluetooth")
                 } else {
                     SyncStatus(title: title, connecting: true)
                     if reader.listening {
@@ -152,12 +152,12 @@ struct AirSenseView: View {
             Text("Overnight")
         } footer: {
             if reader.listening {
-                Text("Tap Done or lock your screen. OpenSnooze will try to reconnect when your machine is nearby. If you swipe the app away, reopen it to resume.")
-                Text("Automatic saves check the last 3 days after stops and look back 14 days for missed nights when you reopen the app.")
-                if !HomeHub.shared.nightly.isEmpty {
-                    Text("Each automatic save sends the readings you chose to your selected destinations. Change this in Smart home.")
-                } else {
-                    Text("To share readings, turn on Send after each save in Smart home.")
+                Text("OpenSnooze reconnects nearby, even when locked. Reopen after force quitting.")
+                if reader.automatic {
+                    Text("Checks the last 3 days after therapy and 14 days on reopening.")
+                    if !HomeHub.shared.nightly.isEmpty {
+                        Text("Each automatic save sends the readings you chose to your selected destinations. Change this in Smart home.")
+                    }
                 }
             } else {
                 Text("Turn this on to listen while your screen is locked and reconnect automatically. OpenSnooze can use the saved pairing while locked after your first unlock.")
@@ -205,7 +205,9 @@ struct AirSenseView: View {
         .fitVerticalScroll()
         .helpTools(.airSense, issue: reader.issue, placement: .topBarLeading)
         .onAppear { reader.checkPairing() }
-        .onDisappear { reader.closeSheet() }
+        .modifier(BedsidePresenter(reader: reader, presented: $bedside,
+                                   available: reader.phase == .connected && reader.report == nil, inConnection: true))
+        .onDisappear { if !bedside { reader.closeSheet() } }
         .onChange(of: reader.phase) { if reader.phase == .idle { choice = nil } }
         .onChange(of: reader.report) { if let report = reader.report { received(report) } }
         .alert("Replace the Bluetooth pairing?", isPresented: Binding(

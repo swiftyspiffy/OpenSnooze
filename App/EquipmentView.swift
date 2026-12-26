@@ -32,9 +32,7 @@ struct EquipmentView: View {
             Section {
                 AirSenseButton(library: library)
                 MicroButton(library: library)
-            } header: { Text("Bluetooth") } footer: {
-                Text("Choose your machine for step-by-step help reading your nights. AirSense 11 also supports live session alerts.")
-            }
+            } header: { Text("Bluetooth") }
         } trailing: {
             Section("Import nights") { AirMiniButton(library: library) }
             if !archive.isSample {

@@ -203,7 +203,7 @@ struct BedsideEditor: View {
                 }
             }
         } footer: {
-            Text("This changes the display only. To see your own readings during therapy, turn on Live readings in Settings → Connection & activity. This uses more battery.")
+            Text("Enable Live readings in Connection & activity.")
         }
     }
 }

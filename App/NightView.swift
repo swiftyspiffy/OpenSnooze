@@ -185,10 +185,10 @@ struct Dashboard: View {
                     NightReviewView(night: selected, nights: archive.nights).id(selected.day).reportAnchor(.review)
                 }
                 if archive.source == AirSenseSummary.source, selected.minutes > 0, selected.score == nil, groups.contains([.score]) {
-                    Text("A score needs usage, leak, events per hour and mask on/off count. Some readings are missing for this night.")
+                    Text("Score unavailable. Some readings are missing.")
                         .font(.caption).foregroundStyle(Color.detailText).frame(maxWidth: .infinity, alignment: .leading)
                 }
-                Text("Therapy time measures machine use. Talk to your doctor before making medical decisions or changing therapy.")
+                Text("Therapy time is machine use. Ask your doctor before changing therapy.")
                     .font(.footnote).foregroundStyle(Color.detailText).fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 if let adjustment = selected.noonAdjustment {

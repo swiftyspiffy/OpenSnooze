@@ -268,7 +268,7 @@ private struct MicroView: View {
             } else if !reader.devices.isEmpty {
                 Section {
                     Text("Choose your Micro").font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                    Text("Tap your machine to read its completed nights. You can review them before saving.")
+                    Text("Review nights before saving.")
                     if reader.devices.count > 1 {
                         Text("Match the last four characters with the serial number on your Micro.")
                     }

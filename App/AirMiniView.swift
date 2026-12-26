@@ -48,8 +48,8 @@ struct AirMiniView: View {
                 Section {
                     Label("Bring in a night", systemImage: "text.viewfinder")
                         .font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                    Text("Open the **AirMini app** and let it sync. On **Dashboard**, tap the date above your score to choose a night.")
-                    Text("Take a screenshot with the date, score and all four rows visible. Come back here to choose it.")
+                    Text("Sync the **AirMini app**. On **Dashboard**, tap the date to choose a night.")
+                    Text("Capture the date, score and all four rows.")
                     if !photos.isEmpty {
                         ProgressView(value: Double(processed), total: Double(photos.count)) {
                             Text("Reading screenshots…")
@@ -169,7 +169,7 @@ struct AirMiniView: View {
             }
         }
         Section {
-            Text("Check the date and numbers against AirMini. You can correct any value. Leave missing numbers blank.")
+            Text("Check against AirMini. Leave missing values blank.")
             Button {
                 typing = false
                 selectedDate = (draft.day ?? today.advanced(-1)).value

@@ -50,15 +50,16 @@ On the Night screen and in History, the ring fills in proportion to the score. T
 
 <img src="Images/bedside.png" width="384" alt="A dim clock showing 10:30 with Keep screen on switched on.">
 
-1. [Connect your AirSense 11](Machines.md#airsense-11-pairing) and turn on **Keep connected**.
-2. Open **Night → … → Bedside mode** or **Settings → Connection & activity → Bedside mode**. Tap the screen name and choose **Quiet clock** for a black background.
-3. Tap the sun to change the brightness. Turn on **Keep screen on** and leave Bedside mode open. OpenSnooze remembers the switch on this device and keeps the display awake while therapy is active.
+1. [Connect your AirSense 11](Machines.md#airsense-11-pairing) and turn on **Keep connected**. Bedside opens when the machine confirms therapy and OpenSnooze is active and unlocked. If you set a delay under **Confirm start after**, Bedside waits for confirmation.
+2. Tap **Done** to leave Bedside for this session. To disable automatic opening, turn off **Settings → Open Bedside when therapy starts**. You can always open it from **Night → … → Bedside mode** or **Settings → Connection & activity → Bedside mode**.
+3. Swipe up to brighten Bedside or down to dim it. The sun button switches between dim and full brightness. The app remembers the level without changing your phone’s brightness.
+4. Tap the clock or readings to cycle through six colors and reveal the controls. **Keep screen on** keeps Bedside awake during therapy. Controls fade after eight seconds unless you disable fading or use VoiceOver or Switch Control.
 
-**On iPhone Duo**, place the phone in a tent with the outside display facing you. Allow landscape rotation. On iOS 27.1 and later, the tent clock appears in compact landscape only while the hinge is partially open. Closing the phone or opening it flat restores your chosen Bedside screen. The dim clock, session time and connection status appear against black. This layout refreshes the clock once a minute. Tap the screen to reveal the controls. To use your usual layout instead, tap the screen name and turn off **Tent mode in landscape**. This option also applies to compact landscape on other iPhones.
+**Live readings** require both **Settings → Connection & activity → Live readings** and **Customize Bedside → Readings → Show live readings**. Choose which readings to show. Portrait and landscape use the same selection. A dash means that reading is missing.
 
-Open **Settings → Customize Bedside** or tap **Customize** in Bedside mode. Start with Moonrise, Quiet clock, Live readings or Orbit. The arrows switch designs. Tap the screen name to add, duplicate, rename, restore or remove a design. Under **Layout**, drag items to rearrange them or tap one to move it up or down and change its size, alignment or color. Tap the preview to see sample data at full size. **Save** keeps your designs and selection on this device. **Readings** changes what’s shown. Live data still requires enabling **Settings → Connection & activity → Live readings**.
+**Tent mode** puts the clock, therapy timer, status and selected readings on black in compact iPhone landscape. On iPhone Duo with iOS 27.1 or later, it appears only when the hinge is partially open. To use your regular design instead, tap the screen name and turn off **Tent mode in landscape**.
 
-During therapy, Bedside controls fade after eight seconds. Tap the screen to bring them back. VoiceOver and Switch Control keep the controls visible. The sky uses local clock time for dusk and a gentle morning glow. Black stays black. Both options are adjustable per screen in **Customize Bedside**.
+**Customize Bedside** in Settings or tap **Customize** in Bedside. Tap the design name to switch, duplicate, rename or reset designs. In **Layout**, drag to reorder or tap an item to change its size, alignment or color. Individual colors stay fixed when you cycle the main color. Tap the preview for a full-size sample. Tap **Save** to keep changes on this device.
 
 During a Bluetooth interruption, Bedside mode shows that it’s checking therapy for up to two minutes. If the same machine confirms ongoing therapy during that window, the clock keeps the original start time. A longer gap starts a fresh clock when therapy is detected again. Leaving Bedside mode or ending therapy releases the screen. Lock Screen and StandBy use the separate Live Activity setting.
 

@@ -1,5 +1,42 @@
 import SwiftUI
 
+/// Present from the visible host, including when pairing or viewing connection status.
+/// A manual visit also consumes this session, so Done always stays dismissed.
+struct BedsidePresenter: ViewModifier {
+    let reader: AirSenseReader
+    @Binding var presented: Bool
+    let available: Bool
+    var inConnection = false
+    @Environment(\.scenePhase) private var phase
+    @AppStorage(BedsideLaunch.key) private var enabled = true
+
+    func body(content: Content) -> some View {
+        let session = available && phase == .active ? reader.bedsideSession : nil
+        content
+            .fullScreenCover(isPresented: $presented) { BedsideView(reader: reader) }
+            .task(id: session) {
+                guard let session, reader.bedsideLaunch.handled != session else { return }
+                // A child may be showing its own editor, picker or feedback form.
+                // Let it finish and abandon this request if therapy ends or the app locks.
+                while enabled && !presented && reader.bedsideLaunch.handled != session && !canPresent {
+                    do { try await Task.sleep(for: .milliseconds(500)) } catch { return }
+                }
+                guard !Task.isCancelled, reader.bedsideSession == session else { return }
+                if reader.bedsideLaunch.claim(session, enabled: enabled && !presented) { presented = true }
+            }
+    }
+
+    private var canPresent: Bool {
+        let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .filter { $0.activationState == .foregroundActive }.compactMap(\.keyWindow)
+        return windows.contains { window in
+            let root = window.rootViewController
+            guard let host = inConnection ? root?.presentedViewController : root else { return false }
+            return host.presentedViewController == nil && !host.isBeingDismissed && !host.isBeingPresented
+        }
+    }
+}
+
 /// A foreground display only. Opening it never starts a connection or changes therapy.
 struct BedsideView: View {
     let reader: AirSenseReader
@@ -29,7 +66,10 @@ struct BedsideView: View {
     @State private var lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
     @State private var thermalState = ProcessInfo.processInfo.thermalState
     @State private var editing = false
-    @State private var dimmed = true
+    @AppStorage("bedside.brightness") private var brightness = BedsideBrightness.dim
+    @GestureState private var dragLevel: Double?
+    private var level: Double { dragLevel ?? brightness }
+    private var dimmed: Bool { brightness < 1 }
     @AppStorage("bedside.stayAwake") private var stayAwake = false
     @State private var expiredInterruption: Date?
     @State private var displayID = UUID()
@@ -54,14 +94,14 @@ struct BedsideView: View {
 
     private func snapshot(at now: Date) -> BedsideSnapshot {
         let hint: String?
-        if !reader.liveEnabled { hint = String(localized: "For live readings, turn them on in Settings → Connection & activity.") }
+        if !reader.liveEnabled { hint = String(localized: "Enable Live readings in Connection & activity.") }
         else if reader.streamFailed { hint = String(localized: "Your AirSense couldn’t share live readings.") }
         else if !active { hint = String(localized: "Readings appear during therapy.") }
         else { hint = nil }
         return BedsideSnapshot(now: now, since: active || reconnecting ? reader.since : nil,
                                status: status, warning: !connected || reconnecting,
                                help: !connected && !reader.listening
-                                   ? String(localized: "Connect in Settings → Machines → AirSense 11 and turn on Keep connected to see your session.") : nil,
+                                   ? String(localized: "Settings → Machines → AirSense 11 → Keep connected") : nil,
                                sample: reader.live, readingHint: hint)
     }
 
@@ -105,26 +145,33 @@ struct BedsideView: View {
                 }.accessibilityLabel(monitor ? String(localized: "Battery test on. View report or stop") : String(localized: "Battery test settings"))
                 #endif
                 Button(dimmed ? String(localized: "Brighter") : String(localized: "Dimmer"), systemImage: dimmed ? "sun.max.fill" : "sun.min") {
-                    dimmed.toggle()
+                    brightness = dimmed ? 1 : BedsideBrightness.dim
                 }
                 .labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44).font(.title2)
+                .accessibilityLabel("Brightness")
+                .accessibilityValue(brightness.formatted(.percent.precision(.fractionLength(0))))
+                .accessibilityAdjustableAction { direction in
+                    brightness = min(1, max(0.08, brightness + (direction == .increment ? 0.1 : -0.1)))
+                }
+                .accessibilityAction(named: "Main color") { cycleTint() }
                 Button("Done") { dismiss() }.bold().keyboardShortcut(.cancelAction)
                     .buttonStyle(.bordered).controlSize(.large)
             }
             .padding(.horizontal, 16)
             .opacity(fade ? 0 : 1).allowsHitTesting(!fade).accessibilityHidden(fade)
-            if tent {
-                TimelineView(.everyMinute) { _ in
-                    TentFace(snapshot: snapshot(at: .now), tint: ink)
-                }
-            } else if (active || reconnecting) && screen.seconds && !conserve {
-                TimelineView(.periodic(from: .now, by: 1)) { _ in
-                    BedsideFace(screen: display, snapshot: snapshot(at: .now), animate: animate)
-                }
-            } else {
-                TimelineView(.everyMinute) { _ in
-                    BedsideFace(screen: display, snapshot: snapshot(at: .now), animate: animate)
-                }
+            GeometryReader { proxy in
+                face(display, ink: ink, animate: animate)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .contentShape(Rectangle())
+                    .gesture(adjustment(height: proxy.size.height))
+                    .overlay(alignment: .top) {
+                        if let dragLevel {
+                            Label(dragLevel.formatted(.percent.precision(.fractionLength(0))), systemImage: "sun.max.fill")
+                                .font(.headline.monospacedDigit()).padding(.horizontal, 14).padding(.vertical, 7)
+                                .background(.black.opacity(0.85), in: .capsule)
+                                .allowsHitTesting(false)
+                        }
+                    }
             }
             ViewThatFits(in: .horizontal) {
                 controls(compact: false)
@@ -146,11 +193,14 @@ struct BedsideView: View {
             hidden = true
         }
         .animation(reduceMotion ? nil : .easeInOut(duration: fade ? 0.7 : 0.18), value: fade)
-        .opacity(phase == .active ? (dimmed ? 0.6 : 1) : 0)
+        .opacity(phase == .active ? level : 0)
         .background(Color.black.ignoresSafeArea())
         .preferredColorScheme(.dark)
         .recordingNotice()
         .onAppear { DeveloperLog.shared.log(.bedside, .enabled) }
+        .onChange(of: reader.bedsideSession, initial: true) {
+            _ = reader.bedsideLaunch.claim(reader.bedsideSession, enabled: false)
+        }
         .onDisappear { DeveloperLog.shared.log(.bedside, .disabled) }
         .onChange(of: tent) { hidden = false; interaction = .now }
         #if OVERNIGHT_TEST
@@ -204,6 +254,54 @@ struct BedsideView: View {
             #endif
         }
         .onDisappear { BedsideDisplay.setAwake(false, for: displayID) }
+    }
+
+    @ViewBuilder private func face(_ screen: BedsideScreen, ink: Color, animate: Bool) -> some View {
+        if active && screen.contains(.readings) && reader.liveEnabled {
+            // Expire a stalled stream even on minute-only clocks.
+            TimelineView(.periodic(from: .now, by: screen.seconds ? 1 : 5)) { _ in
+                layout(screen, ink: ink, animate: animate)
+            }
+        } else if (active || reconnecting) && screen.seconds {
+            TimelineView(.periodic(from: .now, by: 1)) { _ in
+                layout(screen, ink: ink, animate: animate)
+            }
+        } else {
+            TimelineView(.everyMinute) { _ in
+                layout(screen, ink: ink, animate: animate)
+            }
+        }
+    }
+
+    @ViewBuilder private func layout(_ screen: BedsideScreen, ink: Color, animate: Bool) -> some View {
+        let snapshot = snapshot(at: .now)
+        if tent {
+            TentFace(screen: screen, snapshot: snapshot, tint: ink)
+        } else {
+            BedsideFace(screen: screen, snapshot: snapshot, animate: animate)
+        }
+    }
+
+    private func adjustment(height: CGFloat) -> some Gesture {
+        let drag = DragGesture(minimumDistance: 8)
+            .updating($dragLevel) { value, level, _ in
+                guard abs(value.translation.height) > abs(value.translation.width) else { return }
+                level = BedsideBrightness.level(from: brightness, translation: value.translation.height, height: height)
+            }
+            .onEnded { value in
+                guard abs(value.translation.height) > abs(value.translation.width) else { return }
+                brightness = BedsideBrightness.level(from: brightness, translation: value.translation.height, height: height)
+                interaction = .now
+            }
+        return drag.exclusively(before: TapGesture().onEnded { cycleTint() })
+    }
+
+    private func cycleTint() {
+        var library = BedsideScreens.load(stored)
+        library.current.cycleTint()
+        if let data = try? JSONEncoder().encode(library) { stored = data }
+        hidden = false
+        interaction = .now
     }
 
     private func reducedScreen(_ screen: BedsideScreen, conserve: Bool) -> BedsideScreen {
