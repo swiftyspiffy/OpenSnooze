@@ -40,7 +40,7 @@ struct HistoryView: View {
             VStack(spacing: 16) {
                 Picker("Range", selection: $range) {
                     ForEach([7,30,90,365], id: \.self) { n in Text("\(n)d").tag(n).accessibilityLabel("\(n) days") }
-                }.pickerStyle(.segmented)
+                }.pickerStyle(.segmented).reportAnchor(.range)
                 VStack(alignment: .leading, spacing: 14) {
                     ViewThatFits(in: .horizontal) {
                         HStack {
@@ -91,7 +91,7 @@ struct HistoryView: View {
                         .chartYAxis { readingAxis() }
                         .chartXAxis { nightAxis(from: start, through: end, simple: comfortable) }
                         .environment(\.timeZone, .gmt).environment(\.calendar, Day.calendar)
-                        .frame(height: mode == .rows ? 120 : (UIDevice.current.userInterfaceIdiom == .pad && mode == .columns ? 255 : 185))
+                        .modifier(HistoryChartHeight(mode: mode))
                         Text("\(nights.compactMap(measure.value).count) of \(range) nights with a value · \(measure == .summary(.usage) ? String(localized: "minutes") : (measure.unit.isEmpty ? String(localized: "count") : measure.unit))")
                             .font(.caption).foregroundStyle(Color.detailText)
                         if nights.contains(where: { $0.readingScope == .pdfChart }) {
@@ -115,7 +115,7 @@ struct HistoryView: View {
                             Button("Clear") { focus = nil }
                         }.font(.subheadline.bold()).frame(minHeight: 44)
                     }
-                }.panel()
+                }.panel().reportAnchor(.trend)
                 if let periods = archive.periods {
                     NavigationLink { MyAirPeriodsView(periods: periods) } label: {
                         Label("myAir PDF summaries", systemImage: "doc.text").frame(maxWidth: .infinity, alignment: .leading).panel()
@@ -134,7 +134,7 @@ struct HistoryView: View {
                     Text("Recorded nights").font(.headline)
                     Spacer()
                     Button { sharing = true } label: { Label("Report", systemImage: "square.and.arrow.up") }
-                }.padding(.horizontal, 4)
+                }.padding(.horizontal, 4).reportAnchor(.records)
                 let highlighted = focus.map { Day(local: $0, zone: .gmt) }
                 if mode != .continuous, let highlighted, let current = nights.first(where: { $0.day == highlighted }) {
                     NavigationLink {
@@ -179,7 +179,7 @@ struct HistoryView: View {
                                 RoundedRectangle(cornerRadius: 21).stroke(Color.lagoon, lineWidth: 2)
                             }
                         }
-                    }.buttonStyle(.plain)
+                    }.buttonStyle(.plain).reportAnchor(.night(night.day))
                 }
             }
         }
@@ -232,6 +232,16 @@ struct HistoryView: View {
                 .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { sharing = false } } }
             }
         }
+    }
+}
+
+private struct HistoryChartHeight: ViewModifier {
+    let mode: ReportLayout.Mode
+    @Environment(\.expandedHistory) private var expanded
+
+    func body(content: Content) -> some View {
+        let tall = expanded || (UIDevice.current.userInterfaceIdiom == .pad && mode == .columns)
+        content.frame(height: mode == .rows ? 120 : (tall ? 255 : 185))
     }
 }
 

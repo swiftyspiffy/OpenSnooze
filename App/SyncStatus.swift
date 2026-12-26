@@ -43,6 +43,36 @@ struct SyncStatus: View {
     }
 }
 
+/// Observe the touched pane without claiming the tap from a List row or a control.
+struct NoticeLocation: UIGestureRecognizerRepresentable {
+    let enabled: Bool
+    @Binding var point: CGPoint?
+
+    final class Observer: NSObject, UIGestureRecognizerDelegate {
+        let point: Binding<CGPoint?>
+
+        init(_ point: Binding<CGPoint?>) { self.point = point }
+
+        func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+            point.wrappedValue = touch.location(in: touch.window)
+            return false
+        }
+    }
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Observer { Observer($point) }
+
+    func makeUIGestureRecognizer(context: Context) -> UITapGestureRecognizer {
+        let tap = UITapGestureRecognizer()
+        tap.delegate = context.coordinator
+        tap.isEnabled = enabled
+        return tap
+    }
+
+    func updateUIGestureRecognizer(_ recognizer: UITapGestureRecognizer, context: Context) {
+        recognizer.isEnabled = enabled
+    }
+}
+
 /// Only a committed import can issue this acknowledgement. A successful read still needs review.
 struct SaveNotice: View {
     let library: Library

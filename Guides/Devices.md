@@ -27,9 +27,14 @@ Deleting a machine leaves the other device’s copy alone and prevents the remov
 
 ## iPhone Duo
 
-On iOS 27.1 and later, Welcome, Night, History and the calendar use the fold and camera regions reported by SwiftUI. Open the phone to keep two pages visible. A vertical fold places the pages side by side, and a horizontal fold stacks them. Each page scrolls independently. On the cover display the same content follows a single reading order.
+On iOS 27.1 and later, open the phone like a book for side-by-side pages or set it down with the fold horizontal for stacked pages. Closing the phone brings the report back to one page. OpenSnooze keeps your selected date, signal, time and History range, and brings the card or row you were reading into view.
 
-Touch a signal or the timeline to compare readings at the selected time. The comparison leaves gaps where a channel has no nearby sample. Tap Clear to return to the summary. In History, choose a bar to preview a night and open the full report. The time range, selected night and selected signal live outside the changing page layout.
+- **Night** — Tap the date in book layout to keep the calendar beside the report. Tap several dates to browse, then tap **Hide calendar** to return to the two report pages. In narrow windows or with accessibility text sizes the date opens the regular picker.
+- **Compare nights** — Open Night options using the sliders button. Tap either date to change it. Scroll either side to move both nights together. Highlighted differences show how the second night compares with the first.
+- **Overnight signals** — Open **Compare overnight signals**. In tabletop position, drag the slider below the fold to inspect the graphs above it. Choose one signal or **All**. A dash means there is no nearby sample. Tap **Clear** to return to the averages.
+- **History** — Lay the phone flat to expand the chart. Partially fold it to see recorded nights beside or below the chart. Tap a bar to preview that night.
+- **Sleep journal** — Keep the night’s readings visible beside the editor. In tabletop position the note and tags sit below the fold when there’s room. The note stays attached to its original date.
+- **Review import** — Check the report dates on one side and the destination machine and changes on the other. After saving, **View imported nights** and **Undo** stay together in one pane.
 
 ## Apple Watch, widgets and Shortcuts
 

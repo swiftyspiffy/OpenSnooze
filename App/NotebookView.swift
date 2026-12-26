@@ -65,10 +65,12 @@ private struct NotebookAccess: ViewModifier {
     // The editor keeps its own reference while SwiftUI dismisses the sheet.
     @MainActor @Observable final class Draft {
         let original: JournalEntry
+        let night: Night?
         var entry: JournalEntry
         var edited: Bool { entry != original }
 
-        init(_ entry: JournalEntry) {
+        init(_ entry: JournalEntry, night: Night?) {
+            self.night = night
             original = entry
             self.entry = entry
         }
@@ -76,8 +78,8 @@ private struct NotebookAccess: ViewModifier {
 
     private(set) var draft: Draft?
 
-    func begin(_ day: Day, in store: NotebookStore) {
-        draft = Draft(store.book.entries.first { $0.day == day } ?? JournalEntry(day: day))
+    func begin(_ day: Day, in store: NotebookStore, night: Night?) {
+        draft = Draft(store.book.entries.first { $0.day == day } ?? JournalEntry(day: day), night: night)
     }
 
     func close() { draft = nil }
@@ -89,7 +91,7 @@ struct JournalPresenter: ViewModifier {
     @Environment(JournalSession.self) private var journal
 
     func body(content: Content) -> some View {
-        content.diagnosticSheet(isPresented: Binding(get: { enabled && journal.draft != nil }, set: { visible in
+        content.reportSheet(isPresented: Binding(get: { enabled && journal.draft != nil }, set: { visible in
             if !visible && journal.draft?.edited == false { journal.close() }
         })) {
             if let draft = journal.draft {
@@ -109,7 +111,24 @@ private struct JournalEditor: View {
         if store.update({ $0.save(draft.entry) }) { journal.close() }
     }
 
-    var body: some View {
+    private func summary(_ night: Night) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                Text(night.day.label).font(.headline)
+                ScoreCard(night: night, sample: false)
+                VStack(spacing: 14) {
+                    ForEach([Trend.summary(.usage), .summary(.events), .summary(.leak), .totalLeak, .summary(.mask)]) { trend in
+                        if let value = trend.value(night) {
+                            LabeledContent(trend.title, value: trend.format(value)).monospacedDigit()
+                        }
+                    }
+                    if night.readingScope == .pdfChart { Text("Estimates from PDF").font(.caption) }
+                }.panel()
+            }.padding()
+        }.fitVerticalScroll()
+    }
+
+    private var fields: some View {
         Form {
             Section {
                 TextField("What was different?", text: $draft.entry.note, axis: .vertical).lineLimit(3...10)
@@ -130,6 +149,17 @@ private struct JournalEditor: View {
                 Button("Clear this entry", role: .destructive) { draft.entry = JournalEntry(day: draft.entry.day) }
             }
         }
+    }
+
+    var body: some View {
+        GeometryReader { proxy in
+            let layout = proxy.foldLayout
+            if let night = draft.night, layout.second != nil {
+                summary(night).inPane(layout.first)
+            }
+            fields.inPane(layout.second ?? layout.first)
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle("Sleep journal")
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
@@ -148,7 +178,7 @@ private struct JournalEditor: View {
             Button("Keep editing", role: .cancel) {}
         }
         .onChange(of: store.unavailable) { _, locked in
-            if !locked && !draft.edited { journal.begin(draft.entry.day, in: store) }
+            if !locked && !draft.edited { journal.begin(draft.entry.day, in: store, night: draft.night) }
         }
         .modifier(NotebookAccess(store: store))
     }
@@ -176,13 +206,13 @@ struct JournalView: View {
                 if store.book.entries.isEmpty {
                     EmptyHint(title: String(localized: "Start your journal"), detail: String(localized: "Jot down how you felt or what changed. These notes stay on this device."), icon: "book.closed.fill")
                     if let latest = archive.latestForAlert {
-                        Button { journal.begin(latest.day, in: store) } label: {
+                        Button { journal.begin(latest.day, in: store, night: latest) } label: {
                             Label(String(localized: "Write about ") + latest.day.short, systemImage: "square.and.pencil")
                         }
                     }
                 }
                 ForEach(store.book.entries) { entry in
-                    Button { journal.begin(entry.day, in: store) } label: {
+                    Button { journal.begin(entry.day, in: store, night: archive.nights.first { $0.day == entry.day }) } label: {
                         VStack(alignment: .leading, spacing: 5) {
                             Text(entry.day.label).font(.headline)
                             if !entry.tags.isEmpty { Text(entry.tags.sorted().map(\.localizedLabel).joined(separator: " · ")).foregroundStyle(Color.lagoon) }
@@ -196,7 +226,7 @@ struct JournalView: View {
             Button("Add entry", systemImage: "plus") { choosing = true }.disabled(store.unavailable)
         }
         .diagnosticSheet(isPresented: $choosing, onDismiss: {
-            if let pending { journal.begin(pending, in: store); self.pending = nil }
+            if let pending { journal.begin(pending, in: store, night: archive.nights.first { $0.day == pending }); self.pending = nil }
         }) {
             if let latest = archive.latestUsable {
                 NightPicker(title: String(localized: "Choose a night"), nights: archive.nights, selected: latest.day) {

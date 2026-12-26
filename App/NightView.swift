@@ -5,6 +5,8 @@ struct Dashboard: View {
     let archive: Archive
     @State var selected: Night
     @State private var choosing = false
+    @AppStorage("night.pinCalendar") private var pinCalendar = false
+    @Environment(\.hingePartlyOpen) private var hinge
     @State private var customizing = false
     @State private var comparing = false
     @State private var bedside = false
@@ -37,6 +39,15 @@ struct Dashboard: View {
     var body: some View {
         let groups = DashboardLayout.load(stored).groups(for: selected, sample: archive.isSample)
         GeometryReader { proxy in
+            let fold = proxy.foldLayout
+            let canPin = fold.canPinCalendar && !size.isAccessibilitySize
+            let pinned = canPin && pinCalendar
+            let area = pinned ? (fold.second ?? fold.first) : CGRect(origin: .zero, size: proxy.size)
+            if pinned {
+                CalendarRail(nights: archive.nights, selected: selected.day, choose: select,
+                             hide: { pinCalendar = false }) { comparing = true }
+                    .inPane(fold.first)
+            }
             HStack(alignment: .top, spacing: 0) {
                 if UIDevice.current.userInterfaceIdiom == .pad,
                    let width = ReportLayout.calendarWidth(in: proxy.size, largeText: size.isAccessibilitySize) {
@@ -45,18 +56,18 @@ struct Dashboard: View {
                     }.frame(width: width)
                     Divider()
                 }
-                pages(groups)
-            }
+                pages(groups, canPin: canPin)
+            }.inPane(area)
         }
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle("Nightly report")
         .helpTools(.night)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItem(placement: optionsPlacement) {
                 Menu {
                     if !archive.isSample {
-                        Button("Sleep journal", systemImage: "book.closed") { journal.begin(selected.day, in: library.notebook) }
+                        Button("Sleep journal", systemImage: "book.closed") { journal.begin(selected.day, in: library.notebook, night: selected) }
                     }
                     Button("Ready for tonight", systemImage: "checkmark.circle") { checkingTonight = true }
                     Button("Customize Night", systemImage: "slider.horizontal.3") { customizing = true }
@@ -65,7 +76,7 @@ struct Dashboard: View {
                     if !archive.isSample {
                         Button("Bedside mode", systemImage: "bed.double.fill") { bedside = true }
                     }
-                } label: { Label("Night options", systemImage: "ellipsis.circle") }
+                } label: { Label("Night options", systemImage: hinge == nil ? "ellipsis.circle" : "slider.horizontal.3") }
             }
         }
         .navigationDestination(isPresented: $checkingTonight) { Tonight(library: library) }
@@ -77,7 +88,7 @@ struct Dashboard: View {
                 .presentationSizing(.page)
         }
         .diagnosticSheet(isPresented: $customizing) { DashboardEditor() }
-        .diagnosticSheet(isPresented: $comparing) {
+        .reportSheet(isPresented: $comparing) {
             if let comparison {
                 NightComparison(archive: archive, first: selected, second: comparison)
                     .presentationSizing(.page)
@@ -105,7 +116,12 @@ struct Dashboard: View {
         .sensoryFeedback(.success, trigger: celebration) { _, new in haptics && new != nil }
     }
 
-    private func pages(_ groups: [[NightCard]]) -> some View {
+    private var optionsPlacement: ToolbarItemPlacement {
+        if #available(iOS 27.1, *), hinge != nil { return .topBarPinnedTrailing }
+        return .topBarTrailing
+    }
+
+    private func pages(_ groups: [[NightCard]], canPin: Bool) -> some View {
         let split = DashboardLayout.splitIndex(groups)
         let leading = Array(groups.prefix(split))
         let rest = Array(groups.dropFirst(split))
@@ -115,17 +131,20 @@ struct Dashboard: View {
                 HStack(spacing: 4) {
                     step(-1)
                     Spacer(minLength: 0)
-                    Button { choosing = true } label: {
+                    Button {
+                        if canPin { pinCalendar.toggle() } else { choosing = true }
+                    } label: {
                         VStack(spacing: 1) {
                             if let relative = selected.day.relative(to: Day(local: .now, zone: TimeZone(identifier: zone) ?? .current)) {
                                 Text(relative).font(.subheadline).foregroundStyle(Color.detailText)
                             }
-                            Label(selected.day.label, systemImage: "calendar").font(.headline)
+                            Label(selected.day.label, systemImage: canPin && pinCalendar ? "calendar.circle.fill" : "calendar").font(.headline)
                         }.multilineTextAlignment(.center).frame(minHeight: 44)
                     }
+                    .accessibilityHint(canPin && pinCalendar ? String(localized: "Hide calendar") : String(localized: "Choose a night"))
                     Spacer(minLength: 0)
                     step(1)
-                }
+                }.reportAnchor(.date)
                 if let latest = archive.latestUsable, latest.day != selected.day {
                     Button("Latest", systemImage: "arrow.right.to.line") { select(latest) }
                         .frame(maxWidth: .infinity, alignment: .trailing)
@@ -151,13 +170,13 @@ struct Dashboard: View {
                 let summary = mode == .rows && leading.count <= 2 && !size.isAccessibilitySize
                     ? AnyLayout(HStackLayout(alignment: .top, spacing: 14))
                     : AnyLayout(VStackLayout(spacing: 14))
-                summary { cards(leading, mode: mode, linked: mode == .continuous ? nil : linked) }
+                summary { cards(leading, mode: mode, secondary: false, linked: mode == .continuous ? nil : linked) }
                 if let previous, selected.minutes > 0, groups.joined().contains(where: { $0.isMetric || $0 == .score }) {
                     Text("Changes since your previous use on \(previous.day.short)")
                         .font(.footnote).foregroundStyle(Color.detailText).frame(maxWidth: .infinity, alignment: .leading)
                 }
                 if groups.joined().contains(.score) {
-                    NightReviewView(night: selected, nights: archive.nights).id(selected.day)
+                    NightReviewView(night: selected, nights: archive.nights).id(selected.day).reportAnchor(.review)
                 }
                 if archive.source == AirSenseSummary.source, selected.minutes > 0, selected.score == nil, groups.contains([.score]) {
                     Text("A score needs usage, leak, events per hour and mask on/off count. Some readings are missing for this night.")
@@ -186,7 +205,7 @@ struct Dashboard: View {
                 if mode != .continuous { source }
             }
         } detail: { mode in
-            cards(rest, mode: mode, linked: mode == .continuous ? nil : linked)
+            cards(rest, mode: mode, secondary: true, linked: mode == .continuous ? nil : linked)
             if selected.minutes == 0 && selected.hasRecordedUsage {
                 Text("This report records zero minutes of usage. No session is assumed.").font(.callout).panel()
             }
@@ -194,8 +213,17 @@ struct Dashboard: View {
         }
     }
 
-    @ViewBuilder private func cards(_ groups: [[NightCard]], mode: ReportLayout.Mode, linked: [NightCard]?) -> some View {
+    @ViewBuilder private func cards(_ groups: [[NightCard]], mode: ReportLayout.Mode, secondary: Bool, linked: [NightCard]?) -> some View {
         ForEach(groups, id: \.self) { group in
+            if let card = group.first {
+                cardGroup(group, mode: mode, linked: linked)
+                    .reportAnchor(.card(card, secondary: secondary))
+            }
+        }
+    }
+
+    private func cardGroup(_ group: [NightCard], mode: ReportLayout.Mode, linked: [NightCard]?) -> some View {
+        VStack(spacing: 14) {
             switch group.first {
             case .score:
                 NavigationLink {

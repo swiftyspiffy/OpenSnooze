@@ -56,6 +56,7 @@ import UserNotifications
         WindowGroup {
             ProtectedRoot(library: delegate.library, settings: delegate.appLock)
                 .modifier(ReadingMode())
+                .modifier(HingeInput())
                 .environment(delegate.library.support)
                 .environment(delegate.library)
                 .tint(.lagoon).preferredColorScheme(theme.scheme)
@@ -140,10 +141,67 @@ struct Root: View {
     @State private var destination: ReportDestination?
     @Environment(JournalSession.self) private var journal
     @State private var reviewingImport = false
+    @State private var lastAction: CGPoint?
     @State private var shareThisImport = true
     @State private var askingForMetrics = false
     @AppStorage("highContrast") private var highContrast = false
     @Environment(\.requestReview) private var requestReview
+
+    @Environment(\.hingePartlyOpen) private var hinge
+
+    @ToolbarContentBuilder private var machineTools: some ToolbarContent {
+        if #available(iOS 27.1, *), hinge != nil, library.book.machines.count > 1 {
+            ToolbarItem(placement: .topBarLeading) {
+                Menu {
+                    MachinePicker(library: library).pickerStyle(.inline)
+                } label: {
+                    Label("Show nights from", systemImage: "externaldrive")
+                }
+            }.visibilityPriority(.high)
+        } else {
+            ToolbarItem(placement: .topBarLeading) { MachinePicker(library: library).labelsHidden() }
+        }
+    }
+
+    private func importSummary(_ item: Archive) -> some View {
+        Section(item.source.localizedLabel) {
+            if !item.incomplete && !item.isSample {
+                if library.newPairing != nil || item.source == "Transcend Micro" || item.source == HMS.source { TransferSteps(stage: 2) }
+                Label("Ready to review", systemImage: "checkmark.circle.fill")
+                    .font(.headline).foregroundStyle(Color.lagoon)
+            }
+            LabeledContent("Nights", value: "\(item.nights.count)")
+            LabeledContent("First night", value: item.nights.first?.day.label ?? "—")
+            LabeledContent("Last night", value: item.nights.last?.day.label ?? "—")
+            if item.source == MyAirAccount.source {
+                VStack(alignment: .leading, spacing: 8) {
+                    LabeledContent("Nights with a score", value: String(item.nights.filter { $0.score != nil }.count))
+                    LabeledContent("With events per hour", value: String(item.nights.filter { $0.ahi != nil }.count))
+                    if !item.awards.isEmpty { LabeledContent("Milestones", value: String(item.awards.count)) }
+                }.monospacedDigit()
+                Text("Includes mask use and leak when available. Days without use are skipped.")
+                Label("Account details and serial numbers stay private. Saving won’t trigger alerts or smart home events.", systemImage: "lock.fill")
+                    .font(.footnote).foregroundStyle(Color.detailText)
+            } else if let periods = item.periods, let end = periods.first?.end {
+                LabeledContent("Nights with events per hour", value: String(item.nights.filter { $0.ahi != nil }.count))
+                LabeledContent("Report through", value: end.label)
+                NavigationLink { MyAirPeriodsView(periods: periods) } label: {
+                    Label("Check PDF summaries", systemImage: "doc.text")
+                }
+                Text("We estimate daily use from the bars in your PDF. Only the last 30 days have a chart for events per hour. Days without recorded use are skipped.")
+                Text("OpenSnooze saves the readings and summaries. Your original PDF and personal details stay out of the import.")
+                    .font(.footnote).foregroundStyle(Color.detailText)
+            } else {
+                LabeledContent("Report date", value: item.created.formatted())
+                LabeledContent("Detailed nights", value: String(item.nights.filter { $0.timeline != nil || $0.traces != nil }.count))
+            }
+            if item.isSample { Text("Sample data can only be previewed.") }
+            if item.incomplete {
+                Label("Some source requests or records were missing. Only readable data will appear.", systemImage: "exclamationmark.triangle")
+                ReportButton(screen: .review, issue: .partial)
+            }
+        }
+    }
 
     private var reviewReady: Bool {
         library.support.reviewPending && phase == .active && (selection == 0 || selection == 3) &&
@@ -200,13 +258,13 @@ struct Root: View {
                     Tab("Night", systemImage: "moon.stars", value: 0) {
                         NavigationStack {
                             Dashboard(archive: archive, selected: archive.latestUsable ?? last)
-                                .toolbar { ToolbarItem(placement: .topBarLeading) { MachinePicker(library: library).labelsHidden() } }
+                                .toolbar { machineTools }
                         }
                     }
                     Tab("History", systemImage: "chart.bar", value: 1) {
                         NavigationStack {
                             HistoryView(archive: archive, end: archive.latestUsable?.day ?? last.day)
-                                .toolbar { ToolbarItem(placement: .topBarLeading) { MachinePicker(library: library).labelsHidden() } }
+                                .toolbar { machineTools }
                         }
                     }
                     Tab("Equipment", systemImage: "facemask", value: 2) {
@@ -222,13 +280,23 @@ struct Root: View {
                 Welcome(library: library, removing: $removing, showingPrompt: askingForMetrics)
             }
         }
+        .gesture(NoticeLocation(enabled: hinge != nil, point: $lastAction))
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            SaveNotice(library: library) { destination = $0 }
+            if hinge == nil { SaveNotice(library: library) { destination = $0 } }
         }
         .overlay {
-            if library.reading {
-                ProgressView("Reading report…").padding(24).background(.regularMaterial, in: .rect(cornerRadius: 20))
-                    .frame(maxWidth: .infinity, maxHeight: .infinity).background(.black.opacity(0.18))
+            GeometryReader { proxy in
+                let origin = proxy.frame(in: .global).origin
+                let tap = lastAction.map { CGPoint(x: $0.x - origin.x, y: $0.y - origin.y) }
+                let panel = proxy.foldLayout.noticePane(at: tap)
+                if hinge != nil {
+                    SaveNotice(library: library) { destination = $0 }.inPane(panel, alignment: .bottom)
+                }
+                if library.reading {
+                    Color.black.opacity(0.18)
+                    ProgressView("Reading report…").padding(24)
+                        .background(.regularMaterial, in: .rect(cornerRadius: 20)).inPane(panel)
+                }
             }
             if phase != .active {
                 Color.dusk.ignoresSafeArea().overlay { Image(systemName: "moon.stars.fill").font(.largeTitle).foregroundStyle(Color.seafoam) }
@@ -272,7 +340,7 @@ struct Root: View {
                 library.candidate = report
             }
         }) { ConnectionSheet(connection:$0, library:library).environment(\.walkthrough, library.walkthrough) }
-        .diagnosticSheet(isPresented: Binding(get: { library.candidate != nil }, set: { if !$0 { library.candidate = nil } }), onDismiss: {
+        .reportSheet(isPresented: Binding(get: { library.candidate != nil }, set: { if !$0 { library.candidate = nil } }), onDismiss: {
             reviewingImport = false
             shareThisImport = true
             library.importTarget = nil
@@ -283,47 +351,23 @@ struct Root: View {
         }) {
             if let item = library.candidate {
                 NavigationStack {
-                    List {
-                        Section(item.source.localizedLabel) {
-                            if !item.incomplete && !item.isSample {
-                                if library.newPairing != nil || item.source == "Transcend Micro" || item.source == HMS.source { TransferSteps(stage: 2) }
-                                Label("Ready to review", systemImage: "checkmark.circle.fill")
-                                    .font(.headline).foregroundStyle(Color.lagoon)
-                            }
-                            LabeledContent("Nights", value: "\(item.nights.count)")
-                            LabeledContent("First night", value: item.nights.first?.day.label ?? "—")
-                            LabeledContent("Last night", value: item.nights.last?.day.label ?? "—")
-                            if item.source == MyAirAccount.source {
-                                VStack(alignment: .leading, spacing: 8) {
-                                    LabeledContent("Nights with a score", value: String(item.nights.filter { $0.score != nil }.count))
-                                    LabeledContent("With events per hour", value: String(item.nights.filter { $0.ahi != nil }.count))
-                                    if !item.awards.isEmpty { LabeledContent("Milestones", value: String(item.awards.count)) }
-                                }.monospacedDigit()
-                                Text("Includes mask use and leak when available. Days without use are skipped.")
-                                Label("Account details and serial numbers stay private. Saving won’t trigger alerts or smart home events.", systemImage: "lock.fill")
-                                    .font(.footnote).foregroundStyle(Color.detailText)
-                            } else if let periods = item.periods, let end = periods.first?.end {
-                                LabeledContent("Nights with events per hour", value: String(item.nights.filter { $0.ahi != nil }.count))
-                                LabeledContent("Report through", value: end.label)
-                                NavigationLink { MyAirPeriodsView(periods: periods) } label: {
-                                    Label("Check PDF summaries", systemImage: "doc.text")
-                                }
-                                Text("We estimate daily use from the bars in your PDF. Only the last 30 days have a chart for events per hour. Days without recorded use are skipped.")
-                                Text("OpenSnooze saves the readings and summaries. Your original PDF and personal details stay out of the import.")
-                                    .font(.footnote).foregroundStyle(Color.detailText)
-                            } else {
-                                LabeledContent("Report date", value: item.created.formatted())
-                                LabeledContent("Detailed nights", value: String(item.nights.filter { $0.timeline != nil || $0.traces != nil }.count))
-                            }
-                            if item.isSample { Text("Sample data can only be previewed.") }
-                            if item.incomplete {
-                                Label("Some source requests or records were missing. Only readable data will appear.", systemImage: "exclamationmark.triangle")
-                                ReportButton(screen: .review, issue: .partial)
+                    GeometryReader { proxy in
+                        let layout = proxy.foldLayout
+                        if layout.second != nil {
+                            List { importSummary(item) }.fitVerticalScroll().inPane(layout.first)
+                        }
+                        List {
+                            if layout.second == nil { importSummary(item) }
+                            ImportOptions(library: library, item: item, share: $shareThisImport) {
+                                // Save is in the second pane. Drop the tap that opened the review.
+                                lastAction = nil
+                                selection = 0
                             }
                         }
-                        ImportOptions(library: library, item: item, share: $shareThisImport) { selection = 0 }
+                        .fitVerticalScroll()
+                        .inPane(layout.second ?? layout.first)
                     }
-                    .fitVerticalScroll()
+                    .background(Color(uiColor: .systemGroupedBackground))
                     .navigationTitle("Review import").navigationBarTitleDisplayMode(.inline)
                     .onAppear { reviewingImport = true }
                     .helpTools(.review, issue: item.incomplete ? .partial : nil)

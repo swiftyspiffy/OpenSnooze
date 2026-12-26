@@ -9,6 +9,23 @@ struct ReportLayout {
     let first: CGRect
     let second: CGRect?
     let mode: Mode
+    let expandedChart: Bool
+
+    /// A calendar takes the place of the first report page only in book layout.
+    var canPinCalendar: Bool {
+        mode == .columns && first.width >= 304 && (second?.width ?? 0) >= 280
+    }
+
+    /// Keep transient controls on the side last used, or within the larger safe pane.
+    func noticePane(at point: CGPoint?) -> CGRect {
+        guard let second else { return first }
+        if let point, first.contains(point) { return first }
+        return second
+    }
+
+    static func useTent(compactHeight: Bool, partiallyOpen: Bool?) -> Bool {
+        compactHeight && (partiallyOpen ?? true)
+    }
 
     struct Division {
         let frame: CGRect
@@ -24,7 +41,7 @@ struct ReportLayout {
     }
 
     init(size: CGSize, division: Division? = nil, occlusions: [CGRect] = [], largeText: Bool = false,
-         singlePage: Bool = false, wideChart: Bool = false, compactColumns: Bool = false) {
+         singlePage: Bool = false, wideChart: Bool = false, compactColumns: Bool = false, expandFlatChart: Bool = false) {
         let bounds = CGRect(origin: .zero, size: size)
         let minColumn: CGFloat = largeText ? 430 : (compactColumns ? 276 : 310)
 
@@ -42,6 +59,14 @@ struct ReportLayout {
             }
         }
 
+        // Full-width history is opt-in. Other reports retain their two pages when laid flat.
+        if expandFlatChart, let division, !division.active,
+           bounds.contains(CGPoint(x: division.frame.midX, y: division.frame.midY)) {
+            expandedChart = true
+            (first, second, mode) = (safe(bounds), nil, .continuous)
+            return
+        }
+        expandedChart = false
         if let divider = division {
             let frame = divider.frame
             let vertical = frame.height > frame.width
@@ -137,5 +162,33 @@ struct ScrollMargins: Equatable, Sendable {
         // Reclaim extra space below the last row before moving the first row.
         let upper = min(top, (room / 2).rounded(.down))
         return ScrollMargins(top: upper, bottom: room - upper)
+    }
+}
+
+// A card can move to a different ScrollView during a fold. Keep the outgoing
+// layout's anchor until the incoming page has its own geometry.
+enum ReportMark: Hashable {
+    case date, card(NightCard, secondary: Bool), review, range, trend, records, night(Day)
+
+    var isDetail: Bool {
+        switch self {
+        case .records, .night: true
+        case .card(_, let secondary): secondary
+        default: false
+        }
+    }
+}
+
+@MainActor final class ReportReading {
+    var active: [ReportLayout.Mode: Bool] = [:]
+    var marks: [ReportLayout.Mode: [Bool: ReportMark]] = [:]
+
+    func move(from old: ReportLayout.Mode, to new: ReportLayout.Mode) -> ReportMark? {
+        guard let mark = marks[old]?[active[old] ?? false] else { return nil }
+        // The user may fold again before scrolling the newly opened pane.
+        let secondary = new != .continuous && mark.isDetail
+        active[new] = secondary
+        marks[new, default: [:]][secondary] = mark
+        return mark
     }
 }

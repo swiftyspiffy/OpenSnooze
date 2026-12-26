@@ -7,6 +7,7 @@ struct Signals: View {
     @Binding var signal: String
     @Binding var focus: Date?
     let short: Bool
+    @Environment(\.hingePartlyOpen) private var hinge
     @AppStorage("comfortable") private var comfortable = false
     @Environment(\.strongContrast) private var strong
 
@@ -19,11 +20,14 @@ struct Signals: View {
                 Spacer()
                 Text("\(index+1) / \(traces.count)").font(.caption.monospacedDigit()).foregroundStyle(Color.detailText)
             }
-            if traces.count > 1, let start = traces.compactMap({ $0.points.first?.time }).min(),
+            if traces.count > 1 || hinge != nil, let start = traces.compactMap({ $0.points.first?.time }).min(),
                let end = traces.compactMap({ $0.points.last?.time }).max(), end > start {
                 NavigationLink {
-                    SignalComparison(traces: traces, zone: zone, domain: start...end)
-                } label: { Label("Compare overnight signals", systemImage: "chart.xyaxis.line") }
+                    SignalComparison(traces: traces, zone: zone, domain: start...end, signal: $signal, focus: $focus)
+                } label: {
+                    Label(traces.count > 1 ? String(localized: "Compare overnight signals") : String(localized: "Overnight signals"),
+                          systemImage: "chart.xyaxis.line")
+                }
             }
             Picker("Signal", selection: Binding(get: { trace.name }, set: { signal = $0 })) {
                 ForEach(traces) { item in Text(item.name.localizedLabel).tag(item.name) }
@@ -100,17 +104,73 @@ private struct SignalComparison: View {
     let traces: [Trace]
     let zone: String
     let domain: ClosedRange<Date>
-    @State private var focus: Date?
+    @Binding var signal: String
+    @Binding var focus: Date?
+
+    @State private var showAll = true
+
+    private var selected: Trace? {
+        traces.first { $0.name == signal && !$0.points.isEmpty } ?? traces.first { !$0.points.isEmpty }
+    }
+
+    private var scrubber: Binding<Double> {
+        Binding(get: {
+            min(max(0, (focus ?? domain.lowerBound).timeIntervalSince(domain.lowerBound)),
+                domain.upperBound.timeIntervalSince(domain.lowerBound))
+        }, set: { focus = domain.lowerBound.addingTimeInterval($0) })
+    }
+
+    private var controls: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if let selected {
+                Picker("Signal", selection: Binding(get: { showAll ? nil : Optional(selected.name) }, set: { name in
+                    showAll = name == nil
+                    if let name { signal = name }
+                })) {
+                    Text("All").tag(String?.none)
+                    ForEach(traces) { trace in
+                        if !trace.points.isEmpty { Text(trace.name.localizedLabel).tag(Optional(trace.name)) }
+                    }
+                }.pickerStyle(.menu)
+            }
+            Slider(value: scrubber, in: 0...domain.upperBound.timeIntervalSince(domain.lowerBound)) {
+                Text("Selected time")
+            }.accessibilityValue(clock(focus ?? domain.lowerBound, zone, seconds: true))
+            HStack {
+                Text(clock(domain.lowerBound, zone))
+                Spacer()
+                Text(clock(domain.upperBound, zone))
+            }.font(.caption.monospacedDigit()).foregroundStyle(Color.detailText)
+            if let focus {
+                AtTime(traces: traces, time: focus, zone: zone) { self.focus = nil }
+            } else {
+                Text("Slide across any graph to see the other readings at the same time.")
+                    .font(.callout).foregroundStyle(Color.detailText)
+            }
+        }.padding()
+    }
+
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                if let focus {
-                    Button(String(localized: "Clear ") + clock(focus, zone), systemImage: "xmark.circle.fill") { self.focus = nil }
-                } else { Text("Slide across any graph to see the other readings at the same time.") }
-                AlignedSignals(traces: traces, zone: zone, domain: domain,
-                               focus: Binding(get: { focus }, set: { if let date = $0 { focus = date } }))
-            }.padding()
-        }.fitVerticalScroll().navigationTitle("Overnight signals")
+        GeometryReader { proxy in
+            let layout = proxy.foldLayout
+            let split = layout.second != nil
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    if !split {
+                        if let focus {
+                            Button(String(localized: "Clear ") + clock(focus, zone), systemImage: "xmark.circle.fill") { self.focus = nil }
+                        } else { Text("Slide across any graph to see the other readings at the same time.") }
+                    }
+                    AlignedSignals(traces: split && !showAll ? selected.map { [$0] } ?? [] : traces,
+                                   zone: zone, domain: domain,
+                                   focus: Binding(get: { focus }, set: { if let date = $0 { focus = date } }),
+                                   chartHeight: split && (!showAll || traces.count == 1) ? max(108, layout.first.height - 116) : nil)
+                }.padding()
+            }.fitVerticalScroll().inPane(layout.first)
+            if let panel = layout.second {
+                ScrollView { controls }.fitVerticalScroll().inPane(panel)
+            }
+        }.navigationTitle("Overnight signals").navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -119,6 +179,7 @@ struct AlignedSignals: View {
     let zone: String
     let domain: ClosedRange<Date>
     @Binding var focus: Date?
+    var chartHeight: CGFloat?
     @AppStorage("comfortable") private var comfortable = false
     @Environment(\.strongContrast) private var strong
 
@@ -155,7 +216,7 @@ struct AlignedSignals: View {
                     AxisValueLabel(format: .dateTime.hour().minute()).foregroundStyle(Color.detailText)
                 }}
                 .environment(\.timeZone, TimeZone(identifier: zone) ?? .gmt)
-                .frame(height: comfortable ? 128 : 92)
+                .frame(height: chartHeight ?? (comfortable ? 128 : 92))
             }
         }
     }

@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension GeometryProxy {
-    func reportLayout(largeText: Bool, singlePage: Bool, wideChart: Bool, compactColumns: Bool = false) -> ReportLayout {
+    func reportLayout(largeText: Bool, singlePage: Bool, wideChart: Bool, compactColumns: Bool = false, expandFlatChart: Bool = false) -> ReportLayout {
         var fold: ReportLayout.Division?
         var cutouts: [CGRect] = []
         if #available(iOS 27.1, *) {
@@ -22,7 +22,8 @@ extension GeometryProxy {
             }
         }
         return ReportLayout(size: size, division: fold, occlusions: cutouts, largeText: largeText,
-                            singlePage: singlePage, wideChart: wideChart, compactColumns: compactColumns)
+                            singlePage: singlePage, wideChart: wideChart, compactColumns: compactColumns,
+                            expandFlatChart: expandFlatChart)
     }
 }
 
@@ -38,29 +39,54 @@ struct ReportPages<Overview: View, Detail: View>: View {
     @ViewBuilder var detail: (ReportLayout.Mode) -> Detail
     @Environment(\.dynamicTypeSize) private var type
 
+    @Environment(\.hingePartlyOpen) private var hinge
+    @State private var reading = ReportReading()
+
     var body: some View {
         GeometryReader { proxy in
             let layout = proxy.reportLayout(largeText: type.isAccessibilitySize, singlePage: singlePage,
                                             wideChart: wideChart && UIDevice.current.userInterfaceIdiom == .pad,
-                                            compactColumns: compactColumns)
-            page(layout.first, mode: layout.mode) {
-                overview(layout.mode)
-                if layout.second == nil { detail(.continuous) }
-            }
-            if let second = layout.second {
-                page(second, mode: layout.mode) { detail(layout.mode) }
+                                            compactColumns: compactColumns, expandFlatChart: wideChart)
+            ScrollViewReader { scroll in
+                ZStack(alignment: .topLeading) {
+                    page(layout.first, mode: layout.mode, expanded: layout.expandedChart) {
+                        overview(layout.mode)
+                        if layout.second == nil { detail(.continuous) }
+                    }
+                    if let second = layout.second {
+                        page(second, mode: layout.mode, secondary: true) { detail(layout.mode) }
+                    }
+                }
+                .frame(width: proxy.size.width, height: proxy.size.height, alignment: .topLeading)
+                .onChange(of: layout.mode) { previous, next in
+                    guard hinge != nil, let mark = reading.move(from: previous, to: next) else { return }
+                    // Wait for the destination scroll view to install its lazy rows.
+                    Task { @MainActor in
+                        await Task.yield()
+                        if case .night(let day) = mark {
+                            scroll.scrollTo(day, anchor: .top)
+                        } else {
+                            scroll.scrollTo(mark, anchor: .top)
+                        }
+                    }
+                }
             }
         }
     }
 
-    private func page<Content: View>(_ rect: CGRect, mode: ReportLayout.Mode,
-                                     @ViewBuilder content: () -> Content) -> some View {
+    private func page<Content: View>(_ rect: CGRect, mode: ReportLayout.Mode, expanded: Bool = false,
+                                     secondary: Bool = false, @ViewBuilder content: () -> Content) -> some View {
         let inset: CGFloat = rect.width < 345 ? 10 : (mode == .columns ? 12 : 16)
         return ScrollView {
             VStack(alignment: .leading, spacing: 16) { content() }
-                .frame(maxWidth: maximumWidth ?? (mode == .columns && !wideChart ? 570 : 740), alignment: .leading)
+                .frame(maxWidth: expanded ? .infinity : (maximumWidth ?? (mode == .columns && !wideChart ? 570 : 740)), alignment: .leading)
                 .padding(.horizontal, inset)
                 .frame(maxWidth: .infinity)
+        }
+        .environment(\.expandedHistory, expanded)
+        .environment(\.reportPage, hinge == nil ? nil : ReportPage(reading: reading, mode: mode, secondary: secondary))
+        .onScrollPhaseChange { _, phase in
+            if phase == .interacting { reading.active[mode] = secondary }
         }
         .defaultScrollAnchor(centered ? .center : .top, for: .alignment)
         .fitVerticalScroll(top: mode == .rows ? 8 : 12, bottom: mode == .rows ? 12 : 24)
@@ -118,4 +144,102 @@ struct SettingsColumns<Leading: View, Trailing: View>: View {
             }
         }
     }
+}
+
+extension EnvironmentValues {
+    @Entry var expandedHistory = false
+    // nil on devices without a hinge. The status drives Bedside mode, never pane geometry.
+    @Entry var hingePartlyOpen: Bool?
+}
+
+struct HingeInput: ViewModifier {
+    @State private var partial: Bool?
+
+    func body(content: Content) -> some View {
+        if #available(iOS 27.1, *) {
+            content.environment(\.hingePartlyOpen, partial)
+                .onHingeChange { _, context in
+                    partial = context.hinge.map { $0.status == .partiallyOpen }
+                }
+        } else {
+            content
+        }
+    }
+}
+
+extension GeometryProxy {
+    /// Only split when the system actually reports two usable regions.
+    var foldLayout: ReportLayout {
+        reportLayout(largeText: false, singlePage: true, wideChart: false)
+    }
+}
+
+extension View {
+    func inPane(_ rect: CGRect, alignment: Alignment = .center) -> some View {
+        frame(width: rect.width, height: rect.height, alignment: alignment)
+            .clipped().offset(x: rect.minX, y: rect.minY)
+    }
+
+    /// A system sheet can be confined to one side of a fold. Keep the same
+    /// presentation for the whole session, including when opened on the cover.
+    func reportSheet<Content: View>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil,
+                                    @ViewBuilder content: @escaping () -> Content) -> some View {
+        modifier(ReportPresentation(presented: isPresented, onDismiss: onDismiss, report: content))
+    }
+}
+
+private struct ReportPresentation<Report: View>: ViewModifier {
+    @Binding var presented: Bool
+    let onDismiss: (() -> Void)?
+    let report: () -> Report
+    @Environment(\.hingePartlyOpen) private var hinge
+
+    func body(content: Content) -> some View {
+        content
+            .diagnosticSheet(isPresented: binding(forCover: false), onDismiss: onDismiss, content: report)
+            .fullScreenCover(isPresented: binding(forCover: true), onDismiss: onDismiss) {
+                report().recordingNotice()
+            }
+    }
+
+    private func binding(forCover cover: Bool) -> Binding<Bool> {
+        Binding(get: { (hinge != nil) == cover && presented }, set: { value in
+            if (hinge != nil) == cover { presented = value }
+        })
+    }
+}
+
+private struct ReportPage {
+    let reading: ReportReading
+    let mode: ReportLayout.Mode
+    let secondary: Bool
+}
+
+private extension EnvironmentValues {
+    @Entry var reportPage: ReportPage?
+}
+
+private struct ReportAnchor: ViewModifier {
+    let mark: ReportMark
+    @Environment(\.reportPage) private var page
+
+    func body(content: Content) -> some View {
+        if let page {
+            content.id(mark)
+                .onGeometryChange(for: ReportLayout.Mode?.self) { proxy in
+                    let rect = proxy.frame(in: .scrollView)
+                    return rect.minY <= 32 && rect.maxY > 16 ? page.mode : nil
+                } action: { visible in
+                    if let visible {
+                        page.reading.marks[visible, default: [:]][page.secondary] = mark
+                    }
+                }
+        } else {
+            content
+        }
+    }
+}
+
+extension View {
+    func reportAnchor(_ mark: ReportMark) -> some View { modifier(ReportAnchor(mark: mark)) }
 }

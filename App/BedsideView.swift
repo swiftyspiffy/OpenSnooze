@@ -10,6 +10,7 @@ struct BedsideView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilitySwitchControlEnabled) private var switchControl
     @Environment(\.verticalSizeClass) private var verticalSize
+    @Environment(\.hingePartlyOpen) private var hinge
     @AppStorage("bedside.landscapeTent") private var useTent = true
     @State private var batterySheet = false
     #if OVERNIGHT_TEST
@@ -20,7 +21,8 @@ struct BedsideView: View {
     }
     #endif
     private var tent: Bool {
-        useTent && UIDevice.current.userInterfaceIdiom == .phone && verticalSize == .compact
+        useTent && UIDevice.current.userInterfaceIdiom == .phone &&
+            ReportLayout.useTent(compactHeight: verticalSize == .compact, partiallyOpen: hinge)
     }
     @State private var interaction = Date.now
     @State private var hidden = false

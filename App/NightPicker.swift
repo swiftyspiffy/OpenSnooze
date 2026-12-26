@@ -262,20 +262,26 @@ struct CalendarRail: View {
     let selected: Day
     let choose: (Night) -> Void
     let compare: () -> Void
+    let hide: (() -> Void)?
     @State private var index: CalendarIndex?
     @State private var month: Day
 
-    init(nights: [Night], selected: Day, choose: @escaping (Night) -> Void, compare: @escaping () -> Void) {
+    init(nights: [Night], selected: Day, choose: @escaping (Night) -> Void, hide: (() -> Void)? = nil, compare: @escaping () -> Void) {
         self.nights = nights
         self.selected = selected
         self.choose = choose
         self.compare = compare
+        self.hide = hide
         _month = State(initialValue: ReportMonth(containing: selected, firstWeekday: 1).first)
     }
 
     var body: some View {
         ScrollView {
             VStack(spacing: 18) {
+                if let hide {
+                    Button("Hide calendar", systemImage: "sidebar.left", action: hide)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                }
                 if let index {
                     NightCalendar(month: $month, index: index, selected: selected, choose: choose)
                 }
