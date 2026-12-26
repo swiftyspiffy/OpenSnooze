@@ -13,7 +13,11 @@ import WidgetKit
     var showingNearby = false
     var walkthrough: GuideExample?
     var airSenseReview: AirSenseReport?
-    private(set) var book = MachineLibrary()
+    private(set) var book = MachineLibrary() {
+        didSet { missing = MissingReports(book) }
+    }
+    private(set) var missing = MissingReports(MachineLibrary())
+    let machineLocation = MachineLocation()
     var dashboardEntry = false
     var importTarget: UUID?
     var makeNew = false
@@ -130,6 +134,7 @@ import WidgetKit
         refreshSurfaces()
         if pending, let archive {
             NotificationSettings.shared.refreshCalendar(archive, machine: book.selected)
+            refreshMissing()
             UserDefaults.standard.removeObject(forKey: Self.pendingSurfaces)
         }
     }
@@ -189,7 +194,7 @@ import WidgetKit
         if UIApplication.shared.isProtectedDataAvailable {
             refreshSurfaces()
             NotificationSettings.shared.refreshCalendar(current, machine: next.selected)
-            NotificationSettings.shared.refreshMissing(current)
+            refreshMissing()
         } else {
             revision = UUID()
             UserDefaults.standard.set(true, forKey: Self.pendingSurfaces)
@@ -226,7 +231,7 @@ import WidgetKit
             }
             let removed = Set(book.machines.map(\.id)).subtracting(next.machines.map(\.id))
             try commit(next)
-            if !removed.isEmpty { notebook.update { $0.supplies.removeAll { removed.contains($0.machine) } } }
+            if !removed.isEmpty { notebook.update { $0.removeMachines(removed) } }
         } catch { failed(.library, .save, String(localized: "Couldn’t update the saved machines.")) }
     }
 
@@ -422,12 +427,12 @@ import WidgetKit
             } else {
                 try commit(undo.previous)
             }
-            if !removed.isEmpty { notebook.update { $0.supplies.removeAll { removed.contains($0.machine) } } }
+            if !removed.isEmpty { notebook.update { $0.removeMachines(removed) } }
             for home in HomeHub.shared.destinations { home.withdrawNights(undo.queued) }
             NotificationSettings.shared.withdrewImport()
             if let archive {
                 NotificationSettings.shared.refreshCalendar(archive, machine: book.selected)
-                NotificationSettings.shared.refreshMissing(archive)
+                refreshMissing()
             }
             undoImport = nil
             receipt = Receipt(message: String(localized: "Import undone"))
@@ -460,6 +465,7 @@ import WidgetKit
             if nearby.enabled { nearby.setEnabled(false) }
             UserDefaults.standard.removeObject(forKey: Self.pendingSurfaces)
             NotificationSettings.shared.pendingDestination = nil
+            NotificationSettings.shared.pendingMissing = false
             NotificationSettings.shared.removeReportAndReminders()
             HomeHub.shared.cancel()
             ActivityHistory.shared.clear()

@@ -60,7 +60,11 @@ The therapy row needs recorded start and end times. A nightly total alone can’
 
 ## Missing night
 
-In **Settings → Notifications → Missing report**, choose a time after you normally wake up. Tap the reminder to check the connection. The check uses yesterday’s date and refreshes the next week of reminders when you open the app.
+In **Settings → Notifications → Missing report**, choose a time after you normally wake up. Tap the reminder or the machine name on the Night card to recover a missing report. OpenSnooze suggests the machine with the most recent recorded use, even when you’re browsing a different history. On the same reporting date it uses the later session end when both are known. A new sync from an idle machine does not replace a travel night. Tap **Using another machine?** on the card to choose a different one.
+
+If you have two or more saved machines, open **Settings → Machines → Home and travel** and turn on **Use a home radius**. Pick a home machine and a travel machine. Tap the map to place the center or use your current location, choose a radius and tap **Save**. Inside the circle you’ll see the home machine, outside you’ll see the travel machine. If the location is unavailable or too close to the boundary to tell, the last machine you used wins.
+
+This option only changes Missing report. It leaves your history filter, pairing and automatic saves alone. OpenSnooze checks location while open, so the notification itself stays generic. Turn off the radius and save to remove it.
 
 <img src="Images/missing.png" width="384" alt="Last contact was today but Last sync was yesterday. Look for Read last 14 days on the AirSense screen.">
 

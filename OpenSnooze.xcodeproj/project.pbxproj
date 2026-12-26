@@ -11,6 +11,7 @@
 		01DD22A664BD23DF4EB9B588 /* ScoreMoon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93F748666AB60109602D240A /* ScoreMoon.swift */; };
 		027A489861ECFFD5E2AEFA09 /* WidgetFaces.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A215CCD990719475B2281B /* WidgetFaces.swift */; };
 		04A588489977BAD171EB423E /* ManropeLicense.txt in Resources */ = {isa = PBXBuildFile; fileRef = AE7FE534351E92C8FEBD64A2 /* ManropeLicense.txt */; };
+		05D56678B16752B694C2A409 /* MissingReports.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48A4DC7B774B7B52BD12EB6F /* MissingReports.swift */; };
 		07835F11AA76E0EBEFD08C40 /* HomeTestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D73F66AF2AB6637585D77C42 /* HomeTestView.swift */; };
 		0D43261D712577B8FD690511 /* NightComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5970D019F879D6AD6D94B2B /* NightComparison.swift */; };
 		0D89907E6CDE9B7EB22E937A /* FeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ABFEFF2981A783CE5B15A8A /* FeedbackView.swift */; };
@@ -83,6 +84,7 @@
 		8B468BB7DAF573B55A45A2D7 /* DeveloperLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD3EA78B9F5B0EE520ADB9FB /* DeveloperLog.swift */; };
 		91DB0610BB0DDC9308D0B5B1 /* NightReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80D8FE5ABB39055098458112 /* NightReviewView.swift */; };
 		97340AFF704E7515FAD3EDED /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DD1ACB95D481970D6DA4AFD /* History.swift */; };
+		9961AFDEC33326321596BF2E /* ReportRecovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2E1CA39A3E752F3A6E615F9 /* ReportRecovery.swift */; };
 		9B6CF1EB6BE3BE0827CA52EB /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FD5D189B23062A63D576A97 /* HistoryView.swift */; };
 		9B94625BB1B9003587E79B79 /* MyAirPDF.swift in Sources */ = {isa = PBXBuildFile; fileRef = 617B593D85B38B83ABEB0565 /* MyAirPDF.swift */; };
 		9C1966A809F597C80A21D53C /* DashboardEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 076A94FAFC988761528CAC2F /* DashboardEditor.swift */; };
@@ -203,6 +205,7 @@
 		46CC7AE81046DAADCEAFFB8E /* BedsideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BedsideView.swift; sourceTree = "<group>"; };
 		47B0DD5BB99367B980B5A8EE /* NightPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightPicker.swift; sourceTree = "<group>"; };
 		47DB56C36AB344C81DDC07EA /* HMS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HMS.swift; sourceTree = "<group>"; };
+		48A4DC7B774B7B52BD12EB6F /* MissingReports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissingReports.swift; sourceTree = "<group>"; };
 		4ACE7D5F1D27F9AF9BE2A34C /* PersonalTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalTools.swift; sourceTree = "<group>"; };
 		4CD6A4C2B378838B94C38AE5 /* BedsideBattery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BedsideBattery.swift; sourceTree = "<group>"; };
 		506444D47B91F737CB5EB217 /* AppLockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLockView.swift; sourceTree = "<group>"; };
@@ -242,6 +245,7 @@
 		9DB65E8D576337D567221DA8 /* NightReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightReview.swift; sourceTree = "<group>"; };
 		A00C6E0F8C2A09ADA3A5541F /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		A2BEEA33AEABDAB3067714D7 /* Companion.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Companion.entitlements; sourceTree = "<group>"; };
+		A2E1CA39A3E752F3A6E615F9 /* ReportRecovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportRecovery.swift; sourceTree = "<group>"; };
 		A63AC48415B3E06B3DF19E7C /* NearbyTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyTransport.swift; sourceTree = "<group>"; };
 		A8AC08B612B5611BC2C0E70A /* Transfer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transfer.swift; sourceTree = "<group>"; };
 		A8C2D95981C4529A55641059 /* ScoreWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ScoreWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -365,6 +369,7 @@
 				4ACE7D5F1D27F9AF9BE2A34C /* PersonalTools.swift */,
 				F89671B0A72FF6329E3E881C /* PrivacyInfo.xcprivacy */,
 				ABFAE6B1200A819C1C83666E /* ReportPages.swift */,
+				A2E1CA39A3E752F3A6E615F9 /* ReportRecovery.swift */,
 				F90FF780F39DEA84A5041EC0 /* RoutineReplayView.swift */,
 				20FF64392AF31CA37915DB78 /* Routines.swift */,
 				93F748666AB60109602D240A /* ScoreMoon.swift */,
@@ -445,6 +450,7 @@
 				B774ADC2900215AD144450B6 /* HomeSharing.swift */,
 				575A0E27DA9AE12EC72283BB /* LiveReadings.swift */,
 				BB90B646011F980C6479F312 /* Machines.swift */,
+				48A4DC7B774B7B52BD12EB6F /* MissingReports.swift */,
 				DD0D0F8E750A9F904C0D5B05 /* MyAirAccount.swift */,
 				53F4C1A509B0C28591004533 /* MyAirImport.swift */,
 				617B593D85B38B83ABEB0565 /* MyAirPDF.swift */,
@@ -718,6 +724,7 @@
 				74A2C7BA22801BE17DFE5F52 /* MetricDetails.swift in Sources */,
 				171627D3A4BB9F9F4FC87022 /* MicroReader.swift in Sources */,
 				FAD404B456B8920800786C9F /* Milestones.swift in Sources */,
+				05D56678B16752B694C2A409 /* MissingReports.swift in Sources */,
 				1AA4915B2953588131EEDAB0 /* MyAirAccount.swift in Sources */,
 				7C1A1F090BB22824212B5BBC /* MyAirImport.swift in Sources */,
 				9B94625BB1B9003587E79B79 /* MyAirPDF.swift in Sources */,
@@ -745,6 +752,7 @@
 				14359A5A47E9AA64313002CA /* ReportLayout.swift in Sources */,
 				77E347ACBAFA7A37F9F2FE41 /* ReportMonth.swift in Sources */,
 				4D0D2175610B5FF44DD6F01B /* ReportPages.swift in Sources */,
+				9961AFDEC33326321596BF2E /* ReportRecovery.swift in Sources */,
 				18FEE80A5E60E90BE0BA689B /* RoutineReplayView.swift in Sources */,
 				A427807F118139884F0D750E /* Routines.swift in Sources */,
 				1D7EAF348CE4C74FA576513A /* Sample.swift in Sources */,
@@ -822,6 +830,7 @@
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Read sleep stages for the night you select to compare them with your PAP therapy times.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "OpenSnooze compares your sleep stages with therapy sessions when you select a night. It only reads sleep data and never writes to Apple Health.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Find your nearby iPhone or iPad to sync reports, read HMS-CPAP reports or send selected events to your smart home.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Use your location while the app is open to suggest your home or travel machine for a missing report.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -853,6 +862,7 @@
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Read sleep stages for the night you select to compare them with your PAP therapy times.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "OpenSnooze compares your sleep stages with therapy sessions when you select a night. It only reads sleep data and never writes to Apple Health.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Find your nearby iPhone or iPad to sync reports, read HMS-CPAP reports or send selected events to your smart home.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Use your location while the app is open to suggest your home or travel machine for a missing report.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -902,7 +912,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 35;
+				CURRENT_PROJECT_VERSION = 36;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 42P2RC3MX3;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -1001,7 +1011,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 35;
+				CURRENT_PROJECT_VERSION = 36;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 42P2RC3MX3;
 				ENABLE_NS_ASSERTIONS = NO;

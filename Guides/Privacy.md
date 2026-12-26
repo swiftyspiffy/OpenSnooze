@@ -14,7 +14,7 @@ Use **Settings → Reports & files → Export & share** and select Save to Files
 date,usage_minutes,score,ahi,apnea_index,hypopnea_index,leak_p95_lpm,total_leak_p95_lpm,mask_pairs,provisional,sample,score_source,reading_scope
 ```
 
-OpenSnooze also reads the earlier 11-column CSV. `score_source` distinguishes `estimated`, `myAir`, `mini`, `dashboard` and `imported`. For a noon split, `reading_scope` is `noon_weighted_rates` for combined rates with the first report’s leak, or `noon_machine_day` for machine-day readings. Nightly webhook and MQTT messages may include these fields with the corresponding readings. The value `pdf_chart` marks estimates from myAir PDF charts. A blank scope means no recorded adjustment or chart estimate.
+OpenSnooze also reads the earlier 11-column CSV. `score_source` distinguishes `estimated`, `micro`, `myAir`, `mini`, `dashboard` and `imported`. For a noon split, `reading_scope` is `noon_weighted_rates` for combined rates with the first report’s leak, or `noon_machine_day` for machine-day readings. Nightly webhook and MQTT messages may include these fields with the corresponding readings. The value `pdf_chart` marks estimates from myAir PDF charts. A blank scope means no recorded adjustment or chart estimate.
 
 **Remove all reports and reminders** lets you keep Bluetooth monitoring and smart home settings, or select **Remove and stop sharing** to turn off monitoring and automatic sends too. Both options clear queued sends. Neither recalls copies already delivered.
 

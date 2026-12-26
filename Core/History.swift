@@ -174,11 +174,12 @@ struct Award: Codable, Sendable, Equatable {
 }
 
 enum ScoreSource: String, Codable, Sendable {
-    case estimated, dashboard, mini, myAir, imported
+    case estimated, micro, dashboard, mini, myAir, imported
 
     var label: String {
         switch self {
         case .estimated: String(localized: "OpenSnooze estimate")
+        case .micro: String(localized: "Micro estimate")
         case .dashboard: String(localized: "CpapDash index")
         case .mini: String(localized: "AirMini score")
         case .myAir: String(localized: "myAir score")
@@ -209,6 +210,7 @@ struct Night: Codable, Identifiable, Sendable, Equatable {
     var scoreSource: ScoreSource {
         switch scoreName {
         case "Estimated score": .estimated
+        case "Micro estimate": .micro
         case "CpapDash index": .dashboard
         case "AirMini score": .mini
         case nil, "myAir score": .myAir

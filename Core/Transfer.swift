@@ -114,7 +114,7 @@ enum Transfer {
                 else { throw Problem.invalid }
             }
         }
-        return AirSenseSummary.scoring(archive)
+        return archive.source == TranscendLog.source ? TranscendLog.scoring(archive) : AirSenseSummary.scoring(archive)
     }
 
     private static let columns = "date,usage_minutes,score,ahi,apnea_index,hypopnea_index,leak_p95_lpm,total_leak_p95_lpm,mask_pairs,provisional,sample"
@@ -156,6 +156,7 @@ enum Transfer {
             guard !v2 || ((f[11].isEmpty || source != nil) && (f[12].isEmpty || scope != nil)) else { throw Problem.invalidCSV }
             let name: String = switch source {
             case .estimated: "Estimated score"
+            case .micro: TranscendLog.scoreLabel
             case .myAir: "myAir score"
             case .mini: "AirMini score"
             case .dashboard: "CpapDash index"

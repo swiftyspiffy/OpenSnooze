@@ -81,7 +81,9 @@ private func fixture() -> Archive {
     let n = report.nights[0]
     #expect(n.day.iso == "2026-01-01")
     #expect(n.minutes == 60 && n.ahi == 2 && n.leak == 22)
-    #expect(n.score == nil && n.totalLeak == true)
+    #expect(n.score == 25 && n.totalLeak == true && n.scoreSource == .micro)
+    #expect(n.sealPoints == nil && n.maskPoints == nil && n.pairs == nil)
+    #expect(report.nights[1].score == 13) // 10/80, rounded up. No leak required.
     #expect(n.traces?.first?.points.count == 2)
     #expect(n.metrics?.contains { $0.name == "Maximum pressure" && $0.value == 11 } == true)
     #expect(report.nights[1].minutes == 50)

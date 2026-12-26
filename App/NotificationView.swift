@@ -450,7 +450,8 @@ private struct NotificationEditor: View {
     private func save(_ enable: Bool) {
         busy = true
         Task {
-            if await settings.save(rule, on: enable, archive: archive, selectedKey: library.selectedKey) { dismiss() }
+            let days = rule.event == .missing ? library.recordedDays : nil
+            if await settings.save(rule, on: enable, archive: archive, selectedKey: library.selectedKey, recorded: days) { dismiss() }
             else { failed = true }
             busy = false
         }
@@ -638,7 +639,7 @@ private struct NotificationSchedule: View {
 
     private var explanation: String {
         if rule.event == .missing {
-            return String(localized: "Pick a time after you usually wake up. Tap the reminder to check your connection. We check yesterday’s reporting date in the saved view and plan the next week each time you open the app.")
+            return String(localized: "Choose a time after waking up. Tap a reminder to open the last machine you used. You can set a home radius in Machines.")
         }
         if rule.event == .weekly {
             return String(localized: "Averages use the nights you saved in the previous seven days. If there are none, we’ll skip that recap.")

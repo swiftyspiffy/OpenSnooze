@@ -262,14 +262,23 @@ struct AirSenseScore: Equatable {
               let leak, leak.isFinite, leak >= 0, let ahi, ahi.isFinite, ahi >= 0
         else { return nil }
 
-        usage = minutes < 60 ? 0 : min(70, (minutes + 3) / 6)
+        usage = Self.usagePoints(minutes)
         // Below 17 L/min earns 20. Each two-unit band costs one point.
         seal = switch leak {
         case ..<17: 20
         case ..<55: 19 - (Int(leak) - 17) / 2
         default: 0
         }
-        events = switch ahi {
+        events = Self.eventPoints(ahi)
+        mask = Self.countPoints(pairs)
+    }
+
+    static func usagePoints(_ minutes: Int) -> Int {
+        minutes < 60 ? 0 : min(70, (minutes + 3) / 6)
+    }
+
+    static func eventPoints(_ ahi: Double) -> Int {
+        switch ahi {
         case ..<7: 5
         case ..<10: 4
         case ..<13: 3
@@ -277,7 +286,10 @@ struct AirSenseScore: Equatable {
         case ..<19: 1
         default: 0
         }
-        mask = switch pairs {
+    }
+
+    static func countPoints(_ count: Int) -> Int {
+        switch count {
         case 1, 2: 5
         case 3: 4
         case 4: 3

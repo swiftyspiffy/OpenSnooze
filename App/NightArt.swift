@@ -33,8 +33,14 @@ struct ScoreSegments: View {
     @Environment(\.accessibilityReduceMotion) private var reduced
     @Environment(\.dynamicTypeSize) private var size
     @State private var appeared = false
-    private let colors: [Color] = [.lagoon, .chartIndigo, .chartRose, .chartAmber]
-    private let names = [String(localized: "Usage"), String(localized: "Mask seal"), String(localized: "Events"), String(localized: "Mask on/off")]
+    var microScore: Int?
+    private var micro: Bool { microScore != nil }
+    private var maximum: CGFloat { micro ? 80 : 100 }
+    private var colors: [Color] { micro ? [.lagoon, .chartRose, .chartAmber] : [.lagoon, .chartIndigo, .chartRose, .chartAmber] }
+    private var names: [String] {
+        micro ? [String(localized: "Usage"), String(localized: "Events"), String(localized: "Sessions")]
+              : [String(localized: "Usage"), String(localized: "Mask seal"), String(localized: "Events"), String(localized: "Mask on/off")]
+    }
 
     var body: some View {
         let layout = size >= .xxLarge ? AnyLayout(VStackLayout(spacing: 16)) : AnyLayout(HStackLayout(spacing: 20))
@@ -42,14 +48,14 @@ struct ScoreSegments: View {
             ZStack {
                 Circle().stroke(Color.secondary.opacity(0.14), lineWidth: 13)
                 ForEach(points.indices, id: \.self) { index in
-                    let start = CGFloat(points.prefix(index).reduce(0, +)) / 100
-                    let length = max(0, CGFloat(points[index]) / 100 - 0.004)
+                    let start = CGFloat(points.prefix(index).reduce(0, +)) / maximum
+                    let length = max(0, CGFloat(points[index]) / maximum - 0.004)
                     Circle().trim(from: start, to: start + (appeared || reduced ? length : 0))
                         .stroke(colors[index], lineWidth: 13)
                         .rotationEffect(.degrees(-90))
                         .animation(reduced ? nil : .easeOut(duration: 0.65).delay(Double(index) * 0.13), value: appeared)
                 }
-                Text("\(points.reduce(0,+))").font(.system(size: 35, weight: .bold, design: .rounded))
+                Text("\(microScore ?? points.reduce(0, +))").font(.system(size: 35, weight: .bold, design: .rounded))
             }
             .frame(width: 104, height: 104).padding(8).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 7) {

@@ -175,6 +175,13 @@ struct MachineSection: View {
     var body: some View {
         Section {
             MachinePicker(library: library)
+            if library.book.machines.count > 1 {
+                NavigationLink {
+                    MachineAreaEditor(library: library)
+                } label: {
+                    Label("Home and travel", systemImage: "map")
+                }
+            }
             ForEach(library.book.machines) { machine in
                 Menu {
                     Button("Show only this machine") { library.change { $0.selected = machine.id } }

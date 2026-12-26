@@ -226,9 +226,9 @@ struct AlertRule: Codable, Equatable, Sendable {
         }.sorted()
     }
 
-    func missingDates(_ archive: Archive?, now: Date, calendar: Calendar = .current) -> [(date: Date, expected: Day)] {
+    func missingDates(_ archive: Archive?, now: Date, calendar: Calendar = .current, recorded: Set<Day>? = nil) -> [(date: Date, expected: Day)] {
         guard event == .missing, archive?.isSample != true else { return [] }
-        let found = Set((archive?.nights ?? []).filter(\.availableForAlert).map(\.day))
+        let found = recorded ?? Set((archive?.nights ?? []).filter(\.availableForAlert).map(\.day))
         return clockDates(after: now, calendar: calendar).compactMap { date in
             let expected = Day(local: date, zone: calendar.timeZone).advanced(-1)
             return found.contains(expected) ? nil : (date, expected)

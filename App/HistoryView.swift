@@ -360,6 +360,7 @@ struct TherapyReport: Transferable {
                         if metric == .score, night.score != nil {
                             switch night.scoreSource {
                             case .estimated: suffix = String(localized: " est.")
+                            case .micro: suffix = " Micro"
                             case .myAir: suffix = " myAir"
                             case .dashboard: suffix = " Dash"
                             case .mini: suffix = " Mini"

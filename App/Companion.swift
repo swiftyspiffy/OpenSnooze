@@ -74,7 +74,7 @@ import UserNotifications
                 WatchBridge.shared.retryRemoval()
                 HomeHub.shared.resume()
                 delegate.library.collectNights()
-                NotificationSettings.shared.refreshMissing(delegate.library.archive)
+                delegate.library.refreshMissing()
                 NotificationSettings.shared.refreshBedtime()
                 delegate.library.airSense.resume()
             default: break
@@ -207,7 +207,7 @@ struct Root: View {
         library.support.reviewPending && phase == .active && (selection == 0 || selection == 3) &&
         !StoreCapture.enabled && library.archive?.isSample != true && library.support.consent != .undecided &&
         !askingForMetrics && !reviewingImport && !library.showingNearby && !library.picking && !library.reading && !removing &&
-        !openConnections && library.incoming == nil && library.candidate == nil && library.connection == nil &&
+        !openConnections && !NotificationSettings.shared.pendingMissing && library.incoming == nil && library.candidate == nil && library.connection == nil &&
         library.problem == nil && reporting == nil && destination == nil
     }
 
@@ -306,6 +306,8 @@ struct Root: View {
             if StoreCapture.enabled { library.archive = .example() }
             else { askingForMetrics = library.support.consent == .undecided }
         }
+        .modifier(MissingReportRouting(library: library, ready: !askingForMetrics && library.connection == nil &&
+            !library.picking && library.candidate == nil && !library.showingNearby && destination == nil && journal.draft == nil))
         .onChange(of: openConnections && !askingForMetrics && library.connection == nil, initial: true) {
             if openConnections && !askingForMetrics && library.connection == nil {
                 openConnections = false

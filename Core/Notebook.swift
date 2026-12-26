@@ -54,6 +54,12 @@ struct SupplyLog: Identifiable, Equatable, Codable {
 struct Notebook: Codable, Equatable {
     var entries = [JournalEntry]()
     var supplies = [SupplyLog]()
+    var machineArea: MachineArea?
+
+    mutating func removeMachines(_ ids: Set<UUID>) {
+        supplies.removeAll { ids.contains($0.machine) }
+        if let area = machineArea, ids.contains(area.home) || ids.contains(area.travel) { machineArea = nil }
+    }
 
     mutating func save(_ entry: JournalEntry) {
         entries.removeAll { $0.day == entry.day }

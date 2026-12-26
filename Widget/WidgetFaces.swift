@@ -247,17 +247,17 @@ struct FortnightFace: View {
                         ForEach(0..<7, id: \.self) { index in
                             let day = end.advanced(week * 7 + index - 13)
                             let row = report.rows.first { $0.day == day }
+                            let intensity: Double = row.map { 0.13 + 0.35 * Double($0.minutes) / Double(peak) } ?? 0.04
+                            let label = (row?.estimated == true ? "≈" : "") + String(day.iso.suffix(2))
                             VStack(spacing: 2) {
-                                Text((row?.estimated == true ? "≈" : "") + String(day.iso.suffix(2))).font(.subheadline.bold())
+                                Text(label).font(.subheadline.bold())
                                 if large {
                                     Text(row.map { String(localized: "\($0.minutes / 60)h") } ?? "—").font(.caption)
                                     Text(row.map { String(localized: "\($0.minutes % 60)m") } ?? "").font(.caption2)
                                 } else if row == nil { Text("–").font(.caption2) }
                             }
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .background((vivid ? Color.mint : .primary)
-                                .opacity(row.map { 0.13 + 0.35 * Double($0.minutes) / Double(peak) } ?? 0.04),
-                                in: .rect(cornerRadius: 8))
+                            .background((vivid ? Color.mint : Color.primary).opacity(intensity), in: .rect(cornerRadius: 8))
                             .accessibilityElement(children: .ignore)
                             .accessibilityLabel(day.short + ", " + (row?.duration ?? String(localized: "No reading")))
                         }

@@ -13,7 +13,7 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
         let destination = ReportDestination.resolve(identifier: request.identifier, data: request.content.userInfo["destination"] as? Data)
         DispatchQueue.main.async {
             if let destination { NotificationSettings.shared.pendingDestination = destination }
-            if missing { UserDefaults.standard.set(true, forKey: "open.connections") }
+            if missing { NotificationSettings.shared.pendingMissing = true }
             completionHandler()
         }
     }
@@ -32,6 +32,7 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
 @MainActor @Observable final class NotificationSettings {
     static let shared = NotificationSettings()
     var pendingDestination: ReportDestination?
+    var pendingMissing = false
     private let center = UNUserNotificationCenter.current()
     private var enabled = Set<AlertEvent>()
     private(set) var extra = (try? JSONDecoder().decode([AlertRule].self,
@@ -109,7 +110,7 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
         [.summary, .weekly].filter { isOn($0) }.map { rule($0) } + extra
     }
 
-    func save(_ rule: AlertRule, on: Bool, archive: Archive? = nil, selectedKey: String? = nil) async -> Bool {
+    func save(_ rule: AlertRule, on: Bool, archive: Archive? = nil, selectedKey: String? = nil, recorded: Set<Day>? = nil) async -> Bool {
         guard rule.valid else { return false }
         return await perform { [self] in
             if on { try await permit() }
@@ -121,7 +122,7 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
             do {
                 if on {
                     let matches = anchor?.pairing == nil || anchor?.pairing?.uuidString == selectedKey
-                    try await schedule(rule, archive: matches ? archive : nil, anchor: anchor, machine: selectedKey.flatMap(UUID.init(uuidString:)))
+                    try await schedule(rule, archive: matches ? archive : nil, anchor: anchor, machine: selectedKey.flatMap(UUID.init(uuidString:)), recorded: recorded)
                 }
             } catch {
                 cancel(rule)
@@ -277,12 +278,12 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
         }
     }
 
-    func refreshMissing(_ archive: Archive?) {
+    func refreshMissing(_ archive: Archive?, recorded: Set<Day>) {
         guard isOn(.missing), let archive, !archive.isSample else { return }
         perform { [self] in
             guard isOn(.missing) else { return }
             cancel(rule(.missing))
-            try await schedule(rule(.missing), archive: archive)
+            try await schedule(rule(.missing), archive: archive, recorded: recorded)
         }
     }
 
@@ -290,7 +291,9 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
         let ids = await center.pendingNotificationRequests().filter {
             guard $0.identifier.hasPrefix(AlertEvent.missing.key + "."),
                   let date = $0.content.userInfo["expected"] as? String else { return false }
-            return archive.nights.contains { $0.day.iso == date && $0.availableForAlert }
+            // A background AirSense save can be for the idle machine.
+            // Let the full library resolve confirmed zero-use days on refresh.
+            return archive.nights.contains { $0.day.iso == date && $0.minutes > 0 }
         }.map(\.identifier)
         center.removePendingNotificationRequests(withIdentifiers: ids)
     }
@@ -355,10 +358,10 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
     }
 
     private func schedule(_ rule: AlertRule, archive: Archive?, anchor: Anchor? = nil,
-                          wakeNight: Night? = nil, passive: Bool = false, machine: UUID? = nil) async throws {
+                          wakeNight: Night? = nil, passive: Bool = false, machine: UUID? = nil, recorded: Set<Day>? = nil) async throws {
         let event = rule.event
         if event == .missing {
-            for (date, day) in rule.missingDates(archive, now: .now) {
+            for (date, day) in rule.missingDates(archive, now: .now, recorded: recorded) {
                 let parts = Calendar.current.dateComponents([.year,.month,.day,.hour,.minute,.weekday], from: date)
                 guard let weekday = parts.weekday else { continue }
                 try await add("\(rule.key).\(weekday)", rule.text(), rule.sound,

@@ -34,6 +34,7 @@ For PDFs, OpenSnooze saves the summaries and daily estimates without keeping the
 ## Connections you choose
 
 - **Bluetooth.** OpenSnooze reads AirSense 11 or Transcend Micro reports. Pairing AirSense can replace another connection. The AirSense key stays in this device’s Keychain. Choose **Forget pairing** to remove it. Optional listening can detect session changes and save reports while the app is in the background.
+- **Home and travel.** If you set a home radius for missing reports, the app checks your location while open to suggest a machine. The saved center, radius and machine choices stay in the protected notebook on this device. OpenSnooze keeps no location history and excludes the circle from reports, sync and feedback. Apple Maps supplies the map in the editor. To remove the circle, turn off **Use a home radius** in **Settings → Machines → Home and travel** and tap **Save**.
 - **Camera and pictures.** Scanning a [Home Assistant pairing code](Guides/HomeAssistant.md#connect-once) and reading an AirMini Dashboard picture happen on this device. OpenSnooze does not upload these images. Sending a screenshot with feedback is a separate choice.
 - **HMS-CPAP.** The app requests reports over HTTPS from the server you enter. Its operator can see those requests.
 - **Apple Health.** With permission, the app reads sleep stages to compare with therapy times on this device. It does not write to Health or include Health samples in reports, smart home updates, usage counts or logs. Revoke permission in Health.

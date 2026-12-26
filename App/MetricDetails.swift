@@ -213,14 +213,33 @@ private struct MetricHistory: View {
 struct ScoreDetails: View {
     let night: Night
     let archive: Archive
-    private var estimated: Bool { night.scoreSource == .estimated || archive.isSample }
+    private var estimated: Bool { night.scoreSource == .estimated || night.scoreSource == .micro || archive.isSample }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 ScoreCard(night: night, sample: archive.isSample)
                 Text(night.day.label).font(.headline).padding(.horizontal, 5)
-                if let usage = night.usagePoints, let seal = night.sealPoints, let events = night.eventPoints,
+                if night.scoreSource == .micro, let score = TranscendLog.Score(night), score.total == night.score {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("How the points add up").font(.title3.bold())
+                        ScoreSegments(points: [score.usage, score.events, score.sessions], microScore: score.total)
+                        Text(verbatim: "\(score.points)/80  →  \(score.total)/100")
+                            .font(.system(.title3, design: .rounded, weight: .bold))
+                        Text("The Micro estimate scales 80 points to 100. Total leak includes mask vent flow and does not affect the score.")
+                            .font(.callout).foregroundStyle(Color.detailText)
+                    }.panel()
+                    part(.summary(.usage), score.usage, 70, String(localized: "Under one hour earns 0. After that, divide the total minutes by 6 and round to the nearest point, up to 70."))
+                    part(.summary(.events), score.events, 5, String(localized: "Under 7 events per hour earns 5 points. One point comes off at each step of 7, 10, 13, 16 and 19."))
+                    part(.sessions, score.sessions, 5, String(localized: "One or two sessions earn 5 points. Three earn 4, four earn 3, five earn 1 and six or more earn 0."))
+                    if let leak = Trend.totalLeak.value(night) {
+                        NavigationLink {
+                            MetricDetails(trend: .totalLeak, night: night, archive: archive)
+                        } label: {
+                            LabeledContent("Total leak", value: Trend.totalLeak.format(leak)).panel()
+                        }
+                    }
+                } else if let usage = night.usagePoints, let seal = night.sealPoints, let events = night.eventPoints,
                    let mask = night.maskPoints, let score = night.score, usage + seal + events + mask == score {
                     VStack(alignment: .leading, spacing: 12) {
                         Text("How the points add up").font(.title3.bold()).fixedSize(horizontal: false, vertical: true)
@@ -243,7 +262,7 @@ struct ScoreDetails: View {
             }.frame(maxWidth: 600).padding(.horizontal).frame(maxWidth: .infinity)
         }
         .fitVerticalScroll().background(Color(uiColor: .systemGroupedBackground))
-        .navigationTitle(estimated ? ScoreSource.estimated.label : String(localized: "Nightly score"))
+        .navigationTitle(estimated ? night.scoreSource.label : String(localized: "Nightly score"))
         .navigationBarTitleDisplayMode(.inline).helpTools(.night, counting: .scoreViews)
     }
 

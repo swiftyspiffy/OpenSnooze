@@ -14,6 +14,44 @@ import Foundation
 /// (apneas + hypopneas) per hour of therapy, as MySleepDash computes it.
 enum TranscendLog {
     static let device = "transcend_micro"
+    static let source = "Transcend Micro"
+    static let scoreLabel = "Micro estimate"
+
+    // A Micro records completed therapy sessions, not mask removals. Total
+    // leak includes intentional vent flow and never earns or loses points.
+    struct Score: Equatable {
+        let usage: Int
+        let events: Int
+        let sessions: Int
+        var points: Int { usage + events + sessions }
+        var total: Int { (points * 100 + 40) / 80 }
+
+        init?(_ night: Night) {
+            guard (1...1500).contains(night.minutes), night.provisional != true,
+                  let ahi = night.ahi, ahi.isFinite, ahi >= 0,
+                  let value = Trend.sessions.value(night), let count = Int(exactly: value), count > 0
+            else { return nil }
+            usage = AirSenseScore.usagePoints(night.minutes)
+            events = AirSenseScore.eventPoints(ahi)
+            sessions = AirSenseScore.countPoints(count)
+        }
+    }
+
+    static func scoring(_ archive: Archive) -> Archive {
+        guard archive.source == source, !archive.isSample, !archive.incomplete else { return archive }
+        var result = archive
+        for (i, night) in archive.nights.enumerated() {
+            guard night.score == nil, night.scoreName == nil, night.usagePoints == nil,
+                  night.sealPoints == nil, night.eventPoints == nil, night.maskPoints == nil,
+                  night.totalLeak == true, night.pairs == nil, night.readingScope == nil,
+                  let score = Score(night) else { continue }
+            result.nights[i].score = score.total
+            result.nights[i].scoreName = scoreLabel
+            result.nights[i].usagePoints = score.usage
+            result.nights[i].eventPoints = score.events
+        }
+        return result
+    }
 
     struct Event: Equatable, Sendable {
         let date: Date
@@ -201,6 +239,6 @@ extension TranscendLog {
                                 leak:p95,timeline:timeline,traces:trace.points.isEmpty ? nil : [trace],metrics:stats,totalLeak:true))
         }
         guard !nights.isEmpty else { throw Problem.empty }
-        return Archive(source:"Transcend Micro",created:captured,zone:zone.identifier,nights:nights,device:"Transcend Micro")
+        return scoring(Archive(source: source, created: captured, zone: zone.identifier, nights: nights, device: source))
     }
 }

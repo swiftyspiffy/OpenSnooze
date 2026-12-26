@@ -498,6 +498,89 @@
           }
         }
       }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Местоположението ви при отворено приложение помага да предложим домашния или пътния апарат за липсващ отчет."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei geöffneter App anhand deines Standorts das Gerät für zu Hause oder unterwegs für einen fehlenden Bericht vorschlagen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use your location while the app is open to suggest your home or travel machine for a missing report."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar tu ubicación con la app abierta para sugerir el equipo de casa o de viaje cuando falta un informe."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kun sovellus on auki, sijaintisi perusteella ehdotetaan koti- tai matkalaitetta puuttuvaa raporttia varten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser votre position quand l’app est ouverte pour suggérer l’appareil du domicile ou de voyage en cas de rapport manquant."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa la posizione mentre l’app è aperta per suggerire l’apparecchio di casa o da viaggio se manca un rapporto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レポートがない場合に自宅用または旅行用の機器を提案するため、アプリを開いている間に位置情報を使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보고서가 없을 때 가정용 또는 여행용 기기를 제안하기 위해 앱이 열려 있는 동안 위치를 사용합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar sua localização com o app aberto para sugerir o aparelho de casa ou de viagem quando faltar um relatório."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Определять местоположение при открытом приложении, чтобы при отсутствии отчёта предложить домашний или дорожный аппарат."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Визначати місцеперебування у відкритій програмі, щоб у разі відсутності звіту запропонувати домашній або дорожній апарат."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 App 打开时使用你的位置，以便在缺少报告时推荐家用或旅行设备。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

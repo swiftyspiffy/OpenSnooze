@@ -80,7 +80,7 @@ extension MachineProfile {
         switch archive.source {
         case AirSenseSummary.source: "airsense_11"
         case HMS.source: "hms_cpap"
-        case "Transcend Micro": "transcend_micro"
+        case TranscendLog.source: TranscendLog.device
         default: archive.source.hasPrefix("AirMini") ? "airmini" : "other"
         }
     }

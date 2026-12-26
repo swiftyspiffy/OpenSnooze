@@ -303,22 +303,30 @@ private struct MissingNight: View {
     let archive: Archive
 
     var body: some View {
-        let reader = library.airSense
         let settings = NotificationSettings.shared
         let minute = settings.isOn(.missing) ? settings.rule(.missing).minute : 8 * 60
-        if !reader.readingAutomatically, reader.state.active != true,
-           let id = reader.historyID, library.book.machines.contains(where: {
-               $0.pairing == id && (library.book.selected == nil || library.book.selected == $0.id)
-           }) {
+        if let machine = library.recoveryMachine, library.airSense.state.active != true,
+           !library.airSense.readingAutomatically {
             TimelineView(.everyMinute) { tick in
-                if archive.missingLastNight(now: tick.date, after: minute) {
+                if archive.missingLastNight(now: tick.date, after: minute, recorded: library.recordedDays, localZone: .current) {
                     VStack(alignment: .leading, spacing: 8) {
                         Label("Missing report", systemImage: "calendar.badge.exclamationmark").font(.headline)
-                        LabeledContent("Last sync", value: reader.latestSync?.formatted(date: .abbreviated, time: .shortened) ?? "—")
-                            .font(.subheadline)
-                        Button("Connect or recover nights", systemImage: "arrow.triangle.2.circlepath") {
-                            library.connection = .airSense
-                        }.buttonStyle(.bordered)
+                        if machine.pairing != nil, machine.pairing == library.airSense.historyID {
+                            LabeledContent("Last sync", value: library.airSense.latestSync?.formatted(date: .abbreviated, time: .shortened) ?? "—")
+                                .font(.subheadline)
+                        } else if let last = machine.archive.nights.last(where: { $0.minutes > 0 }) {
+                            LabeledContent("Last night", value: last.day.label).font(.subheadline)
+                        }
+                        Button { library.recoverReport(from: machine) } label: {
+                            Label(machine.name, systemImage: "arrow.triangle.2.circlepath")
+                        }.buttonStyle(.borderedProminent)
+                        if library.book.machines.count > 1 {
+                            Menu("Using another machine?") {
+                                ForEach(library.book.machines) { other in
+                                    Button { library.recoverReport(from: other) } label: { MachineBadge(machine: other) }
+                                }
+                            }
+                        }
                     }.panel()
                 }
             }
@@ -464,7 +472,8 @@ private struct Breakdown: View {
                 case .events: tile(.summary(.events), String(localized: "Events / hour"), "waveform.path.ecg", .chartRose, night.eventPoints, 5)
                 case .mask:
                     if night.pairs == nil, Trend.sessions.value(night) != nil {
-                        tile(.sessions, String(localized: "Sessions"), "moon.zzz.fill", .chartAmber, nil, 5)
+                        let points = night.scoreSource == .micro ? TranscendLog.Score(night)?.sessions : nil
+                        tile(.sessions, String(localized: "Sessions"), "moon.zzz.fill", .chartAmber, points, 5)
                     } else {
                         tile(.summary(.mask), String(localized: "Mask on/off"), "facemask.fill", .chartAmber, night.maskPoints, 5)
                     }

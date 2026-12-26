@@ -11,7 +11,7 @@ extension ScoreSnapshot {
         guard !archive.isSample, score == nil, let previous = archive.nights.last,
               previous.day == day, previous.minutes == minutes else { return false }
         if previous.provisional == true && previous.minutes == 0 { return previous.score == nil }
-        return previous.scoreName == AirSenseScore.label
+        return previous.scoreName == AirSenseScore.label || previous.scoreSource == .micro
     }
 }
 

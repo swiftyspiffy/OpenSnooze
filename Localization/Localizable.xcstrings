@@ -30310,6 +30310,88 @@
         }
       }
     },
+    "By default, use the last machine you used. With a radius, use Home inside the circle and Travel outside. If location is uncertain, use the last machine.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По подразбиране се използва последният използван апарат. В кръга се избира домашният, а извън него — пътният. При неясно местоположение се използва последният апарат."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardmäßig gilt das zuletzt verwendete Gerät. Innerhalb des Kreises gilt das Gerät für zu Hause, außerhalb das Reisegerät. Bei ungenauem Standort gilt das zuletzt verwendete Gerät."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By default, use the last machine you used. With a radius, use Home inside the circle and Travel outside. If location is uncertain, use the last machine."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por defecto se usa el último equipo utilizado. Dentro del círculo se elige el de casa y fuera, el de viaje. Si la ubicación es incierta, se usa el último equipo utilizado."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oletuksena käytetään viimeksi käytettyä laitetta. Ympyrän sisällä valitaan kotilaite ja ulkopuolella matkalaite. Jos sijainti on epävarma, käytetään viimeisintä laitetta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Par défaut, le dernier appareil utilisé est sélectionné. Dans le cercle, l’app choisit l’appareil du domicile et en dehors, celui de voyage. Si la position est incertaine, le dernier appareil utilisé est retenu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di norma si usa l’ultimo apparecchio utilizzato. Dentro il cerchio si sceglie quello di casa, fuori quello da viaggio. Se la posizione è incerta, si usa l’ultimo apparecchio utilizzato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通常は最後に使った機器を選びます。半径を設定すると、円内では自宅用、円外では旅行用を選びます。位置が不確かな場合は最後に使った機器を選びます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본적으로 마지막에 사용한 기기를 선택합니다. 원 안에서는 가정용, 밖에서는 여행용 기기를 선택합니다. 위치가 불확실하면 마지막에 사용한 기기를 선택합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por padrão, é usado o último aparelho utilizado. Dentro do círculo, é escolhido o de casa e fora, o de viagem. Em caso de localização incerta, vale o último aparelho utilizado."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По умолчанию выбирается последний использованный аппарат. Внутри круга выбирается домашний, а за пределами круга — дорожный. Если местоположение неточное, выбирается последний аппарат."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Типово вибирається останній використаний апарат. У межах кола вибирається домашній, а поза ним — дорожній. Якщо місцеперебування неточне, вибирається останній апарат."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认选择上次使用的设备。设置半径后，圈内选择家用设备，圈外选择旅行设备。位置不确定时选择上次使用的设备。"
+          }
+        }
+      }
+    },
     "Calendar": {
       "localizations": {
         "bg": {
@@ -38678,6 +38760,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "选择一台设备以查看原始读数。"
+          }
+        }
+      }
+    },
+    "Choose a time after waking up. Tap a reminder to open the last machine you used. You can set a home radius in Machines.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете час след събуждане. Докоснете напомнянето, за да отворите последния използван апарат. В „Апарати“ можете да зададете радиус около дома."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle eine Zeit nach dem Aufwachen. Tippe auf die Erinnerung, um das zuletzt verwendete Gerät zu öffnen. Unter „Geräte“ kannst du einen Umkreis für zu Hause festlegen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a time after waking up. Tap a reminder to open the last machine you used. You can set a home radius in Machines."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una hora después de despertarte. Toca un recordatorio para abrir el último equipo que usaste. Puedes fijar un radio alrededor de casa en Equipos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse aika heräämisen jälkeen. Avaa viimeksi käyttämäsi laite napauttamalla muistutusta. Voit asettaa kotialueen säteen kohdassa Laitteet."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez une heure après le réveil. Touchez un rappel pour ouvrir le dernier appareil utilisé. Vous pouvez définir un rayon autour du domicile dans Appareils."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli un orario dopo il risveglio. Tocca il promemoria per aprire l’ultimo apparecchio usato. Puoi impostare un raggio intorno a casa in Apparecchi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "起床後の時刻を選択してください。リマインダーをタップすると最後に使った機器が開きます。「機器」で自宅からの半径を設定できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기상 후 시간을 선택하세요. 미리 알림을 탭하면 마지막에 사용한 기기가 열립니다. 기기에서 집 주변 반경을 설정할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha um horário após acordar. Toque no lembrete para abrir o último aparelho usado. Em Aparelhos, você pode definir um raio ao redor de casa."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите время после пробуждения. Коснитесь напоминания, чтобы открыть последний использованный аппарат. В разделе «Аппараты» можно задать радиус вокруг дома."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть час після пробудження. Торкніться нагадування, щоб відкрити останній використаний апарат. У розділі «Апарати» можна задати радіус навколо дому."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择起床后的时间。轻点提醒可打开上次使用的设备。你可以在“设备”中设置住家半径。"
           }
         }
       }
@@ -70144,6 +70308,88 @@
         }
       }
     },
+    "Home and travel": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У дома и на път"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu Hause und unterwegs"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home and travel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En casa y de viaje"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kotona ja matkalla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domicile et voyage"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A casa e in viaggio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自宅と旅行先"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "집과 여행지"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em casa e em viagem"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дома и в поездке"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удома й у дорозі"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "居家和旅行"
+          }
+        }
+      }
+    },
     "Honey": {
       "localizations": {
         "bg": {
@@ -87580,6 +87826,88 @@
         }
       }
     },
+    "Micro estimate": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оценка за Micro"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micro-Schätzung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micro estimate"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimación de Micro"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micro-arvio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimation Micro"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stima Micro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micro の推定スコア"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micro 추정 점수"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimativa do Micro"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оценка для Micro"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оцінка для Micro"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micro 估算分数"
+          }
+        }
+      }
+    },
     "Middle": {
       "extractionState": "manual",
       "localizations": {
@@ -101146,6 +101474,88 @@
         }
       }
     },
+    "One or two sessions earn 5 points. Three earn 4, four earn 3, five earn 1 and six or more earn 0.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Една или две сесии носят 5 точки. Три носят 4, четири — 3, пет — 1, а шест или повече — 0."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine oder zwei Sitzungen ergeben 5 Punkte. Drei ergeben 4, vier 3, fünf 1 und sechs oder mehr 0."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One or two sessions earn 5 points. Three earn 4, four earn 3, five earn 1 and six or more earn 0."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una o dos sesiones suman 5 puntos. Tres suman 4, cuatro suman 3, cinco suman 1 y seis o más suman 0."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhdestä tai kahdesta jaksosta saa 5 pistettä, kolmesta 4, neljästä 3, viidestä 1 ja vähintään kuudesta 0."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une ou deux séances valent 5 points. Trois en valent 4, quatre en valent 3, cinq en valent 1 et six ou plus en valent 0."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una o due sessioni valgono 5 punti. Tre ne valgono 4, quattro 3, cinque 1 e sei o più 0."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セッション数が1～2回なら5点、3回なら4点、4回なら3点、5回なら1点、6回以上なら0点です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세션이 1~2회이면 5점, 3회이면 4점, 4회이면 3점, 5회이면 1점, 6회 이상이면 0점입니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma ou duas sessões valem 5 pontos. Três valem 4, quatro valem 3, cinco valem 1 e seis ou mais valem 0."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За один или два сеанса начисляется 5 баллов, за три — 4, за четыре — 3, за пять — 1, за шесть и более — 0."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За один або два сеанси нараховується 5 балів, за три — 4, за чотири — 3, за п’ять — 1, за шість і більше — 0."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 或 2 次治疗得 5 分，3 次得 4 分，4 次得 3 分，5 次得 1 分，6 次及以上得 0 分。"
+          }
+        }
+      }
+    },
     "One row in n8n": {
       "localizations": {
         "bg": {
@@ -109684,88 +110094,6 @@
         }
       }
     },
-    "Pick a time after you usually wake up. Tap the reminder to check your connection. We check yesterday’s reporting date in the saved view and plan the next week each time you open the app.": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Изберете час след обичайното ви събуждане. Докоснете напомнянето, за да проверите връзката си. Проверяваме датата на отчета от вчера в запаметената версия и планираме следващата седмица всеки път, когато отваряте приложението."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wählen Sie eine Zeit, nachdem Sie normalerweise aufwachen. Tippen Sie auf die Erinnerung, um Ihre Verbindung zu überprüfen. Wir überprüfen das Berichtsdatum von gestern in der gespeicherten Ansicht und planen die nächste Woche, wenn Sie die App öffnen."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pick a time after you usually wake up. Tap the reminder to check your connection. We check yesterday’s reporting date in the saved view and plan the next week each time you open the app."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seleccione una hora después de que usualmente se despierte. Toque el recordatorio para verificar su conexión. Verificamos la fecha de informe de ayer en la vista guardada y planificamos la próxima semana cada vez que abre la aplicación."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Valitse aika sen jälkeen, kun heräät tavallisesti. Napsauta muistutusta tarkistaa yhteys. Tarkistamme eilen  raportointipäivän tallennettuna näkyvillä ja suunnitellaan seuraavaa viikkoa joka kerta kun avaat sovelluksen."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisissez une heure après votre réveil habituel. Appuyez sur le rappel pour vérifier votre connexion. Nous vérifions la date de déclaration d'hier dans la vue enregistrée et planifions la semaine prochaine chaque fois que vous ouvrez l'application."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Selezionare un'ora dopo che si sveglia di solito. Toccare il promemoria per verificare la connessione. Controlliamo la data di segnalazione di ieri nella vista salvata e pianificare la settimana successiva ogni volta che si apre l'app."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "通常の覚醒後、時間を選択します。接続を確認するために 提示にタップします。保存された表示で昨日の報告日期をチェックし、アプリを開くたびに次の週を計画します。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "보통 깨어난 후의 시간을 선택하세요. 연결을 확인하기 위해 상기 시기를 누르세요. 저장된 뷰에서 어제의 보고 날짜를 확인하고 앱을 열 때마다 다음 주를 계획합니다."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escolha uma hora depois de acordar normalmente. Toque no lembrete para verificar a sua conexão. Verificamos a data de relatórios de ontem na vista guardada e planejamos a próxima semana cada vez que você abre o aplicativo."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выберите время после того, как вы обычно просыпаетесь. Нажмите на напоминание, чтобы проверить связь. Мы проверяем дату сообщения вчера в сохраненном изображении и планируем следующую неделю каждый раз, когда вы открываете приложение."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Виберіть час після того, як ви зазвичай прокидаєтеся. Натисніть нагадування, щоб перевірити свій підключення. Ми перевіряємо дату звіту вчора в збереженому вигляду і плануємо наступний тиждень кожен раз, коли ви відкриєте додаток."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在您通常醒来后，选择一个时间。点击提醒，以检查您的连接.我们在保存的视图中检查昨天的报道日期，并每次打开应用程序，计划下周。"
-          }
-        }
-      }
-    },
     "Pick the time here, then choose your days below.": {
       "localizations": {
         "bg": {
@@ -113378,6 +113706,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "呼吸暂停事件指数 (RERAs)"
+          }
+        }
+      }
+    },
+    "Radius": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Радиус"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umkreis"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radius"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Säde"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rayon"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raggio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "半径"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "반경"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raio"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Радиус"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Радіус"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "半径"
           }
         }
       }
@@ -146733,6 +147143,88 @@
         }
       }
     },
+    "Tap the map to move the center. The circle stays on this device. Location is checked only while the app is open.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Докоснете картата, за да преместите центъра. Кръгът се пази на това устройство. Местоположението се проверява само докато приложението е отворено."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf die Karte, um den Mittelpunkt zu verschieben. Der Kreis bleibt auf diesem Gerät. Der Standort wird nur bei geöffneter App geprüft."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the map to move the center. The circle stays on this device. Location is checked only while the app is open."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca el mapa para mover el centro. El círculo se guarda en este dispositivo. La ubicación solo se consulta con la app abierta."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siirrä keskipistettä napauttamalla karttaa. Ympyrä säilyy tällä laitteella. Sijainti tarkistetaan vain sovelluksen ollessa auki."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez la carte pour déplacer le centre. Le cercle reste sur cet appareil. La position est vérifiée uniquement quand l’app est ouverte."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca la mappa per spostare il centro. Il cerchio resta su questo dispositivo. La posizione viene controllata solo con l’app aperta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "地図をタップして中心を移動します。円の情報はこのデバイスにのみ保存され、位置情報の確認はアプリを開いている間だけ行われます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지도를 탭하면 중심이 이동합니다. 원 정보는 이 기기에만 저장됩니다. 앱이 열려 있을 때만 위치를 확인합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque no mapa para mover o centro. O círculo fica neste dispositivo. A localização só é verificada com o app aberto."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Коснитесь карты, чтобы переместить центр. Круг сохраняется на этом устройстве. Местоположение проверяется только при открытом приложении."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Торкніться карти, щоб перемістити центр. Коло зберігається на цьому пристрої. Місцеперебування перевіряється, лише коли програму відкрито."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻点地图移动中心。圆形区域仅保存在此设备上。仅在 App 打开时检查位置。"
+          }
+        }
+      }
+    },
     "Tap the screen name above to switch designs or make your own copy.": {
       "localizations": {
         "bg": {
@@ -150102,6 +150594,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "设备在读取过程中断开连接。请靠近设备并重试。"
+          }
+        }
+      }
+    },
+    "The Micro estimate scales 80 points to 100. Total leak includes mask vent flow and does not affect the score.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оценката за Micro преобразува 80 точки в 100. Общият теч включва потока през отворите на маската и не влияе на оценката."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Micro-Schätzung rechnet 80 Punkte auf 100 um. Die Gesamtleckage umfasst die Maskenentlüftung und beeinflusst die Punktzahl nicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Micro estimate scales 80 points to 100. Total leak includes mask vent flow and does not affect the score."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La estimación de Micro convierte 80 puntos a una escala de 100. La fuga total incluye el flujo de ventilación de la mascarilla y no afecta a la puntuación."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micro-arvio muuntaa 80 pistettä sadan pisteen asteikolle. Kokonaisvuoto sisältää maskin poistoilmavirran eikä vaikuta pisteisiin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’estimation Micro convertit 80 points sur une échelle de 100. La fuite totale inclut le débit de ventilation du masque et n’influe pas sur le score."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La stima Micro converte 80 punti su una scala di 100. La perdita totale include il flusso di sfiato della maschera e non influisce sul punteggio."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micro の推定スコアは80点満点を100点満点に換算します。総リークにはマスクの排気流量も含まれるため、点数には影響しません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micro 추정 점수는 80점 만점을 100점으로 환산합니다. 총 누출량에는 마스크 배기량이 포함되며 점수에 영향을 주지 않습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A estimativa do Micro converte 80 pontos para uma escala de 100. A fuga total inclui o fluxo de ventilação da máscara e não afeta a pontuação."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оценка для Micro переводит 80 баллов в 100-балльную шкалу. Общая утечка включает поток через вентиляционные отверстия маски и не влияет на баллы."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оцінка для Micro переводить 80 балів у 100-бальну шкалу. Загальний витік включає потік через вентиляційні отвори маски й не впливає на бали."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micro 估算分数将 80 分换算为百分制。总漏气量包含面罩排气气流，不影响评分。"
           }
         }
       }
@@ -168411,6 +168985,88 @@
         }
       }
     },
+    "Use a home radius": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Използване на радиус около дома"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umkreis für zu Hause verwenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use a home radius"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar un radio alrededor de casa"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käytä kotialueen sädettä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser un rayon autour du domicile"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa un raggio intorno a casa"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自宅からの半径を使う"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "집 주변 반경 사용"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar um raio ao redor de casa"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Использовать радиус вокруг дома"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використовувати радіус навколо дому"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用住家半径"
+          }
+        }
+      }
+    },
     "Use a notification only. A missed alert can’t tell you whether the doors are secure.": {
       "localizations": {
         "bg": {
@@ -168735,6 +169391,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用现有 MQTT 经纪人 Home Assistant 传感器，连接 Home Assistant 给同一个经纪人， MQTT 发现。"
+          }
+        }
+      }
+    },
+    "Use current location": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Използване на текущото местоположение"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktuellen Standort verwenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use current location"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar ubicación actual"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käytä nykyistä sijaintia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser ma position actuelle"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa posizione attuale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在地を使う"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 위치 사용"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar localização atual"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Использовать текущее местоположение"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використовувати поточне місце перебування"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用当前位置"
           }
         }
       }
