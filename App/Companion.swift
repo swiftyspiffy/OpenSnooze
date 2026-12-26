@@ -235,7 +235,8 @@ struct Root: View {
     }
 
     private var reviewReady: Bool {
-        !bedside && library.support.reviewPending && phase == .active && (selection == 0 || selection == 3) &&
+        !bedside && library.support.reviewPending && phase == .active && journal.draft == nil &&
+        (selection == 0 || selection == 3) &&
         !StoreCapture.enabled && library.archive?.isSample != true && library.support.consent != .undecided &&
         !askingForMetrics && !reviewingImport && !library.showingNearby && !library.picking && !library.reading && !removing &&
         !openConnections && NotificationSettings.shared.pending == nil && library.incoming == nil && library.candidate == nil && library.connection == nil &&
@@ -246,12 +247,20 @@ struct Root: View {
         guard reviewReady else { return }
         // Let the save confirmation finish. A system sheet can outlive its SwiftUI binding.
         do { try await Task.sleep(for: .seconds(library.receipt?.imported == nil ? 4 : 11)) } catch { return }
+        #if DEBUG
+        let isBeta = false
+        #else
+        // Never prompt for sign-in or force a receipt refresh. If the transaction
+        // isn't available, try again the next time the report becomes active.
+        guard case .verified(let transaction) = try? await AppTransaction.shared else { return }
+        let isBeta = transaction.environment == .sandbox
+        #endif
         for _ in 0..<60 {
             guard !Task.isCancelled, reviewReady else { return }
             let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
                 .filter { $0.activationState == .foregroundActive }.compactMap(\.keyWindow)
             if !windows.isEmpty && windows.allSatisfy({ $0.rootViewController?.presentedViewController == nil }) {
-                if library.support.takeReviewRequest() { requestReview() }
+                if library.support.takeReviewRequest(isBeta: isBeta) { requestReview() }
                 return
             }
             do { try await Task.sleep(for: .seconds(1)) } catch { return }

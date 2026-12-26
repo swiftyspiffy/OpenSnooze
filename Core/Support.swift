@@ -414,6 +414,11 @@ struct SupportAPI: Sendable {
         queueReview()
     }
 
+    func didSyncNearby(first: Bool, inSetup: Bool, hasSavedReports: Bool) {
+        guard first, inSetup, hasSavedReports else { return }
+        queueReview()
+    }
+
     private func queueReview() {
         guard !reviewPending, !defaults.bool(forKey: Self.requestedKey) else { return }
         reviewPending = true
@@ -425,10 +430,12 @@ struct SupportAPI: Sendable {
         defaults.removeObject(forKey: Self.pendingKey)
     }
 
-    func takeReviewRequest() -> Bool {
+    func takeReviewRequest(isBeta: Bool = false) -> Bool {
         guard reviewPending, !defaults.bool(forKey: Self.requestedKey) else { return false }
-        defaults.set(true, forKey: Self.requestedKey)
+        // TestFlight suppresses the sheet. Leave the first public success eligible.
         cancelPendingReview()
+        guard !isBeta else { return false }
+        defaults.set(true, forKey: Self.requestedKey)
         return true
     }
 

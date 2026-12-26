@@ -312,6 +312,35 @@ private func json(_ request: URLRequest) throws -> [String: Any] {
     #expect(!launch().reviewPending)
 }
 
+@Test @MainActor func nearbySetupNeedsAFirstForegroundSuccessWithRealReports() {
+    let name = UUID().uuidString
+    let defaults = UserDefaults(suiteName: name)!
+    defer { defaults.removePersistentDomain(forName: name) }
+    let support = AppSupport(details: details, defaults: defaults, api: nil)
+    support.didSyncNearby(first: true, inSetup: false, hasSavedReports: true)
+    support.didSyncNearby(first: false, inSetup: true, hasSavedReports: true)
+    support.didSyncNearby(first: true, inSetup: true, hasSavedReports: false)
+    #expect(!support.reviewPending)
+    support.didSyncNearby(first: true, inSetup: true, hasSavedReports: true)
+    #expect(support.takeReviewRequest())
+    support.didSaveImport(isSample: false)
+    #expect(!support.takeReviewRequest())
+}
+
+@Test @MainActor func testFlightDoesNotSpendTheFirstStoreReview() {
+    let name = UUID().uuidString
+    let defaults = UserDefaults(suiteName: name)!
+    defer { defaults.removePersistentDomain(forName: name) }
+    let beta = AppSupport(details: details, defaults: defaults, api: nil)
+    beta.didSaveImport(isSample: false)
+    #expect(!beta.takeReviewRequest(isBeta: true))
+    let store = AppSupport(details: details, defaults: defaults, api: nil)
+    #expect(!store.reviewPending)
+    store.didConnectMachine(isSample: false)
+    #expect(store.takeReviewRequest())
+    #expect(!store.takeReviewRequest())
+}
+
 @Test @MainActor func connectingAndSavingShareOneRequestAndRespectPriorInstalls() {
     let name = UUID().uuidString
     let defaults = UserDefaults(suiteName: name)!

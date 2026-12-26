@@ -508,6 +508,10 @@ import UIKit
                     }
                     guard !Task.isCancelled, connection === link else { return }
                     if previous != result {
+                        // Only a confirmed initial exchange in the setup screen qualifies.
+                        library.support.didSyncNearby(first: lastSuccess == nil,
+                                                      inSetup: library.showingNearby && !activeWindows.isEmpty,
+                                                      hasSavedReports: library.saved && library.archive?.isSample == false)
                         let stamp = Date.now
                         lastSuccess = stamp
                         try? JSONEncoder().encode(stamp).write(to: receipt, options: reportOptions)
