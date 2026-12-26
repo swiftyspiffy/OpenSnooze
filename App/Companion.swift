@@ -715,7 +715,6 @@ struct SettingsView: View {
     @Binding var removing: Bool
     @State private var customizing = false
     @State private var editingBedside = false
-    @AppStorage(BedsideLaunch.key) private var autoBedside = true
     @State private var undoing = false
     @AppStorage("highContrast") private var highContrast = false
     @AppStorage("morningGreeting") private var greeting = true
@@ -796,7 +795,6 @@ struct SettingsView: View {
                 Button { customizing = true } label: {
                     row(String(localized: "Customize Night"), "rectangle.3.group", .purple)
                 }
-                Toggle("Open Bedside when therapy starts", isOn: $autoBedside)
                 Button { editingBedside = true } label: {
                     row(String(localized: "Customize Bedside"), "moon.stars.fill", .indigo)
                 }

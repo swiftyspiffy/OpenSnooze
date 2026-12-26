@@ -51,7 +51,7 @@ On the Night screen and in History, the ring fills in proportion to the score. T
 <img src="Images/bedside.png" width="384" alt="A dim clock showing 10:30 with Keep screen on switched on.">
 
 1. [Connect your AirSense 11](Machines.md#airsense-11-pairing) and turn on **Keep connected**. Bedside opens when the machine confirms therapy and OpenSnooze is active and unlocked. If you set a delay under **Confirm start after**, Bedside waits for confirmation.
-2. Tap **Done** to leave Bedside for this session. To disable automatic opening, turn off **Settings → Open Bedside when therapy starts**. Tapping a **Session started** notification opens Bedside even with that setting off. Unlock the app first if prompted. You can also open it from **Night → … → Bedside mode** or **Settings → Connection & activity → Bedside mode**.
+2. Tap **Done** to leave Bedside for this session. To disable automatic opening, go to **Settings → Customize Bedside → Style**, turn off **Open Bedside when therapy starts** and tap **Save**. Tapping a **Session started** notification opens Bedside even with that setting off. Unlock the app first if prompted. You can also open it from **Night → … → Bedside mode** or **Settings → Connection & activity → Bedside mode**.
 3. Swipe up to brighten Bedside or down to dim it. The sun button switches between dim and full brightness. The app remembers the level without changing your phone’s brightness.
 4. Tap the clock or readings to cycle through this design’s colors and reveal the controls. **Keep screen on** keeps Bedside awake during therapy. Controls fade after eight seconds unless you disable fading or use VoiceOver or Switch Control.
 

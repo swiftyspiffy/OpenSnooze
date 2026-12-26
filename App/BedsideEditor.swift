@@ -5,6 +5,8 @@ struct BedsideEditor: View {
     @Environment(\.dynamicTypeSize) private var type
     @AppStorage(BedsideScreens.key) private var stored = Data()
     @State private var library = BedsideScreens.load(UserDefaults.standard.data(forKey: BedsideScreens.key) ?? Data())
+    @AppStorage(BedsideLaunch.key) private var autoBedside = true
+    @State private var pendingAutoBedside: Bool?
     @State private var tab = Tab.style
     @State private var previewing = false
     @State private var renaming = false
@@ -34,7 +36,14 @@ struct BedsideEditor: View {
                         tabs.padding(.horizontal, 16).padding(.vertical, 10)
                         List {
                             switch tab {
-                            case .style: BedsideStyleOptions(screen: $library.current)
+                            case .style:
+                                Section {
+                                    Toggle("Open Bedside when therapy starts", isOn: Binding(
+                                        get: { pendingAutoBedside ?? autoBedside },
+                                        set: { pendingAutoBedside = $0 }
+                                    ))
+                                }
+                                BedsideStyleOptions(screen: $library.current)
                             case .layout: BedsideLayoutOptions(screen: $library.current)
                             case .readings: readingOptions
                             }
@@ -54,6 +63,7 @@ struct BedsideEditor: View {
                     Button("Save") {
                         guard let data = try? JSONEncoder().encode(library) else { return }
                         stored = data
+                        if let pendingAutoBedside { autoBedside = pendingAutoBedside }
                         dismiss()
                     }
                 }
