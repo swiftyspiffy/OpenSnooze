@@ -1,5 +1,62 @@
 import Foundation
 
+/// Only a completed log record establishes that therapy stopped. A Bluetooth
+/// connection is just an opportunity to check the log.
+struct MicroSync {
+    struct Target: Codable, Equatable {
+        let machine: UUID
+        let device: UUID
+    }
+
+    struct Pending: Codable {
+        let target: Target
+        let report: Archive
+        let notified: Bool
+    }
+
+    // Some firmware drops an idle connection. Avoid repeated full downloads
+    // on rapid reconnects, but check again after time away or a foreground wake.
+    private(set) var lastRead: Date?
+    private var disconnected: Date?
+
+    mutating func finished(at now: Date) {
+        lastRead = now
+        disconnected = nil
+    }
+
+    mutating func lostLink(at now: Date) { disconnected = now }
+
+    func shouldRead(at now: Date, foreground: Bool = false) -> Bool {
+        guard let lastRead else { return true }
+        let elapsed = now.timeIntervalSince(lastRead)
+        if elapsed < 0 || elapsed >= (foreground ? 60 : 900) { return true }
+        return disconnected.map { now.timeIntervalSince($0) >= 20 } ?? false
+    }
+}
+
+extension MachineLibrary {
+    // An automatic read may only extend the remembered history. Avoid
+    // replacing a full day with the tail of a rolling log, or replaying old
+    // entries just because their scores or the capture timestamp changed.
+    func microUpdate(_ report: Archive, for id: UUID) throws -> ImportPlan? {
+        guard !report.incomplete, !report.isSample, report.source == TranscendLog.source,
+              let previous = matching(report, pairing: nil).first(where: { $0.id == id })?.archive,
+              let last = previous.nights.last?.intervals.last?.end else { throw Transfer.Problem.invalid }
+        var delta = report
+        let saved = Dictionary(uniqueKeysWithValues: previous.nights.map { ($0.day, $0) })
+        delta.nights = report.nights.filter { night in
+            guard night.provisional != true, night.timeline?.last?.kind == .therapyStop,
+                  let end = night.intervals.last?.end, end > last else { return false }
+            guard let old = saved[night.day] else { return true }
+            return !old.intervals.isEmpty && night.intervals.starts(with: old.intervals)
+        }
+        guard !delta.nights.isEmpty else { return nil }
+        let plan = try preview(delta, target: id)
+        guard plan.machine.id == id, plan.added + plan.updated > 0 else { return nil }
+        return plan
+    }
+}
+
 /// Decodes the Transcend Micro’s compliance event log (the R02 reply) into nights.
 ///
 /// The reply is ASCII hex bytes separated by spaces. Every 5 bytes are one event

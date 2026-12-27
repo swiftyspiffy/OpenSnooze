@@ -104,6 +104,7 @@ import UserNotifications
                 WatchBridge.shared.retryRemoval()
                 HomeHub.shared.resume()
                 delegate.library.collectNights()
+                delegate.library.microMonitor.checkWhileActive()
                 delegate.library.refreshMissing()
                 NotificationSettings.shared.refreshBedtime()
                 delegate.library.airSense.resume()

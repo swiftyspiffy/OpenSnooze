@@ -9,10 +9,32 @@ import WidgetKit
     var cardURL: URL?
     var cardDrop: NSItemProvider?
     var screenshotDrop: [NSItemProvider] = []
-    var connection: Connection?
+    var connection: Connection? {
+        didSet {
+            if oldValue == .micro || connection == .micro { refreshMicroSync() }
+        }
+    }
     var incoming: Archive?
     let airSense = AirSenseReader()
     let micro = MicroReader()
+    let microMonitor = MicroReader()
+    var reconnectMicro = UserDefaults.standard.object(forKey: "micro.reconnect") as? Bool ?? true {
+        didSet {
+            UserDefaults.standard.set(reconnectMicro, forKey: "micro.reconnect")
+            if !reconnectMicro { syncMicro = false }
+        }
+    }
+    var syncMicro = UserDefaults.standard.bool(forKey: "micro.sync") {
+        didSet {
+            UserDefaults.standard.set(syncMicro, forKey: "micro.sync")
+            if syncMicro { micro.stop() }
+            else {
+                do { try discardPendingMicro() }
+                catch { ActivityHistory.shared.log(.micro, .failure(error), issue: .remove) }
+            }
+            refreshMicroSync()
+        }
+    }
     var microReview: UUID?
     var findMicro = false
     // Core Bluetooth identifiers are local to this installation. Never put
@@ -24,6 +46,92 @@ import WidgetKit
     func microDevice(for machine: UUID) -> UUID? {
         microDevices[machine.uuidString].flatMap(UUID.init(uuidString:))
     }
+
+    private var microTarget: MicroSync.Target? {
+        guard reconnectMicro, syncMicro else { return nil }
+        // The report can be protected during a Core Bluetooth relaunch.
+        // Restore only the last known local binding until we can recheck it.
+        let machine = archive == nil && !nearby.canReadReports
+            ? UserDefaults.standard.string(forKey: "micro.lastMachine").flatMap(UUID.init(uuidString:))
+            : latestMicro
+        guard let machine, let device = microDevice(for: machine) else { return nil }
+        return .init(machine: machine, device: device)
+    }
+
+    private func refreshMicroSync() {
+        let target = microTarget
+        UserDefaults.standard.set(target?.machine.uuidString, forKey: "micro.lastMachine")
+        // Release the single Bluetooth link for manual setup and review.
+        microMonitor.monitor(connection == .micro || microReview != nil ? nil : target, library: self)
+    }
+
+    private var pendingMicro: URL { file.deletingLastPathComponent().appending(path: "Micro-pending.json") }
+    private var stagedMicro: (target: MicroSync.Target, end: Date)?
+
+    private var canCommitMicro: Bool {
+        UIApplication.shared.isProtectedDataAvailable && archive != nil && archive?.isSample != true &&
+        candidate == nil && incoming == nil && !reading && !picking
+    }
+
+    private func saveMicro(_ plan: MachineLibrary.ImportPlan, report: Archive, notify: Bool) throws {
+        try commit(plan.book)
+        ActivityHistory.shared.log(.micro, .saved)
+        if notify { NotificationSettings.shared.receivedNight(report, machine: plan.machine.id) }
+        receipt = Receipt(message: String(localized: "Report saved"))
+    }
+
+    func receivedMicro(_ report: Archive, from target: MicroSync.Target) {
+        guard target == microTarget, target == microMonitor.monitored,
+              let end = report.nights.last?.intervals.last?.end else { return }
+        do {
+            if archive != nil {
+                guard let plan = try book.microUpdate(report, for: target.machine) else {
+                    ActivityHistory.shared.log(.micro, .unchanged)
+                    return
+                }
+                if canCommitMicro {
+                    try saveMicro(plan, report: report, notify: true)
+                    return
+                }
+            }
+            if let stagedMicro, stagedMicro.target == target, end <= stagedMicro.end { return }
+            // Like AirSense, accept the read while locked without reducing
+            // protection on the user's library. The log is cumulative.
+            let notify = archive != nil && !UIApplication.shared.isProtectedDataAvailable
+            let pending = MicroSync.Pending(target: target, report: report, notified: notify)
+            try prepareDirectory()
+            try JSONEncoder().encode(pending).write(to: pendingMicro, options: LocalFile.options(.completeFileProtectionUnlessOpen))
+            stagedMicro = (target, end)
+            ActivityHistory.shared.log(.micro, .staged)
+            if notify { NotificationSettings.shared.receivedNight(report, machine: target.machine) }
+        } catch {
+            ActivityHistory.shared.log(.micro, .failure(error), issue: .save)
+        }
+    }
+
+    private func discardPendingMicro() throws {
+        if FileManager.default.fileExists(atPath: pendingMicro.path) {
+            try FileManager.default.removeItem(at: pendingMicro)
+        }
+        stagedMicro = nil
+    }
+
+    private func collectMicro() {
+        guard canCommitMicro, FileManager.default.fileExists(atPath: pendingMicro.path) else { return }
+        do {
+            let pending = try JSONDecoder().decode(MicroSync.Pending.self, from: Data(contentsOf: pendingMicro))
+            if pending.target == microTarget,
+               let plan = try book.microUpdate(pending.report, for: pending.target.machine) {
+                try saveMicro(plan, report: pending.report, notify: !pending.notified)
+            } else {
+                ActivityHistory.shared.log(.micro, .superseded)
+            }
+            try discardPendingMicro()
+        } catch {
+            ActivityHistory.shared.log(.micro, .failure(error), issue: .save)
+        }
+    }
+
     let notebook: NotebookStore
     let nearby: NearbySync
     var showingNearby = false
@@ -237,6 +345,7 @@ import WidgetKit
             UserDefaults.standard.set(true, forKey: Self.pendingSurfaces)
         }
         if !fromPeer { nearby.localReportChanged() }
+        refreshMicroSync()
     }
 
     var canSyncNearby: Bool {
@@ -333,6 +442,10 @@ import WidgetKit
     }
 
     func collectNights() {
+        defer {
+            refreshMicroSync()
+            collectMicro()
+        }
         if notebook.unavailable && UIApplication.shared.isProtectedDataAvailable { notebook.load() }
         guard nearby.canReadReports else {
             ActivityHistory.shared.log(.library, .locked)
@@ -478,6 +591,8 @@ import WidgetKit
                 archive = nil
                 support.cancelPendingReview()
                 book = undo.previous
+                microDevices = [:]
+                refreshMicroSync()
                 saved = false
                 revision = UUID()
                 WatchBridge.shared.update(nil)
@@ -516,6 +631,7 @@ import WidgetKit
             if airSense.automatic { airSense.setAutomatic(false) }
             guard !airSense.automatic else { throw AirSenseError.storage }
             try notebook.clear()
+            try discardPendingMicro()
             for url in try stagedReports() { try FileManager.default.removeItem(at: url) }
             if saved {
                 if detailedWidgets { try ScoreStorage.shared?.details(nil) }
@@ -542,6 +658,7 @@ import WidgetKit
             receipt = nil
             undoImport = nil
             book = MachineLibrary()
+            syncMicro = false
             micro.stop()
             microDevices = [:]
             microReview = nil

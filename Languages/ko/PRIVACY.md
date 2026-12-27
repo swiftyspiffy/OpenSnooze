@@ -37,7 +37,7 @@ PDF 파일의 경우, OpenSnooze는 요약 정보와 일일 수치 예측을 저
 
 ## 선택하시는 연결 방식
 
-- <strong>Bluetooth.</strong> OpenSnooze 앱은 AirSense 11 또는 Transcend Micro 장치의 보고서를 읽습니다. AirSense 장치와 연결하면 다른 연결 방식을 대체할 수 있습니다. AirSense 장치의 연결 정보는 이 장치의 키체인에 저장됩니다. <strong>페어링 삭제</strong>를 선택하여 연결을 해제할 수 있습니다. 선택적으로, 앱이 백그라운드에서 실행되는 동안 세션 변경 사항을 감지하고 보고서를 저장하는 기능을 사용할 수 있습니다. Bluetooth로 읽은 데이터를 저장하면 OpenSnooze가 이 기기에 해당 Micro를 기억합니다. 가장 최근 수면 기록이 이 Micro에서 온 경우 앱이 열려 있는 동안 완료된 수면 기록을 확인합니다.
+- <strong>Bluetooth.</strong> OpenSnooze 앱은 AirSense 11 또는 Transcend Micro 장치의 보고서를 읽습니다. AirSense 장치와 연결하면 다른 연결 방식을 대체할 수 있습니다. AirSense 장치의 연결 정보는 이 장치의 키체인에 저장됩니다. <strong>페어링 삭제</strong>를 선택하여 연결을 해제할 수 있습니다. 선택적으로, 앱이 백그라운드에서 실행되는 동안 세션 변경 사항을 감지하고 보고서를 저장하는 기능을 사용할 수 있습니다. Bluetooth로 읽은 데이터를 저장하면 OpenSnooze가 이 기기에 해당 Micro를 기억합니다. 가장 최근 수면 기록이 이 Micro에서 온 경우 앱이 열려 있는 동안 완료된 수면 기록을 확인합니다. 선택 기능인 “치료 후 동기화”를 켜면 백그라운드에서 다시 연결해 검토 없이 새 세션을 저장할 수 있습니다. 기기의 잠금을 해제할 때까지 보고서는 보호된 로컬 파일에 보관됩니다.
 - <strong>카메라 및 사진.</strong> [Home Assistant 페어링 코드](Guides/HomeAssistant.md#connect-once)를 스캔하고 AirMini 대시보드 이미지를 읽는 작업은 이 장치에서 수행됩니다. OpenSnooze는 이러한 이미지를 업로드하지 않습니다. 피드백과 함께 스크린샷을 보내는 것은 별도의 선택 사항입니다.
 - <strong>HMS-CPAP.</strong> 이 앱은 사용자가 입력한 서버로부터 HTTPS를 통해 데이터를 요청합니다. 해당 서버의 운영자는 이러한 요청 내용을 확인할 수 있습니다.
 - <strong>Apple Health.</strong> 앱은 사용자의 허락을 받아 수면 단계를 읽어 들여, 이 기기에서 제공되는 치료 시간과 비교합니다. 앱은 Health 앱에 데이터를 저장하지 않으며, 보고서, 스마트 홈 업데이트, 사용 횟수 또는 기록에 Health 앱의 데이터를 포함하지 않습니다. Health 앱에서 해당 권한을 해제하십시오.

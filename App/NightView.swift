@@ -176,9 +176,10 @@ struct Dashboard: View {
                     }
                 }
                 if reportBook == nil, !archive.isSample, let machine = library.latestMicro {
-                    if library.micro.busy {
-                        SyncStatus(title: library.micro.status, source: .micro, connecting: !library.micro.readingRecords).panel()
-                    } else if library.microDevice(for: machine) == nil || library.micro.issue != nil {
+                    let reader = library.syncMicro ? library.microMonitor : library.micro
+                    if reader.busy {
+                        SyncStatus(title: reader.status, source: .micro, connecting: !reader.readingRecords).panel()
+                    } else if library.microDevice(for: machine) == nil || reader.issue != nil {
                         Button("Find my Micro", systemImage: "dot.radiowaves.left.and.right") {
                             library.findMicro = true
                             library.connection = .micro

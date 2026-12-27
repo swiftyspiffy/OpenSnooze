@@ -168,7 +168,7 @@ struct ActivityRecord: Codable, Identifiable, Sendable {
                 return [.connected, .reconnect, .disconnected, .bluetooth, .pairing, .monitor, .status,
                         .stream, .micro, .unavailable, .readFailed].contains(entry.kind)
             case .sync:
-                return [.sync, .synced, .recovered, .readFailed, .watch, .history, .library, .imported].contains(entry.kind)
+                return [.sync, .synced, .recovered, .readFailed, .watch, .history, .library, .imported, .micro].contains(entry.kind)
             case .home:
                 return entry.route != nil || [.home, .queued, .sending, .sent, .skipped, .retry, .failed,
                                               .expired, .simulation, .response, .qr].contains(entry.kind)

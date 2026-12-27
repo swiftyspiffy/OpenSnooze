@@ -220,3 +220,61 @@ private func fixture() -> Archive {
     try book.add(report(3))
     #expect(MissingReports(book).latestMicro == id)
 }
+
+@Test func microSyncChecksAfterALongDisconnectOrForegroundReturn() {
+    let now = Date.now
+    var sync = MicroSync()
+    #expect(sync.shouldRead(at: now))
+    sync.finished(at: now)
+    sync.lostLink(at: now.addingTimeInterval(3))
+    #expect(!sync.shouldRead(at: now.addingTimeInterval(5)))
+    #expect(sync.shouldRead(at: now.addingTimeInterval(65)))
+    sync.finished(at: now.addingTimeInterval(100))
+    #expect(!sync.shouldRead(at: now.addingTimeInterval(105), foreground: true))
+    #expect(sync.shouldRead(at: now.addingTimeInterval(165), foreground: true))
+    #expect(!sync.shouldRead(at: now.addingTimeInterval(200)))
+    #expect(sync.shouldRead(at: now.addingTimeInterval(1000)))
+}
+
+@Test func microAutoSaveOnlyExtendsTheRememberedHistory() throws {
+    let start = try Date("2026-01-02T03:00:00Z", strategy: .iso8601)
+    func read(_ ranges: [(Int, Int?)]) throws -> Archive {
+        var events: [TranscendLog.Event] = []
+        for (from, to) in ranges {
+            events.append(.init(date: start.addingTimeInterval(Double(from * 60)), type: 1, value: 0))
+            if let to { events.append(.init(date: start.addingTimeInterval(Double(to * 60)), type: 2, value: 0)) }
+        }
+        return try TranscendLog.archive(reply: TranscendLog.encode(events), zone: .gmt)
+    }
+    let initial = try read([(0, 60)])
+    var book = MachineLibrary()
+    try book.add(initial)
+    try book.add(initial, newProfile: true)
+    let id = book.machines[0].id
+    book.selected = book.machines[1].id
+    #expect(try book.microUpdate(initial, for: id) == nil)
+    #expect(try book.microUpdate(read([(0, 60), (70, nil)]), for: id) == nil)
+    #expect(try book.microUpdate(read([(70, 150)]), for: id) == nil)
+    let second = try read([(0, 60), (70, 90)])
+    let plan = try #require(try book.microUpdate(second, for: id))
+    #expect(plan.added == 0 && plan.updated == 1)
+    #expect(plan.machine.archive.nights.first?.minutes == 80)
+    #expect(plan.book.selected == book.selected)
+    #expect(plan.book.machines[1] == book.machines[1])
+    #expect(try plan.book.microUpdate(second, for: id) == nil)
+    let next = try read([(1440, 1500)])
+    let target = MicroSync.Target(machine: id, device: UUID())
+    let pending = MicroSync.Pending(target: target, report: next, notified: false)
+    let restored = try JSONDecoder().decode(MicroSync.Pending.self, from: JSONEncoder().encode(pending))
+    #expect(restored.target == target && !restored.notified)
+    let saved = try #require(try plan.book.microUpdate(restored.report, for: restored.target.machine))
+    #expect(saved.added == 1 && saved.machine.archive.nights.count == 2)
+    #expect(try saved.book.microUpdate(second, for: id) == nil)
+    #expect(throws: Transfer.Problem.self) { try book.microUpdate(next, for: UUID()) }
+    var incomplete = next
+    incomplete.incomplete = true
+    #expect(throws: Transfer.Problem.self) { try book.microUpdate(incomplete, for: id) }
+    var wrongZone = next
+    wrongZone.zone = "America/New_York"
+    #expect(throws: Transfer.Problem.self) { try book.microUpdate(wrongZone, for: id) }
+}

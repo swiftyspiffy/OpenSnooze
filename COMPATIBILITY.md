@@ -23,7 +23,7 @@ AirSense 11 summaries include usage, mask intervals, pressure, leak and events p
 
 ### Transcend Micro
 
-[Read completed sessions over Bluetooth](Guides/Machines.md#getting-data-in) after therapy. Your machine’s firmware determines which readings are available. Live session updates aren’t available.
+[Read completed sessions over Bluetooth](Guides/Machines.md#getting-data-in) after therapy. Experimental [automatic sync](Guides/Machines.md#automatic-micro-sync) checks for new sessions when the saved Micro reconnects. Background timing depends on the firmware and operating system. Live session updates aren’t available.
 
 ### ResMed AirMini
 

@@ -140055,6 +140055,88 @@
         }
       }
     },
+    "Save a Bluetooth read once, then close this screen. When your last night was on this Micro, OpenSnooze can reconnect in the background and save new sessions without review. Turn off automatic reconnection to use MySleepDash.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запазете едно прочитане през Bluetooth и затворете този екран. Ако последната ви нощ е била с този Micro, OpenSnooze може да се свърже отново във фонов режим и да запази новите сесии без преглед. За да използвате MySleepDash, изключете автоматичното повторно свързване."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichere einmal die über Bluetooth ausgelesenen Daten und schließe diese Ansicht. Wenn du letzte Nacht diesen Micro verwendet hast, kann OpenSnooze die Verbindung im Hintergrund wiederherstellen und neue Sitzungen ohne vorherige Prüfung speichern. Deaktiviere die automatische Wiederverbindung, um MySleepDash zu verwenden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save a Bluetooth read once, then close this screen. When your last night was on this Micro, OpenSnooze can reconnect in the background and save new sessions without review. Turn off automatic reconnection to use MySleepDash."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda una lectura por Bluetooth y cierra esta pantalla. Si usaste este Micro la última noche, OpenSnooze puede volver a conectarse en segundo plano y guardar las sesiones nuevas sin revisión previa. Desactiva la reconexión automática para usar MySleepDash."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tallenna Bluetoothin kautta luetut tiedot kerran ja sulje tämä näkymä. Jos käytit tätä Micro-laitetta viime yönä, OpenSnooze voi muodostaa yhteyden uudelleen taustalla ja tallentaa uudet hoitojaksot ilman tarkistusta. Poista automaattinen uudelleenyhdistäminen käytöstä, jos haluat käyttää MySleepDash-sovellusta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrez une première lecture Bluetooth, puis fermez cet écran. Si vous avez utilisé ce Micro la nuit dernière, OpenSnooze peut se reconnecter en arrière-plan et enregistrer les nouvelles séances sans vérification préalable. Désactivez la reconnexion automatique pour utiliser MySleepDash."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva una prima lettura Bluetooth, poi chiudi questa schermata. Se hai usato questo Micro l’ultima notte, OpenSnooze può riconnettersi in background e salvare le nuove sessioni senza verifica. Disattiva la riconnessione automatica per usare MySleepDash."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth で読み取ったデータを一度保存してから、この画面を閉じてください。前回の夜にこの Micro を使用した場合、OpenSnooze はバックグラウンドで再接続し、確認なしで新しいセッションを保存できます。MySleepDash を使用するには自動再接続をオフにしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth로 읽은 데이터를 한 번 저장한 다음 이 화면을 닫으세요. 지난밤에 이 Micro를 사용했다면 OpenSnooze가 백그라운드에서 다시 연결하여 새 세션을 검토 없이 저장할 수 있습니다. MySleepDash를 사용하려면 자동 재연결을 끄세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salve uma leitura por Bluetooth e feche esta tela. Se você usou este Micro na última noite, o OpenSnooze pode se reconectar em segundo plano e salvar as novas sessões sem revisão prévia. Desative a reconexão automática para usar o MySleepDash."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Один раз сохраните данные, полученные по Bluetooth, и закройте этот экран. Если прошлой ночью вы использовали этот Micro, OpenSnooze сможет подключиться снова в фоновом режиме и сохранить новые сеансы без предварительного просмотра. Чтобы использовать MySleepDash, отключите автоматическое повторное подключение."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Один раз збережіть дані, зчитані через Bluetooth, і закрийте цей екран. Якщо минулої ночі ви використовували цей Micro, OpenSnooze може повторно підключитися у фоновому режимі та зберегти нові сеанси без попереднього перегляду. Щоб користуватися MySleepDash, вимкніть автоматичне повторне підключення."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先保存一次通过蓝牙读取的数据，然后关闭此屏幕。如果上次夜间使用的是这台 Micro，OpenSnooze 可以在后台重新连接，无需确认即可保存新的治疗记录。要使用 MySleepDash，请关闭自动重新连接。"
+          }
+        }
+      }
+    },
     "Save a real machine report first. If you limit sharing by machine, allow both session events for the machine you want.": {
       "localizations": {
         "bg": {
@@ -159274,6 +159356,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "同步"
+          }
+        }
+      }
+    },
+    "Sync after therapy": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронизиране след терапия"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach der Therapie synchronisieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync after therapy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizar después de la terapia"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synkronoi hoidon jälkeen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchroniser après le traitement"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizza dopo la terapia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療後に同期"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 후 동기화"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizar após a terapia"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронизация после терапии"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронізація після терапії"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治疗结束后同步"
           }
         }
       }

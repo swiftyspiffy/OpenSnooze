@@ -1,6 +1,7 @@
 import CoreBluetooth
 import Observation
 import Foundation
+import UIKit
 
 /// Reads the two supported logs over the Micro’s Bluetooth UART service.
 /// The Micro requires a fresh connection between R01 and R02.
@@ -29,6 +30,75 @@ import Foundation
     var result: Archive?
     private var target: UUID?
 
+    // The optional monitor belongs to Library, independent of the setup
+    // sheet and SwiftUI scene lifetime. Manual reads never use restoration.
+    private weak var library: Library?
+    private(set) var monitored: MicroSync.Target?
+    private var restored: CBPeripheral?
+    private var timing = MicroSync()
+    private var retry: Task<Void, Never>?
+    private var extraTime: UIBackgroundTaskIdentifier = .invalid
+    private var failures = 0
+    private(set) var waiting = false
+
+    func monitor(_ next: MicroSync.Target?, library: Library) {
+        guard monitored != next else { return }
+        monitored = nil
+        stop()
+        timing = MicroSync()
+        failures = 0
+        guard let next else { return }
+        self.library = library
+        monitored = next
+        target = next.device
+        ActivityHistory.shared.log(.micro, .enabled)
+        waitForMicro()
+    }
+
+    private func waitForMicro() {
+        guard monitored != nil else { return }
+        retry?.cancel()
+        retry = nil
+        waiting = true
+        status = String(localized: "Reconnecting")
+        if let central { centralManagerDidUpdateState(central) }
+        else {
+            central = CBCentralManager(delegate: self, queue: .main, options: [
+                CBCentralManagerOptionShowPowerAlertKey: false,
+                CBCentralManagerOptionRestoreIdentifierKey: "com.swiftyspiffy.OpenSnooze.micro.central"
+            ])
+        }
+    }
+
+    func checkWhileActive() {
+        guard monitored != nil, !busy else { return }
+        if retry != nil { waitForMicro(); return }
+        guard !waiting, let selected, selected.state == .connected,
+              timing.shouldRead(at: .now, foreground: true) else { return }
+        // The UART expects one command per connection, even when the link
+        // stayed up throughout therapy.
+        busy = true
+        command = Data("R01\r\n".utf8)
+        reconnectForCommand(selected)
+    }
+
+    private func endExtraTime() {
+        guard extraTime != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(extraTime)
+        extraTime = .invalid
+    }
+
+    private func resetTransfer() {
+        timeout?.cancel()
+        silence?.cancel()
+        writer = nil
+        sent = false
+        reconnect = false
+        reply = Data()
+        command = Data()
+        busy = false
+    }
+
     func resume(_ id: UUID) {
         start(target: id)
     }
@@ -55,25 +125,37 @@ import Foundation
             DeveloperLog.shared.finish(transfer, issue == nil ? .cancelled : .failed, issue: issue)
             self.transfer = nil
         }
-        target = nil
+        target = monitored?.device
         self.issue = issue
         devices = []
         labels = [:]
-        busy = false
-        timeout?.cancel()
-        silence?.cancel()
+        retry?.cancel()
+        retry = nil
+        waiting = false
+        restored = nil
+        resetTransfer()
+        endExtraTime()
         if central?.isScanning == true { central?.stopScan() }
-        reconnect = false
-        sent = false
         if let selected {
             selected.delegate = nil
             central?.cancelPeripheralConnection(selected)
         }
         selected = nil
-        writer = nil
-        command = Data()
-        reply = Data()
         status = reason
+        guard monitored != nil, let issue, central?.state == .poweredOn else { return }
+        // A lost link during a transfer should re-arm the system connection
+        // immediately. Back off repeated failures instead of spinning.
+        failures += 1
+        if issue == .disconnected && failures == 1 {
+            waitForMicro()
+        } else {
+            let delay = failures == 1 ? 5 : failures < 4 ? 60 : 900
+            ActivityHistory.shared.log(.micro, .deferred, delay: delay)
+            retry = Task { [weak self] in
+                do { try await Task.sleep(for: .seconds(delay)) } catch { return }
+                self?.waitForMicro()
+            }
+        }
     }
 
     private func deadline(_ seconds: Int, _ text: String, _ issue: AppIssue = .bluetooth) {
@@ -106,34 +188,66 @@ import Foundation
         issue = nil
         selected = device
         command = Data("R01\r\n".utf8)
-        busy = true
+        busy = monitored == nil
         connect()
     }
 
     private func connect() {
-        guard let selected else { return }
+        guard let selected, let central else { return }
         reconnect = false
         writer = nil
         reply = Data()
         sent = false
         selected.delegate = self
         ActivityHistory.shared.log(.micro, .connecting)
+        if waiting {
+            // No app timeout here. Core Bluetooth can complete this pending
+            // request while the app is suspended, hours after it was issued.
+            if selected.state == .connected {
+                // A restored UART session may already have consumed its one
+                // command. Discard any partial reply and restart on a clean link.
+                waiting = false
+                busy = true
+                reconnectForCommand(selected)
+            }
+            else if selected.state != .connecting { central.connect(selected) }
+            return
+        }
         status = String(localized: "Connecting to Micro…")
         deadline(60,String(localized: "Connection timed out. Check Bluetooth and retry."))
-        central?.connect(selected)
+        central.connect(selected)
+    }
+
+    func centralManager(_ central: CBCentralManager, willRestoreState dict: [String: Any]) {
+        guard central === self.central,
+              let peers = dict[CBCentralManagerRestoredStatePeripheralsKey] as? [CBPeripheral] else { return }
+        for peer in peers {
+            if peer.identifier == monitored?.device {
+                restored = peer
+                peer.delegate = self
+                ActivityHistory.shared.log(.micro, .restored)
+            } else { central.cancelPeripheralConnection(peer) }
+        }
     }
 
     func centralManagerDidUpdateState(_ central: CBCentralManager) {
-        guard busy else { return }
+        guard central === self.central, busy || monitored != nil else { return }
         switch central.state {
         case .poweredOn:
             guard selected == nil else { return }
-            if let target, let known = central.retrievePeripherals(withIdentifiers: [target]).first {
+            if monitored != nil { waiting = true }
+            if let target, let known = restored ?? central.retrievePeripherals(withIdentifiers: [target]).first {
+                restored = nil
                 beginRead(known)
+                return
+            }
+            if monitored != nil {
+                central.scanForPeripherals(withServices: [service])
                 return
             }
             central.scanForPeripherals(withServices:nil)
             deadline(25, String(localized: "We couldn’t find your Micro. Check the blue light and move closer."), .scan)
+        case .resetting where monitored != nil: stop(issue: .bluetooth)
         case .unknown,.resetting: break
         case .unauthorized: stop(String(localized: "Open Settings and allow OpenSnooze to use Bluetooth."), issue: .permission)
         case .poweredOff: stop(String(localized: "Turn on Bluetooth in Settings, then try again."), issue: .bluetoothOff)
@@ -144,19 +258,37 @@ import Foundation
     func centralManager(_ central: CBCentralManager, didDiscover peripheral: CBPeripheral,
                         advertisementData: [String : Any], rssi RSSI: NSNumber) {
         let name = advertisementData[CBAdvertisementDataLocalNameKey] as? String ?? peripheral.name
-        guard busy, selected == nil, name?.lowercased().hasPrefix("transcend_") == true,
-              !devices.contains(where:{ $0.identifier == peripheral.identifier }) else { return }
+        guard busy || waiting, selected == nil else { return }
         if let target {
             if peripheral.identifier == target { beginRead(peripheral) }
             return
         }
+        guard name?.lowercased().hasPrefix("transcend_") == true,
+              !devices.contains(where:{ $0.identifier == peripheral.identifier }) else { return }
         labels[peripheral.identifier] = "Micro ••" + String((name ?? "").suffix(4))
         devices.append(peripheral)
         status = String(localized: "Choose the Micro to read its stored nights.")
     }
 
     func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
-        guard selected === peripheral else { return }
+        guard selected === peripheral, !reconnect else { return }
+        if waiting {
+            waiting = false
+            status = String(localized: "Connected")
+            ActivityHistory.shared.log(.micro, .ready)
+            guard timing.shouldRead(at: .now) else { return }
+            busy = true
+            deadline(60, String(localized: "Connection timed out. Check Bluetooth and retry."))
+        }
+        guard busy else { return }
+        if monitored != nil, command == Data("R01\r\n".utf8) {
+            ActivityHistory.shared.log(.micro, .automatic)
+        }
+        if monitored != nil, extraTime == .invalid {
+            extraTime = UIApplication.shared.beginBackgroundTask(withName: "Read Micro log") { [weak self] in
+                self?.endExtraTime()
+            }
+        }
         DeveloperLog.shared.log(.microLink, .discovering)
         peripheral.discoverServices([service])
     }
@@ -168,11 +300,23 @@ import Foundation
     func centralManager(_ central: CBCentralManager, didDisconnectPeripheral peripheral: CBPeripheral, error: Error?) {
         guard selected === peripheral else { return }
         if reconnect && error == nil { connect() }
+        else if monitored != nil, !busy {
+            ActivityHistory.shared.log(.micro, .lost)
+            timing.lostLink(at: .now)
+            selected = nil
+            waitForMicro()
+        }
         else { stop(String(localized: "The Micro disconnected before we finished reading. Move closer and try again."), issue: .disconnected) }
     }
 
+    private func reconnectForCommand(_ device: CBPeripheral) {
+        reconnect = true
+        central?.cancelPeripheralConnection(device)
+        deadline(8,String(localized: "Couldn’t reconnect to the Micro. Move closer and try again."))
+    }
+
     func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
-        guard selected === peripheral else { return }
+        guard selected === peripheral, busy, !reconnect else { return }
         guard error == nil, let value = peripheral.services?.first(where:{ $0.uuid == service }) else {
             stop(String(localized: "Your Micro connected, but we couldn’t find its saved nights."), issue: .bluetooth); return
         }
@@ -181,7 +325,7 @@ import Foundation
     }
 
     func peripheral(_ peripheral: CBPeripheral, didDiscoverCharacteristicsFor service: CBService, error: Error?) {
-        guard selected === peripheral else { return }
+        guard selected === peripheral, busy, !reconnect else { return }
         guard error == nil, let list = service.characteristics,
               let write = list.first(where:{ $0.uuid == input && $0.properties.contains(.write) }),
               let notify = list.first(where:{ $0.uuid == output && $0.properties.contains(.notify) }) else {
@@ -235,17 +379,26 @@ import Foundation
                 let fields = String(decoding:reply,as:UTF8.self).split(whereSeparator:\.isNewline)
                 command = try TranscendLog.request(argument: fields.count >= 2 ? String(fields[1]) : "")
                 DeveloperLog.shared.finish(operation, .ready)
-                reconnect = true
-                central?.cancelPeripheralConnection(selected)
-                deadline(8,String(localized: "Couldn’t reconnect to the Micro. Move closer and try again."))
+                reconnectForCommand(selected)
             } else {
                 let data = reply
                 let report = try TranscendLog.archive(reply:data,zone:.current)
-                resultID = selected.identifier
-                stop(String(localized: "Read complete."))
-                result = report
-                DeveloperLog.shared.finish(operation, .succeeded, count: result?.nights.count)
+                DeveloperLog.shared.finish(operation, .succeeded, count: report.nights.count)
                 ActivityHistory.shared.log(.micro, .succeeded)
+                if let monitored, selected.identifier == monitored.device {
+                    // Leave an idle link. A dropped link re-arms one pending
+                    // connect, rather than polling the entire log overnight.
+                    resetTransfer()
+                    failures = 0
+                    timing.finished(at: .now)
+                    status = String(localized: "Connected")
+                    library?.receivedMicro(report, from: monitored)
+                    endExtraTime()
+                } else {
+                    resultID = selected.identifier
+                    stop(String(localized: "Read complete."))
+                    result = report
+                }
             }
         } catch {
             DeveloperLog.shared.finish(operation, .failure(error), issue: .deviceRead)

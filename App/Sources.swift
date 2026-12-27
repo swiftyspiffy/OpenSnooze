@@ -35,7 +35,16 @@ struct MicroButton: View {
     let library: Library
     var body: some View {
         Button { library.connection = .micro } label: {
-            Label("Transcend Micro", systemImage: "dot.radiowaves.left.and.right")
+            LabeledContent {
+                if library.microMonitor.monitored != nil {
+                    if library.microMonitor.busy { Text("Syncing") }
+                    else if library.microMonitor.issue != nil { Text("Check connection") }
+                    else if library.microMonitor.waiting { Text("Reconnecting") }
+                    else { Text("Connected") }
+                }
+            } label: {
+                Label("Transcend Micro", systemImage: "dot.radiowaves.left.and.right")
+            }
         }
     }
 }
@@ -263,11 +272,11 @@ private struct ServerView: View {
 
 private struct MicroView: View {
     let library: Library
-    @AppStorage("micro.reconnect") private var automatic = true
     let received: (Archive) -> Void
     @State private var reader = MicroReader()
     @Environment(\.scenePhase) private var phase
     var body: some View {
+        @Bindable var library = library
         List {
             if let issue = reader.issue {
                 ConnectionProblem(screen: .micro, issue: issue, message: reader.status, retry: reader.scan) {
@@ -301,9 +310,16 @@ private struct MicroView: View {
                 ConnectionGuide(machine: .micro, start: reader.scan)
             }
             Section {
-                Toggle("Reconnect automatically", isOn: $automatic)
+                Toggle("Reconnect automatically", isOn: $library.reconnectMicro)
+                if library.reconnectMicro {
+                    Toggle("Sync after therapy", isOn: $library.syncMicro)
+                }
             } footer: {
-                Text("After you save a Bluetooth read, OpenSnooze remembers this Micro on this device. When your latest night is from this Micro, the app checks for completed nights while open.")
+                if library.syncMicro {
+                    Text("Save a Bluetooth read once, then close this screen. When your last night was on this Micro, OpenSnooze can reconnect in the background and save new sessions without review. Turn off automatic reconnection to use MySleepDash.")
+                } else {
+                    Text("After you save a Bluetooth read, OpenSnooze remembers this Micro on this device. When your latest night is from this Micro, the app checks for completed nights while open.")
+                }
             }
         }
         .fitVerticalScroll()
@@ -393,7 +409,6 @@ struct MicroReconnect: ViewModifier {
     let library: Library
     let ready: Bool
     @Environment(\.scenePhase) private var phase
-    @AppStorage("micro.reconnect") private var automatic = true
     @State private var nextCheck = Date.distantPast
     @State private var lastDevice: UUID?
 
@@ -403,7 +418,7 @@ struct MicroReconnect: ViewModifier {
     }
 
     private var target: Target? {
-        guard automatic, ready, phase == .active, library.saved, !library.reading, !library.picking,
+        guard library.reconnectMicro, !library.syncMicro, ready, phase == .active, library.saved, !library.reading, !library.picking,
               library.connection == nil, library.candidate == nil, library.incoming == nil,
               let machine = library.latestMicro, let device = library.microDevice(for: machine)
         else { return nil }
@@ -440,6 +455,15 @@ struct MicroReconnect: ViewModifier {
                 lastDevice = current.device
                 nextCheck = Date.now.addingTimeInterval(120)
                 reader.resume(current.device)
+            }
+            .task(id: library.syncMicro && phase == .active) {
+                // Some Micro firmware may leave Bluetooth connected. Retain
+                // the 15-minute foreground check without polling overnight.
+                while library.syncMicro && phase == .active {
+                    do { try await Task.sleep(for: .seconds(900)) } catch { return }
+                    guard !Task.isCancelled, phase == .active else { return }
+                    library.microMonitor.checkWhileActive()
+                }
             }
             .onChange(of: reader.result) {
                 guard let report = reader.result else { return }
