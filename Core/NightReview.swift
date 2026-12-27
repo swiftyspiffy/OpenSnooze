@@ -127,6 +127,7 @@ struct RoutineReplay {
         var results = [Step]()
         let intervals = night.intervals
         var start: Date?
+        var breakTime: TimeInterval = 0
         for (index, interval) in intervals.enumerated() {
             if start == nil {
                 guard interval.duration >= Double(minimum) else {
@@ -137,13 +138,18 @@ struct RoutineReplay {
                 results.append(Step(date: interval.start.addingTimeInterval(Double(minimum)), active: true,
                                     decision: decision(active: true)))
             }
-            if index + 1 < intervals.count, intervals[index + 1].start.timeIntervalSince(interval.end) < Double(grace) {
-                results.append(Step(date: interval.end, active: false, decision: .shortBreak))
-                continue
+            if index + 1 < intervals.count {
+                let gap = intervals[index + 1].start.timeIntervalSince(interval.end)
+                if gap >= 0 && gap < Double(grace) {
+                    breakTime += gap
+                    results.append(Step(date: interval.end, active: false, decision: .shortBreak))
+                    continue
+                }
             }
-            let end = SessionEnd(start: start, stop: interval.end)
+            let end = SessionEnd(start: start, stop: interval.end, breakTime: breakTime)
             results.append(Step(date: interval.end.addingTimeInterval(Double(grace)), active: false, decision: decision(active: false, end: end)))
             start = nil
+            breakTime = 0
         }
         steps = results
         var single = machine.archive

@@ -8,6 +8,17 @@ private func archiveForTests(_ nights: [Night]) -> Archive {
     Archive(source: AirSenseSummary.source, created: day.value, zone: "GMT", nights: nights)
 }
 
+@Test func breakAllowanceDefaultsToFiveMinutesAndRespectsSavedChoices() throws {
+    let name = UUID().uuidString
+    let defaults = try #require(UserDefaults(suiteName: name))
+    defer { defaults.removePersistentDomain(forName: name) }
+    #expect(SessionTiming.grace(in: defaults) == 300)
+    for seconds in [0, 60, 600, 900, 1800] {
+        defaults.set(seconds, forKey: "session.grace")
+        #expect(SessionTiming.grace(in: defaults) == seconds)
+    }
+}
+
 @Test func morningWindowUsesActualStopBeforeGrace() throws {
     let stop = day.value.addingTimeInterval(55 * 60)
     let start = stop.addingTimeInterval(-180 * 60)
@@ -25,6 +36,8 @@ private func archiveForTests(_ nights: [Night]) -> Archive {
     let end = restored.ending(at: confirmation)
     #expect(restored.observe(false, at: confirmation, minimum: 0, grace: 600) == false)
     #expect(end.stop == final && end.start == start)
+    #expect(end.duration == TimeInterval(181 * 60))
+    #expect(!WakeWindow(minimumMinutes: 182).matches(end, calendar: Day.calendar))
     #expect(WakeWindow().matches(end, calendar: Day.calendar))
     let delayed = SessionEnd(start: start, stop: confirmation)
     #expect(!WakeWindow().matches(delayed, calendar: Day.calendar))

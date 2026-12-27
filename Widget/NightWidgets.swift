@@ -66,22 +66,38 @@ private struct NightWidget {
 
 #if !targetEnvironment(macCatalyst)
 private struct SessionWidget: Widget {
+    private func timer(_ state: SessionAttributes.ContentState) -> Text {
+        Text(timerInterval: state.start...Date.distantFuture, pauseTime: state.pausedAt, countsDown: false)
+    }
+
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: SessionAttributes.self) { context in
+            let paused = context.state.pausedAt != nil
+            let title = paused ? String(localized: "Therapy paused") : String(localized: "AirSense session")
             HStack {
-                Label(context.isStale ? String(localized: "Check session") : String(localized: "AirSense session"), systemImage: "moon.stars.fill")
+                Label(context.isStale ? String(localized: "Check session") : title,
+                      systemImage: paused ? "pause.circle.fill" : "moon.stars.fill")
                     .font(.headline).foregroundStyle(.mint)
                 Spacer()
-                if !context.isStale { Text(context.state.start, style: .timer).monospacedDigit().multilineTextAlignment(.trailing).frame(width: 94) }
+                if !context.isStale { timer(context.state).monospacedDigit().multilineTextAlignment(.trailing).frame(width: 94) }
             }.padding().activityBackgroundTint(Color(red: 0.05, green: 0.09, blue: 0.18)).foregroundStyle(.white)
         } dynamicIsland: { context in
-            DynamicIsland {
-                DynamicIslandExpandedRegion(.leading) { Label("AirSense", systemImage: "moon.stars.fill").foregroundStyle(.mint) }
-                DynamicIslandExpandedRegion(.trailing) { Text(context.state.start, style: .timer).monospacedDigit() }
-                DynamicIslandExpandedRegion(.bottom) { Text(context.isStale ? String(localized: "Open OpenSnooze to check") : String(localized: "Time since session detected")) }
-            } compactLeading: { Image(systemName: "moon.stars.fill").foregroundStyle(.mint) }
-              compactTrailing: { Text(context.state.start, style: .timer).monospacedDigit().frame(width: 60) }
-              minimal: { Image(systemName: "moon.fill").foregroundStyle(.mint) }
+            let paused = context.state.pausedAt != nil
+            let icon = context.isStale ? "questionmark.circle" : paused ? "pause.circle.fill" : "moon.stars.fill"
+            let title = paused ? String(localized: "Therapy paused") : String(localized: "Therapy time")
+            return DynamicIsland {
+                DynamicIslandExpandedRegion(.leading) { Label("AirSense", systemImage: icon).foregroundStyle(.mint) }
+                DynamicIslandExpandedRegion(.trailing) {
+                    if !context.isStale { timer(context.state).monospacedDigit() }
+                }
+                DynamicIslandExpandedRegion(.bottom) {
+                    Text(context.isStale ? String(localized: "Open OpenSnooze to check") : title)
+                }
+            } compactLeading: { Image(systemName: icon).foregroundStyle(.mint) }
+              compactTrailing: {
+                  if !context.isStale { timer(context.state).monospacedDigit().frame(width: 60) }
+              }
+              minimal: { Image(systemName: paused || context.isStale ? icon : "moon.fill").foregroundStyle(.mint) }
         }
     }
 }

@@ -220,8 +220,8 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
                 center.removePendingNotificationRequests(withIdentifiers: [summary.key])
                 guard !active, summary.wakeWindow?.matches(end) ?? true else { continue }
                 var anchor = Anchor(start: now, source: source, stop: end?.stop, pairing: pairing)
-                if summary.fields.contains(.duration), let end, let start = end.start {
-                    anchor.minutes = Int(end.stop.timeIntervalSince(start) / 60)
+                if summary.fields.contains(.duration), let duration = end?.duration {
+                    anchor.minutes = Int(duration / 60)
                 }
                 try await schedule(summary, archive: nil, anchor: anchor)
             }

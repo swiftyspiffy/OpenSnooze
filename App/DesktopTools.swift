@@ -25,9 +25,12 @@ struct MenuBarStatus: View {
             let reader = library.airSense
             let night = library.archive?.latestUsable
             let visible = enabled && library.saved && library.archive?.isSample == false && !lock.enabled
-            let start = reader.state.active == true ? reader.since : nil
-            let elapsed = start.map { max(0, Int(tick.date.timeIntervalSince($0) / 60)) }
-            let title = elapsed.map { String(format: "%d:%02d", $0 / 60, $0 % 60) } ?? night?.score.map(String.init) ?? "—"
+            let clock = reader.state.active == nil ? nil : reader.clock
+            let elapsed = clock?.elapsed(at: tick.date).map { Int($0 / 60) }
+            let title = elapsed.map { minutes in
+                let time = String(format: "%d:%02d", minutes / 60, minutes % 60)
+                return clock?.pausedAt == nil ? time : "⏸︎ " + time
+            } ?? night?.score.map(String.init) ?? "—"
             let lines = visible ? [title, night?.day.label, night?.usageLabel,
                 night.map { "AHI " + Measure.events.format($0.ahi, showUnit: false) },
                 night.map { $0.leakLabel + " " + Measure.leak.format($0.leak) },

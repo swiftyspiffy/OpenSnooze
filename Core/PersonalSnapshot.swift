@@ -84,7 +84,10 @@ extension ScoreStorage {
 #if os(iOS) && canImport(ActivityKit) && !targetEnvironment(macCatalyst)
 import ActivityKit
 struct SessionAttributes: ActivityAttributes {
-    struct ContentState: Codable, Hashable { var start: Date }
+    struct ContentState: Codable, Hashable {
+        var start: Date
+        var pausedAt: Date?
+    }
 }
 #endif
 

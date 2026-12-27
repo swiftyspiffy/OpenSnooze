@@ -98,21 +98,23 @@ struct BedsideFace: View {
                     Text(duration)
                         .font(.system(size: 46 * factor, weight: .medium, design: .rounded))
                         .monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
-                    Text("Therapy time").font(.system(size: text, weight: .medium))
+                    Text(snapshot.clock?.pausedAt != nil && !screen.contains(.status) ? String(localized: "Therapy paused") : String(localized: "Therapy time"))
+                        .font(.system(size: text, weight: .medium))
                 } else {
                     Text("Waiting for therapy").font(.system(size: text, weight: .semibold))
                 }
             }
             .accessibilityElement(children: .combine)
-            .accessibilityHint("Time since OpenSnooze detected therapy")
+            .accessibilityHint("Therapy time excludes breaks.")
         case .start:
-            if let since = snapshot.since, snapshot.elapsed != nil {
+            if let since = snapshot.clock?.since, snapshot.elapsed != nil {
                 Label("Detected at \(since.formatted(date: .omitted, time: .shortened))", systemImage: "bed.double.fill")
                     .font(.system(size: text, weight: .medium))
             }
         case .status:
+            let icon = snapshot.clock?.pausedAt == nil ? "checkmark.circle.fill" : "pause.circle.fill"
             VStack(spacing: 8) {
-                Label(snapshot.status, systemImage: snapshot.warning ? "antenna.radiowaves.left.and.right.slash" : "checkmark.circle.fill")
+                Label(snapshot.status, systemImage: snapshot.warning ? "antenna.radiowaves.left.and.right.slash" : icon)
                     .font(.system(size: text, weight: .semibold, design: .rounded))
                     .padding(.vertical, 9).padding(.horizontal, 15)
                     .background(.black.opacity(0.42), in: RoundedRectangle(cornerRadius: 22))

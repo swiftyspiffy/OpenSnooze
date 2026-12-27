@@ -171,7 +171,7 @@ struct WakeOptions: View {
                 guard var settings = home.settings else { return }
                 settings.wakeWindow = window
                 if home.save(settings) {
-                    UserDefaults.standard.set(grace, forKey: "session.grace")
+                    UserDefaults.standard.set(grace, forKey: SessionTiming.graceKey)
                     dismiss()
                 } else { failed = true }
             }

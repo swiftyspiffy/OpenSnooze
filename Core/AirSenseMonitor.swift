@@ -49,10 +49,10 @@ struct AirSenseMonitor: Codable, Equatable {
         automatic = enabled
     }
 
-    mutating func requestSummary(ended: Date, started: Date? = nil, now: Date) {
+    mutating func requestSummary(for session: SessionEnd, now: Date) {
         guard !automatic, active == false else { return }
-        pending = Pending(earliest: ended.addingTimeInterval(-120), latest: ended.addingTimeInterval(120),
-                          summaryOnly: true, session: SessionEnd(start: started, stop: ended), next: now)
+        pending = Pending(earliest: session.stop.addingTimeInterval(-120), latest: session.stop.addingTimeInterval(120),
+                          summaryOnly: true, session: session, next: now)
     }
 
     mutating func cancelPendingRead() { pending = nil }

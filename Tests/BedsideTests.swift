@@ -88,7 +88,7 @@ import Testing
         "TidalVolume": [0.48], "MinuteVentilation": [6.2]]], now: date))
     #expect(BedsideScreen.Metric.allCases.map { $0.value(in: sample) } == [8.4, 0, nil, 480, 6.2])
     func snapshot(_ age: Double, warning: Bool = false, hint: String? = nil) -> BedsideSnapshot {
-        BedsideSnapshot(now: date.addingTimeInterval(age), since: date, status: "", warning: warning,
+        BedsideSnapshot(now: date.addingTimeInterval(age), clock: SessionClock(since: date), status: "", warning: warning,
                         sample: sample, readingHint: hint)
     }
     #expect(snapshot(20).freshReadings == sample)
@@ -101,12 +101,65 @@ import Testing
 @Test func bedsideTimerUsesElapsedTimeAcrossNoonAndTruncatesPartialMinutes() {
     let noon = Date(timeIntervalSince1970: 12 * 3600)
     let snapshot = BedsideSnapshot(now: noon.addingTimeInterval(5 * 60 + 58),
-                                   since: noon.addingTimeInterval(-7 * 3600), status: "", warning: true)
+                                   clock: SessionClock(since: noon.addingTimeInterval(-7 * 3600)), status: "", warning: true)
     #expect(snapshot.elapsed == .seconds(25558))
     #expect(snapshot.therapyTime(seconds: true) == "7:05:58")
     #expect(snapshot.therapyTime(seconds: false) == "7:05")
-    #expect(BedsideSnapshot(now: noon, since: nil, status: "", warning: false).elapsed == nil)
-    #expect(BedsideSnapshot(now: noon, since: noon.addingTimeInterval(1), status: "", warning: false).elapsed == nil)
+    #expect(BedsideSnapshot(now: noon, clock: nil, status: "", warning: false).elapsed == nil)
+    #expect(BedsideSnapshot(now: noon, clock: SessionClock(since: noon.addingTimeInterval(1)), status: "", warning: false).elapsed == nil)
+}
+
+@Test func shortBreakFreezesTherapyTimeAndKeepsOriginalStart() throws {
+    let start = Date(timeIntervalSince1970: 1_800_000_000)
+    var filter = SessionFilter()
+    filter.reset(false, at: start)
+    func observe(_ active: Bool, _ seconds: TimeInterval) -> Bool? {
+        filter.observe(active, at: start.addingTimeInterval(seconds), minimum: 0, grace: SessionTiming.defaultGrace)
+    }
+    func snapshot(_ seconds: TimeInterval) -> BedsideSnapshot {
+        BedsideSnapshot(now: start.addingTimeInterval(seconds), clock: filter.clock, status: "", warning: false)
+    }
+    #expect(observe(true, 0) == true)
+    #expect(observe(false, 3600) == nil)
+    #expect(observe(false, 3720) == nil)
+    #expect(snapshot(3800).therapyTime(seconds: true) == "1:00:00")
+    #expect(filter.clock?.pausedAt == start.addingTimeInterval(3600))
+    filter = try JSONDecoder().decode(SessionFilter.self, from: JSONEncoder().encode(filter))
+    #expect(observe(true, 3802) == nil)
+    #expect(filter.clock?.since == start)
+    #expect(filter.clock?.pausedAt == nil)
+    #expect(filter.clock?.timerStart == start.addingTimeInterval(202))
+    #expect(snapshot(3802).therapyTime(seconds: true) == "1:00:00")
+    #expect(snapshot(3862).therapyTime(seconds: true) == "1:01:00")
+
+    // A second break, a restore and a brief radio drop keep the same timer.
+    #expect(observe(false, 3862) == nil)
+    #expect(observe(true, 3892) == nil)
+    filter = try JSONDecoder().decode(SessionFilter.self, from: JSONEncoder().encode(filter))
+    filter.reset(true, at: start.addingTimeInterval(3900), interruptedAt: start.addingTimeInterval(3898))
+    #expect(snapshot(3952).therapyTime(seconds: true) == "1:02:00")
+    #expect(observe(false, 3952) == nil)
+    let end = filter.ending(at: start.addingTimeInterval(4252))
+    #expect(end.start == start && end.stop == start.addingTimeInterval(3952))
+    #expect(end.duration == 3720)
+    #expect(observe(false, 4252) == false)
+    #expect(filter.clock == nil)
+    #expect(observe(true, 4300) == true)
+    #expect(snapshot(4360).elapsed == .seconds(60))
+}
+
+@Test func lateRestartWithoutStopConfirmationCannotJoinAnExpiredBreak() throws {
+    let start = Date(timeIntervalSinceReferenceDate: 0)
+    for delay in [300, 3600] {
+        // Monitoring snapshots written before break tracking have no accumulated duration.
+        var filter = try JSONDecoder().decode(SessionFilter.self, from: Data(#"{"reported":true,"since":0}"#.utf8))
+        let stop = start.addingTimeInterval(1200)
+        #expect(filter.observe(false, at: stop, minimum: 0, grace: 300) == nil)
+        let restart = stop.addingTimeInterval(Double(delay))
+        #expect(filter.observe(true, at: restart, minimum: 0, grace: 300) == nil)
+        #expect(filter.clock == SessionClock(since: restart))
+        #expect(filter.pending == nil && filter.due == nil)
+    }
 }
 
 @Test func bedsideOpensOnceForConfirmedTherapyAcrossBreaksAndReconnects() {

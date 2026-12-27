@@ -4,7 +4,7 @@
 
 ## Morning notification
 
-OpenSnooze can use the end of therapy as a wake-up cue. It can’t tell whether you’re awake or just taking a break. Here’s how to get a friendly message ten minutes after your AirSense 11 stops.
+OpenSnooze can use the end of therapy as a wake-up cue. Here’s how to get a message ten minutes after OpenSnooze confirms the session ended. The wait starts after your break allowance, which defaults to five minutes.
 
 <img src="Images/morning.png" width="384" alt="After a session ends is selected. Wait is ten minutes. Duration and Score are checked.">
 
@@ -15,7 +15,7 @@ OpenSnooze can use the end of therapy as a wake-up cue. It can’t tell whether 
 
 If you start therapy again during the wait, OpenSnooze cancels the pending summary. If you selected readings, OpenSnooze asks the machine for them. If it’s still writing the report, you may see how much therapy OpenSnooze tracked if you selected **Duration**. Leave the notification in Notification Center to let late readings replace it quietly.
 
-**Prefer an instant message?** Choose **Settings → Notifications → Session ended** and write a short message without numbers. Leave this off if you only want the delayed summary.
+**Prefer an instant message?** Choose **Settings → Notifications → Session ended** and write a short message without numbers. For immediate stops, set **Settings → Connection & activity → Allow a break of** to **No delay**. This also disables the timer pause and affects smart home routines.
 
 **Importing reports?** Choose **After saving a report** in **Sleep summary**. The timer starts when you save, even if you import in the afternoon. You can choose a zero-minute wait.
 

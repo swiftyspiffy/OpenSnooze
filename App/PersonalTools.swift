@@ -6,13 +6,19 @@ import WatchConnectivity
 import AppIntents
 
 @MainActor enum SessionActivity {
-    static func show(start: Date) {
+    static func show(_ clock: SessionClock, confirmBy: Date?) {
         #if !targetEnvironment(macCatalyst)
         guard UserDefaults.standard.bool(forKey: "session.activity"),
-              ActivityAuthorizationInfo().areActivitiesEnabled, Activity<SessionAttributes>.activities.isEmpty,
-              UIApplication.shared.applicationState == .active else { return }
-        let content = ActivityContent(state: SessionAttributes.ContentState(start: start),
-                                      staleDate: start.addingTimeInterval(8 * 3600))
+              ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        let state = SessionAttributes.ContentState(start: clock.timerStart, pausedAt: clock.pausedAt)
+        // If iOS suspends the app during a break, don't show a paused session all day.
+        let stale = min(confirmBy ?? .distantFuture, clock.since.addingTimeInterval(8 * 3600))
+        let content = ActivityContent(state: state, staleDate: stale)
+        if let item = Activity<SessionAttributes>.activities.first {
+            if item.content.state != state { Task { await item.update(content) } }
+            return
+        }
+        guard UIApplication.shared.applicationState == .active else { return }
         do {
             _ = try Activity.request(attributes: SessionAttributes(), content: content)
             DeveloperLog.shared.log(.liveActivity, .enabled)

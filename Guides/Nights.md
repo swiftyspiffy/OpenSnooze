@@ -70,6 +70,8 @@ On the Night screen and in History, the ring fills in proportion to the score. T
 3. Swipe up to brighten Bedside or down to dim it. The sun button switches between dim and full brightness. The app remembers the level without changing your phone’s brightness.
 4. Tap the clock or readings to cycle through this design’s colors and reveal the controls. **Keep screen on** keeps Bedside awake during therapy. Controls fade after eight seconds unless you disable fading or use VoiceOver or Switch Control.
 
+**Taking a break?** Bedside shows **Therapy paused** and holds the timer. Resume in under five minutes to continue from the same time. The original start time stays visible and the break adds no therapy time. You can change the allowance under **Settings → Connection & activity → Allow a break of**. The nightly report still shows the intervals recorded by your machine.
+
 **Live readings** require both **Settings → Connection & activity → Live readings** and **Customize Bedside → Readings → Show live readings**. Choose which readings to show. Portrait and landscape use the same selection. A dash means that reading is missing.
 
 On iPad, turn on **Landscape dashboard** in **Customize Bedside → Style**, then use a wide landscape window. The dashboard shows the time, session length, mask pressure, leak and breathing rate. It uses the connection’s **Live readings** setting independently of the standard face. The optional pressure line uses up to five minutes of fresh readings held in memory. A stale or interrupted stream clears it.

@@ -92,6 +92,9 @@ private func localMachine() -> MachineProfile {
     #expect(included.report == .forward)
     #expect(included.steps.last?.date == date.value.addingTimeInterval(-5 * 3600 + 300))
     #expect(replay(0).steps.map(\.decision) == [.forward, .wakeFilter, .forward, .wakeFilter])
+    settings.wakeWindow?.minimumMinutes = 241
+    #expect(replay(300).steps.last?.decision == .wakeFilter)
+    settings.wakeWindow?.minimumMinutes = 240
     settings.machines?[0].allowStart = false
     #expect(replay(300).steps.first?.decision == .excluded)
     #expect(replay(300).steps.last?.decision == .forward)

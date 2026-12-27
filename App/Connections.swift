@@ -1,10 +1,5 @@
 import SwiftUI
 
-enum SessionTiming {
-    static var minimum: Int { UserDefaults.standard.integer(forKey: "session.minimum") }
-    static var grace: Int { UserDefaults.standard.integer(forKey: "session.grace") }
-}
-
 extension AirSenseReader {
     var latestSync: Date? {
         let recent = ActivityHistory.shared.records.first { $0.kind == .synced || ($0.kind == .recovered && $0.detail == .saved) }
@@ -18,7 +13,7 @@ struct ConnectionStatus: View {
     let reader: AirSenseReader
     private let history = ActivityHistory.shared
     @AppStorage("session.minimum") private var minimum = 0
-    @AppStorage("session.grace") private var grace = 0
+    @AppStorage(SessionTiming.graceKey) private var grace = SessionTiming.defaultGrace
     @State private var clearing = false
     @State private var filter = ActivityRecord.Filter.all
     @State private var bedside = false
@@ -27,7 +22,9 @@ struct ConnectionStatus: View {
         if reader.waitingForBluetooth { return String(localized: "Bluetooth is off") }
         switch reader.phase {
         case .reading: return String(localized: "Reading nights")
-        case .connected: return reader.state.active == true ? String(localized: "Session active") : String(localized: "Connected")
+        case .connected:
+            if reader.clock?.pausedAt != nil { return String(localized: "Therapy paused") }
+            return reader.state.active == true ? String(localized: "Session active") : String(localized: "Connected")
         case .connecting, .verifying: return reader.listening ? String(localized: "Reconnecting") : String(localized: "Connecting")
         case .idle: return String(localized: "Disconnected")
         default: return String(localized: "Setting up")
@@ -75,7 +72,7 @@ struct ConnectionStatus: View {
                     ForEach([1, 5, 10, 15, 30], id: \.self) { Text("\($0) min").tag(60 * $0) }
                 }
             } header: { Text("Session timing") } footer: {
-                Text("Ignore quick mask checks or a short break during the night. This affects alerts and smart home routines. A delayed change needs confirmation from the machine. Locking your screen can delay confirmation or skip a routine.")
+                Text("Resume before the break ends to continue the same session. The timer skips the break. Alerts and smart home routines wait for confirmation from the machine. Locking the screen can delay confirmation or skip a routine.")
             }
             Section {
                 Picker("Filter", selection: $filter) {
@@ -243,7 +240,7 @@ struct PersonalSection: View {
             Toggle("Live Activity", isOn: $activity)
                 .onChange(of: activity) {
                     if !activity { SessionActivity.finish() }
-                    else if let since = library.airSense.since, library.airSense.state.active == true { SessionActivity.show(start: since) }
+                    else { library.airSense.updateSessionActivity() }
                 }
             #endif
         } header: { Text("At a glance") } footer: {

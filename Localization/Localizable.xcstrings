@@ -79337,88 +79337,6 @@
         }
       }
     },
-    "Ignore quick mask checks or a short break during the night. This affects alerts and smart home routines. A delayed change needs confirmation from the machine. Locking your screen can delay confirmation or skip a routine.": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не се проверявайте бързо с маската или с кратка почивка през нощта. Това засяга предупрежденията и рутините на интелигентния дом. Закъсняваната промяна изисква потвърждение от устройството."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ignorieren Sie schnelle Maskenüberprüfungen oder eine kurze Pause während der Nacht. Dies beeinflusst Warnungen und Smart Home-Routinen. Eine verzögerte Änderung erfordert eine Bestätigung vom Gerät. Das Sperren Ihres Bildschirms kann die Bestätigung verzögern oder eine Routine überspringen."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ignore quick mask checks or a short break during the night. This affects alerts and smart home routines. A delayed change needs confirmation from the machine. Locking your screen can delay confirmation or skip a routine."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ignorar los controles rápidos de la máscara o un corto descanso durante la noche. Esto afecta a las alertas y las rutinas domésticas inteligentes. Un cambio retrasado necesita confirmación del dispositivo."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Älkää tarkistako nopeita naamioiden tarkistuksia tai lyhyt tauko yöllä. Tämä vaikuttaa hälyttelyyn ja älykäs kodin rutiineihin."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ignorez les contrôles rapides des masques ou une courte pause pendant la nuit. Cela affecte les alertes et les routines domestiques intelligentes. Un changement retardé nécessite une confirmation de l'appareil."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ignorare i controlli veloci della maschera o una breve pausa durante la notte. Ciò influisce sugli avvisi e sulle routine domestiche intelligenti. Un cambiamento ritardato richiede la conferma dal dispositivo."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "マスクのチェックや夜間短い休憩を無視する.これはアラートやスマートホームのルーチンに影響します.変更が遅れた場合、デバイスから確認が必要です.画面をロックすると確認が遅れるか、ルーチンをスキップする可能性があります。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "빠른 마스크 검사나 밤에 짧은 휴식을 취하는 것을 무시하십시오. 이것은 알림 및 스마트 홈 루틴에 영향을 미칩니다. 지연된 변경은 장치로부터 확인이 필요합니다. 화면을 잠금하면 확인을 지연하거나 루틴을 건너뛰게 될 수 있습니다."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ignore as verificações rápidas de máscaras ou um curto intervalo durante a noite. Isso afeta os alertas e as rotinas domésticas inteligentes. Uma mudança atrasada precisa de confirmação do dispositivo."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не обращайте внимания на быстрые проверки масок или короткие перерывы в течение ночи. Это влияет на предупреждения и умные домашние процедуры."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ігноруйте швидкі перевірки маски або короткі перерви під час ночі. Це впливає на сповіщення та рутини розумного будинку. Затримка зміни потребує підтвердження від пристрою. Блокування екрану може затримати підтвердження або пропустити рутину."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "忽略快速检查面具或在夜间短暂的休息.这会影响警报和智能家居的常规.延迟改变需要设备确认.锁定屏幕可能会延迟确认或跳过常规。"
-          }
-        }
-      }
-    },
     "Immediately": {
       "localizations": {
         "bg": {
@@ -136199,6 +136117,88 @@
         }
       }
     },
+    "Resume before the break ends to continue the same session. The timer skips the break. Alerts and smart home routines wait for confirmation from the machine. Locking the screen can delay confirmation or skip a routine.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подновете терапията преди края на паузата, за да продължите същата сесия. Таймерът не отчита паузата. Известията и рутините за умен дом изчакват потвърждение от апарата. Заключването на екрана може да забави потвърждението или да доведе до пропускане на рутина."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setzen Sie die Therapie vor Ablauf der Pause fort, um dieselbe Sitzung fortzuführen. Der Timer zählt die Pause nicht mit. Mitteilungen und Smart-Home-Routinen warten auf die Bestätigung des Geräts. Bei gesperrtem Bildschirm kann sich die Bestätigung verzögern oder eine Routine ausfallen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume before the break ends to continue the same session. The timer skips the break. Alerts and smart home routines wait for confirmation from the machine. Locking the screen can delay confirmation or skip a routine."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reanuda la terapia antes de que termine la pausa para continuar la misma sesión. El temporizador descuenta la pausa. Los avisos y las rutinas del hogar inteligente esperan la confirmación del equipo. Bloquear la pantalla puede retrasar la confirmación o impedir que se ejecute una rutina."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jatka hoitoa ennen tauon päättymistä, niin sama hoitokerta jatkuu. Ajastin ei laske taukoa mukaan. Ilmoitukset ja älykodin rutiinit odottavat laitteen vahvistusta. Näytön lukitseminen voi viivästyttää vahvistusta tai estää rutiinin suorittamisen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprenez le traitement avant la fin de la pause pour poursuivre la même séance. Le minuteur ne compte pas la pause. Les alertes et les routines domotiques attendent la confirmation de l’appareil. Le verrouillage de l’écran peut retarder la confirmation ou empêcher l’exécution d’une routine."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprendi la terapia prima della fine della pausa per continuare la stessa sessione. Il timer esclude la pausa. Gli avvisi e le routine della casa smart attendono la conferma del dispositivo. Il blocco dello schermo può ritardare la conferma o impedire l’esecuzione di una routine."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "休憩時間が終わる前に治療を再開すると、同じセッションが続きます。タイマーは休憩時間を除外します。通知とスマートホームのルーティンは機器の確認を待ちます。画面をロックすると、確認が遅れたり、ルーティンが実行されなかったりすることがあります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "휴식 시간이 끝나기 전에 치료를 재개하면 같은 세션이 이어집니다. 타이머는 휴식 시간을 제외합니다. 알림과 스마트 홈 루틴은 기기의 확인을 기다립니다. 화면을 잠그면 확인이 지연되거나 루틴이 실행되지 않을 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retome a terapia antes do fim da pausa para continuar a mesma sessão. O cronômetro desconta a pausa. Os alertas e as rotinas da casa inteligente aguardam a confirmação do aparelho. Bloquear a tela pode atrasar a confirmação ou impedir a execução de uma rotina."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Возобновите терапию до конца перерыва, чтобы продолжить тот же сеанс. Таймер не учитывает перерыв. Оповещения и сценарии умного дома ждут подтверждения от аппарата. При блокировке экрана подтверждение может задержаться, а сценарий может не сработать."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відновіть терапію до завершення перерви, щоб продовжити той самий сеанс. Таймер не враховує перерву. Сповіщення та сценарії розумного дому чекають на підтвердження від апарата. Блокування екрана може затримати підтвердження або завадити виконанню сценарію."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在休息时间结束前恢复治疗，即可继续同一次治疗。计时器不计入休息时间。提醒和智能家居例程会等待设备确认。锁定屏幕可能会延迟确认或导致例程未执行。"
+          }
+        }
+      }
+    },
     "Resume updates": {
       "localizations": {
         "bg": {
@@ -168638,6 +168638,88 @@
         }
       }
     },
+    "Therapy paused": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пауза в терапията"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Therapie pausiert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Therapy paused"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terapia en pausa"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoito tauolla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traitement en pause"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terapia in pausa"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療を一時停止中"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 일시 정지"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terapia em pausa"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Терапия приостановлена"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Терапію призупинено"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治疗已暂停"
+          }
+        }
+      }
+    },
     "Therapy pressure": {
       "extractionState": "manual",
       "localizations": {
@@ -169127,6 +169209,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "治疗时长"
+          }
+        }
+      }
+    },
+    "Therapy time excludes breaks.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Времето за терапия не включва паузите."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Therapiezeit schließt Pausen aus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Therapy time excludes breaks."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El tiempo de terapia excluye las pausas."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoitoaikaan ei lasketa taukoja."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La durée du traitement exclut les pauses."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tempo di terapia esclude le pause."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療時間に休憩は含まれません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 시간에는 휴식 시간이 포함되지 않습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O tempo de terapia exclui as pausas."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Время терапии не включает перерывы."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Час терапії не включає перерви."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治疗时间不含休息时间。"
           }
         }
       }
@@ -174628,170 +174792,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "呼吸暂停时间"
-          }
-        }
-      }
-    },
-    "Time since OpenSnooze detected therapy": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Времето от откриването на терапия OpenSnooze"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zeit seit Erkennung der Therapie OpenSnooze"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Time since OpenSnooze detected therapy"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tiempo desde la detección de la terapia en OpenSnooze"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aika sen jälkeen, kun OpenSnooze havaittu hoito"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Temps depuis la détection du traitement OpenSnooze"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tempo dopo la diagnosi della terapia OpenSnooze"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OpenSnooze 治療が検出されてからの時間"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OpenSnooze 치료가 발견된 이후의 시간"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tempo desde a detecção da terapia em OpenSnooze"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Время с момента обнаружения OpenSnooze терапии"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Час після виявлення OpenSnooze терапії"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自 OpenSnooze 发现治疗以来的时间"
-          }
-        }
-      }
-    },
-    "Time since session detected": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Времето от откриването на терапевтичната сесия"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zeit seit der Erkennung der Therapie"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Time since session detected"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tiempo desde la detección de la sesión de tratamiento"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aika siitä, kun hoitotapahtuma havaittiin"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Temps depuis la détection de la séance de traitement"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tempo trascorso dalla rilevazione della sessione di terapia"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "治療セッションが検出されてからの時間"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "치료 세션이 발견된 이후의 시간"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tempo desde que a sessão de terapia foi detectada"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Время с момента обнаружения сеанса терапии"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Час після виявлення терапійної сесії"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自治疗检测以来的时间"
           }
         }
       }

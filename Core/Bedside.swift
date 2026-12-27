@@ -379,7 +379,7 @@ extension LiveReadings {
 
 struct BedsideSnapshot {
     let now: Date
-    let since: Date?
+    let clock: SessionClock?
     let status: String
     let warning: Bool
     var help: String?
@@ -387,8 +387,7 @@ struct BedsideSnapshot {
     var readingHint: String?
 
     var elapsed: Duration? {
-        guard let since, since <= now else { return nil }
-        return .seconds(Int(now.timeIntervalSince(since)))
+        clock?.elapsed(at: now).map { .seconds(Int($0)) }
     }
 
     func therapyTime(seconds: Bool) -> String? {

@@ -97,6 +97,7 @@ struct BedsideView: View {
 
     private var connected: Bool { reader.phase == .connected || reader.phase == .reading }
     private var active: Bool { connected && reader.state.active == true }
+    private var paused: Bool { connected && reader.clock?.pausedAt != nil }
     private var reconnecting: Bool {
         guard let dropped = reader.interruptedAt, dropped != expiredInterruption else { return false }
         return reader.listening && SessionFilter.isBriefDrop(dropped, now: .now)
@@ -104,6 +105,7 @@ struct BedsideView: View {
 
     private var status: String {
         if reconnecting { return String(localized: "Checking therapy status") }
+        if paused { return String(localized: "Therapy paused") }
         if active { return String(localized: "Therapy in progress") }
         if reader.waitingForBluetooth { return String(localized: "Bluetooth is off") }
         if connected { return String(localized: "AirSense 11 connected") }
@@ -119,7 +121,7 @@ struct BedsideView: View {
         else if reader.streamFailed { hint = String(localized: "Your AirSense couldn’t share live readings.") }
         else if !active { hint = String(localized: "Readings appear during therapy.") }
         else { hint = nil }
-        return BedsideSnapshot(now: now, since: active || reconnecting ? reader.since : nil,
+        return BedsideSnapshot(now: now, clock: active || paused || reconnecting ? reader.clock : nil,
                                status: status, warning: !connected || reconnecting,
                                help: !connected && !reader.listening
                                    ? String(localized: "Settings → Machines → AirSense 11 → Keep connected") : nil,
@@ -276,7 +278,7 @@ struct BedsideView: View {
             do { try await Task.sleep(for: .seconds(max(0, remaining))) } catch { return }
             expiredInterruption = dropped
         }
-        .onChange(of: stayAwake && thermalState != .serious && thermalState != .critical && !editing && phase == .active && (active || reconnecting), initial: true) { _, keepOn in
+        .onChange(of: stayAwake && thermalState != .serious && thermalState != .critical && !editing && phase == .active && (active || paused || reconnecting), initial: true) { _, keepOn in
             BedsideDisplay.setAwake(keepOn, for: displayID)
             #if OVERNIGHT_TEST
             capture()
@@ -308,7 +310,7 @@ struct BedsideView: View {
             GeometryReader { area in
                 if area.size.width >= 710 && area.size.width > area.size.height + 92 && area.size.height >= 300 {
                     BedsideDashboard(snapshot: snapshot, ink: ink, seconds: screen.seconds, size: area.size)
-                        .id(snapshot.since)
+                        .id(snapshot.clock?.since)
                 } else {
                     BedsideFace(screen: screen, snapshot: snapshot, animate: animate)
                 }

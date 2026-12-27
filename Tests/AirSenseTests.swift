@@ -348,6 +348,45 @@ private func restored(_ monitor: AirSenseMonitor) throws -> AirSenseMonitor {
     #expect(stale.pending == nil)
 }
 
+@Test func airSenseResumeCancelsFirstSaveAndMatchesFinalMaskInterval() throws {
+    let start = stopTime.addingTimeInterval(-7200)
+    let pause = start.addingTimeInterval(3600)
+    let restart = pause.addingTimeInterval(180)
+    var monitor = AirSenseMonitor()
+    monitor.setAutomatic(true)
+    monitor.filter = SessionFilter()
+    func observe(_ active: Bool, _ now: Date) -> Bool? {
+        monitor.observe(active, continuous: true, now: now)
+        return monitor.filter?.observe(active, at: now, minimum: 0, grace: SessionTiming.defaultGrace)
+    }
+    #expect(observe(false, start.addingTimeInterval(-1)) == nil)
+    #expect(observe(true, start) == true)
+    #expect(observe(false, pause) == nil)
+    #expect(monitor.pending != nil)
+    monitor = try restored(monitor)
+    #expect(observe(true, restart) == nil)
+    #expect(monitor.pending == nil)
+    #expect(observe(false, stopTime) == nil)
+    let confirmed = stopTime.addingTimeInterval(300)
+    #expect(observe(false, confirmed) == false)
+    let attempt = monitor.beginRead(now: confirmed)
+    let request = try #require(attempt)
+    let end = try #require(request.session)
+    #expect(end.start == start && end.stop == stopTime)
+    #expect(end.duration == 7020)
+
+    // A fast clock must agree at both ends of the last recorded interval.
+    let night = Night(day: Day(local: start, zone: .gmt), minutes: 117, pairs: 2, timeline: [
+        Moment(kind: .maskOn, time: start.addingTimeInterval(240)),
+        Moment(kind: .maskOff, time: pause.addingTimeInterval(240)),
+        Moment(kind: .maskOn, time: restart.addingTimeInterval(240)),
+        Moment(kind: .maskOff, time: stopTime.addingTimeInterval(240))
+    ])
+    let report = Archive(source: AirSenseSummary.source, created: confirmed, zone: "GMT", nights: [night])
+    #expect(monitor.accept(report, for: request) == true)
+    #expect(report.nights[0].intervals.count == 2)
+}
+
 @Test func airSenseAutomaticReadWaitsForMatchingCompleteSession() throws {
     var monitor = waitingForNight()
     let attemptRead = monitor.beginRead(now: stopTime)
@@ -635,7 +674,7 @@ func acrossNoon(later: Int = 0, stopOffset: Int = 0, restartOffset: Int = 0) thr
     #expect(accepted)
 
     monitor.setAutomatic(false)
-    monitor.requestSummary(ended: stop, started: start, now: stop)
+    monitor.requestSummary(for: SessionEnd(start: start, stop: stop), now: stop)
     let summary = monitor.beginRead(now: stop)
     let pending = try #require(summary)
     #expect(monitor.reasonToWait(raw, for: pending) == .unchanged)
@@ -736,7 +775,7 @@ func acrossNoon(later: Int = 0, stopOffset: Int = 0, restartOffset: Int = 0) thr
     monitor.observe(true, continuous: false, now: stop.addingTimeInterval(-1200))
     monitor.observe(false, continuous: true, now: stop)
     #expect(monitor.pending == nil)
-    monitor.requestSummary(ended: stop, now: raw.created)
+    monitor.requestSummary(for: SessionEnd(start: nil, stop: stop), now: raw.created)
     let attempt = monitor.beginRead(now: raw.created)
     let request = try #require(attempt)
     #expect(request.summaryOnly == true)

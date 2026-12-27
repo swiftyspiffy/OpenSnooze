@@ -80,7 +80,7 @@ private struct AirSensePairing: Codable {
     private var announced = false
     private var refreshLink = false
     var historyID: UUID? { saved?.historyID ?? (try? AirSensePairing.load())?.historyID }
-    var since: Date? { monitoring.filter?.since }
+    var clock: SessionClock? { monitoring.filter?.clock }
     var bedsideSession: Date? {
         BedsideLaunch.session(monitoring.filter, connected: phase == .connected || phase == .reading,
                               active: state.active)
@@ -308,7 +308,7 @@ private struct AirSensePairing: Codable {
     /// The saved pairing and the last observed therapy state survive a drop.
     private func resetLink() {
         logRead(.interrupted)
-        if listening && state.active == true && since != nil { interruptedAt = .now }
+        if listening && state.active == true && clock != nil { interruptedAt = .now }
         if announced {
             ActivityHistory.shared.log(.disconnected)
             HomeHub.shared.connected(false, key: historyID?.uuidString)
@@ -824,10 +824,10 @@ private struct AirSensePairing: Codable {
         if listening && active == true { NotificationSettings.shared.observedTherapy(at: now) }
         if !continuous { ActivityHistory.shared.log(.status, .baseline) }
         if oldPending != filter.pending, filter.pending != nil { ActivityHistory.shared.log(.status, .pending) }
-        if oldPending == false && active == true { ActivityHistory.shared.log(.resumed) }
+        if oldPending == false && active == true && filter.since == end.start { ActivityHistory.shared.log(.resumed) }
         if edge == false && oldState == false { next.cancelPendingRead(); ActivityHistory.shared.log(.status, .brief) }
         if listening, change == false, !next.automatic, NotificationSettings.shared.shouldRead(at: now, end: end) {
-            next.requestSummary(ended: end.stop, started: end.start, now: now)
+            next.requestSummary(for: end, now: now)
         }
         next.filter = filter
         guard update(next) else { return }
@@ -841,15 +841,21 @@ private struct AirSensePairing: Codable {
                 do { try handle(session.refresh()) } catch { failed(error) }
             }
         }
-        if filter.reported == true, let since = filter.since {
-            SessionActivity.show(start: since)
-        } else { SessionActivity.finish() }
+        updateSessionActivity()
         if let change {
             syncMessage = nil
             ActivityHistory.shared.log(change ? .started : .ended)
             NotificationSettings.shared.session(active: change, source: AirSenseSummary.source, end: end, pairing: historyID, now: now)
             HomeHub.shared.session(active: change, key: historyID?.uuidString, end: end)
         }
+    }
+
+    func updateSessionActivity() {
+        guard state.active != nil, let filter = monitoring.filter, filter.reported == true, let clock = filter.clock else {
+            SessionActivity.finish()
+            return
+        }
+        SessionActivity.show(clock, confirmBy: filter.due)
     }
 
     // Use the same single-RPC lane for streams, spools and status checks.

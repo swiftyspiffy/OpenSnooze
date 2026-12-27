@@ -8,8 +8,9 @@ enum AirSenseSummary {
 
     // A fast machine clock shifts both ends by the same amount. A nearby
     // stop by itself is not enough to relax the normal two-minute check.
+    // After a break the last mask interval begins at the most recent restart.
     static func confirmsClockLead(_ night: Night, during session: SessionEnd?) -> Bool {
-        guard let session, let start = session.start, start < session.stop,
+        guard let session, let start = session.resumedAt ?? session.start, start < session.stop,
               let last = night.intervals.last else { return false }
         let lead = last.end.timeIntervalSince(session.stop)
         return lead > 120 && lead <= maximumClockLead &&

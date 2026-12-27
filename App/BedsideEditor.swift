@@ -200,7 +200,7 @@ struct BedsideEditor: View {
         let date = Calendar.current.date(bySettingHour: 6, minute: 8, second: 0, of: .now) ?? .now
         let sample = LiveReadings([["MaskPressure-100hz": [8.4], "Leak-50hz": [0.08], "RespiratoryRate": [13.0],
                                     "TidalVolume": [0.48], "MinuteVentilation": [6.2]]], now: date)
-        return BedsideSnapshot(now: date, since: date.addingTimeInterval(-22958),
+        return BedsideSnapshot(now: date, clock: SessionClock(since: date.addingTimeInterval(-22958)),
                                status: String(localized: "Therapy in progress"), warning: false, sample: sample)
     }()
 
