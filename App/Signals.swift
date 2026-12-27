@@ -68,6 +68,7 @@ struct Signals: View {
                 .chartXScale(domain:first.time...max(first.time.addingTimeInterval(60),last.time))
                 .chartYScale(domain:.automatic(includesZero:false))
                 .chartXSelection(value: Binding(get: { focus }, set: { if let date = $0 { focus = date } }))
+                .inspectChart(tooltip: { trace.tooltip($0, zone: zone) }) { focus = $0 }
                 .chartYAxis { readingAxis() }
                 .chartXAxis { AxisMarks(values:.automatic(desiredCount: comfortable ? 2 : 4)) { _ in
                     AxisGridLine()
@@ -211,6 +212,7 @@ struct AlignedSignals: View {
                 .chartYScale(domain: .automatic(includesZero: false))
                 .chartYAxis(.hidden)
                 .chartXSelection(value: $focus)
+                .inspectChart(tooltip: { trace.tooltip($0, zone: zone) }) { focus = $0 }
                 .chartXAxis { AxisMarks(values: .automatic(desiredCount: comfortable ? 2 : 3)) { _ in
                     AxisGridLine()
                     AxisValueLabel(format: .dateTime.hour().minute()).foregroundStyle(Color.detailText)

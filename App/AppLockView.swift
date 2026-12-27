@@ -82,12 +82,17 @@ struct AppLockSection: View {
 struct ProtectedRoot: View {
     let library: Library
     @State private var lock: AppLock
-    @State private var selection = 0
+    @SceneStorage("workspace.tab") private var selection = UIDevice.current.hasLargeDisplay ?
+        UserDefaults.standard.integer(forKey: "workspace.lastTab") : 0
+    let report: ReportWindow?
+    let preferences: Bool
     @State private var syncWindow = UUID()
     @State private var journal = JournalSession()
     @Environment(\.scenePhase) private var phase
 
-    init(library: Library, settings: AppLock.Settings) {
+    init(library: Library, settings: AppLock.Settings, report: ReportWindow? = nil, preferences: Bool = false) {
+        self.report = report
+        self.preferences = preferences
         self.library = library
         _lock = State(initialValue: AppLock(settings: settings, authentication: DeviceOwner()))
     }
@@ -96,11 +101,30 @@ struct ProtectedRoot: View {
         Group {
             if lock.locked {
                 UnlockScreen(lock: lock)
+            } else if let report {
+                DetachedReport(route: report, library: library).environment(lock).recordingNotice()
+            } else if preferences {
+                #if targetEnvironment(macCatalyst)
+                MacPreferences().environment(lock).recordingNotice()
+                #endif
             } else {
-                Root(library: library, selection: $selection).environment(lock).recordingNotice()
+                Root(library: library, selection: $selection)
+                    #if targetEnvironment(macCatalyst)
+                    .background { MenuBarStatus(library: library) }
+                    #endif
+                    .environment(lock).recordingNotice()
             }
         }
         .environment(journal)
+        .onOpenURL { url in
+            guard url.isFileURL else { return }
+            library.fileQueue.append(url)
+        }
+        .onChange(of: selection) {
+            if UIDevice.current.hasLargeDisplay && report == nil && !preferences && library.saved {
+                UserDefaults.standard.set(selection, forKey: "workspace.lastTab")
+            }
+        }
         .onChange(of: library.saved) { if !library.saved { journal.close() } }
         .background { if lock.enabled && !lock.locked { SnapshotCover() } }
         .onChange(of: phase == .active && !lock.locked, initial: true) { _, active in

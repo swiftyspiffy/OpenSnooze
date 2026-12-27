@@ -67,7 +67,7 @@ struct DashboardEditor: View {
             .fitVerticalScroll()
             .navigationTitle("Customize Night").navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction) }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") {
                         if let data = try? JSONEncoder().encode(layout) { stored = data }

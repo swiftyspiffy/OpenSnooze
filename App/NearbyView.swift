@@ -150,7 +150,7 @@ struct NearbyView: View {
             } message: {
                 Text("Check that this device is unlocked and has free space. Sync once with both apps open, then try again.")
             }
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.keyboardShortcut(.cancelAction) } }
         }
     }
 }

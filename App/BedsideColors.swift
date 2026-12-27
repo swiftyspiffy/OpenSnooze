@@ -194,7 +194,7 @@ private struct BedsideColorEditor: View {
             .navigationTitle(adding ? String(localized: "Add color") : String(localized: "Edit color"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction) }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { save(input.rgb); dismiss() }.disabled(!input.valid || duplicate)
                 }

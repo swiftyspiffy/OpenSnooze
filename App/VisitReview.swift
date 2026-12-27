@@ -39,7 +39,7 @@ struct BookmarkEditor: View {
                 }
             }
             .navigationTitle("Appointment bookmarks").navigationBarTitleDisplayMode(.inline)
-            .toolbar { Button("Done") { dismiss() } }
+            .toolbar { Button("Done") { dismiss() }.keyboardShortcut(.cancelAction) }
             .modifier(NotebookAccess(store: store))
         }
     }
@@ -117,6 +117,11 @@ struct VisitReview: View {
                     footer: { Text("Only checked bookmarks will appear in this PDF.") }
                 }
                 Section {
+                    #if targetEnvironment(macCatalyst)
+                    DesktopExport(report: TherapyReport(archive: archive, nights: nights, start: start, end: end,
+                                                        goal: goal ? progress.pdf(minutes, percent) : nil, bookmarks: marks))
+                        .disabled(nights.isEmpty)
+                    #endif
                     ShareLink(item: TherapyReport(archive: archive, nights: nights, start: start, end: end,
                                                   goal: goal ? progress.pdf(minutes, percent) : nil, bookmarks: marks),
                               preview: SharePreview(String(localized: "Therapy report"))) { Label("Share PDF", systemImage: "doc") }
@@ -128,7 +133,7 @@ struct VisitReview: View {
             .environment(\.timeZone, .gmt)
             .navigationTitle("Therapy report").navigationBarTitleDisplayMode(.inline)
             .helpTools(.pdf, placement: .topBarLeading)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.keyboardShortcut(.cancelAction) } }
         }
     }
 }

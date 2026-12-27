@@ -3,7 +3,10 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct CardImportView: View {
+    let library: Library
     let received: (Archive) -> Void
+    @State private var dropped = false
+    private var busy: Bool { dropped || file != nil }
     @AppStorage("card.zone") private var zone = TimeZone.current.identifier
     @State private var through = Day(local: .now).value
     @State private var picking = false
@@ -25,29 +28,47 @@ struct CardImportView: View {
             }
             Section {
                 Button { picking = true } label: { Label("Choose folder or ZIP", systemImage: "sdcard") }
-                if file != nil { ProgressView() }
+                if library.cardDrop != nil || library.cardURL != nil {
+                    Button("Review import", systemImage: "square.and.arrow.down") {
+                        if let url = library.cardURL { file = url } else { dropped = true }
+                    }.buttonStyle(.borderedProminent)
+                }
+                if busy { ProgressView() }
                 if let problem { Text(problem).foregroundStyle(.secondary) }
             } footer: {
                 Text("Select the AirSense 11 DATALOG folder or a ZIP containing it. Usage and event rates are calculated from recorded airflow and event files. They may differ from the machine summary.")
             }
         }
-        .disabled(file != nil)
+        .disabled(busy)
         .fileImporter(isPresented: $picking, allowedContentTypes: [.folder, .zip]) { result in
             do { file = try result.get() } catch {
                 DeveloperLog.shared.log(.sd, .failure(error))
                 problem = error.localizedDescription
             }
         }
-        .task(id: file) {
-            guard let file, let zone = TimeZone(identifier: zone) else { return }
+        .task(id: busy) {
+            guard busy, let zone = TimeZone(identifier: zone) else { return }
+            defer { file = nil; dropped = false }
             problem = nil
             let operation = DeveloperLog.shared.begin(.sd)
-            let job = Task.detached(priority: .userInitiated) {
-                try AirSenseCard.read(file, zone: zone, through: end)
-            }
-            let result = await withTaskCancellationHandler { await job.result } onCancel: { job.cancel() }
+            let result: Result<Archive, Error>
+            if let file {
+                let job = Task.detached(priority: .userInitiated) {
+                    try AirSenseCard.read(file, zone: zone, through: end)
+                }
+                result = await withTaskCancellationHandler { await job.result } onCancel: { job.cancel() }
+            } else if let item = library.cardDrop {
+                // Provider access expires when the completion handler returns.
+                result = await withCheckedContinuation { continuation in
+                    item.loadInPlaceFileRepresentation(forTypeIdentifier: UTType.folder.identifier) { url, _, error in
+                        continuation.resume(returning: Result {
+                            guard let url else { throw error ?? AirSenseCard.Problem.empty }
+                            return try AirSenseCard.read(url, zone: zone, through: end)
+                        })
+                    }
+                }
+            } else { return }
             guard !Task.isCancelled else { DeveloperLog.shared.finish(operation, .cancelled); return }
-            self.file = nil
             switch result {
             case .success(let archive):
                 DeveloperLog.shared.finish(operation, .ready, count: archive.nights.count)
@@ -114,6 +135,9 @@ struct BreathReview: View {
                     AxisValueLabel(format: .dateTime.minute().second())
                 }}
                 .chartXSelection(value: Binding(get: { date }, set: { if let time = $0 { focus = time } }))
+                .inspectChart(tooltip: { time in
+                    clock(time, zone, seconds: true) + " · " + (flow.reading(at: time).map { $0.formatted(.number.precision(.fractionLength(1))) + " L/min" } ?? "—")
+                }) { focus = $0 }
                 .environment(\.timeZone, TimeZone(identifier: zone) ?? .gmt)
                 .frame(height: 210)
                 LabeledContent(clock(date, zone, seconds: true), value: flow.value(sample).formatted(.number.precision(.fractionLength(1))) + " L/min")

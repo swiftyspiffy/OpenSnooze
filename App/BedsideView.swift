@@ -61,6 +61,14 @@ struct BedsideView: View {
     @Environment(\.accessibilitySwitchControlEnabled) private var switchControl
     @Environment(\.verticalSizeClass) private var verticalSize
     @Environment(\.hingePartlyOpen) private var hinge
+    @AppStorage("bedside.wide") private var wide = false
+    @AppStorage("report.left") private var left = false
+    @Environment(\.layoutDirection) private var direction
+    private var dashboard: Bool { wide && UIDevice.current.userInterfaceIdiom == .pad }
+    private var controlsDirection: LayoutDirection {
+        guard UIDevice.current.userInterfaceIdiom == .pad else { return direction }
+        return left ? .rightToLeft : .leftToRight
+    }
     @AppStorage("bedside.landscapeTent") private var useTent = true
     @State private var batterySheet = false
     #if OVERNIGHT_TEST
@@ -149,6 +157,7 @@ struct BedsideView: View {
                         Image(systemName: "chevron.down").font(.caption.bold())
                     }.frame(minHeight: 44).contentShape(Rectangle())
                 }
+                .environment(\.layoutDirection, direction)
                 .accessibilityLabel("Choose Bedside screen")
                 .accessibilityValue(screen.name)
                 Spacer(minLength: 0)
@@ -171,6 +180,7 @@ struct BedsideView: View {
                 Button("Done") { dismiss() }.bold().keyboardShortcut(.cancelAction)
                     .buttonStyle(.bordered).controlSize(.large)
             }
+            .environment(\.layoutDirection, controlsDirection)
             .padding(.horizontal, 16)
             .opacity(fade ? 0 : 1).allowsHitTesting(!fade).accessibilityHidden(fade)
             GeometryReader { proxy in
@@ -191,6 +201,7 @@ struct BedsideView: View {
                 controls(compact: false)
                 controls(compact: true)
             }
+            .environment(\.layoutDirection, controlsDirection)
             .padding(.horizontal, 16)
             .opacity(fade ? 0 : 1).allowsHitTesting(!fade).accessibilityHidden(fade)
         }
@@ -232,7 +243,7 @@ struct BedsideView: View {
             NavigationStack {
                 Form { BatteryTestControls() }
                     .navigationTitle(String(localized: "Battery test"))
-                    .toolbar { Button("Done") { batterySheet = false } }
+                    .toolbar { Button("Done") { batterySheet = false }.keyboardShortcut(.cancelAction) }
             }.recordingNotice()
         }
         .task(id: [monitor, tent, dimmed, phase == .active, editing]) {
@@ -275,7 +286,7 @@ struct BedsideView: View {
     }
 
     @ViewBuilder private func face(_ screen: BedsideScreen, ink: Color, animate: Bool) -> some View {
-        if active && screen.contains(.readings) && reader.liveEnabled {
+        if active && (dashboard || screen.contains(.readings)) && reader.liveEnabled {
             // Expire a stalled stream even on minute-only clocks.
             TimelineView(.periodic(from: .now, by: screen.seconds ? 1 : 5)) { _ in
                 layout(screen, ink: ink, animate: animate)
@@ -293,7 +304,16 @@ struct BedsideView: View {
 
     @ViewBuilder private func layout(_ screen: BedsideScreen, ink: Color, animate: Bool) -> some View {
         let snapshot = snapshot(at: .now)
-        if tent {
+        if dashboard {
+            GeometryReader { area in
+                if area.size.width >= 710 && area.size.width > area.size.height + 92 && area.size.height >= 300 {
+                    BedsideDashboard(snapshot: snapshot, ink: ink, seconds: screen.seconds, size: area.size)
+                        .id(snapshot.since)
+                } else {
+                    BedsideFace(screen: screen, snapshot: snapshot, animate: animate)
+                }
+            }
+        } else if tent {
             TentFace(screen: screen, snapshot: snapshot, tint: ink)
         } else {
             BedsideFace(screen: screen, snapshot: snapshot, animate: animate)
@@ -336,10 +356,12 @@ struct BedsideView: View {
                     if !compact { Text("Customize") }
                 }.frame(minWidth: 44, minHeight: 44)
             }
+            .environment(\.layoutDirection, direction)
             .accessibilityLabel("Customize Bedside")
             if active || reader.listening {
                 Spacer(minLength: 0)
                 Toggle("Keep screen on", isOn: $stayAwake)
+                    .environment(\.layoutDirection, direction)
                     .frame(minHeight: 44).fixedSize(horizontal: !compact, vertical: true)
                     .accessibilityHint("Keeps the screen on during therapy while Bedside mode is open.")
             }

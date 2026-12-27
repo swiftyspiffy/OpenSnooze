@@ -5,6 +5,10 @@ import WidgetKit
 @MainActor @Observable final class Library {
     var archive: Archive?
     var candidate: Archive?
+    var fileQueue: [URL] = []
+    var cardURL: URL?
+    var cardDrop: NSItemProvider?
+    var screenshotDrop: [NSItemProvider] = []
     var connection: Connection?
     var incoming: Archive?
     let airSense = AirSenseReader()
@@ -74,7 +78,14 @@ import WidgetKit
 
     var reading = false
     var picking = false
-    private(set) var saved = false
+    private(set) var saved = false {
+        didSet {
+            if !saved {
+                UserDefaults.standard.removeObject(forKey: "workspace.lastDay")
+                UserDefaults.standard.removeObject(forKey: "workspace.lastTab")
+            }
+        }
+    }
     private(set) var widgetShared = false
     private let file: URL
 

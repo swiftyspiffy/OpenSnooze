@@ -195,6 +195,7 @@ private struct MetricHistory: View {
                 }
                 .chartXScale(domain: night.day.advanced(-13).value.addingTimeInterval(-43200)...night.day.value.addingTimeInterval(43199))
                 .chartXSelection(value: $focus)
+                .inspectChart(tooltip: { _ in selected.label + " · " + (picked.map(trend.labeledValue) ?? "—") }) { focus = $0 }
                 .chartYAxis { readingAxis() }
                 .chartXAxis { nightAxis(from: night.day.advanced(-13), through: night.day) }
                 .environment(\.timeZone, .gmt).environment(\.calendar, Day.calendar)

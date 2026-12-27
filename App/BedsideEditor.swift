@@ -7,6 +7,10 @@ struct BedsideEditor: View {
     @State private var library = BedsideScreens.load(UserDefaults.standard.data(forKey: BedsideScreens.key) ?? Data())
     @AppStorage(BedsideLaunch.key) private var autoBedside = true
     @State private var pendingAutoBedside: Bool?
+    @AppStorage("bedside.wide") private var wide = false
+    @AppStorage("bedside.sparkline") private var graph = true
+    @State private var pendingWide: Bool?
+    @State private var pendingGraph: Bool?
     @State private var tab = Tab.style
     @State private var previewing = false
     @State private var renaming = false
@@ -43,6 +47,13 @@ struct BedsideEditor: View {
                                         set: { pendingAutoBedside = $0 }
                                     ))
                                 }
+                                if UIDevice.current.userInterfaceIdiom == .pad {
+                                    Section {
+                                        BedsideDashboardOptions(
+                                            dashboard: Binding(get: { pendingWide ?? wide }, set: { pendingWide = $0 }),
+                                            graph: Binding(get: { pendingGraph ?? graph }, set: { pendingGraph = $0 }))
+                                    }
+                                }
                                 BedsideStyleOptions(screen: $library.current)
                             case .layout: BedsideLayoutOptions(screen: $library.current)
                             case .readings: readingOptions
@@ -57,13 +68,15 @@ struct BedsideEditor: View {
             .background(Color(uiColor: .systemGroupedBackground))
             .navigationTitle("Customize Bedside").navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction) }
                 ToolbarItem(placement: .principal) { screenMenu }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
                         guard let data = try? JSONEncoder().encode(library) else { return }
                         stored = data
                         if let pendingAutoBedside { autoBedside = pendingAutoBedside }
+                        if let pendingWide { wide = pendingWide }
+                        if let pendingGraph { graph = pendingGraph }
                         dismiss()
                     }
                 }

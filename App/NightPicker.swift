@@ -6,6 +6,7 @@ struct NightPicker: View {
     let selected: Day
     let pick: (Night) -> Void
     @State private var month: Day
+    @State private var query = ""
     @State private var asList = false
     @Environment(\.dynamicTypeSize) private var size
     @Environment(\.dismiss) private var dismiss
@@ -23,8 +24,10 @@ struct NightPicker: View {
     var body: some View {
         NavigationStack {
             Group {
-                if asList || size.isAccessibilitySize {
-                    List(nights.reversed()) { night in
+                if asList || size.isAccessibilitySize || !query.isEmpty {
+                    List(nights.reversed().filter { night in
+                        query.isEmpty || (night.day.label + " " + night.day.iso + " " + (night.displayOrigin ?? "")).localizedCaseInsensitiveContains(query)
+                    }) { night in
                         Button { choose(night) } label: {
                             HStack {
                                 Text(night.day.label)
@@ -65,10 +68,11 @@ struct NightPicker: View {
                     }
                 }
             }
+            .modifier(NightSearch(query: $query))
             .navigationTitle(title).navigationBarTitleDisplayMode(.inline)
             .helpTools(.calendar)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction) }
                 if !size.isAccessibilitySize {
                     ToolbarItem(placement: .primaryAction) {
                         Button { asList.toggle() } label: {
@@ -83,6 +87,14 @@ struct NightPicker: View {
     private func choose(_ night: Night) {
         pick(night)
         dismiss()
+    }
+}
+
+private struct NightSearch: ViewModifier {
+    @Binding var query: String
+    func body(content: Content) -> some View {
+        if UIDevice.current.hasLargeDisplay { content.searchable(text: $query) }
+        else { content }
     }
 }
 
@@ -105,7 +117,13 @@ struct NightCalendar: View {
     @Environment(\.reportBook) private var reportBook
     @State private var travel = Set<Day>()
     @AppStorage("calendar.hours") private var showHours = false
-    private var scores: Bool { index.usesScores && !showHours }
+    @AppStorage("calendar.metric") private var map = ReportColumn.score
+    private var metric: ReportColumn {
+        if !UIDevice.current.hasLargeDisplay { return index.usesScores && !showHours ? .score : .usage }
+        return map == .score && !index.usesScores ? .usage : map
+    }
+    private var scores: Bool { metric == .score }
+    private var book: MachineLibrary { reportBook ?? library.book }
     let selected: Day
     let choose: (Night) -> Void
     @Environment(\.calendar) private var localeCalendar
@@ -113,7 +131,13 @@ struct NightCalendar: View {
     var body: some View {
         VStack(spacing: 12) {
             monthBar
-            if index.usesScores {
+            if UIDevice.current.hasLargeDisplay {
+                Picker("Measure", selection: Binding(get: { metric }, set: { map = $0 })) {
+                    ForEach(ReportColumn.allCases.filter { $0 != .date && $0 != .mask && ($0 != .score || index.usesScores) }) { key in
+                        Text(key.localizedTitle).tag(key)
+                    }
+                }.pickerStyle(.menu)
+            } else if index.usesScores {
                 Picker("Measure", selection: $showHours) {
                     Text("Score").tag(false)
                     Text("Hours").tag(true)
@@ -134,11 +158,19 @@ struct NightCalendar: View {
                     ($0.archive.device == "Transcend Micro" || $0.archive.device == AirMiniDashboard.device)
                 }.flatMap { $0.archive.nights.filter { $0.minutes > 0 }.map(\.day) })
             }
-            Text(scores
+            if metric == .machine {
+                ForEach(book.machines) { MachineBadge(machine: $0).font(.caption) }
+            } else if metric == .pressure {
+                Text(String(localized: "Sample mean") + " · cmH₂O").font(.caption)
+            } else if metric == .leak || metric == .totalLeak || metric == .ahi {
+                Text(metric == .ahi ? Measure.events.unit : Measure.leak.unit).font(.caption)
+            } else {
+                Text(scores
                  ? String(localized: "Rings show scores out of 100. A dash means no score. Dimmed dates have no report.")
                  : String(localized: "Each date shows hours and minutes of use. Deeper colors mean more time."))
                 .font(.footnote).foregroundStyle(Color.detailText)
                 .frame(maxWidth: .infinity, alignment: .leading)
+            }
         }
     }
 
@@ -153,8 +185,16 @@ struct NightCalendar: View {
     }
 
     private func cell(_ night: Night, number: Int) -> some View {
-        let tint = scores ? night.score.map(tone) ?? Color.lagoon : Color.lagoon
-        let strength = scores ? Double(night.score ?? 0) / 100 : min(1, Double(night.minutes) / 480)
+        let profile = metric == .machine ? book.profile(for: night) : nil
+        let tint = scores ? night.score.map(tone) ?? Color.lagoon : profile?.tint ?? Color.lagoon
+        let span: Double = switch metric {
+        case .score: 100
+        case .ahi: 15
+        case .pressure: 20
+        case .leak, .totalLeak: 60
+        default: 480
+        }
+        let strength = min(1, (metric == .machine ? Double(night.minutes) : metric.value(night) ?? 0) / span)
         return VStack(spacing: 3) {
             ZStack {
                 if scores, let score = night.score {
@@ -188,7 +228,8 @@ struct NightCalendar: View {
     }
 
     private func valueLabel(_ night: Night) -> String {
-        if scores { return night.score.map(String.init) ?? "—" }
+        if metric == .machine { return book.profile(for: night)?.name ?? night.displayOrigin ?? library.archive?.device ?? "—" }
+        if metric != .usage { return metric.label(night, machine: "") }
         guard night.hasRecordedUsage else { return "—" }
         return String(format: night.readingScope == .pdfChart ? "≈%d:%02d" : "%d:%02d", night.minutes/60, night.minutes%60)
     }
@@ -197,7 +238,7 @@ struct NightCalendar: View {
         let score = night.score.map { "\(night.scoreName == nil ? String(localized: "Score") : night.scoreSource.label) \($0)" } ?? String(localized: "No score")
         let state = night.provisional == true ? String(localized: "partial") : "complete"
         let origin = travel.contains(night.day) ? String(localized: ", travel") : ""
-        return "\(score), \(night.usageLabel), \(state)\(origin)"
+        return "\(score), \(night.usageLabel), \(state)\(origin), \(metric.localizedTitle) \(valueLabel(night))"
     }
 
     private var monthBar: some View {
@@ -231,6 +272,7 @@ struct NightCalendar: View {
     private var monthGrid: some View {
         let weekStart = localeCalendar.firstWeekday
         let page = ReportMonth(containing: month, firstWeekday: weekStart)
+        let archive = reportBook?.current ?? library.archive
         let symbols = localeCalendar.veryShortStandaloneWeekdaySymbols
         return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 3), count: 7), spacing: 6) {
             ForEach(0..<7, id: \.self) { index in
@@ -247,6 +289,7 @@ struct NightCalendar: View {
                         .buttonStyle(.plain).accessibilityLabel(day.label)
                         .accessibilityValue(spoken(night))
                         .accessibilityAddTraits(selected == day ? .isSelected : [])
+                        .modifier(CalendarMenu(night: night, archive: archive, book: book))
                     } else {
                         Text("\(number)").font(.subheadline).foregroundStyle(Color.detailText)
                             .frame(maxWidth: .infinity, minHeight: 56).accessibilityLabel("\(day.label), no record")
@@ -254,6 +297,17 @@ struct NightCalendar: View {
                 } else { Color.clear.frame(height: 56).accessibilityHidden(true) }
             }
         }
+    }
+}
+
+private struct CalendarMenu: ViewModifier {
+    let night: Night
+    let archive: Archive?
+    let book: MachineLibrary
+    func body(content: Content) -> some View {
+        if UIDevice.current.hasLargeDisplay, let archive {
+            content.modifier(NightMenu(night: night, archive: archive, book: book))
+        } else { content }
     }
 }
 

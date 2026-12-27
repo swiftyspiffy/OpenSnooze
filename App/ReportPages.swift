@@ -41,25 +41,43 @@ struct ReportPages<Overview: View, Detail: View>: View {
 
     @Environment(\.hingePartlyOpen) private var hinge
     @State private var reading = ReportReading()
+    @AppStorage("split.night") private var nightFraction = 0.0
+    @AppStorage("split.history") private var historyFraction = 0.0
+    @AppStorage("report.dense") private var dense = false
+    private var remembersPosition: Bool { hinge != nil || UIDevice.current.hasLargeDisplay }
 
     var body: some View {
         GeometryReader { proxy in
             let layout = proxy.reportLayout(largeText: type.isAccessibilitySize, singlePage: singlePage,
                                             wideChart: wideChart && UIDevice.current.hasLargeDisplay,
                                             compactColumns: compactColumns, expandFlatChart: wideChart)
+            let width = proxy.size.width
+            let split = layout.mode == .columns && hinge == nil && UIDevice.current.hasLargeDisplay && !type.isAccessibilitySize && width >= 660
+            let fraction = wideChart ? historyFraction : nightFraction
+            let firstWidth = split && fraction > 0 ? min(width - 320, max(320, width * fraction)) : layout.first.width
+            let delta = firstWidth - layout.first.width
             ScrollViewReader { scroll in
                 ZStack(alignment: .topLeading) {
-                    page(layout.first, mode: layout.mode, expanded: layout.expandedChart) {
+                    page(CGRect(origin: layout.first.origin, size: CGSize(width: firstWidth, height: layout.first.height)), mode: layout.mode, expanded: layout.expandedChart) {
                         overview(layout.mode)
                         if layout.second == nil { detail(.continuous) }
                     }
                     if let second = layout.second {
-                        page(second, mode: layout.mode, secondary: true) { detail(layout.mode) }
+                        let rect = CGRect(x: second.minX + delta, y: second.minY, width: second.width - delta, height: second.height)
+                        page(rect, mode: layout.mode, secondary: true) { detail(layout.mode) }
+                        if split {
+                            ResizeHandle(value: firstWidth, range: 320...(width - 320), reset: layout.first.width) { next in
+                                if wideChart { historyFraction = next / width } else { nightFraction = next / width }
+                            }
+                            .frame(height: proxy.size.height)
+                            .background { Rectangle().fill(.separator).frame(width: 1) }
+                            .offset(x: firstWidth - 8)
+                        }
                     }
                 }
                 .frame(width: proxy.size.width, height: proxy.size.height, alignment: .topLeading)
                 .onChange(of: layout.mode) { previous, next in
-                    guard hinge != nil, let mark = reading.move(from: previous, to: next) else { return }
+                    guard remembersPosition, let mark = reading.move(from: previous, to: next) else { return }
                     // Wait for the destination scroll view to install its lazy rows.
                     Task { @MainActor in
                         await Task.yield()
@@ -78,13 +96,13 @@ struct ReportPages<Overview: View, Detail: View>: View {
                                      secondary: Bool = false, @ViewBuilder content: () -> Content) -> some View {
         let inset: CGFloat = rect.width < 345 ? 10 : (mode == .columns ? 12 : 16)
         return ScrollView {
-            VStack(alignment: .leading, spacing: 16) { content() }
+            VStack(alignment: .leading, spacing: dense && !type.isAccessibilitySize ? 9 : 16) { content() }
                 .frame(maxWidth: expanded ? .infinity : (maximumWidth ?? (mode == .columns && !wideChart ? 570 : 740)), alignment: .leading)
                 .padding(.horizontal, inset)
                 .frame(maxWidth: .infinity)
         }
         .environment(\.expandedHistory, expanded)
-        .environment(\.reportPage, hinge == nil ? nil : ReportPage(reading: reading, mode: mode, secondary: secondary))
+        .environment(\.reportPage, !remembersPosition ? nil : ReportPage(reading: reading, mode: mode, secondary: secondary))
         .onScrollPhaseChange { _, phase in
             if phase == .interacting { reading.active[mode] = secondary }
         }

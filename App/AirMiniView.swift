@@ -1,5 +1,6 @@
 import SwiftUI
 import PhotosUI
+import UniformTypeIdentifiers
 
 struct AirMiniButton: View {
     let library: Library
@@ -10,10 +11,13 @@ struct AirMiniButton: View {
 
 struct AirMiniView: View {
     let current: Archive?
+    var initialDrop: [NSItemProvider] = []
     let received: (Archive) -> Void
     @State private var selectedZone = TimeZone.current.identifier
     private var zone: TimeZone { TimeZone(identifier: selectedZone) ?? .current }
     private var today: Day { Day(local: .now, zone: zone) }
+    @State private var dropped: [NSItemProvider] = []
+    private var batch: Int { photos.count + dropped.count }
     @State private var photos: [PhotosPickerItem] = []
     @State private var entries = [AirMiniDashboard]()
     @State private var index = 0
@@ -50,8 +54,8 @@ struct AirMiniView: View {
                         .font(.title2.bold()).accessibilityAddTraits(.isHeader)
                     Text("Sync the **AirMini app**. On **Dashboard**, tap the date to choose a night.")
                     Text("Capture the date, score and all four rows.")
-                    if !photos.isEmpty {
-                        ProgressView(value: Double(processed), total: Double(photos.count)) {
+                    if batch > 0 {
+                        ProgressView(value: Double(processed), total: Double(batch)) {
                             Text("Reading screenshots…")
                         }
                     } else {
@@ -81,6 +85,7 @@ struct AirMiniView: View {
             }
         }
         .onAppear {
+            if !checking && batch == 0 { dropped = initialDrop }
             if let current, AirMiniDashboard.canExtend(current), !checking, photos.isEmpty { selectedZone = current.zone }
         }
         .fitVerticalScroll()
@@ -95,7 +100,7 @@ struct AirMiniView: View {
                     .padding(.horizontal)
                     .navigationTitle("Sleep night").navigationBarTitleDisplayMode(.inline)
                     .toolbar {
-                        ToolbarItem(placement: .cancellationAction) { Button("Cancel") { choosingDay = false } }
+                        ToolbarItem(placement: .cancellationAction) { Button("Cancel") { choosingDay = false }.keyboardShortcut(.cancelAction) }
                         ToolbarItem(placement: .confirmationAction) {
                             Button("Use date") {
                                 draft.day = Day(local: selectedDate, zone: .gmt)
@@ -111,16 +116,32 @@ struct AirMiniView: View {
                 Button("Done") { typing = false }
             }
         }
-        .task(id: photos) {
-            guard !photos.isEmpty else { return }
+        .onDrop(of: [UTType.image], isTargeted: nil) { items in
+            guard !checking, batch == 0, (1...30).contains(items.count) else { return false }
+            dropped = items
+            return true
+        }
+        .task(id: batch) {
+            guard batch > 0 else { return }
             processed = 0
             problem = nil
-            let operation = DeveloperLog.shared.begin(.miniOCR, count: photos.count)
+            let operation = DeveloperLog.shared.begin(.miniOCR, count: batch)
             var results = [AirMiniDashboard]()
             var unreadable = 0
             let date = today
-            for item in photos {
-                let data = try? await item.loadTransferable(type: Data.self)
+            let images = dropped
+            let picked = photos
+            for i in 0..<batch {
+                let data: Data?
+                if images.isEmpty {
+                    data = try? await picked[i].loadTransferable(type: Data.self)
+                } else {
+                    data = await withCheckedContinuation { continuation in
+                        images[i].loadDataRepresentation(forTypeIdentifier: UTType.image.identifier) { data, _ in
+                            continuation.resume(returning: data)
+                        }
+                    }
+                }
                 let value = await Task.detached(priority: .userInitiated) {
                     data.flatMap { try? AirMiniDashboard.readScreenshot($0, today: date) }
                 }.value
@@ -137,6 +158,7 @@ struct AirMiniView: View {
             checking = true
             ActivityHistory.shared.log(.mini, .ready)
             photos = []
+            dropped = []
         }
     }
 

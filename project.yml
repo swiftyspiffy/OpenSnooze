@@ -27,6 +27,10 @@ targets:
     platform: iOS
     sources: [App, Core, Widget/WidgetFaces.swift, Localization]
     dependencies:
+      - target: MacTools
+        embed: true
+        link: false
+        destinationFilters: [macCatalyst]
       - package: BigInt
       - package: swift-mqtt
         product: MQTT
@@ -62,6 +66,18 @@ targets:
         INFOPLIST_KEY_NSHealthUpdateUsageDescription: "Read sleep stages and optional heart rate and blood oxygen to compare with therapy on this device. OpenSnooze never writes to Apple Health."
         INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: "Read nights from your AirSense 11 or Transcend Micro, receive AirSense session updates, or find your nearby iPhone or iPad for optional background sync."
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  MacTools:
+    type: bundle
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources: [MacTools, App/DesktopInterface.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.swiftyspiffy.OpenSnooze.MacTools
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSPrincipalClass: SnoozeDesktop
+        SKIP_INSTALL: YES
+        ENABLE_HARDENED_RUNTIME: YES
   OpenSnoozeWatch:
     type: application
     platform: watchOS

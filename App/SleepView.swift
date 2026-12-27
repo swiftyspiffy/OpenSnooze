@@ -260,6 +260,7 @@ struct SleepLink: View {
                     .chartXScale(domain: domain, range: .plotDimension(startPadding: 0, endPadding: 0))
                     .chartYAxis(.hidden)
                     .chartXSelection(value: cursor)
+                    .inspectChart(tooltip: { clock($0, zone, seconds: true) }) { crosshair = $0 }
                     .chartXAxis { AxisMarks(values: .automatic(desiredCount: 3)) { _ in
                         AxisGridLine()
                         AxisValueLabel(format: .dateTime.hour().minute()).foregroundStyle(Color.detailText)
@@ -380,6 +381,7 @@ private struct HealthPoints: View {
                 }
                 .chartXScale(domain: domain, range: .plotDimension(startPadding: 0, endPadding: 0))
                 .chartXSelection(value: $focus)
+                .inspectChart(tooltip: { clock($0, zone, seconds: true) }) { focus = $0 }
                 .chartXAxis { AxisMarks(values: .automatic(desiredCount: 3)) { _ in
                     AxisGridLine()
                     AxisValueLabel(format: .dateTime.hour().minute())

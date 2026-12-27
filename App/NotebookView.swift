@@ -191,7 +191,7 @@ private struct JournalEditor: View {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Cancel") {
                     if draft.edited { leaving = true } else { journal.close() }
-                }
+                }.keyboardShortcut(.cancelAction)
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Save", action: save).disabled(store.unavailable)
@@ -418,7 +418,7 @@ private struct SupplyEditor: View {
                 } footer: { Text("The goal is a personal counter. Follow your supplier’s instructions for replacement.") }
             }.navigationTitle(stockOnly ? String(localized: "Spares & usage") : draft.dates.isEmpty ? String(localized: "New part") : String(localized: "Replacement"))
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction) }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
                         saving = true

@@ -72,7 +72,7 @@ struct MachineStyleEditor: View {
             }
             .navigationTitle("Personalize machine").navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction) }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
                         library.change { $0.customize(draft.id, name: draft.name, emblem: draft.symbol,

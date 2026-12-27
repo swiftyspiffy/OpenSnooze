@@ -22,6 +22,17 @@ With a keyboard, use **⌘1–4** for Night, History, Equipment and Settings. **
 
 Each device keeps a local library. For the same reports on multiple devices, use [nearby sync](Devices.md#nearby-sync) with an iPhone or transfer an OpenSnooze JSON backup.
 
+## Exploring graphs on iPad and Mac
+
+Choose the waveform button in **Night** to open **Explore graphs**. For two nights, open **Compare nights** first and choose the same button. Both nights need timed signals or events. Elapsed time uses the first recorded therapy interval, falling back to the first timestamp. Clock time aligns local noon in each report’s time zone. Across a daylight saving change, the graphs preserve the actual time between samples.
+
+- Hover or drag to line up the readings. Pinch, scroll over a plot, or use the magnifying glasses to zoom. The diagonal arrows expand one graph. Press **Done** to return.
+- Turn on **Range** and drag across a plot. Each signal shows the count, sample mean and minimum–maximum for that interval. Event counts include the recorded timeline markers. Gaps stay empty. Select **Zoom to selection** for a closer view.
+- Tap a marker or choose an item from **Events**. The inspector stays on that event while you move the cursor. Recorded airflow appears only when the source includes a waveform for that time.
+- On a saved night, place the cursor with your finger or Apple Pencil and tap the bookmark. A double-tap on a compatible Pencil over the graph also opens the timestamped appointment note.
+
+In **History**, choose **Table** to search by date or machine. Select a column heading to sort, drag its edge to resize, and use **Columns** to reorder, hide or reset columns. The calendar’s measure menu also includes AHI, leak, total leak, therapy pressure and machine. Therapy pressure is the mean of recorded therapy pressure samples in cmH₂O. A dash indicates an unavailable value.
+
 ## OpenSnooze estimate
 
 The **OpenSnooze estimate** is our own score out of 100. OpenSnooze calculates it on your device for new and previously saved AirSense 11 Bluetooth reports. Tap the score on the Night screen to see how the four readings add up. Scores supplied by other apps can differ and keep their original source labels.
@@ -60,6 +71,8 @@ On the Night screen and in History, the ring fills in proportion to the score. T
 4. Tap the clock or readings to cycle through this design’s colors and reveal the controls. **Keep screen on** keeps Bedside awake during therapy. Controls fade after eight seconds unless you disable fading or use VoiceOver or Switch Control.
 
 **Live readings** require both **Settings → Connection & activity → Live readings** and **Customize Bedside → Readings → Show live readings**. Choose which readings to show. Portrait and landscape use the same selection. A dash means that reading is missing.
+
+On iPad, turn on **Landscape dashboard** in **Customize Bedside → Style**, then use a wide landscape window. The dashboard shows the time, session length, mask pressure, leak and breathing rate. It uses the connection’s **Live readings** setting independently of the standard face. The optional pressure line uses up to five minutes of fresh readings held in memory. A stale or interrupted stream clears it.
 
 **Tent mode** puts the clock, therapy timer, status and selected readings on black in compact iPhone landscape. On iPhone Duo with iOS 27.1 or later, it appears only when the hinge is partially open. To use your regular design instead, tap the screen name and turn off **Tent mode in landscape**.
 

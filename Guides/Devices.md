@@ -1,6 +1,32 @@
 # Devices and preferences
 
-[All guides](README.md) · [Nearby sync](#nearby-sync) · [iPhone Duo](#iphone-duo) · [Apple Watch and widgets](#apple-watch-widgets-and-shortcuts) · [Appearance](#appearance) · [Languages](#languages)
+[All guides](README.md) · [iPad and Mac](#ipad-and-mac) · [Nearby sync](#nearby-sync) · [iPhone Duo](#iphone-duo) · [Apple Watch and widgets](#apple-watch-widgets-and-shortcuts) · [Appearance](#appearance) · [Languages](#languages)
+
+## iPad and Mac
+
+Use **Sidebar** to make room for a report. When the sidebar is hidden, the menu beside that button switches sections. Drag the handles between the calendar, summary and graphs to resize them. Double-click or double-tap a handle to reset it. The calendar appears in the report when there’s enough room. In a smaller window, select the report date to open it.
+
+In **Settings → Appearance & app lock**, try **Compact layout** or choose actions under **Customize toolbar**. On iPad, **Left-handed controls** moves the toolbar actions and Bedside controls to the opposite side. On Mac, ⌘, opens a separate Settings window. **Show readings in menu bar** is off by default and unavailable with App Lock on. Anyone who can see your screen can read the menu bar and its popover.
+
+| Shortcut | Action |
+| --- | --- |
+| ⌥⌘S | Toggle the sidebar |
+| ⌘1 through ⌘4 | Night, History, Equipment, Settings |
+| ⌘F | Find a night by date or report source |
+| ⌘T / ⇧⌘T | Today, if recorded / latest usable night |
+| ⌘← / ⌘→ | Previous / next recorded night |
+| ⇧⌘C | Compare nights |
+| ⌘N | Open the current saved night in a separate window |
+| ⇧⌘M | Cycle through machines and the combined view |
+| ⌘O / ⌘E | Import / export |
+| ⌘R / ⌘B | Nearby sync / Bedside |
+| Esc | Close a sheet or leave an expanded graph |
+
+Right-click or long-press a night in History or the calendar to compare, copy a summary or prepare a report. Saved reports also support bookmarks and separate windows on devices that allow them. A separate window has its own machine and date. Changing them leaves the main report, Watch and widget selection alone.
+
+Drop a supported report on the app or use Finder’s **Open With** or the Dock icon. For an AirSense card, drop the folder, check the machine time zone and end date, then choose **Review import**. For AirMini, drag up to 30 Dashboard screenshots from Photos. Check the extracted dates and numbers before saving.
+
+On Mac, **Export & share → Save As…** writes a PDF, nightly CSV or JSON backup. Select **Reveal in Finder** to locate the saved file. Use **Print…** for a preview and printer selection. Check the selected machine, dates and contents before sharing an unencrypted export.
 
 ## Nearby sync
 

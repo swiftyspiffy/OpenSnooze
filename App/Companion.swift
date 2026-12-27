@@ -110,6 +110,21 @@ import UserNotifications
             default: break
             }
         }
+        WindowGroup("Nightly report", id: "night", for: ReportWindow.self) { $report in
+            if let report {
+                ProtectedRoot(library: delegate.library, settings: delegate.appLock, report: report)
+                    .modifier(ReadingMode()).environment(delegate.library.support).environment(delegate.library)
+                    .tint(.lagoon).preferredColorScheme(theme.scheme)
+            }
+        }
+        .commandsRemoved()
+        #if targetEnvironment(macCatalyst)
+        WindowGroup("Settings", id: "preferences", for: String.self) { _ in
+            ProtectedRoot(library: delegate.library, settings: delegate.appLock, preferences: true)
+                .modifier(ReadingMode()).environment(delegate.library.support).environment(delegate.library)
+                .tint(.lagoon).preferredColorScheme(theme.scheme)
+        }.commandsRemoved()
+        #endif
     }
 }
 
@@ -166,6 +181,10 @@ struct Root: View {
     @Bindable var library: Library
     @Binding var selection: Int
     @AppStorage("open.connections") private var openConnections = false
+    @AppStorage("workspace.sidebar") private var sidebar = true
+    @SceneStorage("workspace.date") private var currentDay = UIDevice.current.hasLargeDisplay ?
+        UserDefaults.standard.string(forKey: "workspace.lastDay") ?? "" : ""
+    @Environment(\.horizontalSizeClass) private var horizontal
     @State private var removing = false
     @State private var reporting: ReportContext?
     @State private var destination: ReportDestination?
@@ -296,33 +315,45 @@ struct Root: View {
                     .padding(.horizontal)
                     .background(highContrast ? AnyShapeStyle(.background) : AnyShapeStyle(.thinMaterial))
                 }
-                TabView(selection: $selection) {
-                    Tab("Night", systemImage: "moon.stars", value: 0) {
-                        NavigationStack {
-                            Dashboard(archive: archive, selected: archive.latestUsable ?? last)
-                                .toolbar { machineTools }
+                let wide = UIDevice.current.hasLargeDisplay && horizontal == .regular
+                HStack(spacing: 0) {
+                    if wide && sidebar { WorkspaceSidebar(selection: $selection) }
+                    TabView(selection: $selection) {
+                        Tab("Night", systemImage: "moon.stars", value: 0) {
+                            NavigationStack {
+                                Dashboard(archive: archive, selected: archive.nights.first { $0.day.iso == currentDay } ?? archive.latestUsable ?? last, remembered: $currentDay)
+                                    .toolbar { machineTools }
+                            }.toolbar(wide ? .hidden : .automatic, for: .tabBar)
+                        }
+                        Tab("History", systemImage: "chart.bar", value: 1) {
+                            NavigationStack {
+                                HistoryView(archive: archive, end: archive.latestUsable?.day ?? last.day)
+                                    .toolbar { machineTools }
+                            }.toolbar(wide ? .hidden : .automatic, for: .tabBar)
+                        }
+                        Tab("Equipment", systemImage: "facemask", value: 2) {
+                            NavigationStack { EquipmentView(archive: archive, library: library) }.toolbar(wide ? .hidden : .automatic, for: .tabBar)
+                        }
+                        Tab("Settings", systemImage: "gearshape.fill", value: 3) {
+                            NavigationStack { SettingsView(library: library, archive: archive, selection: $selection, removing: $removing) }.toolbar(wide ? .hidden : .automatic, for: .tabBar)
                         }
                     }
-                    Tab("History", systemImage: "chart.bar", value: 1) {
-                        NavigationStack {
-                            HistoryView(archive: archive, end: archive.latestUsable?.day ?? last.day)
-                                .toolbar { machineTools }
-                        }
-                    }
-                    Tab("Equipment", systemImage: "facemask", value: 2) {
-                        NavigationStack { EquipmentView(archive: archive, library: library) }
-                    }
-                    Tab("Settings", systemImage: "gearshape.fill", value: 3) {
-                        NavigationStack { SettingsView(library: library, archive: archive, selection: $selection, removing: $removing) }
-                    }
+                    .tabViewStyle(.tabBarOnly)
+                    .id(library.book.selected)
                 }
-                .tabViewStyle(.sidebarAdaptable)
-                .id(library.book.selected)
             } else {
                 Welcome(library: library, removing: $removing, showingPrompt: askingForMetrics)
             }
         }
-        .modifier(ReportInput(library: library, selection: $selection,
+        .onChange(of: currentDay) {
+            if library.saved && UIDevice.current.hasLargeDisplay {
+                UserDefaults.standard.set(currentDay, forKey: "workspace.lastDay")
+            }
+        }
+        .onChange(of: library.saved) {
+            if !library.saved { currentDay = ""; selection = 0 }
+        }
+        .modifier(ReportInput(library: library, selection: $selection, sidebar: $sidebar, currentDay: $currentDay,
             enabled: !bedside && !askingForMetrics && !reviewingImport && !library.reading && !library.picking &&
                 !library.showingNearby && !removing && library.connection == nil && library.candidate == nil &&
                 library.incoming == nil && library.problem == nil && reporting == nil && destination == nil &&
@@ -390,11 +421,14 @@ struct Root: View {
         }
         .diagnosticSheet(item: $library.connection, onDismiss: {
             library.walkthrough = nil
+            library.cardURL = nil
+            library.cardDrop = nil
+            library.screenshotDrop = []
             if let report = library.incoming {
                 library.incoming = nil
                 library.candidate = report
             }
-        }) { ConnectionSheet(connection:$0, library:library).environment(\.walkthrough, library.walkthrough) }
+        }) { ConnectionSheet(connection:$0, library:library).presentationSizing(.page).environment(\.walkthrough, library.walkthrough) }
         .reportSheet(isPresented: Binding(get: { library.candidate != nil }, set: { if !$0 { library.candidate = nil } }), onDismiss: {
             reviewingImport = false
             shareThisImport = true
@@ -426,8 +460,9 @@ struct Root: View {
                     .navigationTitle("Review import").navigationBarTitleDisplayMode(.inline)
                     .onAppear { reviewingImport = true }
                     .helpTools(.review, issue: item.incomplete ? .partial : nil)
-                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { library.candidate = nil } } }
-                }.presentationDetents(item.periods == nil && item.source != MyAirAccount.source ? [.medium, .large] : [.large])
+                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { library.candidate = nil }.keyboardShortcut(.cancelAction) } }
+                }.presentationSizing(.page)
+                    .presentationDetents(!UIDevice.current.hasLargeDisplay && item.periods == nil && item.source != MyAirAccount.source ? [.medium, .large] : [.large])
             }
         }
         .diagnosticSheet(item: $reporting) { context in
@@ -486,7 +521,7 @@ private struct OpenReport: View {
                     } else { missing }
                 }
             }
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.keyboardShortcut(.cancelAction) } }
         }
     }
 
@@ -708,15 +743,19 @@ extension EnvironmentValues {
 }
 
 private struct ReadingMode: ViewModifier {
+    @AppStorage("report.dense") private var dense = false
     @Environment(\.colorSchemeContrast) private var systemContrast
     @AppStorage("highContrast") private var contrast = false
     @AppStorage("comfortable") private var enabled = false
     @Environment(\.defaultMinListRowHeight) private var rowHeight
     func body(content: Content) -> some View {
         let strong = contrast || systemContrast == .increased
-        content.dynamicTypeSize((enabled ? DynamicTypeSize.xxLarge : .xSmall)...)
+        let compact = dense && !enabled && UIDevice.current.hasLargeDisplay
+        content.controlSize(compact || (UIDevice.current.userInterfaceIdiom == .mac && !enabled) ? .small : .regular)
+            .font(compact ? .subheadline : .body)
+            .dynamicTypeSize((enabled ? DynamicTypeSize.xxLarge : .xSmall)...)
             .environment(\.strongContrast, strong)
-            .environment(\.defaultMinListRowHeight, enabled ? max(rowHeight, 56) : rowHeight)
+            .environment(\.defaultMinListRowHeight, enabled ? max(rowHeight, 56) : compact ? 32 : rowHeight)
             .fontWeight(enabled || strong ? .medium : nil)
     }
 }
@@ -852,6 +891,7 @@ struct SettingsView: View {
                         Toggle("Milestone animations", isOn: $effects)
                         Toggle("Milestone haptics", isOn: $haptics)
                     }
+                    if UIDevice.current.hasLargeDisplay { DisplayOptions(); ToolbarOptions() }
                     AppLockSection()
                 }
                 connection(.alerts, "bell.fill", .red)
@@ -918,9 +958,12 @@ extension View {
 }
 
 private struct ReportPanel: ViewModifier {
+    @AppStorage("report.dense") private var dense = false
+    @Environment(\.dynamicTypeSize) private var size
     @Environment(\.strongContrast) private var strong
     func body(content: Content) -> some View {
-        content.padding(18).frame(maxWidth: .infinity, alignment: .leading)
+        let compact = UIDevice.current.hasLargeDisplay && dense && !size.isAccessibilitySize
+        content.padding(compact ? 10 : UIDevice.current.userInterfaceIdiom == .mac ? 14 : 18).frame(maxWidth: .infinity, alignment: .leading)
             .background(Color(uiColor: strong ? .systemBackground : .secondarySystemGroupedBackground), in: .rect(cornerRadius: 21))
             .overlay {
                 if strong { RoundedRectangle(cornerRadius: 21).strokeBorder(Color.primary.opacity(0.75), lineWidth: 2).allowsHitTesting(false) }

@@ -64,8 +64,8 @@ struct ConnectionSheet: View {
                     library.airSenseReview = result
                     review(result.archive)
                 }
-                case .card: CardImportView(received: review)
-                case .airMini: AirMiniView(current: library.archive, received: review)
+                case .card: CardImportView(library: library, received: review)
+                case .airMini: AirMiniView(current: library.archive, initialDrop: library.screenshotDrop, received: review)
                 case .hms: ServerView(connected: library.didConnectMachine, received: review)
                 case .micro: MicroView(received: review)
                 case .alerts: AlertOptions(library: library)
@@ -80,7 +80,7 @@ struct ConnectionSheet: View {
                 inConnection: true))
             .navigationTitle(connection.localizedTitle)
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement:.confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar { ToolbarItem(placement:.confirmationAction) { Button("Done") { dismiss() }.keyboardShortcut(.cancelAction) } }
         }
     }
 
@@ -355,6 +355,9 @@ struct ExportSection: View {
                 Label("Nightly summaries · CSV",systemImage:"tablecells")
             }
             if let first = archive.nights.first, let last = archive.nights.last {
+                #if targetEnvironment(macCatalyst)
+                DesktopExport(report: TherapyReport(archive: archive, nights: archive.nights, start: first.day, end: last.day), original: original)
+                #endif
                 ShareLink(item:TherapyReport(archive:archive, nights:archive.nights, start:first.day, end:last.day),
                           preview:SharePreview(String(localized: "Therapy report"))) {
                     Label("All nights · PDF",systemImage:"doc.richtext")

@@ -73,7 +73,7 @@ struct FeedbackView: View {
                             if preview != nil { preview = nil; failure = nil; copied = false }
                             else if edited { discarding = true }
                             else { dismiss() }
-                        }.disabled(sending || preparing)
+                        }.keyboardShortcut(.cancelAction).disabled(sending || preparing)
                     }
                 }
             }

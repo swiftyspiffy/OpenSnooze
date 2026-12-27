@@ -189,7 +189,7 @@ private struct HomeTestPreview: View {
             .helpTools(.home, placement: .topBarLeading)
             .navigationTitle("Preview test")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.keyboardShortcut(.cancelAction) } }
         }
     }
 

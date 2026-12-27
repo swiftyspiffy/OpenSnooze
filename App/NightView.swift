@@ -4,7 +4,10 @@ import Charts
 struct Dashboard: View {
     let archive: Archive
     @State var selected: Night
+    var remembered: Binding<String>? = nil
+    @State private var exploring = false
     @State private var choosing = false
+    @AppStorage("night.railWidth") private var railWidth = 0.0
     @AppStorage("night.showCalendar") private var showCalendar = true
     @AppStorage("night.pinCalendar") private var pinCalendar = false
     @Environment(\.hingePartlyOpen) private var hinge
@@ -54,11 +57,16 @@ struct Dashboard: View {
                     .inPane(fold.first)
             }
             HStack(alignment: .top, spacing: 0) {
-                if let width = rail, showCalendar {
+                if let standard = rail, showCalendar {
+                    let maximum = min(560, area.width - 676)
+                    let width = min(maximum, max(332, railWidth > 0 ? railWidth : standard))
                     CalendarRail(nights: archive.nights, selected: selected.day, choose: select,
                                  hide: { showCalendar = false }) { comparing = true }
                         .frame(width: width)
-                    Divider()
+                    ResizeHandle(value: width, range: 332...maximum, reset: standard) { railWidth = $0 }
+                        .frame(maxHeight: .infinity)
+                        .background { Rectangle().fill(.separator).frame(width: 1) }
+                        .padding(.horizontal, -8).zIndex(1)
                 }
                 pages(groups, canPin: canPin, hasRail: rail != nil)
             }.inPane(area)
@@ -66,8 +74,14 @@ struct Dashboard: View {
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle("Nightly report")
         .helpTools(.night)
+        .diagnosticCover(isPresented: $exploring) { SignalExplorer(archive: archive, nights: [selected]) }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            if UIDevice.current.hasLargeDisplay && selected.hasGraphs {
+                ToolbarItem(placement: optionsPlacement) {
+                    Button("Explore graphs", systemImage: "waveform.path.ecg.rectangle") { exploring = true }
+                }
+            }
             ToolbarItem(placement: optionsPlacement) {
                 Menu {
                     if !archive.isSample {
@@ -105,6 +119,10 @@ struct Dashboard: View {
         }
         .fullScreenCover(isPresented: $bedside) { BedsideView(reader: library.airSense) }
         .task(id: library.revision) { collection = Milestones(archive: archive, book: reportBook ?? library.book) }
+        .onChange(of: selected.day, initial: true) { remembered?.wrappedValue = selected.day.iso }
+        .onChange(of: remembered?.wrappedValue) {
+            if let next = archive.nights.first(where: { $0.day.iso == remembered?.wrappedValue }) { select(next) }
+        }
         .onChange(of: archive) { old, updated in
             if let night = updated.refreshedNight(selected.day, previousLatest: old.latestUsable?.day) {
                 if night.day == selected.day { selected = night }
@@ -577,6 +595,7 @@ private struct TimelinePanel: View {
                     }
                 }
                 .chartXSelection(value: Binding(get: { cursor }, set: { if let value = $0 { cursor = value } }))
+                .inspectChart(tooltip: { clock($0, zone, seconds: true) }) { cursor = $0 }
                 .chartYAxis(.hidden).chartYScale(domain: 0.0...1.0)
                 .chartXScale(domain: events[0].time...max(events[0].time.addingTimeInterval(60),events[events.count-1].time))
                 .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) { _ in

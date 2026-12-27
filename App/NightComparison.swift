@@ -4,6 +4,7 @@ struct NightComparison: View {
     let archive: Archive
     @State var first: Night
     @State var second: Night
+    @State private var exploring = false
     @State private var picking: Side?
     @Environment(\.dynamicTypeSize) private var type
     @Environment(\.dismiss) private var dismiss
@@ -38,9 +39,15 @@ struct NightComparison: View {
             .navigationTitle("Compare nights").navigationBarTitleDisplayMode(.inline)
         .onAppear { DeveloperLog.shared.log(.compare, .ready) }
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+                if UIDevice.current.hasLargeDisplay && first.hasGraphs && second.hasGraphs {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Explore graphs", systemImage: "waveform.path.ecg.rectangle") { exploring = true }
+                    }
+                }
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.keyboardShortcut(.cancelAction) }
             }
         }
+        .diagnosticCover(isPresented: $exploring) { SignalExplorer(archive: archive, nights: [first, second]) }
         .diagnosticSheet(item: $picking) { side in
             NightPicker(title: String(localized: "Choose a night"), nights: archive.nights,
                         selected: side == .first ? first.day : second.day) { night in

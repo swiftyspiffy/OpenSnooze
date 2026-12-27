@@ -9,6 +9,7 @@ struct HistoryView: View {
     @State var end: Day
     @AppStorage("comfortable") private var comfortable = false
     @State var range = 30
+    @AppStorage("history.table") private var table = false
     @State private var measure = Trend.summary(.usage)
     @State private var selecting = false
     @State private var focus: Date?
@@ -36,6 +37,56 @@ struct HistoryView: View {
         let nights = archive.period(ending: end, days: range)
         let summary = archive.period(ending: end.advanced(-range), days: range)
         let start = end.advanced(1-range)
+        let tabular = table && UIDevice.current.hasLargeDisplay && !size.isAccessibilitySize
+        VStack(spacing: 0) {
+            if tabular {
+                HStack {
+                    Picker("Range", selection: $range) {
+                        ForEach([7, 30, 90, 365], id: \.self) { n in Text("\(n)d").tag(n) }
+                    }
+                    Spacer()
+                    endButton
+                    Button("Report", systemImage: "square.and.arrow.up") { sharing = true }.labelStyle(.iconOnly)
+                }.padding(.horizontal)
+                HistoryTable(archive: archive, book: reportBook ?? library.book, nights: nights)
+            } else { charts(nights, start: start, summary: summary) }
+        }
+        .toolbar {
+            if UIDevice.current.hasLargeDisplay && !size.isAccessibilitySize {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(table ? String(localized: "History") : String(localized: "Table"), systemImage: table ? "chart.bar" : "tablecells") { table.toggle() }
+                }
+            }
+        }
+        .background(Color(uiColor: .systemGroupedBackground)).navigationTitle("History")
+        .helpTools(.history)
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(for: Day.self) { day in
+            if let night = archive.nights.first(where: { $0.day == day }) {
+                Dashboard(archive: archive, selected: night)
+            }
+        }
+        .onChange(of: archive) { old, updated in
+            if end == old.latestUsable?.day, let latest = updated.latestUsable { end = latest.day }
+            if let focus, !updated.period(ending: end, days: range).contains(where: { $0.day == Day(local: focus, zone: .gmt) }) {
+                self.focus = nil
+            }
+            if !Trend.available(in: updated.nights).contains(measure) { measure = .summary(.usage) }
+        }
+        .onChange(of: range) { focus = nil }
+        .onChange(of: measure) { focus = nil }
+        .diagnosticSheet(isPresented: $selecting) {
+            NightPicker(title: String(localized: "End of period"), nights: archive.nights, selected: end) { night in
+                end = night.day
+                focus = nil
+            }
+        }
+        .diagnosticSheet(isPresented: $sharing) {
+            VisitReview(archive: archive, book: reportBook ?? library.book, notebook: library.notebook, first: start.value, last: end.value)
+        }
+    }
+
+    private func charts(_ nights: [Night], start: Day, summary: [Night]) -> some View {
         ReportPages(wideChart: true) { mode in
             VStack(spacing: 16) {
                 Picker("Range", selection: $range) {
@@ -88,6 +139,7 @@ struct HistoryView: View {
                         }
                         .chartXScale(domain: start.value.addingTimeInterval(-43200)...end.value.addingTimeInterval(43199))
                         .chartXSelection(value: $focus)
+                        .inspectChart(tooltip: { _ in (point?.label ?? "") + " · " + measure.format(reading) }) { focus = $0 }
                         .chartYAxis { readingAxis() }
                         .chartXAxis { nightAxis(from: start, through: end, simple: comfortable) }
                         .environment(\.timeZone, .gmt).environment(\.calendar, Day.calendar)
@@ -187,34 +239,9 @@ struct HistoryView: View {
                             }
                         }
                     }.buttonStyle(.plain).reportAnchor(.night(night.day))
+                        .modifier(NightMenu(night: night, archive: archive, book: reportBook ?? library.book))
                 }
             }
-        }
-        .background(Color(uiColor: .systemGroupedBackground)).navigationTitle("History")
-        .helpTools(.history)
-        .navigationBarTitleDisplayMode(.inline)
-        .navigationDestination(for: Day.self) { day in
-            if let night = archive.nights.first(where: { $0.day == day }) {
-                Dashboard(archive: archive, selected: night)
-            }
-        }
-        .onChange(of: archive) { old, updated in
-            if end == old.latestUsable?.day, let latest = updated.latestUsable { end = latest.day }
-            if let focus, !updated.period(ending: end, days: range).contains(where: { $0.day == Day(local: focus, zone: .gmt) }) {
-                self.focus = nil
-            }
-            if !Trend.available(in: updated.nights).contains(measure) { measure = .summary(.usage) }
-        }
-        .onChange(of: range) { focus = nil }
-        .onChange(of: measure) { focus = nil }
-        .diagnosticSheet(isPresented: $selecting) {
-            NightPicker(title: String(localized: "End of period"), nights: archive.nights, selected: end) { night in
-                end = night.day
-                focus = nil
-            }
-        }
-        .diagnosticSheet(isPresented: $sharing) {
-            VisitReview(archive: archive, book: reportBook ?? library.book, notebook: library.notebook, first: start.value, last: end.value)
         }
     }
 }
@@ -241,7 +268,7 @@ struct TherapyReport: Transferable {
             .suggestedFileName { Transfer.filename(from: $0.start, through: $0.end, extension: "pdf") }
     }
 
-    @MainActor private func pdf() -> Data {
+    @MainActor func pdf() -> Data {
         let operation = DeveloperLog.shared.begin(.pdf, count: nights.count)
         defer { DeveloperLog.shared.finish(operation, .succeeded) }
         ActivityHistory.shared.log(.export, .requested)

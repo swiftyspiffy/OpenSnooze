@@ -221,7 +221,7 @@ private struct PrivacyView: View {
             }
             .fitVerticalScroll()
             .navigationTitle("Privacy & sharing").navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.keyboardShortcut(.cancelAction) } }
             .helpTools(.privacy, placement: nil)
         }
     }
@@ -332,7 +332,7 @@ private struct AboutView: View {
                     coffeeURL = AppSupport.coffeeURL(storefront: storefront.countryCode)
                 }
             }
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.keyboardShortcut(.cancelAction) } }
             .helpTools(.about, placement: nil)
         }
     }
