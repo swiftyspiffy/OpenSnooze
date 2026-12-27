@@ -215,7 +215,7 @@ private struct PrivacyView: View {
                 }
                 Section("Messages to the developer") {
                     Text("About → Troubleshooting can save up to 2,000 steps during a timed recording. Select Include detailed logs to review recent steps or a saved recording.")
-                    Text("Feedback is separate from counts. You can request a reply by email or attach technical details and a screenshot. You review everything before sending. Reports and Apple Health records are never attached automatically.")
+                    Text("Feedback is separate from counts. You can include an email address, technical details, screenshots and videos. Review everything before sending. Reports and Apple Health records are never attached automatically.")
                     ReportButton(screen: .privacy, issue: nil)
                 }
             }

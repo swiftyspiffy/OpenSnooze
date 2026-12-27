@@ -14,6 +14,8 @@ struct HistoryView: View {
     @State private var selecting = false
     @State private var focus: Date?
     @State private var sharing = false
+    @State private var bookmark: Night?
+    @Environment(JournalSession.self) private var journal
     @Environment(\.dynamicTypeSize) private var size
 
     private var measurePicker: some View {
@@ -52,6 +54,21 @@ struct HistoryView: View {
             } else { charts(nights, start: start, summary: summary) }
         }
         .toolbar {
+            if !archive.isSample {
+                ToolbarItem(placement: .topBarTrailing) {
+                    let day = focus.map { Day(local: $0, zone: .gmt) } ?? end
+                    let night = archive.nights.first { $0.day == day }
+                    Menu {
+                        Section(day.label) {
+                            Button("Appointment bookmarks", systemImage: "bookmark") { bookmark = night }
+                                .disabled(night == nil)
+                            Button("Sleep journal", systemImage: "book.closed") {
+                                journal.begin(day, in: library.notebook, night: night)
+                            }
+                        }
+                    } label: { Label("History options", systemImage: "ellipsis.circle") }
+                }
+            }
             if UIDevice.current.hasLargeDisplay && !size.isAccessibilitySize {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(table ? String(localized: "History") : String(localized: "Table"), systemImage: table ? "chart.bar" : "tablecells") { table.toggle() }
@@ -73,7 +90,12 @@ struct HistoryView: View {
             }
             if !Trend.available(in: updated.nights).contains(measure) { measure = .summary(.usage) }
         }
+        .onChange(of: table) { focus = nil }
         .onChange(of: range) { focus = nil }
+        .diagnosticSheet(item: $bookmark) { night in
+            BookmarkEditor(store: library.notebook, machine: (reportBook ?? library.book).selected,
+                           day: night.day, time: nil, zone: night.originZone ?? archive.zone)
+        }
         .onChange(of: measure) { focus = nil }
         .diagnosticSheet(isPresented: $selecting) {
             NightPicker(title: String(localized: "End of period"), nights: archive.nights, selected: end) { night in

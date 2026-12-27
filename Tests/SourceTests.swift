@@ -172,3 +172,51 @@ private func fixture() -> Archive {
     #expect(!idle.active && idle.pulse == 55)
     #expect(throws:HMS.Failure.self) { try HMS.liveStatus(Data(#"{"message":"unavailable"}"#.utf8)) }
 }
+
+@Test func microMinutePrecisionGroupsRowsWithoutDroppingEvents() throws {
+    let t = try Date("2026-01-02T03:00:00Z", strategy: .iso8601)
+    let events = [(0,1), (60,10), (75,9), (90,10), (120,10), (3600,2)].map {
+        TranscendLog.Event(date: t.addingTimeInterval(Double($0.0)), type: $0.1, value: 0)
+    }
+    let report = try TranscendLog.archive(reply: TranscendLog.encode(events), zone: .gmt)
+    let night = try #require(report.nights.first)
+    let timeline = try #require(night.timeline)
+    let rows = Moment.rows(timeline)
+    #expect(night.ahi == 4 && night.hypopnea == 3)
+    #expect(timeline.count == 6)
+    #expect(rows.map(\.count) == [1, 2, 1, 1, 1])
+    #expect(rows[1].event.kind == .hypopnea && rows[2].event.kind == .apnea)
+    #expect(Moment.rows([Moment(kind: .apnea, time: t, seconds: 10),
+                         Moment(kind: .apnea, time: t, seconds: 12)]).count == 2)
+}
+
+@Test func microReconnectUsesLatestMachineAndOnlyReviewsChanges() throws {
+    let t = try Date("2026-01-02T03:00:00Z", strategy: .iso8601)
+    func report(_ count: Int) throws -> Archive {
+        var events = [TranscendLog.Event]()
+        for i in 0..<count {
+            let start = t.addingTimeInterval(Double(i) * 86400)
+            events.append(.init(date: start, type: 1, value: 0))
+            events.append(.init(date: start.addingTimeInterval(3600), type: 2, value: 0))
+        }
+        return try TranscendLog.archive(reply: TranscendLog.encode(events), zone: .gmt)
+    }
+    var book = MachineLibrary()
+    try book.add(report(1))
+    let id = try #require(book.machines.first?.id)
+    #expect(MissingReports(book).latestMicro == id)
+    #expect(try book.microChanges(report(1), for: id) == false)
+    #expect(try book.microChanges(report(2), for: id))
+    #expect(MissingReports(MachineLibrary()).latestMicro == nil)
+    var other = try report(2)
+    other.source = "Other"
+    other.device = "Other"
+    other.nights.removeFirst()
+    try book.add(other)
+    #expect(MissingReports(book).latestMicro == nil)
+    book.selected = id
+    #expect(MissingReports(book).latestMicro == nil)
+    book.selected = book.machines.last?.id
+    try book.add(report(3))
+    #expect(MissingReports(book).latestMicro == id)
+}

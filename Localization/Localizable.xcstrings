@@ -14918,88 +14918,6 @@
         }
       }
     },
-    "Add a screenshot or details": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Добавете скриншот или подробности"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hinzufügen eines Screenshots oder Details"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add a screenshot or details"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Añadir una captura de pantalla o detalles"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lisää näyttökuvaa tai yksityiskohtia"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajouter une capture d'écran ou des détails"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aggiungere uno screenshot o dettagli"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "スクリーンショットまたは詳細を追加する"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "스크린샷 또는 세부사항을 추가"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adicionar uma captura de tela ou detalhes"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Добавить скриншот или подробности"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Додайте скриншот або деталі"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "添加截图或细节"
-          }
-        }
-      }
-    },
     "Add bookmark": {
       "localizations": {
         "en": {
@@ -15488,6 +15406,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "添加摘要"
+          }
+        }
+      }
+    },
+    "Add screenshots or videos": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавяне на екранни снимки или видеоклипове"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshots oder Videos hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add screenshots or videos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir capturas de pantalla o vídeos"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisää näyttökuvia tai videoita"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter des captures d’écran ou des vidéos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi schermate o video"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクリーンショットまたは動画を追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스크린샷 또는 동영상 추가"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar capturas de tela ou vídeos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить снимки экрана или видео"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додати знімки екрана або відео"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加截屏或视频"
           }
         }
       }
@@ -17212,6 +17212,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "治疗结束后"
+          }
+        }
+      }
+    },
+    "After you save a Bluetooth read, OpenSnooze remembers this Micro on this device. When your latest night is from this Micro, the app checks for completed nights while open.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "След като запазите данни, прочетени чрез Bluetooth, OpenSnooze запомня този Micro на устройството. Ако последната нощ е записана с него, приложението проверява за завършени нощи, докато е отворено."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du eine Bluetooth-Auslesung speicherst, merkt sich OpenSnooze diesen Micro auf diesem Gerät. Stammt deine letzte Nacht von diesem Micro, sucht die geöffnete App nach abgeschlossenen Nächten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After you save a Bluetooth read, OpenSnooze remembers this Micro on this device. When your latest night is from this Micro, the app checks for completed nights while open."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando guardas una lectura por Bluetooth, OpenSnooze recuerda este Micro en este dispositivo. Si la última noche se registró con este Micro, la app busca noches completadas mientras está abierta."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kun tallennat Bluetoothilla luetut tiedot, OpenSnooze muistaa tämän Micron tällä laitteella. Jos viimeisin yö tallennettiin tällä Microlla, sovellus etsii päättyneitä öitä ollessaan auki."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après l’enregistrement d’une lecture Bluetooth, OpenSnooze mémorise ce Micro sur cet appareil. Si la dernière nuit provient de ce Micro, l’app recherche les nuits terminées tant qu’elle est ouverte."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando salvi una lettura Bluetooth, OpenSnooze ricorda questo Micro sul dispositivo. Se l’ultima notte è stata registrata da questo Micro, l’app cerca le notti concluse mentre è aperta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetoothで読み取ったデータを保存すると、OpenSnoozeはこの端末にMicroを記憶します。直近の夜の記録がこのMicroのものなら、アプリを開いている間に終了済みの夜の記録を確認します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth로 읽은 데이터를 저장하면 OpenSnooze가 이 기기에 해당 Micro를 기억합니다. 가장 최근 수면 기록이 이 Micro에서 온 경우 앱이 열려 있는 동안 완료된 수면 기록을 확인합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ao salvar uma leitura via Bluetooth, o OpenSnooze memoriza este Micro neste dispositivo. Se a última noite foi registrada por este Micro, o app verifica se há noites concluídas enquanto está aberto."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После сохранения данных по Bluetooth OpenSnooze запоминает этот Micro на данном устройстве. Если последняя ночь записана этим Micro, приложение проверяет наличие завершённых ночей, пока оно открыто."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Після збереження даних через Bluetooth OpenSnooze запам’ятовує цей Micro на цьому пристрої. Якщо останню ніч записано на цьому Micro, програма перевіряє наявність завершених ночей, поки вона відкрита."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存通过蓝牙读取的数据后，OpenSnooze 会在本设备上记住这台 Micro。如果最近一晚的数据来自这台 Micro，App 会在打开期间检查已完成的夜间记录。"
           }
         }
       }
@@ -68401,84 +68483,84 @@
         }
       }
     },
-    "Feedback is separate from counts. You can request a reply by email or attach technical details and a screenshot. You review everything before sending. Reports and Apple Health records are never attached automatically.": {
+    "Feedback is separate from counts. You can include an email address, technical details, screenshots and videos. Review everything before sending. Reports and Apple Health records are never attached automatically.": {
       "localizations": {
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Възвръщаемостта е отделена от броя. Можете да поискате отговор по имейл или да добавите технически подробности и скриншот. Преглеждате всичко преди изпращане. Отчетите и записите Apple Health никога не се прилагат автоматично."
+            "value": "Обратната връзка е отделна от статистиката. Можете да включите имейл адрес, технически данни, екранни снимки и видеоклипове. Проверете всичко преди изпращане. Отчетите и данните от Apple Health никога не се прикачват автоматично."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sie können eine Antwort per E-Mail beantragen oder technische Details und einen Screenshot beigefügen. Sie überprüfen alles vor dem Versenden. Berichte und Apple Health Aufzeichnungen werden nie automatisch beigefügt."
+            "value": "Feedback ist von der Nutzungsstatistik getrennt. Du kannst eine E-Mail-Adresse, technische Details, Screenshots und Videos hinzufügen. Prüfe alles vor dem Senden. Berichte und Apple Health-Daten werden nie automatisch angehängt."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Feedback is separate from counts. You can request a reply by email or attach technical details and a screenshot. You review everything before sending. Reports and Apple Health records are never attached automatically."
+            "value": "Feedback is separate from counts. You can include an email address, technical details, screenshots and videos. Review everything before sending. Reports and Apple Health records are never attached automatically."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las respuestas son separadas de los recuentos. Puede solicitar una respuesta por correo electrónico o adjuntar detalles técnicos y una captura de pantalla. Revisa todo antes de enviar. Los informes y los registros Apple Health nunca se adjuntan automáticamente."
+            "value": "Los comentarios se envían por separado de las estadísticas. Puedes incluir tu correo electrónico, detalles técnicos, capturas de pantalla y vídeos. Revisa todo antes de enviar. Los informes y los datos de Salud de Apple nunca se adjuntan automáticamente."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Palautus on erillinen laskelmasta. Voit pyytää vastausta sähköpostitse tai liittää teknisiä yksityiskohtia ja näytönkuvaa. Tarkista kaikki ennen lähettämistä. Raportit ja Apple Health tiedot eivät koskaan liity automaattisesti."
+            "value": "Palaute lähetetään erillään käyttötilastoista. Voit lisätä sähköpostiosoitteen, teknisiä tietoja, näyttökuvia ja videoita. Tarkista kaikki ennen lähettämistä. Raportteja ja Applen Terveys-tietoja ei koskaan liitetä automaattisesti."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vous pouvez demander une réponse par e-mail ou joindre des détails techniques et une capture d'écran. Vous vérifiez tout avant d'envoyer. Les rapports et les enregistrements Apple Health ne sont jamais joints automatiquement."
+            "value": "Les commentaires sont distincts des statistiques. Vous pouvez inclure une adresse e-mail, des détails techniques, des captures d’écran et des vidéos. Vérifiez tout avant l’envoi. Les rapports et les données d’Apple Santé ne sont jamais joints automatiquement."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il feedback è separato dal conteggio. Puoi richiedere una risposta via e-mail o allegare dettagli tecnici e uno screenshot. Rivedi tutto prima di inviare. Rapporti e registri Apple Health non vengono mai allegati automaticamente."
+            "value": "Il feedback è separato dalle statistiche. Puoi includere un indirizzo email, dettagli tecnici, schermate e video. Controlla tutto prima dell’invio. I resoconti e i dati di Salute di Apple non vengono mai allegati automaticamente."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "返信はカウントとは別です.メールで返信を要請するか、技術的な詳細とスクリーンショットを添付することができます.送信する前にすべてを確認します.レポートとApple Healthレコードは自動的に添付されません。"
+            "value": "フィードバックは利用統計とは別に送信されます。メールアドレス、技術情報、スクリーンショット、動画を含められます。送信前に内容を確認してください。レポートやAppleのヘルスケアの記録が自動的に添付されることはありません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "피드백은 카운트에서 분리됩니다. 이메일로 답변을 요청하거나 기술적 세부 사항과 화면 사진을 첨부할 수 있습니다. 전송하기 전에 모든 것을 검토합니다. 보고서 및 Apple Health 기록은 자동으로 첨부되지 않습니다."
+            "value": "피드백은 사용 통계와 별도로 전송됩니다. 이메일 주소, 기술 정보, 스크린샷 및 동영상을 포함할 수 있습니다. 보내기 전에 모두 확인하세요. 보고서와 Apple 건강 기록은 자동으로 첨부되지 않습니다."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "O feedback é separado das contas. Você pode solicitar uma resposta por e-mail ou anexar detalhes técnicos e uma captura de tela. Você revisa tudo antes de enviar. Os relatórios e os registros Apple Health nunca são anexados automaticamente."
+            "value": "O feedback é separado das estatísticas. Você pode incluir um e-mail, detalhes técnicos, capturas de tela e vídeos. Revise tudo antes de enviar. Relatórios e registros do app Saúde da Apple nunca são anexados automaticamente."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Отзывы отделены от подсчетов. Вы можете запросить ответ по электронной почте или приложить технические данные и скриншот. Вы просматриваете все перед отправкой. Отчеты и записи Apple Health никогда не присоединяются автоматически."
+            "value": "Отзывы отправляются отдельно от статистики. Можно добавить адрес электронной почты, технические сведения, снимки экрана и видео. Проверьте всё перед отправкой. Отчёты и записи приложения Apple «Здоровье» никогда не прикрепляются автоматически."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Відгуки відокремлені від розрахунків. Ви можете запросити відповідь по електронній пошті або додати технічні деталі та скриншот. Ви переглядаєте все перед відправкою. Доповіді і записи Apple Health ніколи не додаються автоматично."
+            "value": "Відгуки надсилаються окремо від статистики. Можна додати електронну адресу, технічні відомості, знімки екрана й відео. Перевірте все перед надсиланням. Звіти й записи програми Apple «Здоров’я» ніколи не додаються автоматично."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "您可以通过电子邮件请求回复或添加技术细节和截图。在发送之前，您查看所有内容。报告和Apple Health记录从未自动添加。"
+            "value": "反馈与使用统计分开发送。你可以添加电子邮件地址、技术详情、截屏和视频。发送前请检查所有内容。报告和 Apple 健康记录不会自动附加。"
           }
         }
       }
@@ -76454,6 +76536,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "历史记录"
+          }
+        }
+      }
+    },
+    "History options": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Опции за историята"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlaufsoptionen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History options"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opciones del historial"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historian valinnat"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options de l’historique"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opzioni cronologia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "履歴のオプション"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록 옵션"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opções do histórico"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Параметры истории"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Параметри історії"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "历史记录选项"
           }
         }
       }
@@ -104414,84 +104578,84 @@
         }
       }
     },
-    "No email address will be sent. If you ask for a reply, attachments stay on this device.": {
+    "No email address will be sent.": {
       "localizations": {
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ако поискате отговор, приложенията остават на устройството."
+            "value": "Няма да бъде изпратен имейл адрес."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wenn Sie eine Antwort bitten, bleiben die Anhänge auf diesem Gerät."
+            "value": "Es wird keine E-Mail-Adresse gesendet."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No email address will be sent. If you ask for a reply, attachments stay on this device."
+            "value": "No email address will be sent."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se enviará ninguna dirección de correo electrónico. Si pide una respuesta, los archivos adjuntos permanecen en este dispositivo."
+            "value": "No se enviará ninguna dirección de correo electrónico."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jos pyydät vastausta, liitteet pysyvät tässä laitteessa."
+            "value": "Sähköpostiosoitetta ei lähetetä."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucune adresse e-mail ne sera envoyée. Si vous demandez une réponse, les pièces jointes restent sur cet appareil."
+            "value": "Aucune adresse e-mail ne sera envoyée."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se chiedi una risposta, gli allegati rimangono su questo dispositivo."
+            "value": "Non verrà inviato alcun indirizzo email."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "メールアドレスは送信されません。返事を尋ねると、添付ファイルはこのデバイスに残ります。"
+            "value": "メールアドレスは送信されません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이메일 주소가 전송되지 않습니다. 답변을 요청하면 첨부파일이 이 장치에 남아 있습니다."
+            "value": "이메일 주소는 전송되지 않습니다."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nenhum endereço de e-mail será enviado. Se pedir uma resposta, os anexos ficam neste dispositivo."
+            "value": "Nenhum endereço de e-mail será enviado."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Если вы попросите ответить, приложения останутся на этом устройстве."
+            "value": "Адрес электронной почты не будет отправлен."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Якщо ви попросите відповіді, прикріплення залишаються на цьому пристрої."
+            "value": "Електронну адресу не буде надіслано."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "不会发送任何电子邮件地址。如果您请求回复，附件将保留在此设备上。"
+            "value": "不会发送电子邮件地址。"
           }
         }
       }
@@ -111396,6 +111560,88 @@
         }
       }
     },
+    "Only text and selected app details are copied. The website opens a blank form. Logs and attachments stay here.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копират се само текстът и избраните данни за приложението. Сайтът отваря празен формуляр. Дневниците и прикачените файлове остават тук."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Text und ausgewählte App-Details werden kopiert. Die Website öffnet ein leeres Formular. Protokolle und Anhänge bleiben hier."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only text and selected app details are copied. The website opens a blank form. Logs and attachments stay here."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se copian el texto y los datos seleccionados de la app. El sitio web abre un formulario vacío. Los registros y archivos adjuntos se quedan aquí."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vain teksti ja valitut sovellustiedot kopioidaan. Verkkosivulla avautuu tyhjä lomake. Lokit ja liitteet jäävät tänne."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuls le texte et les détails sélectionnés sur l’app sont copiés. Le site ouvre un formulaire vide. Les journaux et pièces jointes restent ici."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vengono copiati solo il testo e i dettagli selezionati dell’app. Il sito apre un modulo vuoto. I registri e gli allegati restano qui."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テキストと選択したアプリの詳細のみがコピーされます。ウェブサイトでは空のフォームが開きます。ログと添付ファイルはここに残ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "텍스트와 선택한 앱 정보만 복사됩니다. 웹사이트에 빈 양식이 열립니다. 로그와 첨부 파일은 여기에 남습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apenas o texto e os detalhes selecionados do app são copiados. O site abre um formulário em branco. Os registros e anexos ficam aqui."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копируются только текст и выбранные сведения о приложении. На сайте откроется пустая форма. Журналы и вложения останутся здесь."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копіюються лише текст і вибрані відомості про програму. На сайті відкриється порожня форма. Журнали та вкладення залишаться тут."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅复制文字和所选的 App 详细信息。网站会打开空白表单。日志和附件会留在这里。"
+          }
+        }
+      }
+    },
     "Only the last 2,000 events are kept on this device. No addresses or readings.": {
       "localizations": {
         "bg": {
@@ -111638,170 +111884,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "只有当醒来时"
-          }
-        }
-      }
-    },
-    "Only your text and selected app details are copied. The website opens a blank form. Logs and images stay here.": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Копира се само вашият текст и избраните детайли за приложението. Уебсайтът отваря празен формуляр. Лог файловете и изображенията остават тук."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nur Ihr Text und ausgewählte App-Details werden kopiert. Die Website öffnet ein leeres Formular. Protokolle und Bilder bleiben hier."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only your text and selected app details are copied. The website opens a blank form. Logs and images stay here."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solo se copia tu texto y los detalles de la aplicación seleccionada. El sitio web abre un formulario en blanco. Los registros y las imágenes permanecen aquí."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vain tekstisi ja valitut sovellustiedot kopioidaan. Verkkosivusto avaa tyhjän lomakkeen. Lokit ja kuvat pysyvät täällä."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seul votre texte et les détails de l'application sélectionnés sont copiés. Le site web ouvre un formulaire vide. Les journaux et les images restent ici."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vengono copiati solo il tuo testo e i dettagli dell'app selezionata. Il sito web apre un modulo vuoto. I log e le immagini rimangono qui."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "コピーされるのは、テキストと選択したアプリの詳細のみです。ウェブサイトでは、空白のフォームが開きます。ログと画像は、このデバイスに保存されます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "텍스트와 선택한 앱 정보만 복사됩니다. 웹사이트는 빈 양식을 엽니다. 로그 및 이미지는 여기에서 유지됩니다."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apenas seu texto e os detalhes do aplicativo selecionados são copiados. O site abre um formulário em branco. Logs e imagens permanecem aqui."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Копируются только ваш текст и выбранные данные приложения. Веб-сайт открывает пустую форму. Журналы и изображения остаются здесь."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Копіюється лише ваш текст та вибрані деталі програми. Веб-сайт відкриває порожню форму. Журнали та зображення залишаються тут."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "仅复制您的文本和选定的应用程序详细信息。网站会打开一个空白表单。日志和图像将保留在此处。"
-          }
-        }
-      }
-    },
-    "Only your topic, message and email will be sent. Turn off replies to include a screenshot or technical details instead.": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ще бъдат изпратени само вашата тема, съобщение и имейл. Изключете отговорите, за да не включвате екранни снимки или технически детайли."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Es werden nur Ihr Thema, Ihre Nachricht und Ihre E-Mail gesendet. Deaktivieren Sie Antworten, um stattdessen einen Screenshot oder technische Details einzufügen."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only your topic, message and email will be sent. Turn off replies to include a screenshot or technical details instead."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solo su tema, mensaje y correo electrónico se enviarán. Desactive las respuestas para incluir una captura de pantalla o detalles técnicos en su lugar."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vain aihe, viesti ja sähköpostiosoitteesi lähetetään. Poista vastaukset käytöstä, jos haluat sisällyttää kuvakaappauksen tai teknisiä tietoja."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seul votre sujet, votre message et votre adresse e-mail seront envoyés. Désactivez les réponses pour inclure une capture d'écran ou des détails techniques."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verranno inviati solo il vostro argomento, il messaggio e l'indirizzo email. Disattivare le risposte per includere uno screenshot o dettagli tecnici."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "トピック、メッセージ、およびメールのみが送信されます。返信を有効にすると、スクリーンショットや技術的な詳細が含まれる場合があります。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "제목, 메시지 및 이메일만 전송됩니다. 스크린샷이나 기술 세부 정보를 포함하려면 '답장' 기능을 끄세요."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apenas seu tópico, mensagem e e-mail serão enviados. Desative as respostas para incluir uma captura de tela ou detalhes técnicos."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Будут отправлены только тема, сообщение и адрес электронной почты. Отключите отправку ответов, чтобы не включать скриншоты или технические детали."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Буде надіслано лише ваш текст, повідомлення та електронна адреса. Щоб додати знімок екрана або технічні деталі, вимкніть опцію \"Відповіді\"."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "只有您的主题、消息和电子邮件将被发送。 关闭“回复”功能，可以选择包含屏幕截图或技术细节。"
           }
         }
       }
@@ -121082,6 +121164,88 @@
         }
       }
     },
+    "Preparing attachments…": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подготовка на прикачените файлове…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anhänge werden vorbereitet…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing attachments…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparando archivos adjuntos…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valmistellaan liitteitä…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préparation des pièces jointes…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparazione degli allegati…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添付ファイルを準備中…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "첨부 파일 준비 중…"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparando anexos…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подготовка вложений…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підготовка вкладень…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在准备附件…"
+          }
+        }
+      }
+    },
     "Preparing image…": {
       "localizations": {
         "bg": {
@@ -126834,6 +126998,88 @@
         }
       }
     },
+    "Reconnect automatically": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автоматично повторно свързване"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatisch erneut verbinden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconnect automatically"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a conectar automáticamente"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhdistä uudelleen automaattisesti"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconnexion automatique"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riconnetti automaticamente"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動的に再接続"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동으로 다시 연결"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconectar automaticamente"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключаться повторно автоматически"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автоматично підключатися повторно"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动重新连接"
+          }
+        }
+      }
+    },
     "Reconnecting": {
       "localizations": {
         "bg": {
@@ -128964,6 +129210,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "移除并停止共享"
+          }
+        }
+      }
+    },
+    "Remove attachment": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Премахване на прикачения файл"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anhang entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove attachment"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar archivo adjunto"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poista liite"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer la pièce jointe"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi allegato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添付ファイルを削除"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "첨부 파일 제거"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover anexo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить вложение"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вилучити вкладення"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除附件"
           }
         }
       }
@@ -154598,6 +154926,88 @@
         }
       }
     },
+    "Some files couldn’t be added. Choose up to 10 items, including at most 2 videos of 15 seconds or less.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Някои файлове не можаха да се добавят. Изберете до 10 файла, включително най-много 2 видеоклипа до 15 секунди всеки."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einige Dateien konnten nicht hinzugefügt werden. Wähle bis zu 10 Dateien, davon höchstens 2 Videos von jeweils maximal 15 Sekunden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some files couldn’t be added. Choose up to 10 items, including at most 2 videos of 15 seconds or less."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron añadir algunos archivos. Selecciona hasta 10 elementos, incluidos 2 vídeos como máximo de hasta 15 segundos cada uno."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joitakin tiedostoja ei voitu lisätä. Valitse enintään 10 kohdetta, joista enintään 2 voi olla korkeintaan 15 sekunnin videoita."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certains fichiers n’ont pas pu être ajoutés. Choisissez jusqu’à 10 éléments, dont 2 vidéos maximum de 15 secondes ou moins chacune."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stato possibile aggiungere alcuni file. Scegli fino a 10 elementi, di cui al massimo 2 video di durata non superiore a 15 secondi ciascuno."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一部のファイルを追加できませんでした。最大10件まで選択してください。動画は各15秒以内で2本までです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일부 파일을 추가할 수 없습니다. 최대 10개를 선택하세요. 동영상은 각각 15초 이내로 최대 2개까지 가능합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível adicionar alguns arquivos. Escolha até 10 itens, incluindo no máximo 2 vídeos de até 15 segundos cada."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось добавить некоторые файлы. Выберите до 10 файлов, включая не более 2 видео длительностью до 15 секунд каждое."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося додати деякі файли. Виберіть до 10 файлів, зокрема щонайбільше 2 відео тривалістю до 15 секунд кожне."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部分文件无法添加。请选择最多 10 个项目，其中视频不超过 2 个，每个视频不超过 15 秒。"
+          }
+        }
+      }
+    },
     "Some records were missing": {
       "extractionState": "manual",
       "localizations": {
@@ -165768,6 +166178,88 @@
         }
       }
     },
+    "The Micro records event times to the minute. Matching events are shown together.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micro записва времето на събитията с точност до минута. Съвпадащите събития се показват заедно."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Micro erfasst Ereigniszeiten minutengenau. Übereinstimmende Ereignisse werden zusammen angezeigt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Micro records event times to the minute. Matching events are shown together."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Micro registra la hora de los eventos con precisión de minutos. Los eventos coincidentes se muestran juntos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micro tallentaa tapahtumien ajat minuutin tarkkuudella. Samat tapahtumat näytetään yhdessä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Micro enregistre l’heure des événements à la minute près. Les événements identiques sont regroupés."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il Micro registra gli orari degli eventi con precisione al minuto. Gli eventi identici sono raggruppati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microはイベントの時刻を分単位で記録します。同じイベントはまとめて表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micro는 이벤트 시간을 분 단위로 기록합니다. 일치하는 이벤트는 묶어서 표시합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Micro registra o horário dos eventos com precisão de minutos. Eventos iguais são exibidos juntos."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micro записывает время событий с точностью до минуты. Совпадающие события сгруппированы."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micro записує час подій із точністю до хвилини. Однакові події згруповано."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Micro 记录事件时间精确到分钟。相同的事件会合并显示。"
+          }
+        }
+      }
+    },
     "The Micro returned an incomplete log.": {
       "localizations": {
         "bg": {
@@ -172247,84 +172739,84 @@
         }
       }
     },
-    "This message is too large. Tap Edit to remove the image or shorten your note.": {
+    "This message is too large. Tap Edit to remove attachments or shorten your note.": {
       "localizations": {
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Това съобщение е твърде голямо. Натиснете върху Редактиране, за да премахнете изображението или да съкратите бележката."
+            "value": "Съобщението е твърде голямо. Докоснете „Редактиране“, за да премахнете файлове или да съкратите текста."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diese Nachricht ist zu groß. Tippen Sie auf Bearbeiten, um das Bild zu entfernen oder Ihre Notiz zu verkürzen."
+            "value": "Diese Nachricht ist zu groß. Tippe auf „Bearbeiten“, um Anhänge zu entfernen oder den Text zu kürzen."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This message is too large. Tap Edit to remove the image or shorten your note."
+            "value": "This message is too large. Tap Edit to remove attachments or shorten your note."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este mensaje es demasiado grande. Haz clic en Editar para eliminar la imagen o acortar la nota."
+            "value": "El mensaje es demasiado grande. Toca Editar para quitar archivos adjuntos o acortar el texto."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tämä viesti on liian suuri. Napsauta Edit poistamaan kuvan tai lyhentääkseen huomautuksen."
+            "value": "Viesti on liian suuri. Napauta Muokkaa ja poista liitteitä tai lyhennä tekstiä."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce message est trop grand. Appuyez sur Modifier pour supprimer l'image ou raccourcir votre note."
+            "value": "Ce message est trop volumineux. Touchez Modifier pour retirer des pièces jointes ou raccourcir votre message."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questo messaggio è troppo grande. Toccare Edit per rimuovere l'immagine o abbreviare la nota."
+            "value": "Il messaggio è troppo grande. Tocca Modifica per rimuovere allegati o abbreviare il testo."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このメッセージは大きすぎます.画像を削除またはメモを短縮するには、編集をタップしてください。"
+            "value": "メッセージのサイズが大きすぎます。「編集」をタップして添付ファイルを削除するか、文章を短くしてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 메시지는 너무 크다. 이미지를 제거하거나 메모를 단축하려면 편집을 누르십시오."
+            "value": "메시지 용량이 너무 큽니다. 편집을 탭하여 첨부 파일을 제거하거나 메시지를 줄이세요."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta mensagem é muito grande. Toque em Edição para remover a imagem ou encurtar a nota."
+            "value": "A mensagem é muito grande. Toque em Editar para remover anexos ou encurtar o texto."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Это сообщение слишком большое. Нажмите Edit, чтобы удалить изображение или сократить записку."
+            "value": "Сообщение слишком большое. Нажмите «Изменить», чтобы удалить вложения или сократить текст."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Це повідомлення занадто велике. Націсніть редагувати, щоб видалити зображення або скоротити запис."
+            "value": "Повідомлення завелике. Торкніть «Редагувати», щоб вилучити вкладення або скоротити текст."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这个消息太大了。点击编辑以删除图像或缩短笔记。"
+            "value": "消息过大。请轻点“编辑”移除附件或缩短文字。"
           }
         }
       }
@@ -183663,6 +184155,88 @@
         }
       }
     },
+    "Up to 10 attachments, including up to 2 videos of 15 seconds each. Check the picture and sound for private information.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До 10 прикачени файла, включително до 2 видеоклипа по 15 секунди. Проверете картината и звука за лична информация."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis zu 10 Anhänge, davon höchstens 2 Videos von je 15 Sekunden. Prüfe Bild und Ton auf private Informationen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to 10 attachments, including up to 2 videos of 15 seconds each. Check the picture and sound for private information."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasta 10 archivos adjuntos, incluidos hasta 2 vídeos de 15 segundos cada uno. Revisa la imagen y el sonido para evitar compartir información privada."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enintään 10 liitettä, joista enintään 2 voi olla korkeintaan 15 sekunnin videoita. Tarkista, ettei kuvassa tai äänessä ole yksityisiä tietoja."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jusqu’à 10 pièces jointes, dont 2 vidéos de 15 secondes chacune au maximum. Vérifiez que l’image et le son ne révèlent aucune information privée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fino a 10 allegati, di cui al massimo 2 video di 15 secondi ciascuno. Controlla che immagini e audio non contengano informazioni private."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添付は最大10件で、各15秒以内の動画を2本まで含められます。映像や音声に個人情報が含まれていないか確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최대 10개까지 첨부할 수 있으며, 동영상은 각각 15초 이내로 최대 2개까지 가능합니다. 화면과 소리에 개인정보가 포함되어 있지 않은지 확인하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Até 10 anexos, incluindo no máximo 2 vídeos de até 15 segundos cada. Confira se há informações privadas na imagem ou no áudio."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До 10 вложений, включая не более 2 видео длительностью до 15 секунд каждое. Проверьте, нет ли личных данных в кадре и в звуке."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До 10 вкладень, зокрема щонайбільше 2 відео тривалістю до 15 секунд кожне. Перевірте, чи немає приватних даних у кадрі та звуковій доріжці."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最多可添加 10 个附件，其中最多可有 2 个视频，每个视频最长 15 秒。请检查画面和声音中是否包含隐私信息。"
+          }
+        }
+      }
+    },
     "Up to 14 nights each side": {
       "localizations": {
         "bg": {
@@ -187350,6 +187924,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "振动"
+          }
+        }
+      }
+    },
+    "Video": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видео"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vídeo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vidéo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "動画"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "동영상"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vídeo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видео"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відео"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "视频"
           }
         }
       }
@@ -195975,84 +196631,84 @@
         }
       }
     },
-    "Your email is included so Cole can reply. No files or technical details will be sent.": {
+    "Your email will be sent with your message and everything you choose to include.": {
       "localizations": {
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вашият имейл е включен, за да може Коул да отговори."
+            "value": "Имейл адресът ви ще бъде изпратен със съобщението и всичко, което изберете да включите."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ihre E-Mail ist eingeschlossen, damit Cole antworten kann."
+            "value": "Deine E-Mail-Adresse wird mit deiner Nachricht und allen ausgewählten Inhalten gesendet."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your email is included so Cole can reply. No files or technical details will be sent."
+            "value": "Your email will be sent with your message and everything you choose to include."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Su correo electrónico está incluido para que Cole pueda responder."
+            "value": "Tu correo electrónico se enviará con el mensaje y todo lo que decidas incluir."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sähköpostiosoitteesi on mukana, jotta Cole voi vastata. Mitään tiedostoja tai teknisiä tietoja ei lähetetä."
+            "value": "Sähköpostiosoitteesi lähetetään viestin ja kaiken mukaan valitsemasi sisällön kanssa."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Votre e-mail est inclus pour que Cole puisse répondre."
+            "value": "Votre adresse e-mail sera envoyée avec votre message et tous les éléments que vous choisissez d’inclure."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La tua e-mail e' inclusa cosi' che Cole possa rispondere."
+            "value": "Il tuo indirizzo email verrà inviato con il messaggio e tutto ciò che scegli di includere."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "コールが返信できるように あなたのメールは含まれています ファイルや技術的な詳細は送信されません"
+            "value": "メールアドレスはメッセージや選択したすべての項目と一緒に送信されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "콜이 답할 수 있도록 당신의 이메일도 포함되어 있습니다. 파일이나 기술적인 세부사항은 보내지 않습니다."
+            "value": "이메일 주소는 메시지 및 선택한 모든 항목과 함께 전송됩니다."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "O seu e-mail está incluído para que o Cole possa responder."
+            "value": "Seu e-mail será enviado com a mensagem e tudo o que você escolher incluir."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ваш электронный адрес включен, чтобы Коул мог ответить."
+            "value": "Ваш адрес электронной почты будет отправлен вместе с сообщением и всеми выбранными материалами."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ваша електронна пошта включена, щоб Коул міг відповісти."
+            "value": "Вашу електронну адресу буде надіслано разом із повідомленням і всіма вибраними матеріалами."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "您的电子邮件地址用于 Cole 可以回复。 不会发送任何文件或技术细节。"
+            "value": "你的电子邮件地址将随消息和你选择的所有内容一起发送。"
           }
         }
       }

@@ -52,4 +52,4 @@ Choose **Help & feedback → Send feedback** or tap **Report this problem** afte
 
 **Keep personal information private.** Leave out health details, reports, serial numbers, passwords, pairing codes and webhook addresses. Avoid posting logs or screenshots in public GitHub issues.
 
-For an email reply in the app, turn on **I’d like an email reply** and send a text-only message. Leave replies off to add a cropped screenshot or [optional logs](Guides/Privacy.md#help-and-feedback). Review everything before sending. [How feedback is handled](PRIVACY.md#diagnostics-and-feedback)
+Turn on **I’d like an email reply** to include a reply address with your message. You can also attach [optional logs](Guides/Privacy.md#help-and-feedback) and up to 10 screenshots or videos, with at most two videos of up to 15 seconds each. Review everything before sending. [How feedback is handled](PRIVACY.md#diagnostics-and-feedback)

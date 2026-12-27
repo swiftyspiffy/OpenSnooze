@@ -390,6 +390,8 @@ struct Root: View {
             if StoreCapture.enabled { library.archive = .example() }
             else { askingForMetrics = library.support.consent == .undecided }
         }
+        .modifier(MicroReconnect(library: library, ready: !bedside && !askingForMetrics && !reviewingImport && !removing &&
+            !library.showingNearby && journal.draft == nil && reporting == nil && destination == nil && library.problem == nil))
         .modifier(MissingReportRouting(library: library, ready: !askingForMetrics && library.connection == nil &&
             !library.picking && library.candidate == nil && !library.showingNearby && destination == nil && journal.draft == nil))
         .onChange(of: openConnections && !askingForMetrics && library.connection == nil, initial: true) {
@@ -421,6 +423,7 @@ struct Root: View {
         }
         .diagnosticSheet(item: $library.connection, onDismiss: {
             library.walkthrough = nil
+            library.findMicro = false
             library.cardURL = nil
             library.cardDrop = nil
             library.screenshotDrop = []
@@ -435,6 +438,7 @@ struct Root: View {
             library.importTarget = nil
             library.makeNew = false
             library.airSenseReview = nil
+            library.microReview = nil
             library.dashboardEntry = false
             library.collectNights()
         }) {

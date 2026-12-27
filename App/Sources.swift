@@ -67,7 +67,7 @@ struct ConnectionSheet: View {
                 case .card: CardImportView(library: library, received: review)
                 case .airMini: AirMiniView(current: library.archive, initialDrop: library.screenshotDrop, received: review)
                 case .hms: ServerView(connected: library.didConnectMachine, received: review)
-                case .micro: MicroView(received: review)
+                case .micro: MicroView(library: library, received: review)
                 case .alerts: AlertOptions(library: library)
                 case .status: ConnectionStatus(reader: library.airSense)
                 case .home: SmartHomeView(library: library)
@@ -262,6 +262,8 @@ private struct ServerView: View {
 }
 
 private struct MicroView: View {
+    let library: Library
+    @AppStorage("micro.reconnect") private var automatic = true
     let received: (Archive) -> Void
     @State private var reader = MicroReader()
     @Environment(\.scenePhase) private var phase
@@ -298,10 +300,26 @@ private struct MicroView: View {
             } else {
                 ConnectionGuide(machine: .micro, start: reader.scan)
             }
+            Section {
+                Toggle("Reconnect automatically", isOn: $automatic)
+            } footer: {
+                Text("After you save a Bluetooth read, OpenSnooze remembers this Micro on this device. When your latest night is from this Micro, the app checks for completed nights while open.")
+            }
         }
         .fitVerticalScroll()
         .helpTools(.micro, issue: reader.issue, placement: .topBarLeading)
-        .onChange(of:reader.result) { if let report = reader.result { received(report) } }
+        .onAppear {
+            if library.findMicro {
+                library.findMicro = false
+                reader.scan()
+            }
+        }
+        .onChange(of: reader.result) {
+            if let report = reader.result {
+                library.microReview = reader.resultID
+                received(report)
+            }
+        }
         .onChange(of:phase) { if phase == .background && reader.issue == nil { reader.stop() } }
         .onDisappear { reader.stop() }
     }
@@ -366,5 +384,77 @@ struct ExportSection: View {
         } header: { Text("Export & share") } footer: {
             Text("Choose Save to Files to keep a copy. JSON restores the selected view, including names and available signals. Back up each machine individually to preserve its original data. CSV carries nightly totals only. All three files contain unencrypted health information.")
         }
+    }
+}
+
+// Micro provides completed sessions only. Release its UART between reads so
+// other apps can use it, and check again when the app is back in the foreground.
+struct MicroReconnect: ViewModifier {
+    let library: Library
+    let ready: Bool
+    @Environment(\.scenePhase) private var phase
+    @AppStorage("micro.reconnect") private var automatic = true
+    @State private var nextCheck = Date.distantPast
+    @State private var lastDevice: UUID?
+
+    private struct Target: Equatable {
+        let machine: UUID
+        let device: UUID
+    }
+
+    private var target: Target? {
+        guard automatic, ready, phase == .active, library.saved, !library.reading, !library.picking,
+              library.connection == nil, library.candidate == nil, library.incoming == nil,
+              let machine = library.latestMicro, let device = library.microDevice(for: machine)
+        else { return nil }
+        return Target(machine: machine, device: device)
+    }
+
+    func body(content: Content) -> some View {
+        let reader = library.micro
+        let current = target
+        return content
+            .onChange(of: current) { previous, _ in
+                guard previous != nil else { return }
+                reader.stop()
+                reader.result = nil
+            }
+            .onChange(of: phase) {
+                if phase == .background { nextCheck = .distantPast }
+            }
+            .onChange(of: library.microReview) {
+                // A manual read just fetched both logs. Don't immediately
+                // connect again when the user dismisses import review.
+                if let device = library.microReview {
+                    lastDevice = device
+                    nextCheck = Date.now.addingTimeInterval(900)
+                }
+            }
+            .task(id: reader.busy ? nil : current) {
+                guard let current, !reader.busy else { return }
+                if lastDevice == current.device, nextCheck > .now {
+                    do { try await Task.sleep(for: .seconds(nextCheck.timeIntervalSinceNow)) }
+                    catch { return }
+                }
+                guard !Task.isCancelled, target == current, !reader.busy else { return }
+                lastDevice = current.device
+                nextCheck = Date.now.addingTimeInterval(120)
+                reader.resume(current.device)
+            }
+            .onChange(of: reader.result) {
+                guard let report = reader.result else { return }
+                reader.result = nil
+                guard let current = target, reader.resultID == current.device else { return }
+                nextCheck = Date.now.addingTimeInterval(900)
+                // Preserve import review (including the sharing choice) and
+                // avoid presenting it again when the log has not changed.
+                if let changed = try? library.book.microChanges(report, for: current.machine) {
+                    guard changed else { return }
+                    library.importTarget = current.machine
+                }
+                library.microReview = current.device
+                library.candidate = report
+            }
+            .onDisappear { reader.stop() }
     }
 }

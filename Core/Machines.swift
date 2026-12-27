@@ -331,6 +331,12 @@ struct MachineLibrary: Codable, Equatable, Sendable {
         machines[i] = local
     }
 
+    func microChanges(_ archive: Archive, for id: UUID) throws -> Bool {
+        guard archive.source == TranscendLog.source, !archive.incomplete else { throw Transfer.Problem.invalid }
+        let plan = try preview(archive, target: id)
+        return plan.added > 0 || plan.updated > 0
+    }
+
     var current: Archive? { report(joinNoon: true) }
 
     // Resolve a one-off view without changing the selection published to Watch and widgets.

@@ -165,12 +165,12 @@ private func json(_ request: URLRequest) throws -> [String: Any] {
                                                "errors": 2, "pairingErrors": 2])
 }
 
-@Test func requestingAReplyNeverAttachesDiagnosticsOrImages() throws {
+@Test func requestingAReplyPreservesSelectedDetails() throws {
     var draft = FeedbackDraft(category: .problem, context: context, app: details, screens: [.history])
     draft.includeScreens = true
     draft.includeActivity = true
     draft.includeDeveloperLogs = true
-    draft.screenshotJPEG = Data([1,2,3])
+    _ = draft.add(.init(kind: .jpeg, data: Data([1,2,3])))
     #expect(!draft.wantsReply && draft.report.email == nil)
     draft.wantsReply = true
     #expect(!draft.canSend)
@@ -180,10 +180,28 @@ private func json(_ request: URLRequest) throws -> [String: Any] {
     #expect(draft.canSend)
     let snapshot = draft.report
     draft.wantsReply = false
-    #expect(draft.report.email == nil && draft.report.screenshotJPEG != nil && draft.report.context == context)
-    let bytes = try JSONEncoder().encode(snapshot)
-    let payload = try #require(JSONSerialization.jsonObject(with: bytes) as? [String: String])
-    #expect(payload == ["category":"problem","email":"tester@example.invalid","message":"Please help"])
+    #expect(draft.report.email == nil && draft.report.attachments != nil && draft.report.context == context)
+    #expect(snapshot.email == "tester@example.invalid" && snapshot.context == context)
+    #expect(snapshot.app == details && snapshot.recentScreens == [.history])
+    #expect(snapshot.attachments?.first?.data == Data([1,2,3]))
+}
+
+@Test func mixedFeedbackLimitsAndRemoval() {
+    var draft = FeedbackDraft(category: .idea, context: context, app: details, screens: [])
+    let clip = FeedbackAttachment(kind: .mp4, data: Data([1]))
+    let photo = FeedbackAttachment(kind: .jpeg, data: Data([2]))
+    #expect(draft.add(clip) == true)
+    #expect(draft.add(clip) == true)
+    #expect(draft.add(clip) == false)
+    for _ in 0..<8 { #expect(draft.add(photo) == true) }
+    #expect(draft.add(photo) == false)
+    let reviewed = draft.report
+    draft.attachments.removeFirst()
+    #expect(draft.canAddVideo)
+    #expect(draft.add(photo) == true)
+    #expect(draft.add(clip) == false)
+    #expect(reviewed.attachments?.filter { $0.kind == .mp4 }.count == 2)
+    #expect(draft.attachments.count == 10)
 }
 
 @Test @MainActor func feedbackIsIndependentAndOptionalFieldsAreOmitted() async throws {
@@ -225,20 +243,20 @@ private func json(_ request: URLRequest) throws -> [String: Any] {
     let recorder = Recorder()
     var draft = FeedbackDraft(category: .problem, context: context, app: details, screens: [.welcome, .airSense])
     let first = draft.report
-    #expect(first.email == nil && first.screenshotJPEG == nil && first.recentScreens == nil)
+    #expect(first.email == nil && first.attachments == nil && first.recentScreens == nil)
     draft.includeScreens = true
-    draft.screenshotJPEG = Data([1, 2, 3])
+    _ = draft.add(.init(kind: .jpeg, data: Data([1, 2, 3])))
     draft.email = " tester@example.invalid "
     let preview = draft.report
     draft.message = "Unsaved changes"
     draft.includeScreens = false
-    draft.screenshotJPEG = nil
+    draft.attachments.removeAll()
     try await recorder.api.submit(preview)
     let request = try #require(await recorder.requests.first)
     let payload = try json(request)
     #expect(payload["email"] == nil)
     #expect(payload["message"] as? String == "")
-    #expect(payload["screenshotJPEG"] as? String == "AQID")
+    #expect(payload["attachments"] as? [[String: String]] == [["kind": "jpeg", "data": "AQID"]])
     #expect(payload["recentScreens"] as? [String] == ["Welcome", "AirSense 11"])
     #expect(payload["app"] as? [String: String] == ["version": "1.0", "build": "6", "system": details.system])
     #expect(payload["context"] as? [String: String] == ["screen": "AirSense 11", "issue": "Pairing failed"])
@@ -581,7 +599,9 @@ private func json(_ request: URLRequest) throws -> [String: Any] {
     draft.wantsReply = true
     draft.email = "synthetic@example.org"
     let reply = await draft.snapshot(activity: [], developer: events)
-    #expect(reply.developerLogs == nil && reply.logs == nil && reply.app == nil && reply.context == nil)
+    #expect(reply.email == "synthetic@example.org")
+    #expect(reply.developerLogs == review.developerLogs && reply.logs == nil)
+    #expect(reply.app == review.app && reply.context == review.context)
 }
 
 @Test @MainActor func repeatedStatusUpdatesPreserveFailuresAndStillTrackChanges() {

@@ -24,7 +24,7 @@ private func powerSample(_ second: Int, _ level: Int?, supply: String = "U", for
     draft.email = "person@example.org"
     #expect(!draft.canSend)
     draft.message = "Test note"
-    #expect(draft.report.message == "Test note")
+    #expect(draft.report.message == "Test note\n\n" + log.report)
     draft.wantsReply = false
     draft.message = String(repeating: "e", count: 4900)
     #expect(!draft.canSend)

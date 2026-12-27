@@ -1,6 +1,7 @@
 import SwiftUI
 import PhotosUI
 import ImageIO
+import AVKit
 import UniformTypeIdentifiers
 
 private extension FeedbackKind {
@@ -18,8 +19,8 @@ struct FeedbackView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var draft: FeedbackDraft
     @State private var preview: FeedbackReport?
-    @State private var photo: PhotosPickerItem?
-    @State private var photoError = false
+    @State private var selection = [PhotosPickerItem]()
+    @State private var mediaError = false
     @State private var sending = false
     @State private var preparing = false
     @State private var savedRecording = false
@@ -42,7 +43,7 @@ struct FeedbackView: View {
     }
 
     private var edited: Bool {
-        !draft.requestedName.isEmpty || !draft.message.isEmpty || !draft.email.isEmpty || photo != nil
+        !draft.requestedName.isEmpty || !draft.message.isEmpty || !draft.email.isEmpty || !draft.attachments.isEmpty || !selection.isEmpty
     }
 
     var body: some View {
@@ -83,19 +84,26 @@ struct FeedbackView: View {
             Button("Discard", role: .destructive) { dismiss() }
             Button("Keep editing", role: .cancel) {}
         }
-        .task(id: photo) {
-            guard let photo else { return }
-            do {
-                guard let data = try await photo.loadTransferable(type: Data.self),
-                      let jpeg = await Self.prepareImage(data) else { throw SupportAPI.Failure.tooLarge }
-                try Task.checkCancellation()
-                photoError = false
-                draft.screenshotJPEG = jpeg
-            } catch {
+        .task(id: selection) {
+            guard !selection.isEmpty else { return }
+            mediaError = false
+            for item in selection {
                 guard !Task.isCancelled else { return }
-                self.photo = nil
-                photoError = true
+                let attachment: FeedbackAttachment?
+                if item.supportedContentTypes.contains(where: { $0.conforms(to: .movie) }) {
+                    guard draft.canAddVideo else { mediaError = true; continue }
+                    attachment = try? await item.loadTransferable(type: FeedbackMovie.self)?.attachment
+                } else if let data = try? await item.loadTransferable(type: Data.self),
+                          let jpeg = await Self.prepareImage(data) {
+                    attachment = .init(kind: .jpeg, data: jpeg)
+                } else {
+                    attachment = nil
+                }
+                guard !Task.isCancelled else { return }
+                if let attachment, draft.add(attachment) { continue }
+                mediaError = true
             }
+            selection = []
         }
     }
 
@@ -129,14 +137,6 @@ struct FeedbackView: View {
 
             Section {
                 Toggle("I’d like an email reply", isOn: $draft.wantsReply)
-                    .onChange(of: draft.wantsReply) {
-                        emptyLog = false
-                        if draft.wantsReply {
-                            draft.includeActivity = false
-                            draft.includeDeveloperLogs = false
-                            draft.includeScreens = false
-                        }
-                    }
                 if draft.wantsReply {
                     TextField("Your email address", text: $draft.email)
                         .keyboardType(.emailAddress).textContentType(.emailAddress)
@@ -144,13 +144,13 @@ struct FeedbackView: View {
                 }
             } footer: {
                 Text(draft.wantsReply
-                     ? String(localized: "Only your topic, message and email will be sent. Turn off replies to include a screenshot or technical details instead.")
-                     : String(localized: "No email address will be sent. If you ask for a reply, attachments stay on this device."))
+                     ? String(localized: "Your email will be sent with your message and everything you choose to include.")
+                     : String(localized: "No email address will be sent."))
                     .foregroundStyle(Color.detailText)
             }
 
             #if OVERNIGHT_TEST
-            if !draft.wantsReply, draft.request == nil, !BedsideBattery.shared.data.samples.isEmpty {
+            if draft.request == nil, !BedsideBattery.shared.data.samples.isEmpty {
                 Section {
                     Toggle(String(localized: "Include battery report"), isOn: Binding(
                         get: { draft.powerReport != nil },
@@ -165,13 +165,13 @@ struct FeedbackView: View {
                 }
             }
             #endif
-            if !draft.wantsReply && draft.request != nil && !showingExtras {
+            if draft.request != nil && !showingExtras {
                 Section {
                     Button { showingExtras = true } label: {
-                        Label("Add a screenshot or details", systemImage: "plus.circle")
+                        Label("What to include", systemImage: "plus.circle")
                     }
                 }
-            } else if !draft.wantsReply {
+            } else {
                 attachments
             }
             Section {
@@ -185,7 +185,7 @@ struct FeedbackView: View {
                     ProgressView("Preparing logs…")
                 } else {
                     Button("Review message") { prepareReview() }
-                        .disabled(!draft.canSend || (!draft.wantsReply && photo != nil && draft.screenshotJPEG == nil))
+                        .disabled(!draft.canSend || !selection.isEmpty)
                         .frame(maxWidth: .infinity, minHeight: 44).font(.headline)
                 }
             } footer: {
@@ -205,8 +205,8 @@ struct FeedbackView: View {
         preparing = true
         emptyLog = false
         let log = DeveloperLog.shared
-        let detailed = draft.includeDeveloperLogs && !draft.wantsReply
-        let activity = draft.includeActivity && !draft.wantsReply
+        let detailed = draft.includeDeveloperLogs
+        let activity = draft.includeActivity
         let steps = detailed ? (savedRecording ? log.entries : log.recentEntries()) : []
         let events = activity ? ActivityHistory.shared.diagnostics : []
         Task {
@@ -259,22 +259,28 @@ struct FeedbackView: View {
                         .font(.subheadline).foregroundStyle(Color.detailText)
                 }
             }
-            if let jpeg = draft.screenshotJPEG {
-                screenshot(jpeg)
-                Button("Remove image", role: .destructive) { draft.screenshotJPEG = nil; photo = nil }
-            } else if photo != nil {
+            mediaRows(draft.attachments, editing: true)
+            if !selection.isEmpty {
                 HStack {
-                    ProgressView("Preparing image…")
+                    ProgressView("Preparing attachments…")
                     Spacer()
-                    Button("Cancel") { photo = nil }
+                    Button("Cancel") { selection = [] }
                 }
-            } else {
-                PhotosPicker(selection: $photo, matching: .images) {
-                    Label("Add a screenshot", systemImage: "photo")
+            } else if draft.attachments.count < FeedbackAttachment.limit {
+                PhotosPicker(selection: $selection,
+                             maxSelectionCount: FeedbackAttachment.limit - draft.attachments.count,
+                             selectionBehavior: .ordered,
+                             matching: draft.canAddVideo ? .any(of: [.images, .videos]) : .images) {
+                    Label("Add screenshots or videos", systemImage: "photo.on.rectangle")
                 }
-                screenshotReminder
-                if photoError { Text("Couldn’t open that image. Try another one.").foregroundStyle(Color.detailText) }
             }
+            if mediaError {
+                Text("Some files couldn’t be added. Choose up to 10 items, including at most 2 videos of 15 seconds or less.")
+                    .foregroundStyle(Color.detailText)
+            }
+            Text("Up to 10 attachments, including up to 2 videos of 15 seconds each. Check the picture and sound for private information.")
+                .font(.callout).foregroundStyle(Color.detailText)
+            screenshotReminder
         } header: {
             Text("What to include")
         } footer: {
@@ -294,14 +300,14 @@ struct FeedbackView: View {
                     Label("This will go to Cole, the developer, through opensnooze.app.", systemImage: "paperplane")
                     Text(report.email == nil
                          ? String(localized: "No reply email is attached. Check that your message and any attachments don’t identify you.")
-                         : String(localized: "Your email is included so Cole can reply. No files or technical details will be sent."))
+                         : String(localized: "Your email will be sent with your message and everything you choose to include."))
                         .font(.callout).foregroundStyle(Color.detailText)
                 }
             } else {
                 previewNotice
             }
             Section(report.category.title) {
-                if let power = draft.powerReport, report.email == nil {
+                if let power = draft.powerReport {
                     if !draft.message.isEmpty { Text(verbatim: draft.message).textSelection(.enabled) }
                     NavigationLink("Review battery report") {
                         ScrollView { Text(verbatim: power).font(.callout.monospaced()).textSelection(.enabled).padding() }
@@ -332,7 +338,10 @@ struct FeedbackView: View {
                         detail(String(localized: "View all \(entries.count) developer entries"), String(localized: "This includes elapsed times and screens. Tap Edit to leave these out."))
                     }
                 }
-                if let jpeg = report.screenshotJPEG { screenshot(jpeg) }
+                if let files = report.attachments {
+                    mediaRows(files, editing: false)
+                    screenshotReminder
+                }
             }
             Section {
                 if let failure {
@@ -364,7 +373,7 @@ struct FeedbackView: View {
                             copied = true
                         }
                         Link("Open the website feedback form", destination: URL(string: "https://opensnooze.app/feedback")!)
-                        Text("Only your text and selected app details are copied. The website opens a blank form. Logs and images stay here.")
+                        Text("Only text and selected app details are copied. The website opens a blank form. Logs and attachments stay here.")
                             .font(.footnote).foregroundStyle(Color.detailText)
                     }
                 }
@@ -379,7 +388,7 @@ struct FeedbackView: View {
             try await support.submit(report)
             sent = true
         } catch SupportAPI.Failure.tooLarge {
-            failure = String(localized: "This message is too large. Tap Edit to remove the image or shorten your note.")
+            failure = String(localized: "This message is too large. Tap Edit to remove attachments or shorten your note.")
         } catch SupportAPI.Failure.invalidEmail {
             failure = String(localized: "Tap Edit to check your email address or turn off replies.")
         } catch SupportAPI.Failure.rateLimited {
@@ -412,13 +421,22 @@ struct FeedbackView: View {
             .fixedSize(horizontal: false, vertical: true)
     }
 
-    private func screenshot(_ data: Data) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            if let image = UIImage(data: data) {
-                Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: 320)
-                    .accessibilityLabel("Selected image")
+    private func mediaRows(_ files: [FeedbackAttachment], editing: Bool) -> some View {
+        ForEach(files) { file in
+            switch file.kind {
+            case .jpeg:
+                if let image = UIImage(data: file.data) {
+                    Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: 320)
+                        .accessibilityLabel("Selected image")
+                }
+            case .mp4:
+                FeedbackPlayback(file: file)
             }
-            screenshotReminder
+            if editing {
+                Button("Remove attachment", role: .destructive) {
+                    draft.attachments.removeAll { $0.id == file.id }
+                }
+            }
         }
     }
 
@@ -434,6 +452,60 @@ struct FeedbackView: View {
         CGImageDestinationAddImage(destination, image, [kCGImageDestinationLossyCompressionQuality: 0.82] as CFDictionary)
         guard CGImageDestinationFinalize(destination), output.length <= 3_000_000 else { return nil }
         return output as Data
+    }
+}
+
+// Export inside the picker callback while the source URL is valid. Never
+// copy the original filename, location or other library metadata into feedback.
+private struct FeedbackMovie: Transferable {
+    let attachment: FeedbackAttachment
+
+    static var transferRepresentation: some TransferRepresentation {
+        FileRepresentation(importedContentType: .movie) { received in
+            let asset = AVURLAsset(url: received.file)
+            let duration = try await asset.load(.duration)
+            guard duration.seconds > 0, duration.seconds <= FeedbackAttachment.seconds,
+                  try await !asset.loadTracks(withMediaType: .video).isEmpty,
+                  let export = AVAssetExportSession(asset: asset, presetName: AVAssetExportPreset1280x720)
+            else { throw SupportAPI.Failure.invalidReport }
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mp4")
+            defer { try? FileManager.default.removeItem(at: url) }
+            export.metadata = []
+            export.metadataItemFilter = .forSharing()
+            export.fileLengthLimit = Int64(FeedbackAttachment.videoBytes)
+            try await export.export(to: url, as: .mp4)
+            let length = try await AVURLAsset(url: url).load(.duration)
+            let data = try Data(contentsOf: url)
+            guard length.seconds > 0, length.seconds <= FeedbackAttachment.seconds,
+                  data.count <= FeedbackAttachment.videoBytes else { throw SupportAPI.Failure.tooLarge }
+            return FeedbackMovie(attachment: .init(kind: .mp4, data: data))
+        }
+    }
+}
+
+private struct FeedbackPlayback: View {
+    let file: FeedbackAttachment
+    @State private var player: AVPlayer?
+    @State private var url: URL?
+
+    var body: some View {
+        VideoPlayer(player: player)
+            .frame(height: 250)
+            .accessibilityLabel("Video")
+            .onAppear {
+                let path = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mp4")
+                do {
+                    try file.data.write(to: path, options: [.atomic, .completeFileProtection])
+                    url = path
+                    player = AVPlayer(url: path)
+                } catch { player = nil }
+            }
+            .onDisappear {
+                player?.pause()
+                player = nil
+                if let url { try? FileManager.default.removeItem(at: url) }
+                url = nil
+            }
     }
 }
 

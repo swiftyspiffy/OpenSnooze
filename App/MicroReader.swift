@@ -3,7 +3,7 @@ import Observation
 import Foundation
 
 /// Reads the two supported logs over the Micro’s Bluetooth UART service.
-/// Each read uses a fresh connection. No credentials, raw logs or identifiers are saved.
+/// The Micro requires a fresh connection between R01 and R02.
 @MainActor @Observable final class MicroReader: NSObject, @preconcurrency CBCentralManagerDelegate, @preconcurrency CBPeripheralDelegate {
     private let service = CBUUID(string:"6E400001-B5A3-F393-E0A9-E50E24DCCA9E")
     private let input = CBUUID(string:"6E400002-B5A3-F393-E0A9-E50E24DCCA9E")
@@ -25,10 +25,23 @@ import Foundation
     private(set) var labels: [UUID: String] = [:]
     var searching: Bool { busy && selected == nil }
     var readingRecords: Bool { writer != nil }
+    private(set) var resultID: UUID?
     var result: Archive?
+    private var target: UUID?
+
+    func resume(_ id: UUID) {
+        start(target: id)
+    }
 
     func scan() {
+        start(target: nil)
+    }
+
+    private func start(target: UUID?) {
         stop()
+        result = nil
+        resultID = nil
+        self.target = target
         busy = true
         ActivityHistory.shared.log(.micro, .scanning)
         status = String(localized: "Looking for a Transcend Micro…")
@@ -42,6 +55,7 @@ import Foundation
             DeveloperLog.shared.finish(transfer, issue == nil ? .cancelled : .failed, issue: issue)
             self.transfer = nil
         }
+        target = nil
         self.issue = issue
         devices = []
         labels = [:]
@@ -83,6 +97,10 @@ import Foundation
             stop(String(localized: "Check that Bluetooth is on, then try again."), issue: .bluetooth)
             return
         }
+        beginRead(device)
+    }
+
+    private func beginRead(_ device: CBPeripheral) {
         central?.stopScan()
         devices = []
         issue = nil
@@ -110,6 +128,10 @@ import Foundation
         switch central.state {
         case .poweredOn:
             guard selected == nil else { return }
+            if let target, let known = central.retrievePeripherals(withIdentifiers: [target]).first {
+                beginRead(known)
+                return
+            }
             central.scanForPeripherals(withServices:nil)
             deadline(25, String(localized: "We couldn’t find your Micro. Check the blue light and move closer."), .scan)
         case .unknown,.resetting: break
@@ -124,6 +146,10 @@ import Foundation
         let name = advertisementData[CBAdvertisementDataLocalNameKey] as? String ?? peripheral.name
         guard busy, selected == nil, name?.lowercased().hasPrefix("transcend_") == true,
               !devices.contains(where:{ $0.identifier == peripheral.identifier }) else { return }
+        if let target {
+            if peripheral.identifier == target { beginRead(peripheral) }
+            return
+        }
         labels[peripheral.identifier] = "Micro ••" + String((name ?? "").suffix(4))
         devices.append(peripheral)
         status = String(localized: "Choose the Micro to read its stored nights.")
@@ -214,8 +240,10 @@ import Foundation
                 deadline(8,String(localized: "Couldn’t reconnect to the Micro. Move closer and try again."))
             } else {
                 let data = reply
+                let report = try TranscendLog.archive(reply:data,zone:.current)
+                resultID = selected.identifier
                 stop(String(localized: "Read complete."))
-                result = try TranscendLog.archive(reply:data,zone:.current)
+                result = report
                 DeveloperLog.shared.finish(operation, .succeeded, count: result?.nights.count)
                 ActivityHistory.shared.log(.micro, .succeeded)
             }

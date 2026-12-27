@@ -11,16 +11,12 @@ struct Dashboard: View {
     @AppStorage("night.showCalendar") private var showCalendar = true
     @AppStorage("night.pinCalendar") private var pinCalendar = false
     @Environment(\.hingePartlyOpen) private var hinge
-    @State private var customizing = false
     @State private var comparing = false
     @State private var bedside = false
     @State private var signal = ""
     @State private var cursor: Date?
     @State private var focusedStage: String?
     @State private var showingEvents = false
-    @State private var bookmarking = false
-    @State private var checkingTonight = false
-    @Environment(JournalSession.self) private var journal
     @State private var collection: Milestones?
     @State private var celebration: Day?
     @AppStorage("celebration.haptics") private var haptics = true
@@ -84,12 +80,6 @@ struct Dashboard: View {
             }
             ToolbarItem(placement: optionsPlacement) {
                 Menu {
-                    if !archive.isSample {
-                        Button("Appointment bookmarks", systemImage: "bookmark") { bookmarking = true }
-                        Button("Sleep journal", systemImage: "book.closed") { journal.begin(selected.day, in: library.notebook, night: selected) }
-                    }
-                    Button("Ready for tonight", systemImage: "checkmark.circle") { checkingTonight = true }
-                    Button("Customize Night", systemImage: "slider.horizontal.3") { customizing = true }
                     Button("Compare nights", systemImage: "rectangle.split.2x1") { comparing = true }
                         .disabled(comparison == nil)
                     if !archive.isSample {
@@ -98,19 +88,13 @@ struct Dashboard: View {
                 } label: { Label("Night options", systemImage: hinge == nil ? "ellipsis.circle" : "slider.horizontal.3") }
             }
         }
-        .navigationDestination(isPresented: $checkingTonight) { Tonight(library: library) }
         .navigationDestination(isPresented: $showingEvents) {
-            EventList(events: selected.timeline ?? [], zone: zone)
-        }
-        .diagnosticSheet(isPresented: $bookmarking) {
-            BookmarkEditor(store: library.notebook, machine: (reportBook ?? library.book).selected,
-                           day: selected.day, time: cursor, zone: zone)
+            EventList(events: selected.timeline ?? [], zone: zone, micro: selected.scoreSource == .micro)
         }
         .diagnosticSheet(isPresented: $choosing) {
             NightPicker(title: String(localized: "Choose a night"), nights: archive.nights, selected: selected.day, pick: select)
                 .presentationSizing(.page)
         }
-        .diagnosticSheet(isPresented: $customizing) { DashboardEditor() }
         .reportSheet(isPresented: $comparing) {
             if let comparison {
                 NightComparison(archive: archive, first: selected, second: comparison)
@@ -189,6 +173,16 @@ struct Dashboard: View {
                         if (5..<15).contains(hour), selected.day == today || selected.day == today.advanced(-1) {
                             SunriseGreeting(night: selected, previous: previous, hour: hour)
                         }
+                    }
+                }
+                if reportBook == nil, !archive.isSample, let machine = library.latestMicro {
+                    if library.micro.busy {
+                        SyncStatus(title: library.micro.status, source: .micro, connecting: !library.micro.readingRecords).panel()
+                    } else if library.microDevice(for: machine) == nil || library.micro.issue != nil {
+                        Button("Find my Micro", systemImage: "dot.radiowaves.left.and.right") {
+                            library.findMicro = true
+                            library.connection = .micro
+                        }.buttonStyle(.bordered)
                     }
                 }
                 if !archive.isSample && library.airSense.readingAutomatically {
@@ -676,9 +670,10 @@ func clock(_ date: Date, _ zone: String, seconds: Bool = false) -> String {
 private struct EventList: View {
     let events: [Moment]
     let zone: String
+    let micro: Bool
     @State private var filter = 0
     var body: some View {
-        let filtered = events.filter { filter == 0 || ($0.kind.breathing == (filter == 2)) }
+        let filtered = Moment.rows(events.filter { filter == 0 || ($0.kind.breathing == (filter == 2)) })
         List {
             Picker("Show", selection: $filter) {
                 Text("All").tag(0)
@@ -688,11 +683,11 @@ private struct EventList: View {
             Section(zone) {
                 if filtered.isEmpty { EmptyHint(title: String(localized: "No matches"), detail: String(localized: "Change the event filter to show more of the night."), icon: "magnifyingglass") }
                 ForEach(filtered.indices, id: \.self) { i in
-                    let event = filtered[i]
+                    let event = filtered[i].event
                     LabeledContent {
-                        Text(clock(event.time, zone, seconds: true)).monospacedDigit()
+                        Text(clock(event.time, zone, seconds: !micro)).monospacedDigit()
                     } label: {
-                        Text(event.kind.title)
+                        Text(filtered[i].title)
                         if event.endOnly { Text("End time") }
                         if let seconds = event.seconds { Text("\(seconds) seconds") }
                     }

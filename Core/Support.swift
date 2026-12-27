@@ -74,6 +74,20 @@ enum SupportRequest: String, Sendable {
     case software = "Software or file format request"
 }
 
+struct FeedbackAttachment: Encodable, Identifiable, Sendable {
+    enum Kind: String, Encodable, Sendable { case jpeg, mp4 }
+    static let limit = 10
+    static let videoLimit = 2
+    static let seconds = 15.0
+    static let videoBytes = 12_000_000
+
+    let id = UUID()
+    let kind: Kind
+    let data: Data
+
+    private enum CodingKeys: CodingKey { case kind, data }
+}
+
 struct FeedbackReport: Encodable, Sendable {
     let category: FeedbackKind
     let message: String
@@ -83,7 +97,7 @@ struct FeedbackReport: Encodable, Sendable {
     let recentScreens: [AppScreen]?
     let logs: [DiagnosticLog]?
     let developerLogs: [DeveloperEntry]?
-    let screenshotJPEG: Data?
+    let attachments: [FeedbackAttachment]?
 }
 
 // The preview and the upload use exactly the same selection.
@@ -102,10 +116,18 @@ struct FeedbackDraft {
     var logs = [DiagnosticLog]()
     var includeDeveloperLogs = false
     var developerLogs = [DeveloperEntry]()
-    var screenshotJPEG: Data?
+    var attachments = [FeedbackAttachment]()
     let context: ReportContext
     let app: AppDetails
     let screens: [AppScreen]
+
+    var canAddVideo: Bool { attachments.filter { $0.kind == .mp4 }.count < FeedbackAttachment.videoLimit }
+
+    mutating func add(_ item: FeedbackAttachment) -> Bool {
+        guard attachments.count < FeedbackAttachment.limit, item.kind != .mp4 || canAddVideo else { return false }
+        attachments.append(item)
+        return true
+    }
 
     init(category: FeedbackKind, context: ReportContext, app: AppDetails, screens: [AppScreen],
          request: SupportRequest? = nil) {
@@ -121,8 +143,8 @@ struct FeedbackDraft {
     // Preserve intervals between events without sharing wall-clock times.
     // The server accepts RFC 3339, so represent offsets from the Unix epoch.
     mutating func attachLogs(_ activity: [DiagnosticLog], _ developer: [DeveloperEntry]) {
-        logs = includeActivity && !wantsReply ? Array(activity.lazy.filter { $0.kind != .feedback }.prefix(ActivityHistory.limit)) : []
-        developerLogs = includeDeveloperLogs && !wantsReply ? Array(developer.lazy.filter { $0.step != .feedback }.prefix(DeveloperLog.limit)) : []
+        logs = includeActivity ? Array(activity.lazy.filter { $0.kind != .feedback }.prefix(ActivityHistory.limit)) : []
+        developerLogs = includeDeveloperLogs ? Array(developer.lazy.filter { $0.step != .feedback }.prefix(DeveloperLog.limit)) : []
         var numbers = [Int: Int]()
         for index in developerLogs.indices.reversed() {
             guard let key = developerLogs[index].operation else { continue }
@@ -162,24 +184,20 @@ struct FeedbackDraft {
         let contact = email.trimmingCharacters(in: .whitespacesAndNewlines)
         let note = message.trimmingCharacters(in: .whitespacesAndNewlines)
         let body = request.map { [$0.rawValue, name, note].filter { !$0.isEmpty }.joined(separator: "\n") } ?? note
-        // A reply is a separate text-only request. Even a restored or edited draft
-        // must never put a contact address beside technical details or an image.
-        if wantsReply {
-            return FeedbackReport(category: category, message: body, email: contact.isEmpty ? nil : contact,
-                                  context: nil, app: nil, recentScreens: nil, logs: nil,
-                                  developerLogs: nil, screenshotJPEG: nil)
-        }
         let message = [body, powerReport ?? ""].filter { !$0.isEmpty }.joined(separator: "\n\n")
         return FeedbackReport(category: category, message: message,
-                              email: nil, context: includeContext ? context : nil,
+                              email: wantsReply && !contact.isEmpty ? contact : nil, context: includeContext ? context : nil,
                               app: includeApp ? app : nil, recentScreens: includeScreens ? screens : nil,
                               logs: includeActivity ? logs.filter { $0.kind != .feedback } : nil,
                               developerLogs: includeDeveloperLogs && !developerLogs.isEmpty ? developerLogs.filter { $0.step != .feedback } : nil,
-                              screenshotJPEG: screenshotJPEG)
+                              attachments: attachments.isEmpty ? nil : attachments)
     }
 
     var canSend: Bool {
-        if wantsReply && report.email == nil { return false }
+        if wantsReply {
+            guard report.email != nil else { return false }
+            if request == nil && message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return false }
+        }
         if report.message.unicodeScalars.count > 5000 { return false }
         if request != nil { return !name.isEmpty }
         return !report.message.isEmpty || (category == .problem && report.context?.issue != nil)
@@ -272,6 +290,8 @@ struct SupportAPI: Sendable {
         // Keep voluntary support messages and anonymous counts in separate
         // connection pools. Neither session stores credentials or cookies.
         let metrics = URLSession(configuration: config, delegate: NoRedirect(), delegateQueue: nil)
+        config.timeoutIntervalForRequest = 60
+        config.timeoutIntervalForResource = 180
         let feedback = URLSession(configuration: config, delegate: NoRedirect(), delegateQueue: nil)
         return Self { request in
             let session = request.url?.lastPathComponent == "metrics" ? metrics : feedback

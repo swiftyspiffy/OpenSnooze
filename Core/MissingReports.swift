@@ -4,6 +4,7 @@ import Foundation
 /// actual use, even when yesterday's travel report came from a different device.
 struct MissingReports {
     private(set) var lastUsed: UUID?
+    private(set) var latestMicro: UUID?
     private var used = Set<Day>()
     private var confirmedZero = [UUID: Set<Day>]()
 
@@ -29,6 +30,9 @@ struct MissingReports {
             }
             latest = night
             lastUsed = machine.id
+            // Use the last real session across machines, independent of
+            // the displayed report. Never reconnect based on the fallback.
+            latestMicro = machine.archive.source == TranscendLog.source ? machine.id : nil
         }
         if lastUsed == nil {
             lastUsed = library.machines.first { $0.id == library.selected && !$0.archive.isSample }?.id

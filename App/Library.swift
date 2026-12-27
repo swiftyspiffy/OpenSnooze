@@ -12,6 +12,18 @@ import WidgetKit
     var connection: Connection?
     var incoming: Archive?
     let airSense = AirSenseReader()
+    let micro = MicroReader()
+    var microReview: UUID?
+    var findMicro = false
+    // Core Bluetooth identifiers are local to this installation. Never put
+    // them in MachineProfile, exports, nearby transfers or diagnostic logs.
+    private(set) var microDevices = UserDefaults.standard.dictionary(forKey: "micro.devices") as? [String: String] ?? [:] {
+        didSet { UserDefaults.standard.set(microDevices, forKey: "micro.devices") }
+    }
+    var latestMicro: UUID? { archive?.isSample == false ? missing.latestMicro : nil }
+    func microDevice(for machine: UUID) -> UUID? {
+        microDevices[machine.uuidString].flatMap(UUID.init(uuidString:))
+    }
     let notebook: NotebookStore
     let nearby: NearbySync
     var showingNearby = false
@@ -208,6 +220,10 @@ import WidgetKit
             next.machines.first { $0.id == previous.id }?.archive.supplies != previous.archive.supplies
         }) { NotificationSettings.shared.removeReplacementDates() }
         if book.machines != next.machines { undoImport = nil }
+        if !microDevices.isEmpty {
+            let retained = Set(next.machines.map { $0.id.uuidString })
+            microDevices = microDevices.filter { retained.contains($0.key) }
+        }
         book = next
         archive = current
         saved = true
@@ -414,6 +430,9 @@ import WidgetKit
             let previous = book
             let next = plan.book
             try commit(next)
+            if let microReview, record.source == TranscendLog.source {
+                microDevices[plan.machine.id.uuidString] = microReview.uuidString
+            }
             ActivityHistory.shared.log(.history, plan.detail)
             ActivityHistory.shared.log(newPairing == nil ? .imported : .synced)
             support.didSaveImport(isSample: false)
@@ -523,6 +542,9 @@ import WidgetKit
             receipt = nil
             undoImport = nil
             book = MachineLibrary()
+            micro.stop()
+            microDevices = [:]
+            microReview = nil
             airSenseReview = nil
             archive = nil
             candidate = nil

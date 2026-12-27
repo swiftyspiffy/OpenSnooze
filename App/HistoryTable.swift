@@ -106,6 +106,7 @@ struct NightMenu: ViewModifier {
     @Environment(Library.self) private var library
     @Environment(\.openWindow) private var openWindow
     @Environment(\.supportsMultipleWindows) private var windows
+    @Environment(JournalSession.self) private var journal
     @State private var action: Action?
     private enum Action: Int, Identifiable { case compare, mark, export; var id: Int { rawValue } }
     private var other: Night? { archive.previousUse(before: night) ?? archive.nights.first { $0.day != night.day } }
@@ -119,7 +120,10 @@ struct NightMenu: ViewModifier {
             }
             Button("Compare nights", systemImage: "rectangle.split.2x1") { action = .compare }.disabled(other == nil)
             if !archive.isSample {
-                Button("Add bookmark", systemImage: "bookmark") { action = .mark }
+                Button("Appointment bookmarks", systemImage: "bookmark") { action = .mark }
+                Button("Sleep journal", systemImage: "book.closed") {
+                    journal.begin(night.day, in: library.notebook, night: night)
+                }
             }
             Button("Copy summary", systemImage: "doc.on.doc") {
                 let line = [night.day.label, night.usageLabel, "AHI " + Measure.events.format(night.ahi, showUnit: false),

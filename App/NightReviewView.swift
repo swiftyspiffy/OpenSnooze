@@ -163,14 +163,19 @@ struct MomentReadout: View {
             let elapsed = time.timeIntervalSince($0.time)
             return abs(elapsed) <= 30 || (elapsed >= 0 && elapsed < Double($0.seconds ?? 0))
         }
+        let rows = Moment.rows(events)
         let usingMachine = night.recordedIntervals.contains { $0.start <= time && time < $0.end }
         VStack(alignment: .leading, spacing: 8) {
             if !night.intervals.isEmpty {
                 Label(usingMachine ? String(localized: "Therapy recorded") : String(localized: "Outside recorded therapy"), systemImage: "facemask")
             }
             if let stage { Label(stage + String(localized: " sleep stage"), systemImage: "bed.double.fill") }
-            ForEach(events.indices, id: \.self) { i in
-                LabeledContent(events[i].kind.title, value: clock(events[i].time, zone, seconds: true))
+            ForEach(rows.indices, id: \.self) { i in
+                LabeledContent(rows[i].title, value: clock(rows[i].event.time, zone, seconds: night.scoreSource != .micro))
+            }
+            if night.scoreSource == .micro && rows.contains(where: { $0.count > 1 }) {
+                Text("The Micro records event times to the minute. Matching events are shown together.")
+                    .font(.footnote).foregroundStyle(Color.detailText)
             }
             if showSignals, let traces = night.traces {
                 ForEach(traces) { trace in

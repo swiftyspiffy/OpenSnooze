@@ -290,7 +290,7 @@ struct Night: Codable, Identifiable, Sendable, Equatable {
     }
 }
 
-struct Moment: Codable, Sendable, Equatable {
+struct Moment: Codable, Sendable, Hashable {
     enum Kind: String, Codable, CaseIterable, Sendable {
         case therapyStart, therapyStop, maskOn, maskOff, powerOff
         case obstructiveApnea, centralApnea, apnea, hypopnea, rera
@@ -328,6 +328,28 @@ struct Moment: Codable, Sendable, Equatable {
     let time: Date
     var seconds: Int?
     var endOnly = false
+
+    // Micro timestamps have minute precision. Keep every event in the source
+    // timeline and rates, grouping only identical rows for display.
+    struct Row {
+        let event: Moment
+        var count = 1
+        var title: String { count == 1 ? event.kind.title : event.kind.title + " × " + count.formatted() }
+    }
+
+    static func rows(_ events: [Moment]) -> [Row] {
+        var positions = [Moment: Int]()
+        var rows = [Row]()
+        for event in events {
+            if let index = positions[event] {
+                rows[index].count += 1
+            } else {
+                positions[event] = rows.count
+                rows.append(Row(event: event))
+            }
+        }
+        return rows
+    }
 }
 
 enum Measure: String, CaseIterable, Identifiable, Sendable {

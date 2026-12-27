@@ -56,4 +56,4 @@ Valitse **Ohje ja palaute → Lähetä palautetta** tai napauta **Ilmoita täst�
 
 **Pidä henkilökohtaiset tietosi yksityisinä.** Jätä pois henkilökohtaiset terveystiedot, raportit, sarjanumerot, salasanat, parituskoodit ja webhook-osoitteet. Vältä lokitiedostojen tai kuvakaappausten julkaisemista julkisissa GitHub-ongelmissa.
 
-Sovelluksessa sähköpostivastauksen lähettämiseksi, ota **Haluaisin sähköpostin vastauksen** käyttöön ja lähetä pelkkä tekstiviesti. Jätä vastaukset pois, jos haluat lisätä rajatun kuvakaappauksen tai [valinnaiset lokitiedot](Guides/Privacy.md#help-and-feedback). Tarkista kaikki ennen lähettämistä. [Miten palautteeseen vastataan](PRIVACY.md#diagnostics-and-feedback)
+Voit liittää teknisiä tietoja, lokeja, näyttökuvia ja videoita riippumatta siitä, pyydätkö vastausta. Jos pyydät vastausta, sähköpostiosoitteesi tallennetaan kaikkien valitsemiesi tietojen kanssa. Enintään 10 liitettä, joista enintään 2 voi olla korkeintaan 15 sekunnin videoita. Tarkista, ettei kuvassa tai äänessä ole yksityisiä tietoja. [valinnaiset lokitiedot](Guides/Privacy.md#help-and-feedback) [Miten palautteeseen vastataan](PRIVACY.md#diagnostics-and-feedback)

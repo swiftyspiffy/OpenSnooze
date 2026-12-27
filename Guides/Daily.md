@@ -53,7 +53,7 @@ For just one number, use **Get latest night measurement** in Apple Shortcuts and
 <img src="Images/stages.png" width="384" alt="In this example, a gap in therapy lines up with time awake between two stretches of Core sleep.">
 
 1. Open **Night** and select a date that has sleep data in Apple Health.
-2. Tap **Sleep Stages** and allow read access to sleep data if prompted. If you hid the card, open **Night → … → Customize Night** and show it again.
+2. Tap **Sleep Stages** and allow read access to sleep data if prompted. If you hid the card, open **Settings → Customize Night** and show it again.
 3. If **Source** appears, choose the app or device you want to compare. Look for the **Therapy** row alongside the sleep stages.
 
 The therapy row needs recorded start and end times. A nightly total alone can’t show when the mask was on. If no stages appear, check the date and sleep access in Health on this device. [Nearby sync](Devices.md#nearby-sync) leaves Apple Health samples on the original device.
@@ -87,7 +87,7 @@ For other machines, [check the import method](Machines.md#getting-data-in). If t
 2. Open **History**, choose **30d** and tap **Ends** to pick the last date.
 3. Beside **Recorded nights**, tap **Report**. Adjust **From** and **Through** independently. Check the number of recorded dates and open **Review travel nights** for the combined view.
 4. Optionally set **Personal usage goal** to a duration and percentage. The target rounds up to whole nights. Missing, partial, estimated and conflicting dates are unknown. A confirmed zero falls below the target. The PDF includes the goal only while the switch is on.
-5. To add a question, open **Night → … → Appointment bookmarks**. Select a point on a chart first to include the time. Return to the report for the same machine selection and check each bookmark you want to include. Other questions and journal entries stay private.
+5. To add a question, open **History → … → Appointment bookmarks**. Select a bar first or use the period end date. For a specific time, add a bookmark from the graph explorer. Return to the report for the same machine selection and check each bookmark you want to include. Other questions and journal entries stay private.
 6. Tap **Share PDF** and choose **Save to Files** or a trusted recipient. Use **Manufacturer reports** for device-specific instructions.
 
 The first page shows averages and usage and event charts. The following pages show individual dates, with an asterisk beside partial nights. The PDF contains personal information. It’s an independent summary. If you need an official compliance report, check what the recipient accepts.

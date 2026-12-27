@@ -103,6 +103,8 @@ struct ToolbarOptions: View {
 
 #if targetEnvironment(macCatalyst)
 struct MacPreferences: View {
+    @Environment(Library.self) private var library
+    @State private var tonight = false
     @State private var query = ""
     @State private var section: String? = "Display"
     @State private var night = false
@@ -116,7 +118,7 @@ struct MacPreferences: View {
             List(selection: $section) {
                 ForEach(sections.filter { section in
                     let labels = section == "Display" ? ["Appearance", "Compact layout", "High contrast", "Show readings in menu bar", "Comfortable reading"] :
-                        section == "Nightly report" ? ["Customize Night", "Customize Bedside"] :
+                        section == "Nightly report" ? ["Ready for tonight", "Customize Night", "Customize Bedside"] :
                         section == "Customize toolbar" ? WorkTool.allCases.map(\.rawValue) : []
                     return query.isEmpty || ([section] + labels).contains { $0.localizedLabel.localizedCaseInsensitiveContains(query) }
                 }, id: \.self) { name in
@@ -129,6 +131,7 @@ struct MacPreferences: View {
                 case "App lock": AppLockSection()
                 case "Customize toolbar": ToolbarOptions()
                 case "Nightly report":
+                    Button("Ready for tonight") { tonight = true }
                     Button("Customize Night") { night = true }
                     Button("Customize Bedside") { bedside = true }
                 default:
@@ -140,6 +143,12 @@ struct MacPreferences: View {
                     DisplayOptions()
                 }
             }.formStyle(.grouped).navigationTitle(section?.localizedLabel ?? "")
+        }
+        .diagnosticSheet(isPresented: $tonight) {
+            NavigationStack {
+                Tonight(library: library)
+                    .toolbar { Button("Done") { tonight = false } }
+            }.onChange(of: library.connection) { if library.connection != nil { tonight = false } }
         }
         .diagnosticSheet(isPresented: $night) { DashboardEditor() }
         .diagnosticSheet(isPresented: $bedside) { BedsideEditor() }

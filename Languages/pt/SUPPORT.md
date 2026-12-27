@@ -56,4 +56,4 @@ Após um erro, escolha **Ajuda e comentários → Enviar comentários** ou toque
 
 **Mantenha suas informações pessoais em sigilo.** Não inclua informações de saúde, relatórios, números de série, senhas, códigos de pareamento e endereços de webhook. Evite postar logs ou capturas de tela em discussões públicas no GitHub.
 
-Para receber uma resposta por e-mail no aplicativo, ative **Gostaria de uma resposta por e-mail** e envie uma mensagem apenas com texto. Desative as respostas para adicionar uma captura de tela recortada ou [registros opcionais](Guides/Privacy.md#help-and-feedback). Revise tudo antes de enviar. [Como os comentários são tratados](PRIVACY.md#diagnostics-and-feedback)
+Você pode incluir detalhes técnicos, registros, capturas de tela e vídeos mesmo se solicitar uma resposta por e-mail. Nesse caso, seu endereço será salvo com todos os itens selecionados. Até 10 anexos, incluindo no máximo 2 vídeos de até 15 segundos cada. Confira se há informações privadas na imagem ou no áudio. [registros opcionais](Guides/Privacy.md#help-and-feedback) [Como os comentários são tratados](PRIVACY.md#diagnostics-and-feedback)

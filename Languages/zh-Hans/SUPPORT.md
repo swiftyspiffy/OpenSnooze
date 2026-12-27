@@ -56,4 +56,4 @@
 
 <strong>请保护个人信息，确保其隐私。</strong> 请不要在应用中包含健康数据、报告、序列号、密码、配对码以及 webhook 地址。请避免在公共 GitHub 问题中发布日志或截图。
 
-为了在应用程序中通过电子邮件回复，请开启 <strong>我想要一个电子邮件回复</strong> 功能，并发送仅包含文本的消息。 如果要添加裁剪后的屏幕截图或 [可选日志](Guides/Privacy.md#help-and-feedback)，请不要开启回复功能。 在发送之前，请仔细检查所有内容。 [反馈的处理方式](PRIVACY.md#diagnostics-and-feedback)
+无论是否请求邮件回复，您都可以附上技术详情、日志、截屏和视频。如果请求回复，您的邮箱地址会与所有选定内容一同保存。最多可添加 10 个附件，其中最多可有 2 个视频，每个视频最长 15 秒。请检查画面和声音中是否包含隐私信息。[可选日志](Guides/Privacy.md#help-and-feedback) [反馈的处理方式](PRIVACY.md#diagnostics-and-feedback)
