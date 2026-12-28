@@ -41,7 +41,7 @@ OpenSnooze on yhteisön ylläpitämä hanke, joka on riippumaton ResMedistä ja 
 
 | | Ominaisuus |
 | :---: | --- |
-| 📡 | Yhdistä **AirSense 11** Bluetoothilla tai lue **Transcend Micro** -laitteen tiedot hoidon jälkeen. |
+| 📡 | Yhdistä **AirSense 11** Bluetoothilla tai lue **Transcend Micro** -laitteen tiedot hoidon jälkeen. [DreamStation 2](fi/Guides/Machines.md#dreamstation-2) (Kokeilu: Bluetooth-yhteys) |
 | 📥 | Tuo **myAir**-raportteja, **AirMini**-sovelluksen koontinäytön kuvakaappauksia tai **HMS-CPAP**-tietoja. |
 | 🌙 | Katso, miten käyttöaika, maskin tiiviys, tapahtumat tunnissa ja maskin riisumiskerrat vaikuttavat pisteisiin. |
 | 📈 | Seuraa muutoksia vuoden ajalta ja vertaa hoitoaikoja **Applen Terveys-apin** univaiheisiin. |
@@ -62,4 +62,4 @@ Avaa sovelluksessa **Asetukset → Oppaat** ja seuraa ohjeita vaihe vaiheelta. T
 
 OpenSnoozen alkuperäistä lähdekoodia koskee [MIT-lisenssi](../LICENSE). Kolmansien osapuolten kirjastoilla ja fonteilla on omat käyttöehtonsa. Lisenssi ei anna oikeuksia tavaramerkkeihin, logoihin, kehittäjän valokuvaan tai Applen symboleihin ja laitekuviin.
 
-[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../App/AirMiniNotices.txt)
+[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../App/AirMiniNotices.txt) · [DreamStation 2](../App/DreamStationNotices.txt)

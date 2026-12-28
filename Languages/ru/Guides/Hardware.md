@@ -20,6 +20,11 @@
 - Синхронизируйтесь с приложением AirMini компании ResMed, откройте его главную панель и выберите дату. В программе OpenSnooze выберите **Настройки → Аппараты → AirMini**. Проверьте дату и все распознанные значения перед сохранением.
 - Данное распределенное приложение поддерживает [Изображения главного экрана, ручной ввод данных и поддерживаемые типы файлов](Machines.md#airmini). На iPhone и iPad можно попробовать считать данные AirMini по Bluetooth после сеанса, если iOS разрешит доступ. Данные в реальном времени недоступны.
 
+## Philips DreamStation 2
+
+- [Найти мой DreamStation 2](Machines.md#dreamstation-2) · [Philips (PDF)](https://www.documents.philips.com/assets/20210407/2b047b7271df4cc39229ad0301343b57.pdf#page=2)
+- На iPhone, iPad и Mac можно загрузить завершённые сеансы. Функция экспериментальная и не показывает данные в реальном времени. Сопряжение может заменить подключение к DreamMapper или другому устройству. Вы можете выполнить поиск без сопряжения.
+
 ## Transcend Micro
 
 - [Ознакомьтесь с устройством](https://www.mytranscend.com/products/transcend-micro-auto-cpap), [выберите руководство](https://www.mytranscend.com/pages/transcend-user-manuals) или [Найти инструкции для MySleepDash](https://www.mytranscend.com/pages/mysleepdash).

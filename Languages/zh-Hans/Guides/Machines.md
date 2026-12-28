@@ -1,6 +1,6 @@
 # 设备与数据导入
 
-[全部指南](README.md) · [导入报告](#getting-data-in) · [AirSense 11](#airsense-11-pairing) · [AirMini](#airmini) · [多台设备](#multiple-machines) · [设备说明书](Hardware.md)
+[全部指南](README.md) · [导入报告](#getting-data-in) · [AirSense 11](#airsense-11-pairing) · [AirMini](#airmini) · [DreamStation 2](#dreamstation-2) · [多台设备](#multiple-machines) · [设备说明书](Hardware.md)
 
 <a name="getting-data-in"></a>
 
@@ -57,6 +57,19 @@ OpenSnooze 会在将配对信息和设备的本地蓝牙标识符保存到设备
 OpenSnooze 在启动时会注册 [Core Bluetooth 状态恢复](https://developer.apple.com/documentation/technotes/tn3115-bluetooth-state-restoration-app-relaunch-rules)。如果 iOS 重新分配内存，一个蓝牙事件可能会重新启动应用程序。它会验证已保存的设备，打开一个新的已验证的会话，并再次订阅。强制退出后，重新打开 OpenSnooze。重启设备后，请先解锁设备。如果设备未连接、应用程序被暂停或网络不可用，可能会延迟或阻止数据传输。
 
 摘要信息包括使用情况、面罩更换间隔、呼吸指标、漏气量（单位：升/分钟）、压力和其他测量数据。 日期以报告日开始，并使用与此设备配对时保存的时区。 OpenSnooze 会在可用时使用匹配历史记录的时区，否则使用手机的时区（首次读取时）。 如果您更改了设备的时钟，请检查日期是否与设备自身的显示一致。 正在进行中的一天会标记为“部分”。 设备摘要中省略了 myAir 评分、单个呼吸事件的时间以及连续波形图。
+
+## DreamStation 2
+
+您可以在 iPhone、iPad 或 Mac 上读取已结束的治疗记录。此功能尚处于试验阶段，不显示实时数据。
+
+<img src="Images/dreamStation.png" width="308" alt="DreamStation 2 · PR BT · 检查配对码">
+
+**配对可能会取代与 DreamMapper 或其他设备的连接。 您可以选择不配对，直接搜索。**
+
+1. 治疗结束后，请关闭 DreamMapper 应用，并确保您的 DreamStation 2 仍然连接电源。 在机器的设置中，请确认“飞行模式”已关闭。 [Philips (PDF)](https://www.documents.philips.com/assets/20210407/2b047b7271df4cc39229ad0301343b57.pdf#page=2)
+2. **设置 → 设备 → DreamStation 2 → 查找我的DreamStation 2**. 选择您的DreamStation 2。 查找名称以“PR BT”开头的设备。
+3. **配对并读取**. 请确认设备上的六位验证码，并在30秒内输入。
+4. 请保持此界面显示。读取历史记录可能需要几分钟。 保存前请核对每晚的记录。
 
 ## AirMini
 

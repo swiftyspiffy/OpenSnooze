@@ -19,6 +19,10 @@ Sie benötigen ein iPhone oder iPad mit iOS oder iPadOS 18 oder einer neueren Ve
 
 Die Zusammenfassungen für das AirSense 11-Gerät enthalten Informationen zur Nutzung, Maskenlebensdauer, Druck, Leckage und Ereignissen pro Stunde, sofern verfügbar. OpenSnooze kann [eine Punktzahl schätzen](Guides/Nights.md#opensnooze-estimate) diese Daten auswerten. Um Diagramme während zukünftiger Sitzungen zu erfassen, aktivieren Sie **Live-Messwerte** und **Nachtdiagramme speichern**.
 
+### Philips DreamStation 2
+
+[Experimenteller Bluetooth-Modus](Guides/Machines.md#dreamstation-2) · Auf dem iPhone, iPad oder Mac können Sie nach der Therapie abgeschlossene Sitzungen auslesen. Die Funktion ist experimentell und zeigt keine Live-Daten. Beim Koppeln kann die Verbindung zu DreamMapper oder einem anderen Gerät ersetzt werden. Sie können ohne Kopplung suchen.
+
 ### Transcend Micro
 
 [Lesen Sie abgeschlossene Sitzungen über Bluetooth](Guides/Machines.md#getting-data-in) nach der Therapie. Die Firmware Ihres Geräts bestimmt, welche Messwerte verfügbar sind. Live-Updates während der Sitzung sind nicht verfügbar.

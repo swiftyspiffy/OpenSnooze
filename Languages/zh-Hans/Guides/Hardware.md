@@ -20,6 +20,11 @@ OpenSnooze 拥有专用的 Swift 读数器，适用于 AirSense 11 和 Transcend
 - 与瑞思迈（ResMed）的AirMini应用程序同步，打开其仪表盘，并选择日期。在OpenSnooze中，选择<strong>设置 → 设备 → AirMini</strong>。在保存之前，请检查日期以及所有已识别的读数。
 - 该分布式应用程序支持 [仪表盘图像、手动输入以及兼容的文件](Machines.md#airmini)。 如果 iOS 允许访问，您可以在治疗结束后，在 iPhone 和 iPad 上试用通过蓝牙读取 AirMini 记录的功能。不支持实时数据。
 
+## Philips DreamStation 2
+
+- [查找我的DreamStation 2](Machines.md#dreamstation-2) · [Philips (PDF)](https://www.documents.philips.com/assets/20210407/2b047b7271df4cc39229ad0301343b57.pdf#page=2)
+- 您可以在 iPhone、iPad 或 Mac 上读取已结束的治疗记录。此功能尚处于试验阶段，不显示实时数据。 配对可能会取代与 DreamMapper 或其他设备的连接。 您可以选择不配对，直接搜索。
+
 ## Transcend Micro
 
 - [查看设备](https://www.mytranscend.com/products/transcend-micro-auto-cpap)、[选择一个手动模式](https://www.mytranscend.com/pages/transcend-user-manuals) 或 [查找 MySleepDash 使用说明](https://www.mytranscend.com/pages/mysleepdash)。

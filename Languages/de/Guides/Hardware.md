@@ -20,6 +20,11 @@ OpenSnooze verfügt über eigene Swift-Reader für die Geräte AirSense 11 und T
 - Synchronisieren Sie mit der AirMini-App von ResMed, öffnen Sie das Dashboard und wählen Sie den gewünschten Tag aus. Wählen Sie in OpenSnooze die Option **Einstellungen → Geräte → AirMini**. Überprüfen Sie das Datum und alle erkannten Messwerte, bevor Sie speichern.
 - Diese verteilte App unterstützt [Dashboard-Bilder, manuelle Eingabe und kompatible Dateien](Machines.md#airmini). Auf iPhone und iPad können Sie nach der Therapie versuchsweise Daten vom AirMini über Bluetooth auslesen, wenn iOS den Zugriff erlaubt. Es gibt keine Live-Daten.
 
+## Philips DreamStation 2
+
+- [DreamStation 2 suchen](Machines.md#dreamstation-2) · [Philips (PDF)](https://www.documents.philips.com/assets/20210407/2b047b7271df4cc39229ad0301343b57.pdf#page=2)
+- Auf dem iPhone, iPad oder Mac können Sie nach der Therapie abgeschlossene Sitzungen auslesen. Die Funktion ist experimentell und zeigt keine Live-Daten. Beim Koppeln kann die Verbindung zu DreamMapper oder einem anderen Gerät ersetzt werden. Sie können ohne Kopplung suchen.
+
 ## Transcend Micro
 
 - [Siehe das Gerät](https://www.mytranscend.com/products/transcend-micro-auto-cpap), [Wählen Sie eine Bedienungsanleitung](https://www.mytranscend.com/pages/transcend-user-manuals) oder [finden Sie die MySleepDash-Anleitung](https://www.mytranscend.com/pages/mysleepdash).

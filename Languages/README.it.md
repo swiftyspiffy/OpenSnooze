@@ -41,7 +41,7 @@ OpenSnooze è un progetto della comunità indipendente da ResMed e Transcend. No
 
 | | Funzione |
 | :---: | --- |
-| 📡 | Collega un **AirSense 11** via Bluetooth o leggi i dati di un **Transcend Micro** al termine della terapia. |
+| 📡 | Collega un **AirSense 11** via Bluetooth o leggi i dati di un **Transcend Micro** al termine della terapia. [DreamStation 2](it/Guides/Machines.md#dreamstation-2) (Bluetooth (sperimentale)) |
 | 📥 | Importa resoconti **myAir**, schermate del pannello **AirMini** o dati da **HMS-CPAP**. |
 | 🌙 | Scopri quanto incidono sul punteggio le ore di utilizzo, la tenuta della maschera, gli eventi all’ora e le volte in cui togli la maschera. |
 | 📈 | Segui l’andamento nell’arco di un anno e confronta gli orari della terapia con le fasi del sonno in **Salute di Apple**. |
@@ -62,4 +62,4 @@ Nell’app, apri **Impostazioni → Guide** per seguire i passaggi. Qui trovi an
 
 Il codice originale di OpenSnooze è distribuito con [licenza MIT](../LICENSE). Le librerie e i caratteri di terze parti mantengono le proprie condizioni. La licenza non concede diritti sui marchi, sui loghi, sulla foto dello sviluppatore né sui simboli e sulle immagini dei dispositivi Apple.
 
-[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../App/AirMiniNotices.txt)
+[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../App/AirMiniNotices.txt) · [DreamStation 2](../App/DreamStationNotices.txt)

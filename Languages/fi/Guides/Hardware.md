@@ -20,6 +20,11 @@ OpenSnooze -sovelluksella on omat Swift-lukijansa AirSense 11 - ja Transcend Mic
 - Synkronoi ResMedin AirMini-sovelluksen kanssa, avaa sen kojelauta (Dashboard) ja valitse päivämäärä. Valitse OpenSnooze-ohjelmassa **Asetukset → Laitteet → AirMini**. Tarkista päivämäärä ja kaikki tunnistetut tiedot ennen tallentamista.
 - Tämä hajautettu sovellus tukee [Etusivun kuvat, manuaalinen syöttö ja tuetut tiedostomuodot](Machines.md#airmini). iPhonella ja iPadilla voit kokeilla AirMinin tietojen lukua Bluetoothin kautta hoidon jälkeen, jos iOS sallii sen. Reaaliaikaisia tietoja ei ole saatavilla.
 
+## Philips DreamStation 2
+
+- [Etsi oma DreamStation 2 -laite](Machines.md#dreamstation-2) · [Philips (PDF)](https://www.documents.philips.com/assets/20210407/2b047b7271df4cc39229ad0301343b57.pdf#page=2)
+- Voit lukea päättyneet hoitojaksot iPhonella, iPadilla tai Macilla. Kokeellinen toiminto ei näytä reaaliaikaisia tietoja. Yhdistäminen saattaa korvata yhteyden DreamMapperiin tai toiseen laitteeseen. Voit etsiä ilman yhdistämistä.
+
 ## Transcend Micro
 
 - [Katso laite](https://www.mytranscend.com/products/transcend-micro-auto-cpap), [Valitse käyttöohje](https://www.mytranscend.com/pages/transcend-user-manuals) tai [Etsi MySleepDash-ohjeet](https://www.mytranscend.com/pages/mysleepdash).

@@ -41,7 +41,7 @@ OpenSnooze 是独立的社区项目，与 ResMed 和 Transcend 没有关联。�
 
 | | 功能 |
 | :---: | --- |
-| 📡 | 通过蓝牙连接 **AirSense 11**，或在治疗结束后读取 **Transcend Micro** 的数据。 |
+| 📡 | 通过蓝牙连接 **AirSense 11**，或在治疗结束后读取 **Transcend Micro** 的数据。 [DreamStation 2](zh-Hans/Guides/Machines.md#dreamstation-2) (实验性蓝牙连接) |
 | 📥 | 导入 **myAir** 报告、**AirMini** 仪表板截图或 **HMS-CPAP** 数据。 |
 | 🌙 | 查看使用时长、面罩密封性、每小时事件数和摘下面罩的次数对评分的影响。 |
 | 📈 | 查看一年来的变化趋势，将治疗时段与 Apple 的“**健康**”应用中的睡眠阶段进行对比。 |
@@ -62,4 +62,4 @@ OpenSnooze 是独立的社区项目，与 ResMed 和 Transcend 没有关联。�
 
 OpenSnooze 的原创代码采用 [MIT 许可证](../LICENSE)。第三方库和字体遵循各自的许可条款。本许可证不授予与商标、标志、开发者照片、Apple 符号或设备图片有关的任何权利。
 
-[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../App/AirMiniNotices.txt)
+[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../App/AirMiniNotices.txt) · [DreamStation 2](../App/DreamStationNotices.txt)

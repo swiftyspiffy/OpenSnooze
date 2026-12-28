@@ -41,7 +41,7 @@ OpenSnooze は ResMed や Transcend とは独立したコミュニティプロ�
 
 | | 機能 |
 | :---: | --- |
-| 📡 | **AirSense 11** に Bluetooth で接続できます。**Transcend Micro** の記録は使用後に読み取れます。 |
+| 📡 | **AirSense 11** に Bluetooth で接続できます。**Transcend Micro** の記録は使用後に読み取れます。 [DreamStation 2](ja/Guides/Machines.md#dreamstation-2) (実験的なBluetooth接続) |
 | 📥 | **myAir** のレポート、**AirMini** のダッシュボードのスクリーンショット、**HMS-CPAP** のデータを取り込めます。 |
 | 🌙 | 使用時間、マスクの密着度、1時間あたりのイベント数、マスクを外した回数がスコアにどう反映されたかを確認できます。 |
 | 📈 | 1年間の推移を確認し、使用時間帯と Apple の**ヘルスケア**に記録された睡眠ステージを比較できます。 |
@@ -62,4 +62,4 @@ OpenSnooze は ResMed や Transcend とは独立したコミュニティプロ�
 
 OpenSnooze 独自のコードには [MIT ライセンス](../LICENSE) が適用されます。外部のライブラリとフォントにはそれぞれの利用条件が適用されます。このライセンスは、商標、ロゴ、開発者の写真、Apple のシンボルやデバイス画像に関する権利を付与するものではありません。
 
-[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../App/AirMiniNotices.txt)
+[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../App/AirMiniNotices.txt) · [DreamStation 2](../App/DreamStationNotices.txt)

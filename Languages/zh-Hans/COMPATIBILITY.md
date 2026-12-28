@@ -19,6 +19,10 @@
 
 AirSense 11 的摘要信息包括使用情况、面罩更换间隔、压力、漏气量以及每小时的事件数量（如果可用）。OpenSnooze 可以 [估算得分](Guides/Nights.md#opensnooze-estimate) 从这些数据中获取信息。为了在未来的使用过程中收集图表，请启用 <strong>实时读数</strong> 和 <strong>保存夜间图表</strong>。
 
+### Philips DreamStation 2
+
+[实验性蓝牙连接](Guides/Machines.md#dreamstation-2) · 您可以在 iPhone、iPad 或 Mac 上读取已结束的治疗记录。此功能尚处于试验阶段，不显示实时数据。 配对可能会取代与 DreamMapper 或其他设备的连接。 您可以选择不配对，直接搜索。
+
 ### Transcend Micro
 
 [通过蓝牙查看已完成的治疗记录](Guides/Machines.md#getting-data-in) 治疗结束后。 您的机器的固件决定了哪些数据可用。 实时会话更新不可用。

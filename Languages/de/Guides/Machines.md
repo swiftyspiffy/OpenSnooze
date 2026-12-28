@@ -1,6 +1,6 @@
 # Geräte und Datenimport
 
-[Alle Anleitungen](README.md) · [Bericht importieren](#getting-data-in) · [AirSense 11](#airsense-11-pairing) · [AirMini](#airmini) · [Mehrere Geräte](#multiple-machines) · [Gerätehandbücher](Hardware.md)
+[Alle Anleitungen](README.md) · [Bericht importieren](#getting-data-in) · [AirSense 11](#airsense-11-pairing) · [AirMini](#airmini) · [DreamStation 2](#dreamstation-2) · [Mehrere Geräte](#multiple-machines) · [Gerätehandbücher](Hardware.md)
 
 <a name="getting-data-in"></a>
 
@@ -57,6 +57,19 @@ Für zukünftige Nächte aktivieren Sie **Einstellungen → Verbindung & Aktivit
 OpenSnooze registriert sich beim Start bei [Zustandswiederherstellung von Core Bluetooth](https://developer.apple.com/documentation/technotes/tn3115-bluetooth-state-restoration-app-relaunch-rules). Wenn iOS Speicher freigibt, kann ein Bluetooth-Ereignis dazu führen, dass die App neu gestartet wird. Sie überprüft das gespeicherte Gerät, öffnet eine neue, authentifizierte Sitzung und meldet sich erneut an. Nach einem erzwungenen Beenden, öffnen Sie OpenSnooze erneut. Nach einem Neustart, entsperren Sie das Gerät zuerst. Ein getrenntes Gerät, eine pausierte App oder ein nicht verfügbares Netzwerk können die Übertragung verzögern oder verhindern.
 
 Zusammenfassungen enthalten Informationen zur Nutzung, Maskenwechselintervalle, Atemswerte, Leckrate in L/min, Druck und andere Messwerte, sofern verfügbar. Die Datumsangaben verwenden den Tag als Startpunkt und die Zeitzone, die mit dieser Verbindung gespeichert ist. OpenSnooze verwendet die Zeitzone des entsprechenden historischen Datensatzes, falls verfügbar; andernfalls wird die Zeitzone des Telefons beim ersten Abruf verwendet. Wenn Sie die Uhr der Maschine ändern, überprüfen Sie die Datumsangaben anhand der Anzeige der Maschine selbst. Ein Tag, der noch nicht abgeschlossen ist, wird als "teilweise" markiert. Die Maschinenübersicht enthält keine myAir-Werte, keine individuellen Zeitangaben für Atemereignisse und keine kontinuierlichen Wellenformen.
+
+## DreamStation 2
+
+Auf dem iPhone, iPad oder Mac können Sie nach der Therapie abgeschlossene Sitzungen auslesen. Die Funktion ist experimentell und zeigt keine Live-Daten.
+
+<img src="Images/dreamStation.png" width="308" alt="DreamStation 2 · PR BT · Überprüfen Sie den Gerätecode.">
+
+**Beim Koppeln kann die Verbindung zu DreamMapper oder einem anderen Gerät ersetzt werden. Sie können ohne Kopplung suchen.**
+
+1. Nach der Therapie: Schließen Sie DreamMapper und lassen Sie Ihr DreamStation 2 am Strom. Überprüfen Sie in den Einstellungen Ihres Geräts, ob der Flugmodus deaktiviert ist. [Philips (PDF)](https://www.documents.philips.com/assets/20210407/2b047b7271df4cc39229ad0301343b57.pdf#page=2)
+2. **Einstellungen → Geräte → DreamStation 2 → DreamStation 2 suchen**. Wählen Sie Ihr DreamStation 2. Suchen Sie nach einem Gerät mit dem Namen, der mit "PR BT" beginnt.
+3. **Koppeln und auslesen**. Bestätigen Sie bitte den angezeigten sechsstelligen Code auf beiden Bildschirmen innerhalb von 30 Sekunden. Verwenden Sie den Code von Ihrem Gerät.
+4. Bleiben Sie bitte hier. Das Anzeigen älterer Therapie-Sitzungen kann einige Minuten dauern. Nächte vor dem Speichern prüfen.
 
 ## AirMini
 

@@ -19,6 +19,10 @@ Tarvitset iPhone- tai iPad-laitteen, jossa on iOS- tai iPadOS-käyttöjärjestel
 
 AirSense 11 -laitteen yhteenveto sisältää tietoja käytöstä, maskin käyttöajoista, paineesta, vuodoista sekä tapahtumista tunnissa, kun nämä tiedot ovat saatavilla. OpenSnooze -sovellus voi [arvioi pistemäärä](Guides/Nights.md#opensnooze-estimate) hyödyntää näitä tietoja. Jotta voit kerätä graafeja tulevista käyttösessioista, ota käyttöön **Reaaliaikaiset arvot** ja **Tallenna yön mittaustiedot**.
 
+### Philips DreamStation 2
+
+[Kokeilu: Bluetooth-yhteys](Guides/Machines.md#dreamstation-2) · Voit lukea päättyneet hoitojaksot iPhonella, iPadilla tai Macilla. Kokeellinen toiminto ei näytä reaaliaikaisia tietoja. Yhdistäminen saattaa korvata yhteyden DreamMapperiin tai toiseen laitteeseen. Voit etsiä ilman yhdistämistä.
+
 ### Transcend Micro
 
 [Lue valmiit hoitojaksojen tiedot Bluetoothin kautta](Guides/Machines.md#getting-data-in) hoidon jälkeen. Laitteesi ohjelmisto (firmware) määrittää, mitkä tiedot ovat käytettävissä. Reaaliaikaisia päivityksiä istuntojen aikana ei ole saatavilla.

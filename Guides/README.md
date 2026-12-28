@@ -14,6 +14,7 @@ Open **Settings → Guides** in the app to search the 19 walkthroughs below, che
 ## Getting ready for bed
 
 - [Save my AirSense 11 nights automatically](Machines.md#airsense-11-pairing)
+- [Read completed DreamStation 2 nights](Machines.md#dreamstation-2)
 - [See my home and travel machines in one history](Machines.md#multiple-machines)
 - [Sync an iPad or Mac with my iPhone](Devices.md#nearby-sync)
 - [Keep a dim bedside clock on during therapy](Nights.md#bedside-mode)

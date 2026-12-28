@@ -1,6 +1,6 @@
 # 기기 및 데이터 가져오기
 
-[모든 사용 안내](README.md) · [보고서 가져오기](#getting-data-in) · [AirSense 11](#airsense-11-pairing) · [AirMini](#airmini) · [다양한 기기 지원](#multiple-machines) · [기기 사용 설명서](Hardware.md)
+[모든 사용 안내](README.md) · [보고서 가져오기](#getting-data-in) · [AirSense 11](#airsense-11-pairing) · [AirMini](#airmini) · [DreamStation 2](#dreamstation-2) · [다양한 기기 지원](#multiple-machines) · [기기 사용 설명서](Hardware.md)
 
 <a name="getting-data-in"></a>
 
@@ -57,6 +57,19 @@ OpenSnooze는 기기를 페어링하고 로컬 블루투스 식별자를 이 기
 OpenSnooze는 실행 시 [Core Bluetooth 상태 복원](https://developer.apple.com/documentation/technotes/tn3115-bluetooth-state-restoration-app-relaunch-rules)에 등록됩니다. iOS가 메모리를 회수하는 경우, 블루투스 이벤트로 인해 앱이 다시 시작될 수 있습니다. 앱은 저장된 기기를 확인하고, 새로운 인증 세션을 시작하며, 다시 연결을 시도합니다. 강제 종료 후에는 OpenSnooze를 다시 실행하십시오. 재시작 후에는 먼저 기기를 잠금 해제하십시오. 기기가 연결되지 않았거나, 앱이 일시 중지되었거나, 네트워크가 사용 불가능한 경우, 데이터 전송이 지연되거나 중단될 수 있습니다.
 
 요약 정보에는 사용 시간, 마스크 사용 주기, 호흡 지수, 누설량 (L/min), 압력 및 기타 측정값이 포함됩니다. 날짜는 보고 시작 날짜를 기준으로 하며, 이 기기와 연결된 시간대가 저장됩니다. OpenSnooze는 가능한 경우 해당 기록의 시간대를 사용하고, 그렇지 않은 경우 처음 연결될 때 사용자의 휴대폰 시간대를 사용합니다. 기기의 시계를 변경하는 경우, 표시되는 날짜와 실제 날짜를 비교하여 확인하십시오. 현재 진행 중인 날짜는 "일부"로 표시됩니다. 기기 요약 정보에는 myAir 점수, 개별 호흡 이벤트 시간 및 연속적인 파형 정보가 포함되지 않습니다.
+
+## DreamStation 2
+
+iPhone, iPad 또는 Mac에서 완료된 치료 세션을 불러올 수 있습니다. 실험적 기능이며 실시간 데이터는 표시되지 않습니다.
+
+<img src="Images/dreamStation.png" width="308" alt="DreamStation 2 · PR BT · 페어링 코드 확인">
+
+**페어링하면 DreamMapper 또는 다른 기기와 연결이 바뀔 수 있습니다. 페어링하지 않고도 검색할 수 있습니다.**
+
+1. 치료가 끝나면, DreamMapper 앱을 끄고 DreamStation 2 기기를 전원에 연결해 두세요. 기기 설정에서 "비행기 모드"가 꺼져 있는지 확인하세요. [Philips (PDF)](https://www.documents.philips.com/assets/20210407/2b047b7271df4cc39229ad0301343b57.pdf#page=2)
+2. **설정 → 기기 → DreamStation 2 → DreamStation 2 찾기**. DreamStation 2를 선택하세요. "PR BT"로 시작하는 기기를 찾아주세요.
+3. **페어링 및 읽기**. 기기가 올바른지 확인하려면, 화면에 표시된 6자리 코드를 30초 이내에 입력해주세요. (기기 코드 사용)
+4. 화면을 열어두세요. 이전 기록을 불러오는 데 몇 분 정도 걸릴 수 있습니다. 저장 전에 각 밤의 기록을 확인하세요.
 
 ## AirMini
 

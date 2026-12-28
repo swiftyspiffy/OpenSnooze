@@ -19,6 +19,10 @@
 
 AirSense 11 の概要には、利用状況、マスクの交換間隔、圧力、漏れ、および利用可能な場合は、1時間あたりのイベント数などが含まれます。OpenSnooze は、これらのデータから [スコアを推定する](Guides/Nights.md#opensnooze-estimate) を行うことができます。 今後のセッション中にグラフを収集するには、<strong>リアルタイム測定値</strong> と <strong>夜間グラフを保存</strong> を有効にしてください。
 
+### Philips DreamStation 2
+
+[実験的なBluetooth接続](Guides/Machines.md#dreamstation-2) · iPhone、iPad、Mac で終了したセッションを読み込めます。試験的な機能で、リアルタイムのデータは表示されません。 ペアリングすると、DreamMapperや他の機器との接続が変更される場合があります。ペアリングせずに検索することもできます。
+
 ### Transcend Micro
 
 [Bluetooth経由で、完了したセッションのデータを確認できます](Guides/Machines.md#getting-data-in) 治療後。お使いの機器のファームウェアによって、利用可能なデータが変わります。ライブセッションの更新は利用できません。

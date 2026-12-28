@@ -1,6 +1,6 @@
 # Appareils et import de données
 
-[Tous les guides](README.md) · [Importer un rapport](#getting-data-in) · [AirSense 11](#airsense-11-pairing) · [AirMini](#airmini) · [Plusieurs appareils](#multiple-machines) · [Manuels des appareils](Hardware.md)
+[Tous les guides](README.md) · [Importer un rapport](#getting-data-in) · [AirSense 11](#airsense-11-pairing) · [AirMini](#airmini) · [DreamStation 2](#dreamstation-2) · [Plusieurs appareils](#multiple-machines) · [Manuels des appareils](Hardware.md)
 
 <a name="getting-data-in"></a>
 
@@ -57,6 +57,19 @@ Pour les nuits à venir, activez **Réglages → Connexion et activité → Mesu
 OpenSnooze s'enregistre auprès de [restauration de l’état de Core Bluetooth](https://developer.apple.com/documentation/technotes/tn3115-bluetooth-state-restoration-app-relaunch-rules) au lancement. Si iOS récupère de la mémoire, un événement Bluetooth peut relancer l'application. Elle vérifie la machine enregistrée, ouvre une nouvelle session authentifiée et s'abonne à nouveau. Après avoir fermé l'application de force, rouvrez OpenSnooze. Après un redémarrage, déverrouillez d'abord l'appareil. Une machine déconnectée, une application suspendue ou un réseau indisponible peuvent retarder ou empêcher la transmission des données.
 
 Les résumés comprennent les informations sur l'utilisation, les intervalles de changement de masque, les indices respiratoires, les fuites en L/min, la pression et d'autres mesures, le cas échéant. Les dates utilisent le jour de début du rapport et le fuseau horaire enregistré lors de l'appairage. OpenSnooze utilise le fuseau horaire de l'historique correspondant, si disponible, sinon le fuseau horaire du téléphone lors de la première lecture. Si vous modifiez l'heure de l'appareil, vérifiez les dates par rapport à l'affichage de l'appareil lui-même. Une journée en cours est marquée comme "partielle". Le résumé de l'appareil ne comprend pas le score myAir, les durées individuelles des événements respiratoires et les formes d'onde continues.
+
+## DreamStation 2
+
+Après la séance, vous pouvez lire les données sur iPhone, iPad ou Mac. Cette fonction expérimentale ne fournit pas de données en temps réel.
+
+<img src="Images/dreamStation.png" width="308" alt="DreamStation 2 · PR BT · Vérifier le code de connexion.">
+
+**L'appairage peut remplacer la connexion à DreamMapper ou à un autre appareil. Vous pouvez effectuer une recherche sans appairer.**
+
+1. Après votre séance, fermez DreamMapper et laissez votre DreamStation 2 branché. Dans les paramètres de l'appareil, vérifiez que le mode "avion" est désactivé. [Philips (PDF)](https://www.documents.philips.com/assets/20210407/2b047b7271df4cc39229ad0301343b57.pdf#page=2)
+2. **Réglages → Appareils → DreamStation 2 → Trouver mon appareil DreamStation 2**. Sélectionnez votre appareil DreamStation 2. Recherchez un nom commençant par "PR BT".
+3. **Jumeler et lire**. Veuillez confirmer le code de 6 chiffres qui s'affiche sur les deux écrans dans les 30 secondes. Utilisez le code de votre appareil.
+4. Conservez cette page ouverte. La consultation des séances précédentes peut prendre quelques minutes. Vérifiez les nuits avant d’enregistrer.
 
 ## AirMini
 

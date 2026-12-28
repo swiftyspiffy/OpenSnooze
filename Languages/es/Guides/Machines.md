@@ -1,6 +1,6 @@
 # Equipos e importación de datos
 
-[Todas las guías](README.md) · [Importar un informe](#getting-data-in) · [AirSense 11](#airsense-11-pairing) · [AirMini](#airmini) · [Múltiples dispositivos](#multiple-machines) · [Manuales de los equipos](Hardware.md)
+[Todas las guías](README.md) · [Importar un informe](#getting-data-in) · [AirSense 11](#airsense-11-pairing) · [AirMini](#airmini) · [DreamStation 2](#dreamstation-2) · [Múltiples dispositivos](#multiple-machines) · [Manuales de los equipos](Hardware.md)
 
 <a name="getting-data-in"></a>
 
@@ -57,6 +57,19 @@ Para las noches futuras, active **Ajustes → Conexión y actividad → Lecturas
 Al iniciarse, OpenSnooze se registra para usar la función de [restauración del estado de Core Bluetooth](https://developer.apple.com/documentation/technotes/tn3115-bluetooth-state-restoration-app-relaunch-rules). Si iOS recupera memoria, un evento de Bluetooth puede reiniciar la aplicación. Verifica la máquina guardada, abre una nueva sesión autenticada y se vuelve a registrar. Después de cerrar la aplicación forzosamente, vuelva a abrir OpenSnooze. Después de un reinicio, desbloquee el dispositivo primero. Una máquina desconectada, una aplicación suspendida o una red no disponible pueden retrasar o impedir la entrega de datos.
 
 Los resúmenes incluyen información sobre el uso, los intervalos de uso de la mascarilla, los índices respiratorios, la fuga en L/min, la presión y otras mediciones disponibles. Las fechas utilizan el día de inicio del informe y la zona horaria guardada con esta configuración. OpenSnooze utiliza la zona horaria del historial correspondiente cuando está disponible; de lo contrario, utiliza la zona horaria del teléfono en la primera lectura. Si cambia la hora del dispositivo, verifique las fechas con la pantalla del propio dispositivo. Un día que aún está en curso se marca como "parcial". El resumen del dispositivo omite la puntuación myAir, los tiempos individuales de los eventos respiratorios y las formas de onda continuas.
+
+## DreamStation 2
+
+Puedes leer las sesiones finalizadas en el iPhone, el iPad o el Mac. La función es experimental y no muestra datos en tiempo real.
+
+<img src="Images/dreamStation.png" width="308" alt="DreamStation 2 · PR BT · Verificar código de conexión">
+
+**Emparejar puede reemplazar la conexión con DreamMapper u otro dispositivo. Puede buscar sin emparejar.**
+
+1. Después de usar la máquina, cierre la aplicación DreamMapper y deje su DreamStation 2 conectada. En la configuración de la máquina, asegúrese de que el "Modo Avión" esté desactivado. [Philips (PDF)](https://www.documents.philips.com/assets/20210407/2b047b7271df4cc39229ad0301343b57.pdf#page=2)
+2. **Ajustes → Dispositivos → DreamStation 2 → Encuentre mi DreamStation 2**. Seleccione su dispositivo DreamStation 2. Busque un nombre que comience con "PR BT".
+3. **Emparejar y leer**. Confirme el código de seis dígitos que aparece en ambas pantallas en 30 segundos. Use el código de su máquina.
+4. Mantenga esta pantalla abierta. Leer sesiones anteriores puede tardar unos minutos. Revisa las noches antes de guardar.
 
 ## AirMini
 

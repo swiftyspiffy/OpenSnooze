@@ -19,6 +19,10 @@
 
 AirSense 11 요약 정보에는 사용 시간, 마스크 교체 주기, 압력, 누출량, 그리고 시간당 이벤트 횟수 등이 포함됩니다 (해당 정보가 있는 경우). OpenSnooze는 이러한 측정값을 기반으로 [점수를 예측합니다](Guides/Nights.md#opensnooze-estimate) 기능을 수행할 수 있습니다. 향후 세션 동안 그래프를 수집하려면 <strong>실시간 측정값</strong> 및 <strong>밤별 그래프 저장</strong> 기능을 활성화하십시오.
 
+### Philips DreamStation 2
+
+[실험용 블루투스](Guides/Machines.md#dreamstation-2) · iPhone, iPad 또는 Mac에서 완료된 치료 세션을 불러올 수 있습니다. 실험적 기능이며 실시간 데이터는 표시되지 않습니다. 페어링하면 DreamMapper 또는 다른 기기와 연결이 바뀔 수 있습니다. 페어링하지 않고도 검색할 수 있습니다.
+
 ### Transcend Micro
 
 [블루투스를 통해 완료된 수면 기록을 확인하세요](Guides/Machines.md#getting-data-in) 치료 후. 기기의 펌웨어 버전에 따라 제공되는 측정 항목이 달라질 수 있습니다. 실시간 세션 업데이트 기능은 제공되지 않습니다.

@@ -41,7 +41,7 @@ OpenSnooze — независимый проект сообщества, не с
 
 | | Функция |
 | :---: | --- |
-| 📡 | Подключите **AirSense 11** по Bluetooth или считайте данные с **Transcend Micro** после сеанса. |
+| 📡 | Подключите **AirSense 11** по Bluetooth или считайте данные с **Transcend Micro** после сеанса. [DreamStation 2](ru/Guides/Machines.md#dreamstation-2) (Экспериментальное подключение по Bluetooth) |
 | 📥 | Импортируйте отчёты **myAir**, снимки экрана со сводкой **AirMini** или данные **HMS-CPAP**. |
 | 🌙 | Узнайте, как на оценку влияют время использования, прилегание маски, число событий в час и то, сколько раз вы снимали маску. |
 | 📈 | Следите за динамикой за год и сопоставляйте время терапии с фазами сна из приложения **«Здоровье»** от Apple. |
@@ -62,4 +62,4 @@ OpenSnooze — независимый проект сообщества, не с
 
 На оригинальный код OpenSnooze распространяется [лицензия MIT](../LICENSE). Для сторонних библиотек и шрифтов действуют собственные условия. Лицензия не предоставляет прав на товарные знаки, логотипы, фотографию разработчика, символы Apple или изображения устройств Apple.
 
-[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../App/AirMiniNotices.txt)
+[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../App/AirMiniNotices.txt) · [DreamStation 2](../App/DreamStationNotices.txt)

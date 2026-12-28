@@ -1,6 +1,6 @@
 # Laitteet ja tietojen tuonti
 
-[Kaikki oppaat](README.md) · [Tuo raportti](#getting-data-in) · [AirSense 11](#airsense-11-pairing) · [AirMini](#airmini) · [Useita laitteita](#multiple-machines) · [Laitteiden käyttöohjeet](Hardware.md)
+[Kaikki oppaat](README.md) · [Tuo raportti](#getting-data-in) · [AirSense 11](#airsense-11-pairing) · [AirMini](#airmini) · [DreamStation 2](#dreamstation-2) · [Useita laitteita](#multiple-machines) · [Laitteiden käyttöohjeet](Hardware.md)
 
 <a name="getting-data-in"></a>
 
@@ -57,6 +57,19 @@ Tulevia öitä varten, kytke päälle **Asetukset → Yhteys ja tapahtumat → R
 OpenSnooze rekisteröityy [Core Bluetoothin tilan palautus](https://developer.apple.com/documentation/technotes/tn3115-bluetooth-state-restoration-app-relaunch-rules) käynnistyksen yhteydessä. Jos iOS-järjestelmä vapauttaa muistia, Bluetooth-tapahtuma voi käynnistää sovelluksen uudelleen. Se tarkistaa tallennetun laitteen, avaa uuden, todennetun istunnon ja tilaa tiedot uudelleen. Pakotetun sulkemisen jälkeen, avaa OpenSnooze uudelleen. Käynnistyksen jälkeen, avaa ensin laite. Irrotettu laite, keskeytetty sovellus tai käytettävissä olematon verkko voivat viivästyttää tai estää tiedonsiirron.
 
 Yhteenvetoihin sisältyy tietoa käytöstä, maskin käyttöajoista, hengitysimpäristä, vuototasosta (litroina minuutissa), paineesta ja muista saatavilla olevista mittauksista. Päivämäärät perustuvat raportointipäivään ja aikavyöhyke tallennetaan tähän laitteeseen yhdistettäessä. OpenSnooze käyttää laitteen aikavyöhykettä, jos se on saatavilla, muuten puhelimen aikavyöhykettä ensimmäisellä lukukerralla. Jos muutat laitteen kelloa, tarkista päivämäärät laitteen omasta näytöstä. Kuluva päivä merkitään osittaisena. Laitteen yhteenveto ei sisällä myAir-pisteytystä, yksittäisten hengitystapahtumien aikoja eikä jatkuvia aaltomuotoja.
+
+## DreamStation 2
+
+Voit lukea päättyneet hoitojaksot iPhonella, iPadilla tai Macilla. Kokeellinen toiminto ei näytä reaaliaikaisia tietoja.
+
+<img src="Images/dreamStation.png" width="308" alt="DreamStation 2 · PR BT · Tarkista parikoodi.">
+
+**Yhdistäminen saattaa korvata yhteyden DreamMapperiin tai toiseen laitteeseen. Voit etsiä ilman yhdistämistä.**
+
+1. Hoidon jälkeen sulje DreamMapper-sovellus ja pidä DreamStation 2 -laite kytkettynä. Laitteen asetuksissa varmista, että "Lentokonetila" on pois päältä. [Philips (PDF)](https://www.documents.philips.com/assets/20210407/2b047b7271df4cc39229ad0301343b57.pdf#page=2)
+2. **Asetukset → Laitteet → DreamStation 2 → Etsi oma DreamStation 2 -laite**. Valitse laitteesi: DreamStation 2. Etsi laite, jonka nimi alkaa "PR BT".
+3. **Muodosta pari ja lue**. Vahvista laitteen kuuden numeron koodi molemmilta näytöiltä 30 sekunnin sisällä. Käytä laitteessasi olevaa koodia.
+4. Pidä tämä näyttö auki. Vanhempien hoitojaksojen lataaminen voi kestää useita minuutteja. Tarkista yöt ennen tallennusta.
 
 ## AirMini
 

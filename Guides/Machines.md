@@ -1,6 +1,6 @@
 # Machines and imports
 
-[All guides](README.md) · [Import a report](#getting-data-in) · [AirSense 11](#airsense-11-pairing) · [AirMini](#airmini) · [Multiple machines](#multiple-machines) · [Machine manuals](Hardware.md)
+[All guides](README.md) · [Import a report](#getting-data-in) · [AirSense 11](#airsense-11-pairing) · [AirMini](#airmini) · [DreamStation 2](#dreamstation-2) · [Multiple machines](#multiple-machines) · [Machine manuals](Hardware.md)
 
 ## Getting data in
 

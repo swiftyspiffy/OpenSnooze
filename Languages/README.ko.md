@@ -41,7 +41,7 @@ OpenSnooze는 ResMed 및 Transcend와 제휴 관계가 없는 독립 커뮤니�
 
 | | 기능 |
 | :---: | --- |
-| 📡 | Bluetooth로 **AirSense 11**에 연결하거나 사용을 마친 뒤 **Transcend Micro**의 기록을 읽어 옵니다. |
+| 📡 | Bluetooth로 **AirSense 11**에 연결하거나 사용을 마친 뒤 **Transcend Micro**의 기록을 읽어 옵니다. [DreamStation 2](ko/Guides/Machines.md#dreamstation-2) (실험용 블루투스) |
 | 📥 | **myAir** 보고서, **AirMini** 대시보드 스크린샷 또는 **HMS-CPAP** 데이터를 가져옵니다. |
 | 🌙 | 사용 시간, 마스크 밀착도, 시간당 이벤트 수, 마스크를 벗은 횟수가 점수에 어떻게 반영되는지 확인합니다. |
 | 📈 | 1년간의 추이를 살펴보고 양압기 사용 시간대와 **Apple 건강** 앱의 수면 단계를 비교합니다. |
@@ -62,4 +62,4 @@ OpenSnooze는 ResMed 및 Transcend와 제휴 관계가 없는 독립 커뮤니�
 
 OpenSnooze의 자체 코드에는 [MIT 라이선스](../LICENSE)가 적용됩니다. 외부 라이브러리와 글꼴에는 각각의 이용 조건이 적용됩니다. 이 라이선스는 상표, 로고, 개발자의 사진, Apple의 기호 및 기기 이미지에 대한 권리를 부여하지 않습니다.
 
-[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../App/AirMiniNotices.txt)
+[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../App/AirMiniNotices.txt) · [DreamStation 2](../App/DreamStationNotices.txt)

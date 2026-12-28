@@ -19,6 +19,10 @@
 
 Le informazioni riassuntive di AirSense 11 includono, quando disponibili, i dati relativi all'utilizzo, agli intervalli di utilizzo della maschera, alla pressione, alle perdite e agli eventi per ora. OpenSnooze può [stimare un punteggio](Guides/Nights.md#opensnooze-estimate) utilizzare questi dati. Per raccogliere grafici durante le sessioni future, abilitare **Valori in tempo reale** e **Salva i grafici notturni**.
 
+### Philips DreamStation 2
+
+[Bluetooth (sperimentale)](Guides/Machines.md#dreamstation-2) · Puoi leggere le sessioni concluse su iPhone, iPad o Mac. Questa funzione sperimentale non mostra dati in tempo reale. L'associazione con il dispositivo potrebbe sostituire la connessione a DreamMapper o ad altri dispositivi. Puoi cercare anche senza associare il dispositivo.
+
 ### Transcend Micro
 
 [Visualizzare le sessioni completate tramite Bluetooth](Guides/Machines.md#getting-data-in) dopo la terapia. Il firmware del dispositivo determina quali dati sono disponibili. Gli aggiornamenti in tempo reale delle sessioni non sono disponibili.
