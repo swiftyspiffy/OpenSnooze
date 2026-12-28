@@ -154,14 +154,25 @@ struct LiveSection: View {
 }
 
 struct MachinePicker: View {
-    let library: Library
+    let machines: [MachineProfile]
+    @Binding var selection: UUID?
+
+    init(machines: [MachineProfile], selection: Binding<UUID?>) {
+        self.machines = machines
+        _selection = selection
+    }
+
+    init(library: Library) {
+        self.init(machines: library.book.machines, selection: Binding(get: { library.book.selected }, set: { id in
+            library.change { $0.selected = id }
+        }))
+    }
+
     var body: some View {
-        if library.book.machines.count > 1 {
-            Picker("Show nights from", selection: Binding(get: { library.book.selected }, set: { id in
-                library.change { $0.selected = id }
-            })) {
+        if machines.count > 1 {
+            Picker("Show nights from", selection: $selection) {
                 Text("All machines").tag(nil as UUID?)
-                ForEach(library.book.machines) { MachineBadge(machine: $0).tag(Optional($0.id)) }
+                ForEach(machines) { MachineBadge(machine: $0).tag(Optional($0.id)) }
             }
         }
     }

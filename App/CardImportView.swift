@@ -31,7 +31,7 @@ struct CardImportView: View {
                 if library.cardDrop != nil || library.cardURL != nil {
                     Button("Review import", systemImage: "square.and.arrow.down") {
                         if let url = library.cardURL { file = url } else { dropped = true }
-                    }.buttonStyle(.borderedProminent)
+                    }.primaryAction()
                 }
                 if busy { ProgressView() }
                 if let problem { Text(problem).foregroundStyle(.secondary) }

@@ -40,6 +40,7 @@ private func history(_ nights: [Night]) -> Archive {
     #expect(guide(.summary(.leak))?.lines == [24, 36])
     #expect(guide(.summary(.mask))?.lines == [2])
     let ahi = guide(.summary(.events))
+    #expect(ahi?.explanation == nil)
     #expect(ahi?.comparison(for: 1.5)?.contains("below") == true)
     #expect(ahi?.comparison(for: 4.99)?.contains("on the reference") == true)
     #expect(ahi?.comparison(for: 5.1)?.contains("above") == true)
@@ -54,9 +55,11 @@ private func history(_ nights: [Night]) -> Archive {
     report.nights[0].totalLeak = true
     report.nights.append(Night(day: day.advanced(1), minutes: 240, leak: 12, totalLeak: true))
     #expect(guide(.totalLeak)?.lines == [10.2])
+    #expect(guide(.totalLeak)?.explanation == nil)
     #expect(guide(.totalLeak)?.comparison(for: 8.4) == nil)
     #expect(guide(.summary(.leak)) == nil)
     #expect(guide(.summary(.usage))?.lines == [310])
+    #expect(guide(.summary(.usage))?.explanation == nil)
     #expect(guide(.summary(.mask)) == nil)
 }
 
@@ -74,6 +77,9 @@ private func sessionNight() -> Night {
 @Test func hourlyTherapyUsesRealSessionsAndKeepsGaps() {
     let night = sessionNight()
     #expect(night.therapyHours(zone: "GMT").map(\.minutes) == [30, 30, 0, 30, 60])
+    let local = night.therapyHours(zone: "GMT", displayZone: TimeZone(identifier: "Asia/Kolkata"))
+    #expect(local.map(\.minutes) == [60, 0, 0, 60, 30])
+    #expect(local.first?.start == night.intervals.first?.start)
     #expect(night.therapyHours(zone: "Invalid").isEmpty)
     #expect(Night(day: day, minutes: 60).therapyHours(zone: "GMT").isEmpty)
     let fall = Day("2026-10-31")!

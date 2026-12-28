@@ -60,6 +60,38 @@ private func report(_ nights: [Night], device: String = "Home") -> Archive {
     #expect(badges.earned[.week] == nil)
 }
 
+@Test func milestoneDatesUseFirstCompletedRunAndCumulativeTime() {
+    let nights = (0..<365).map { i in
+        Night(day: start.advanced(i < 3 ? i : i + 1), minutes: 300)
+    }
+    let badges = Milestones(archive: report(nights))
+    #expect(Badge.allCases.count == 16)
+    #expect(badges.earned[.threeInARow] == nights[2].day)
+    #expect(badges.earned[.fortnight] == nights[16].day)
+    #expect(badges.earned[.thirtyInARow] == nights[32].day)
+    #expect(badges.earned[.ten] == nights[9].day)
+    #expect(badges.earned[.fifty] == nights[49].day)
+    #expect(badges.earned[.oneEighty] == nights[179].day)
+    #expect(badges.earned[.year] == nights[364].day)
+    #expect(badges.earned[.fiveHundredHours] == nights[99].day)
+    #expect(badges.earned[.thousandHours] == nights[199].day)
+}
+
+@Test func milestonesFollowTheViewedMachineWithoutChangingTheActiveMachine() throws {
+    var book = MachineLibrary()
+    try book.add(report((0..<9).map { Night(day: start.advanced($0), minutes: 300) }))
+    try book.add(report([Night(day: start.advanced(9), minutes: 180)], device: "Transcend Micro"))
+    book.selected = book.machines[0].id
+    let combined = try #require(book.viewing(nil))
+    let all = Milestones(archive: try #require(combined.current), book: combined)
+    #expect(all.earned[.ten] == start.advanced(9))
+    let travel = try #require(book.viewing(book.machines[1].id))
+    let micro = Milestones(archive: try #require(travel.current), book: travel)
+    #expect(micro.nights == 1 && micro.earned[.travel] != nil)
+    let home = Milestones(archive: try #require(book.current), book: book)
+    #expect(home.nights == 9 && home.earned[.ten] == nil && home.earned[.travel] == nil)
+}
+
 @Test func travelBadgeUsesRealMachineEvenWhenItsReportIsShorter() throws {
     var book = MachineLibrary()
     try book.add(report([Night(day: start, minutes: 390)]))

@@ -167,7 +167,7 @@ private struct HomeTestPreview: View {
                             }
                             .font(.headline).frame(maxWidth: .infinity, minHeight: 36)
                         }
-                        .buttonStyle(.borderedProminent).buttonBorderShape(.capsule).disabled(home.testing)
+                        .primaryAction().buttonBorderShape(.capsule).disabled(home.testing)
                     } footer: {
                         Text("Only this destination receives the test. OpenSnooze won’t retry it automatically.")
                     }

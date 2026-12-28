@@ -222,7 +222,7 @@ private struct SummaryBanner: View {
                 Spacer()
                 Text(on ? String(localized: "On") : String(localized: "Set up"))
                     .font(.subheadline.bold()).padding(.horizontal, 14).padding(.vertical, 6)
-                    .foregroundStyle(Color.dusk).background(Color.seafoam, in: .capsule)
+                    .foregroundStyle(.white).background(Color.actionFill, in: .capsule)
             }
             Text("Sleep summary").font(.system(.title2, design: .rounded, weight: .bold))
             Text(detail).font(.body).foregroundStyle(.white.opacity(0.9))
@@ -438,7 +438,7 @@ private struct NotificationEditor: View {
                 }
                 Button { save(true) } label: {
                     Text(on ? String(localized: "Save changes") : String(localized: "Turn on")).frame(maxWidth: .infinity)
-                }.buttonStyle(.borderedProminent).controlSize(.large).disabled(settings.blocked)
+                }.primaryAction().controlSize(.large).disabled(settings.blocked)
                     .guideStep(guide?.alert == rule.event && tested, String(localized: "Finish here"))
             }
             .font(.headline).disabled(busy)

@@ -55,7 +55,7 @@ struct FeedbackView: View {
                     } description: {
                         Text("Your feedback was received.")
                     } actions: {
-                        Button("Done") { dismiss() }.buttonStyle(.borderedProminent)
+                        Button("Done") { dismiss() }.primaryAction()
                     }
                 } else if let preview {
                     review(preview)

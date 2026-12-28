@@ -156,7 +156,7 @@ private struct UnlockScreen: View {
                 Button(action: lock.unlock) {
                     Label("Unlock with \(method.name)", systemImage: method.symbol)
                         .font(.headline).padding(.horizontal, 22).padding(.vertical, 16)
-                        .foregroundStyle(Color.dusk).background(Color.seafoam, in: .capsule)
+                        .foregroundStyle(.white).background(Color.actionFill, in: .capsule)
                 }
                 .disabled(lock.checking)
             }

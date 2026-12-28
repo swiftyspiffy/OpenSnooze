@@ -19,8 +19,10 @@ struct GuideCaption: View {
                 Text(comparison).font(.callout.weight(.medium))
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Text(guide.explanation).font(.callout).foregroundStyle(Color.detailText)
-                .fixedSize(horizontal: false, vertical: true)
+            if let explanation = guide.explanation {
+                Text(explanation).font(.callout).foregroundStyle(Color.detailText)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             if let source = guide.source, let url = URL(string: source.rawValue) {
                 Link(destination: url) {
                     Label("About this reference", systemImage: "arrow.up.right.square")

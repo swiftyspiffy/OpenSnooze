@@ -223,7 +223,7 @@ struct HistoryView: View {
                         else { Dashboard(archive: archive, selected: current) }
                     } label: {
                         VStack(alignment: .leading, spacing: 8) {
-                            Label(current.day.label, systemImage: "calendar").font(.subheadline.bold()).foregroundStyle(Color.lagoon)
+                            Label(current.day.label, systemImage: "calendar").font(.subheadline.bold()).foregroundStyle(.primary)
                             ScoreCard(night: current, sample: archive.isSample)
                         }
                     }.buttonStyle(.plain)
@@ -242,7 +242,7 @@ struct HistoryView: View {
                                 if let machine = (reportBook ?? library.book).profile(for: night) {
                                     MachineBadge(machine: machine).font(.caption.bold())
                                 } else if let origin = night.displayOrigin { Text(origin).font(.caption.bold()).foregroundStyle(Color.lagoon) }
-                                Text((night.day.relative(to: Day(local: .now, zone: TimeZone(identifier: night.originZone ?? archive.zone) ?? .current)).map { $0 + " · " } ?? "") + night.day.label + (night.provisional == true ? String(localized: " · Partial") : "")).font(.headline)
+                                Text((night.day.relative(to: Day(local: .now)).map { $0 + " · " } ?? "") + night.day.label + (night.provisional == true ? String(localized: " · Partial") : "")).font(.headline)
                                 if night.score != nil {
                                     Text(archive.isSample ? (StoreCapture.enabled ? String(localized: "Nightly score") : String(localized: "Sample score")) : night.scoreSource.label)
                                         .font(.caption).foregroundStyle(Color.detailText)
@@ -330,7 +330,7 @@ struct TherapyReport: Transferable {
                 text(archive.isSample ? String(localized: "OPENSNOOZE   /   SAMPLE DATA") : String(localized: "OPENSNOOZE   /   THERAPY REPORT"), 36, 30, heading, teal)
                 text("\(start.iso)   –   \(end.iso)", 405, 30, heading, ink)
                 text(title, 36, 53, .boldSystemFont(ofSize: 24), ink)
-                text("\(archive.source.localizedLabel)  ·  \(archive.zone)", 36, 88, font, muted)
+                text("\(archive.source.localizedLabel)  ·  \(TimeZone.autoupdatingCurrent.identifier)", 36, 88, font, muted)
                 box(36, 728, 540, 1, teal)
                 text(String(localized: "Independent summary  ·  Verify against the original report"), 36, 741, small, muted, 460)
                 text("\(number) / \(pages)", 506, 741, heading, ink)

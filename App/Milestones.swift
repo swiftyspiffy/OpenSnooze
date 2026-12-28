@@ -7,7 +7,7 @@ struct MilestoneLink: View {
 
     var body: some View {
         NavigationLink {
-            Achievements(archive: archive, collection: Milestones(archive: archive, book: reportBook ?? library.book))
+            Achievements(archive: archive, book: reportBook ?? library.book)
         } label: {
             HStack(spacing: 12) {
                 Image(systemName: "medal.fill").font(.title2).foregroundStyle(Color.chartAmber)
@@ -23,29 +23,55 @@ struct MilestoneLink: View {
 }
 
 private struct Achievements: View {
-    let archive: Archive
-    let collection: Milestones
+    let original: Archive
+    let book: MachineLibrary
+    @State private var selection: UUID?
 
-    private func description(_ badge: Badge) -> (String, Color, String) {
-        switch badge {
+    init(archive: Archive, book: MachineLibrary) {
+        original = archive
+        self.book = book
+        _selection = State(initialValue: book.selected)
+    }
+
+    private func description(_ badge: Badge, _ collection: Milestones) -> (String, Color, String) {
+        let streak = String(localized: "Longest run · \(collection.longest) nights")
+        let hours = String(localized: "\(collection.minutes / 60) hours of therapy")
+        let nights = Badge.nightGoals[badge].map { String(localized: "\(collection.nights) of \($0) nights") } ?? ""
+        return switch badge {
         case .first: ("moon.stars.fill", .indigo, String(localized: "One night of therapy"))
-        case .week: ("sparkles", .teal, String(localized: "Longest run · \(collection.longest) nights"))
-        case .hours: ("hourglass.bottomhalf.filled", .blue, String(localized: "\(collection.minutes / 60) hours of therapy"))
-        case .month: ("calendar", .pink, String(localized: "\(collection.nights) of 30 nights"))
+        case .threeInARow: ("flame.fill", .orange, streak)
+        case .week: ("sparkles", .teal, streak)
+        case .fortnight: ("bolt.fill", .purple, streak)
+        case .thirtyInARow: ("crown.fill", .orange, streak)
+        case .hours: ("hourglass.bottomhalf.filled", .blue, hours)
+        case .fiveHundredHours: ("clock.fill", .indigo, hours)
+        case .thousandHours: ("timer", .teal, hours)
+        case .ten: ("moon.fill", .blue, nights)
+        case .month: ("calendar", .pink, nights)
+        case .fifty: ("medal.fill", .mint, nights)
+        case .hundred: ("trophy.fill", .purple, nights)
+        case .oneEighty: ("sunrise.fill", .orange, nights)
+        case .year: ("rosette", .pink, nights)
         case .travel: ("airplane", .cyan, String(localized: "Use a Micro or AirMini for one night"))
         case .perfect: ("star.fill", .orange, String(localized: "A score of 100"))
-        case .hundred: ("trophy.fill", .purple, String(localized: "\(collection.nights) of 100 nights"))
         }
     }
 
     @Environment(\.dynamicTypeSize) private var type
     var body: some View {
+        // Changing the main selection would reset the navigation stack.
+        let filtered = book.viewing(selection) ?? book
+        let archive = original.isSample || selection == book.selected ? original : filtered.current ?? original
+        let collection = Milestones(archive: archive, book: filtered)
         List {
+            if !original.isSample && book.machines.count > 1 {
+                Section { MachinePicker(machines: book.machines, selection: $selection) }
+            }
             Section {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: type.isAccessibilitySize ? 260 : 145), spacing: 12, alignment: .top)], spacing: 18) {
                     ForEach(Badge.allCases) { badge in
                         let day = collection.earned[badge]
-                        let (symbol, color, hint) = description(badge)
+                        let (symbol, color, hint) = description(badge, collection)
                         let tint: Color = day == nil ? .gray : color
                         VStack(spacing: 8) {
                             ZStack {
@@ -60,7 +86,8 @@ private struct Achievements: View {
                                     Image(systemName: "sparkle").font(.caption2).foregroundStyle(.white)
                                         .offset(x: 16, y: -16)
                                 }
-                            }.frame(width: 72, height: 72).opacity(day == nil ? 0.5 : 1).padding(.bottom, 8)
+                            }.frame(width: 72, height: 72)
+                                .compositingGroup().opacity(day == nil ? 0.5 : 1).padding(.bottom, 8)
                             Text(badge.localizedTitle).font(.headline)
                             Text(day.map { String(localized: "Earned \($0.label)") } ?? hint)
                                 .font(.subheadline).foregroundStyle(Color.detailText)

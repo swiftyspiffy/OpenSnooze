@@ -29,9 +29,13 @@ struct Dashboard: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.layoutDirection) private var direction
     @Environment(\.scenePhase) private var phase
+    @Environment(\.horizontalSizeClass) private var horizontal
 
     private var index: Int { archive.nights.firstIndex { $0.day == selected.day } ?? 0 }
-    private var zone: String { selected.originZone ?? archive.zone }
+    @Environment(\.timeZone) private var localTimeZone
+    private var zone: String { localTimeZone.identifier }
+    // Keep the original reporting window even when the viewer is traveling.
+    private var reportZone: String { selected.originZone ?? archive.zone }
     private var previous: Night? { archive.previousUse(before: selected) }
     private var comparison: Night? {
         previous ?? archive.nights.first { $0.day != selected.day }
@@ -68,9 +72,10 @@ struct Dashboard: View {
             }.inPane(area)
         }
         .background(Color(uiColor: .systemGroupedBackground))
-        .navigationTitle("Nightly report")
+        .navigationTitle(horizontal == .compact && library.book.machines.count > 1 && reportBook == nil
+                         ? Text("Night") : Text("Nightly report"))
         .helpTools(.night)
-        .diagnosticCover(isPresented: $exploring) { SignalExplorer(archive: archive, nights: [selected]) }
+        .diagnosticCover(isPresented: $exploring) { SignalExplorer(archive: archive, nights: [selected], zone: zone).id(zone) }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if UIDevice.current.hasLargeDisplay && selected.hasGraphs {
@@ -115,7 +120,7 @@ struct Dashboard: View {
         }
         .task(id: phase == .active && selected.day == collection?.latest && groups.contains([.score])) {
             guard !archive.isSample, phase == .active, groups.contains([.score]),
-                  collection?.celebrate(selected, today: Day(local: .now, zone: TimeZone(identifier: zone) ?? .current)) == true
+                  collection?.celebrate(selected, today: Day(local: .now, zone: localTimeZone)) == true
             else { return }
             try? await Task.sleep(for: .milliseconds(600))
             guard !Task.isCancelled, library.celebratedDays.insert(selected.day).inserted else { return }
@@ -134,7 +139,7 @@ struct Dashboard: View {
 
     private func header(at now: Date, canPin: Bool, hasRail: Bool) -> some View {
         let calendarVisible = hasRail ? showCalendar : canPin && pinCalendar
-        let today = Day(local: now, zone: TimeZone(identifier: zone) ?? .current)
+        let today = Day(local: now, zone: localTimeZone)
         let hour = Calendar.current.component(.hour, from: now)
         return VStack(spacing: 14) {
             HStack(spacing: 4) {
@@ -197,9 +202,6 @@ struct Dashboard: View {
                     Text("Score unavailable. Some readings are missing.")
                         .font(.caption).foregroundStyle(Color.detailText).frame(maxWidth: .infinity, alignment: .leading)
                 }
-                Text("Therapy time is machine use. Ask your doctor before changing therapy.")
-                    .font(.footnote).foregroundStyle(Color.detailText).fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
                 if let adjustment = selected.noonAdjustment {
                     Text(adjustment.weightedRates
                          ? String(localized: "Therapy continued past noon. Usage and events per hour include both parts. Leak and detailed readings come from the first report.")
@@ -213,9 +215,6 @@ struct Dashboard: View {
                          ? String(localized: "This report spans noon. Rates combine both parts. Leak comes from the first report.")
                          : String(localized: "The session crossed noon. Rates and leak are for the machine’s reporting day."))
                         .font(.footnote).foregroundStyle(Color.detailText)
-                } else if selected.leak != nil && groups.joined().contains(.seal) {
-                    Text(selected.totalLeak == true ? String(localized: "Total leak includes air flowing through the mask vent. This report uses the 95th percentile of recorded averages.") : String(localized: "Leak is the nightly 95th percentile. A dash means the source supplied no value."))
-                        .font(.caption).foregroundStyle(Color.detailText).frame(maxWidth: .infinity, alignment: .leading)
                 }
                 if mode != .continuous { source }
             }
@@ -272,9 +271,9 @@ struct Dashboard: View {
                 }
                 TimelinePanel(night: selected, zone: zone, stage: focusedStage, showSignals: linked == nil, cursor: $cursor, showingEvents: $showingEvents)
             case .details:
-                NightDetailsLink(night: selected, zone: zone, isAirSense: archive.source == AirSenseSummary.source)
+                NightDetailsLink(night: selected, reportZone: reportZone, isAirSense: archive.source == AirSenseSummary.source)
             case .sleep:
-                if let window = SleepWindow(day: selected.day, timeZone: zone, adjustment: selected.noonAdjustment) {
+                if let window = SleepWindow(day: selected.day, timeZone: reportZone, adjustment: selected.noonAdjustment) {
                     SleepLink(night: selected, zone: zone, window: window, crosshair: $cursor, focusedStage: $focusedStage).id(selected.day)
                 }
             case .milestones: MilestoneLink(archive: archive)
@@ -305,7 +304,7 @@ struct Dashboard: View {
                 }
                 Button { library.recoverReport(from: machine) } label: {
                     Label(machine.name, systemImage: "arrow.triangle.2.circlepath")
-                }.buttonStyle(.borderedProminent)
+                }.primaryAction()
                 if library.book.machines.count > 1 {
                     Menu("Using another machine?") {
                         ForEach(library.book.machines) { other in
@@ -322,7 +321,7 @@ struct Dashboard: View {
         if reportBook == nil, !library.choosingMachine, library.recoveryMachine?.archive.source == DreamStationLog.source {
             Button("Find my DreamStation 2", systemImage: "antenna.radiowaves.left.and.right") {
                 library.connection = .dreamStation
-            }.buttonStyle(.bordered)
+            }.primaryAction()
         }
         if reportBook == nil, let machine = library.nightMicro {
             let reader = library.syncMicro ? library.microMonitor : library.micro
@@ -333,7 +332,7 @@ struct Dashboard: View {
                 Button("Find my Micro", systemImage: "dot.radiowaves.left.and.right") {
                     library.findMachine = machine
                     library.connection = .micro
-                }.buttonStyle(.bordered)
+                }.primaryAction()
             }
         }
         if airSense.state.active == true && [.connected, .reading].contains(airSense.phase) {
@@ -347,7 +346,7 @@ struct Dashboard: View {
                 Button("Find my AirSense", systemImage: "antenna.radiowaves.left.and.right") {
                     library.findMachine = airSenseID
                     library.connection = .airSense
-                }.buttonStyle(.bordered)
+                }.primaryAction()
             }
         }
     }
@@ -429,6 +428,7 @@ struct ScoreCard: View {
     var showsDetails = false
     var recognition: String? = nil
     var celebrate = false
+    @Environment(\.timeZone) private var localTimeZone
     @Environment(\.strongContrast) private var strong
     @Environment(\.dynamicTypeSize) private var size
     var body: some View {
@@ -454,7 +454,7 @@ struct ScoreCard: View {
                 HStack {
                     Text("How your score adds up")
                     Image(systemName: "chevron.right")
-                }.font(.subheadline.weight(.semibold)).foregroundStyle(Color.seafoam)
+                }.font(.subheadline.weight(.semibold)).foregroundStyle(.white)
             }
         }
         .multilineTextAlignment(.leading)
@@ -488,9 +488,9 @@ struct ScoreCard: View {
                     Text(String(localized: "AHI  ") + Measure.events.format(ahi,showUnit:false)).font(.headline)
                 }
             }
-            if let end = night.noonAdjustment?.end, let zone = night.originZone {
-                let date = Day(local: end, zone: TimeZone(identifier: zone) ?? .current)
-                Label("Ended \(date.short) at \(clock(end, zone))", systemImage: "clock").font(.caption.bold())
+            if let end = night.noonAdjustment?.end {
+                let date = Day(local: end, zone: localTimeZone)
+                Label("Ended \(date.short) at \(clock(end, localTimeZone.identifier))", systemImage: "clock").font(.caption.bold())
             } else if night.provisional == true {
                 Label("Partial report", systemImage: "clock").font(.caption.bold())
             }
@@ -665,8 +665,6 @@ private struct TimelinePanel: View {
                     Text("Your machine split this session at noon. Only the minutes it recorded count toward usage.")
                         .font(.caption).foregroundStyle(Color.detailText)
                 }
-                Text("Times in \(zone). Bars show intervals with both a start and an end in the report.")
-                    .font(.caption).foregroundStyle(Color.detailText)
                 Button { showingEvents = true } label: {
                     HStack { Text("Review all \(events.count) events"); Spacer(); Image(systemName: "chevron.right") }
                         .font(.subheadline.bold()).frame(minHeight: 36)
@@ -698,7 +696,7 @@ private struct EventList: View {
                 Text("Therapy").tag(1)
                 Text("Breathing").tag(2)
             }.pickerStyle(.segmented).listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
-            Section(zone) {
+            Section {
                 if filtered.isEmpty { EmptyHint(title: String(localized: "No matches"), detail: String(localized: "Change the event filter to show more of the night."), icon: "magnifyingglass") }
                 ForEach(filtered.indices, id: \.self) { i in
                     let event = filtered[i].event

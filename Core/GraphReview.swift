@@ -5,8 +5,8 @@ struct GraphAxis: Sendable {
     let limits: ClosedRange<Double>
     let zone: String
 
-    init(_ night: Night, zone fallback: String, clockTime: Bool) {
-        zone = night.originZone ?? fallback
+    init(_ night: Night, zone: String, clockTime: Bool) {
+        self.zone = zone
         let starts = (night.traces ?? []).compactMap { $0.points.first?.time } +
             (night.airflow ?? []).map(\.start) + (night.timeline ?? []).map(\.time)
         let ends = (night.traces ?? []).compactMap { $0.points.last?.time } +

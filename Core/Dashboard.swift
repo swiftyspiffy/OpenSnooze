@@ -72,13 +72,26 @@ struct DashboardLayout: Codable, Equatable {
 
 enum Badge: String, CaseIterable, Identifiable {
     case first = "First night"
-    case week = "Seven nights in a row"
+    case threeInARow = "3 nights in a row"
+    case week = "7 nights in a row"
+    case ten = "10 nights"
+    case fortnight = "14 nights in a row"
     case hours = "100 hours"
     case month = "One month together"
+    case thirtyInARow = "30 nights in a row"
+    case fifty = "50 nights"
+    case fiveHundredHours = "500 hours"
+    case hundred = "100 nights"
+    case thousandHours = "1000 hours"
+    case oneEighty = "180 nights"
+    case year = "365 nights"
     case travel = "First travel night"
     case perfect = "Perfect score"
-    case hundred = "100 nights"
     var id: Self { self }
+
+    static let nightGoals: [Badge: Int] = [
+        .first: 1, .ten: 10, .month: 30, .fifty: 50, .hundred: 100, .oneEighty: 180, .year: 365
+    ]
 }
 
 struct Milestones {
@@ -98,6 +111,8 @@ struct Milestones {
                 earned[.travel] = min(earned[.travel] ?? day, day)
             }
         }
+        let streakGoals: [Int: Badge] = [3: .threeInARow, 7: .week, 14: .fortnight, 30: .thirtyInARow]
+        let hourGoals: [Int: Badge] = [100: .hours, 500: .fiveHundredHours, 1000: .thousandHours]
         var run = 0
         var best = [String: Int]()
         for night in archive.nights where night.minutes > 0 && night.provisional != true {
@@ -107,11 +122,11 @@ struct Milestones {
             longest = max(longest, run)
             nights += 1
             minutes += night.minutes
-            if nights == 1 { earned[.first] = day }
-            if nights == 30 { earned[.month] = day }
-            if nights == 100 { earned[.hundred] = day }
-            if run == 7 && earned[.week] == nil { earned[.week] = day }
-            if minutes >= 6000 && earned[.hours] == nil { earned[.hours] = day }
+            for (badge, goal) in Badge.nightGoals where nights == goal { earned[badge] = day }
+            if let badge = streakGoals[run], earned[badge] == nil { earned[badge] = day }
+            for (hours, badge) in hourGoals where minutes >= hours * 60 && earned[badge] == nil {
+                earned[badge] = day
+            }
             if let score = night.score {
                 if score == 100 && earned[.perfect] == nil { earned[.perfect] = day }
                 let scale = night.scoreName ?? "myAir"

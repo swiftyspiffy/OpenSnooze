@@ -73,12 +73,13 @@ extension Night {
         var id: Date { start }
     }
 
-    func therapyHours(zone: String) -> [TherapyHour] {
+    func therapyHours(zone: String, displayZone: TimeZone? = nil) -> [TherapyHour] {
         guard let window = SleepWindow(day: day, timeZone: zone, adjustment: noonAdjustment) else { return [] }
         let spans = window.merged(recordedIntervals)
         guard let first = spans.first, let last = spans.last else { return [] }
-        let base = window.interval.start
-        var start = base.addingTimeInterval(floor(first.start.timeIntervalSince(base) / 3600) * 3600)
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = displayZone ?? TimeZone(identifier: zone) ?? .current
+        var start = calendar.dateInterval(of: .hour, for: first.start)?.start ?? first.start
         var result: [TherapyHour] = []
         while start < last.end {
             let hour = DateInterval(start: start, duration: 3600)

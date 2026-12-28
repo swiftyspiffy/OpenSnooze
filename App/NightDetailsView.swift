@@ -3,14 +3,14 @@ import Charts
 
 struct NightDetailsLink: View {
     let night: Night
-    let zone: String
+    let reportZone: String
     let isAirSense: Bool
 
     var body: some View {
         let details = NightDetails(night)
         if !details.readings.isEmpty || night.traces?.isEmpty == false || !night.intervals.isEmpty {
             NavigationLink {
-                NightReadings(night: night, zone: zone, isAirSense: isAirSense, details: details)
+                NightReadings(night: night, reportZone: reportZone, isAirSense: isAirSense, details: details)
             } label: {
                 NightDetailsSummary(details: details)
                     .panel()
@@ -24,11 +24,13 @@ struct NightDetailsLink: View {
 
 private struct NightReadings: View {
     let night: Night
-    let zone: String
+    let reportZone: String
     let isAirSense: Bool
     @State private var signal = ""
     @State private var focus: Date?
     let details: NightDetails
+    @Environment(\.timeZone) private var localTimeZone
+    private var zone: String { localTimeZone.identifier }
 
     var body: some View {
         List {
@@ -53,7 +55,7 @@ private struct NightReadings: View {
                         .font(.callout).foregroundStyle(Color.detailText)
                 }
             }
-            let hours = night.therapyHours(zone: zone)
+            let hours = night.therapyHours(zone: reportZone, displayZone: localTimeZone)
             if !hours.isEmpty {
                 Section {
                     Chart(hours) { hour in
@@ -74,7 +76,7 @@ private struct NightReadings: View {
                     .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) { _ in
                         AxisValueLabel(format: .dateTime.hour().minute()).foregroundStyle(Color.detailText)
                     } }
-                    .environment(\.timeZone, TimeZone(identifier: zone) ?? .gmt)
+                    .environment(\.timeZone, localTimeZone)
                     .frame(height: 145).padding(.vertical, 8)
                 } header: { Text("Therapy minutes by hour") } footer: {
                     Text("Each bar counts the minutes of recorded therapy in that hour. Only sessions with a start and end time are included.")
@@ -127,7 +129,7 @@ struct NightDetailsSummary: View {
                 Spacer(minLength: 4)
                 Image(systemName: "chevron.right").accessibilityHidden(true)
             }
-            .font(.callout.weight(.semibold)).foregroundStyle(Color.lagoon)
+            .font(.callout.weight(.semibold)).foregroundStyle(.primary)
         }
         .multilineTextAlignment(.leading)
     }

@@ -61,7 +61,7 @@ extension Trend {
         case .summary(.leak):
             String(localized: "Air escaping around the mask or through your mouth. The nightly number is the 95th percentile. For 95% of the recorded time the leak was at or below this amount.")
         case .totalLeak:
-            String(localized: "Total leak includes air flowing through the mask vent. This report uses the 95th percentile of recorded averages.")
+            String(localized: "Total leak includes the mask vent. Compare it with your own readings for the same mask.")
         case .summary(.mask):
             String(localized: "How many times your mask went on and off. One pair can mean you wore it from the start of therapy until you finished.")
         case .summary(.score):
@@ -79,7 +79,7 @@ struct ChartGuide {
 
     let lines: [Double]
     let title: String
-    let explanation: String
+    let explanation: String?
     let source: Source?
 
     /// Compare the displayed value at the same precision as the chart label.
@@ -110,7 +110,7 @@ struct ChartGuide {
         case .summary(.events):
             lines = [5]
             title = String(localized: "Adult reference · under 5 events/hour")
-            explanation = String(localized: "Your machine estimates breathing events per hour of therapy. The line comes from adult sleep studies. Your care team may set a different goal.")
+            explanation = nil
             source = .ahi
         case .summary(.leak) where airSense || archive.source == MyAirImport.source || archive.source == MyAirAccount.source:
             lines = [24, 36]
@@ -131,7 +131,7 @@ struct ChartGuide {
             guard values.count > 1, let average = trend.average(values) else { return nil }
             lines = [average]
             title = String(localized: "Your average · ") + trend.format(average)
-            explanation = trend == .totalLeak ? String(localized: "Total leak includes the mask vent. Compare it with your own readings for the same mask.") : String(localized: "This line shows your average for the displayed period. It’s for comparison only.")
+            explanation = nil
             source = nil
         }
     }

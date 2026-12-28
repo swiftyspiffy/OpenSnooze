@@ -5,6 +5,7 @@ struct NightComparison: View {
     @State var first: Night
     @State var second: Night
     @State private var exploring = false
+    @Environment(\.timeZone) private var localTimeZone
     @State private var picking: Side?
     @Environment(\.dynamicTypeSize) private var type
     @Environment(\.dismiss) private var dismiss
@@ -47,7 +48,9 @@ struct NightComparison: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.keyboardShortcut(.cancelAction) }
             }
         }
-        .diagnosticCover(isPresented: $exploring) { SignalExplorer(archive: archive, nights: [first, second]) }
+        .diagnosticCover(isPresented: $exploring) {
+            SignalExplorer(archive: archive, nights: [first, second], zone: localTimeZone.identifier).id(localTimeZone)
+        }
         .diagnosticSheet(item: $picking) { side in
             NightPicker(title: String(localized: "Choose a night"), nights: archive.nights,
                         selected: side == .first ? first.day : second.day) { night in

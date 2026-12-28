@@ -101,16 +101,14 @@ struct SetupAction: View {
     let title: String
     let icon: String
     let perform: () -> Void
-    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         Button(action: perform) {
             Label(title, systemImage: icon).font(.headline).multilineTextAlignment(.center)
-                .foregroundStyle(scheme == .dark ? Color.dusk : .white)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, minHeight: 30)
         }
-        .buttonStyle(.borderedProminent).controlSize(.large).tint(.lagoon)
+        .primaryAction().controlSize(.large)
     }
 }
 

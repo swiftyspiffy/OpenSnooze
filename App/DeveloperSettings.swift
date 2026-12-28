@@ -159,7 +159,7 @@ struct DeveloperSettings: View {
             } label: {
                 Label(active ? String(localized: "Stop recording") : String(localized: "Start recording"), systemImage: active ? "stop.fill" : "record.circle")
                     .font(.headline).frame(maxWidth: .infinity, minHeight: 32)
-            }.buttonStyle(.borderedProminent).tint(.seafoam).foregroundStyle(Color.dusk)
+            }.primaryAction()
         }.padding(.vertical, 10)
     }
 }

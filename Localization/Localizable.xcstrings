@@ -7373,6 +7373,88 @@
         }
       }
     },
+    "%lld of %lld nights": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld от %lld нощи"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld von %lld Nächten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld nights"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de %lld noches"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld yötä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld nuits sur %lld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld notti su %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld 晩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld일"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de %lld noites"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld из %lld ночей"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld із %lld ночей"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld 晚"
+          }
+        }
+      }
+    },
     "%lld of %lld nights with a value · %@": {
       "localizations": {
         "bg": {
@@ -7533,170 +7615,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 的 %lld 检查的步骤"
-          }
-        }
-      }
-    },
-    "%lld of 100 nights": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld от 100 нощи"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld von 100 Nächten"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld of 100 nights"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld de 100 noches"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 100 yöstä"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld de 100 nuits"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld di 100 notti"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "100泊のうち%lld"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "100개의 밤 중 %lld번"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld de 100 noites"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld из 100 ночей"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld з 100 ночей"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在100个夜晚中，%lld"
-          }
-        }
-      }
-    },
-    "%lld of 30 nights": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld от 30 нощи"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld von 30 Nächten"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld of 30 nights"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld de 30 noches"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 30 yötä"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld de 30 nuits"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld di 30 notti"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "30日の%lld日"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 30일 밤"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld de 30 noites"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld из 30 ночей"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld з 30 ночей"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在30个晚上%lld"
           }
         }
       }
@@ -10565,6 +10483,89 @@
         }
       }
     },
+    "10 nights": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 нощи"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 Nächte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 nights"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 noches"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 yötä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 nuits"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 notti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10晩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10일 밤"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 noites"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 ночей"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 ночей"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 晚"
+          }
+        }
+      }
+    },
     "100 hours": {
       "extractionState": "manual",
       "localizations": {
@@ -10727,6 +10728,89 @@
           "stringUnit": {
             "state": "translated",
             "value": "100 晚"
+          }
+        }
+      }
+    },
+    "1000 hours": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1000 часа"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1000 Stunden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1000 hours"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1000 horas"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1000 tuntia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1000 heures"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1000 ore"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1000時間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1000시간"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1000 horas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1000 часов"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1000 годин"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1000 小时"
           }
         }
       }
@@ -10977,6 +11061,89 @@
         }
       }
     },
+    "14 nights in a row": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14 поредни нощи"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14 Nächte in Folge"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14 nights in a row"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14 noches seguidas"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14 yötä peräkkäin"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14 nuits consécutives"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14 notti di fila"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14夜連続"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14일 연속 사용"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14 noites seguidas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14 ночей подряд"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14 ночей поспіль"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连续 14 晚"
+          }
+        }
+      }
+    },
     "15 minutes": {
       "localizations": {
         "bg": {
@@ -11055,6 +11222,172 @@
           "stringUnit": {
             "state": "translated",
             "value": "15分钟"
+          }
+        }
+      }
+    },
+    "180 nights": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180 нощи"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180 Nächte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180 nights"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180 noches"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180 yötä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180 nuits"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180 notti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180晩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180일 밤"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180 noites"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180 ночей"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180 ночей"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180 晚"
+          }
+        }
+      }
+    },
+    "3 nights in a row": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 поредни нощи"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 Nächte in Folge"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 nights in a row"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 noches seguidas"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 yötä peräkkäin"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 nuits consécutives"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 notti di fila"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3夜連続"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3일 연속 사용"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 noites seguidas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 ночи подряд"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 ночі поспіль"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连续 3 晚"
           }
         }
       }
@@ -11138,6 +11471,89 @@
           "stringUnit": {
             "state": "translated",
             "value": "30 天"
+          }
+        }
+      }
+    },
+    "30 nights in a row": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 поредни нощи"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 Nächte in Folge"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 nights in a row"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 noches seguidas"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 yötä peräkkäin"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 nuits consécutives"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 notti di fila"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30夜連続"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30일 연속 사용"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 noites seguidas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 ночей подряд"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 ночей поспіль"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连续 30 晚"
           }
         }
       }
@@ -11307,6 +11723,89 @@
         }
       }
     },
+    "365 nights": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "365 нощи"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "365 Nächte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "365 nights"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "365 noches"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "365 yötä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "365 nuits"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "365 notti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "365晩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "365일 밤"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "365 noites"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "365 ночей"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "365 ночей"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "365 晚"
+          }
+        }
+      }
+    },
     "4-digit code": {
       "localizations": {
         "bg": {
@@ -11467,6 +11966,172 @@
           "stringUnit": {
             "state": "translated",
             "value": "5 分钟"
+          }
+        }
+      }
+    },
+    "50 nights": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 нощи"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 Nächte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 nights"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 noches"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 yötä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 nuits"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 notti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50晩"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50일 밤"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 noites"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 ночей"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 ночей"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 晚"
+          }
+        }
+      }
+    },
+    "500 hours": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 часа"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 Stunden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 hours"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 horas"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 tuntia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 heures"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 ore"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500時間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500시간"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 horas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 часов"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 годин"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 小时"
           }
         }
       }
@@ -11795,6 +12460,89 @@
           "stringUnit": {
             "state": "translated",
             "value": "7个小时 · OpenSnooze 估算值"
+          }
+        }
+      }
+    },
+    "7 nights in a row": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 поредни нощи"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 Nächte in Folge"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 nights in a row"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 noches seguidas"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 yötä peräkkäin"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 nuits consécutives"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 notti di fila"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7夜連続"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7일 연속 사용"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 noites seguidas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 ночей подряд"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 ночей поспіль"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连续 7 晚"
           }
         }
       }
@@ -58465,6 +59213,88 @@
         }
       }
     },
+    "Dates follow the source report. Times use your device’s time zone.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Датите следват оригиналния отчет. Часовете се показват в часовата зона на устройството ви."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Daten entsprechen dem ursprünglichen Bericht. Uhrzeiten werden in der Zeitzone deines Geräts angezeigt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dates follow the source report. Times use your device’s time zone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las fechas corresponden al informe original. Las horas se muestran en la zona horaria de tu dispositivo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Päivämäärät ovat alkuperäisestä raportista. Kellonajat näytetään laitteesi aikavyöhykkeen mukaan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les dates proviennent du rapport d’origine. Les heures sont affichées dans le fuseau horaire de votre appareil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le date corrispondono al report originale. Gli orari seguono il fuso orario del dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日付は元のレポートに従います。時刻はデバイスのタイムゾーンで表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "날짜는 원본 보고서를 따릅니다. 시간은 기기의 시간대로 표시됩니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As datas seguem o relatório original. As horas são exibidas no fuso horário do dispositivo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Даты взяты из исходного отчёта. Время указано в часовом поясе устройства."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дати взято з початкового звіту. Час указано в часовому поясі пристрою."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日期以原始报告为准。时间按设备所在时区显示。"
+          }
+        }
+      }
+    },
     "Day AHI": {
       "localizations": {
         "bg": {
@@ -88616,88 +89446,6 @@
         }
       }
     },
-    "Leak is the nightly 95th percentile. A dash means the source supplied no value.": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Изтичането е нощният 95-ти процентил. Тире означава, че източникът не е предоставил стойност."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Leckage ist das 95. Perzentil der Nacht. Ein Strich bedeutet, dass kein Wert vorliegt."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leak is the nightly 95th percentile. A dash means the source supplied no value."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La fuga es el percentil 95 nocturno. Un guion significa que la fuente no proporcionó ningún valor."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vuoto on yön 95. persentiili. Viiva tarkoittaa, että lähde ei toimittanut arvoa."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La fuite est le 95e percentile quotidien. Un tiret indique que la source n'a fourni aucune valeur."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La perdita d'aria è il 95° percentile notturno. Un trattino indica che la sorgente non ha fornito alcun valore."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "漏れは、夜間の95パーセンタイル値です。ハイフンは、データソースが値を供給していないことを意味します。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "누출은 밤간의 95번째 백분위수입니다. 대시(-)는 해당 값이 제공되지 않았음을 의미합니다."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O vazamento é o percentil 95 noturno. Um traço indica que a fonte não forneceu nenhum valor."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Утечка – это ежедневный 95-й процентиль. Тире означает, что источник не предоставил значение."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Протікання – це щоденний 95-й процентиль. Риска означає, що джерело не надало значення."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "呼吸漏气是每日的第 95 个百分位数。 连字符表示数据源未提供任何数值。"
-          }
-        }
-      }
-    },
     "Leak max": {
       "extractionState": "manual",
       "localizations": {
@@ -109333,88 +110081,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "午后分开 · 从第一份报告中泄漏的利率"
-          }
-        }
-      }
-    },
-    "Noon to noon in %@. Therapy uses recorded intervals only. Sleep stages come from the selected Health source. In-bed samples are omitted because they can overlap other stages.": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "От обяд до обяд в %@Лечението използва само записвани интервали. Стадиите на съня идват от избрания източник на здраве."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mittag bis Mittag in %@. Die Therapie verwendet nur aufgezeichnete Intervalle. Die Schlafphasen stammen aus der ausgewählten Gesundheitsquelle."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Noon to noon in %@. Therapy uses recorded intervals only. Sleep stages come from the selected Health source. In-bed samples are omitted because they can overlap other stages."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entre el mediodía y el mediodía en %@. La terapia utiliza sólo intervalos registrados. Las etapas del sueño provienen de la fuente de salud seleccionada."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kesäpäivästä keskipäivään %@:ssa. Hoitoon käytetään vain tallennettuja väliajoja. Nukuvaiheet tulevat valitusta terveyslähteestä."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De midi à midi dans %@La thérapie utilise uniquement des intervalles enregistrés. Les phases du sommeil proviennent de la source de santé sélectionnée. Les échantillons dans le lit sont omis car ils peuvent se chevaucher sur d'autres phases."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Da mezzogiorno a mezzogiorno %@.La terapia utilizza solo intervalli registrati.Le fasi del sonno provengono dalla fonte selezionata Salute.I campioni in letto vengono omessi perché possono sovrapporre altre fasi."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@年中午から中午まで.治療は記録された間隔のみを使用します.睡眠段階は選択された健康源から来ています.ベッド内のサンプルは他の段階が重なり合っているため省略されます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "낮부터 낮까지 %@.치료는 기록된 간격만 사용 합니다. 잠 단계 는 선택 된 건강 자료에서 나온다. 침대에 있는 샘플은 다른 단계가 겹칠 수 있기 때문에 생략됩니다."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No meio-dia a meio-dia em %@. a terapia usa apenas intervalos gravados. os estágios do sono vêm da fonte selecionada de Saúde. as amostras na cama são omitidas porque podem se sobrepor a outras fases."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "С полудня до полудня в %@. В терапии используются только записанные интервалы. Стадии сна поступают из выбранного источника здоровья."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "У %@ році терапія використовує лише записані інтервали. Стадії сну беруться з обраного джерела здоров'я."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@年中午至中午.治疗仅使用记录的间隔.睡眠阶段来自选择的健康来源.因为它们可以重叠其他阶段，因此在床上的样本被遗漏。"
           }
         }
       }
@@ -151960,89 +152626,6 @@
         }
       }
     },
-    "Seven nights in a row": {
-      "extractionState": "manual",
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Седем нощи подред"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sieben Nächte in Folge"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seven nights in a row"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Siete noches seguidas"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seitsemän yötä peräkkäin"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sept nuits consécutives"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sette notti di fila"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "7日間連続"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "7일 연속 사용 기록"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sete noites seguidas"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Семь ночей подряд"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сім ночей поспіль"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "连续七个晚上"
-          }
-        }
-      }
-    },
     "Share PDF": {
       "localizations": {
         "bg": {
@@ -169295,88 +169878,6 @@
         }
       }
     },
-    "The date is the reporting day supplied by the source. A night can include multiple sessions. Usage measures therapy time. Event times use the export’s time zone.": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Датата е датата на докладване, предоставена от източника. Една нощ може да включва няколко терапевтични сесии. Използване измерва времето на терапията. Времената на събитията използват часовата зона на износ."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das Datum ist der von der Quelle angegebene Berichtstag. Eine Nacht kann mehrere Therapie-Sitzungen umfassen."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The date is the reporting day supplied by the source. A night can include multiple sessions. Usage measures therapy time. Event times use the export’s time zone."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La fecha es el día del informe proporcionado por la fuente. Una noche puede incluir múltiples sesiones de terapia."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Päivä on lähteen toimittama raportointipäivä. Yö voi sisältää useita terapiatilanteita. Käyttö mittaa terapian aikaa. Tapahtumatilanteet käyttävät vientien aikavyöriä."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La date est le jour du rapport fourni par la source. Une nuit peut inclure plusieurs séances de thérapie."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La data è il giorno di segnalazione fornito dalla fonte. Una notte può includere più sessioni di terapia. L'uso misura il tempo di terapia. Gli orari degli eventi utilizzano il fuso orario di esportazione."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "日付は、情報源から提供された報告日である.一晩には複数のセッションを含むことができる.使用測定療法時間.イベント時刻は輸出時間帯を使用します。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "날짜는 출처에 의해 제공된 보고 날이다. 한 밤에는 여러 가지 치료 세션이 포함될 수 있습니다. 사용 측정 치료 시간. 이벤트 시간은 수출 시간대를 사용합니다."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A data é o dia do relatório fornecido pela fonte. Uma noite pode incluir várias sessões de terapia."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Дата - это отчетный день, предоставленный источником. Ночь может включать в себя несколько сеансов терапии."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Дата - це день звітності, наданий джерелом. Ніч може включати в себе кілька сеансів терапії."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "日期是消息来源提供的报告日期。一个夜晚可能包括多次治疗。使用量治疗时间.事件时间使用出口时区。"
-          }
-        }
-      }
-    },
     "The feedback service isn’t available. Your message is still here. Copy it to keep a backup.": {
       "localizations": {
         "bg": {
@@ -172658,88 +173159,6 @@
         }
       }
     },
-    "Therapy time is machine use. Ask your doctor before changing therapy.": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Времето за терапия е времето, през което използвате апарата. Консултирайте се с Вашия лекар, преди да промените настройките."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Therapiezeit ist die Nutzungsdauer des Geräts. Fragen Sie Ihren Arzt, bevor Sie die Therapie ändern."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Therapy time is machine use. Ask your doctor before changing therapy."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El tiempo de terapia es el tiempo que usa el aparato. Consulte a su médico antes de cambiar la terapia."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hoidon kesto on laitteen käyttöaika. Kysy lääkäriltäsi ennen hoidon muuttamista."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Durée de la thérapie : temps d'utilisation de l'appareil. Demandez à votre médecin avant de modifier votre traitement."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il tempo di terapia indica quanto usi l'apparecchio. Chieda al suo medico prima di modificare la terapia."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "治療時間とは、CPAPの使用時間です。治療内容を変更する前に、必ず医師にご相談ください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "치료 시간은 기기 사용 시간입니다. 치료 방법을 바꾸기 전에 의사 선생님과 상담하세요."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tempo de terapia é o uso do aparelho. Consulte seu médico antes de alterar a terapia."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Время терапии – это время работы аппарата. Пожалуйста, проконсультируйтесь с врачом, прежде чем изменять настройки терапии."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Час терапії – це час використання апарату. Порадьтеся з лікарем, перш ніж змінювати режим терапії."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "治疗时长是机器的使用时间。请在更改治疗方案前咨询您的医生。"
-          }
-        }
-      }
-    },
     "Therapy time measures machine use. Talk to your doctor before making medical decisions or changing therapy.": {
       "localizations": {
         "bg": {
@@ -172982,6 +173401,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "治疗时长 · 部分"
+          }
+        }
+      }
+    },
+    "Therapy uses recorded intervals only. Sleep stages come from the selected Health source. In-bed samples are omitted because they can overlap other stages.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Терапията включва само записани интервали. Фазите на съня са от избрания източник в „Здраве“. Данните за времето в леглото са пропуснати, тъй като могат да се припокриват с други фази."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für die Therapie zählen nur aufgezeichnete Intervalle. Die Schlafphasen stammen aus der gewählten Health-Quelle. Bettzeiten werden ausgelassen, da sie sich mit anderen Phasen überschneiden können."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Therapy uses recorded intervals only. Sleep stages come from the selected Health source. In-bed samples are omitted because they can overlap other stages."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La terapia solo incluye los intervalos registrados. Las fases del sueño proceden de la fuente de Salud seleccionada. Se omite el tiempo en cama porque puede coincidir con otras fases."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoitoon lasketaan vain tallennetut jaksot. Univaiheet tulevat valitusta Terveys-apin lähteestä. Vuoteessaoloaika jätetään pois, koska se voi olla päällekkäinen muiden vaiheiden kanssa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuls les intervalles enregistrés sont pris en compte pour le traitement. Les phases de sommeil proviennent de la source choisie dans Santé. Le temps passé au lit est exclu, car il peut chevaucher d’autres phases."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La terapia include solo gli intervalli registrati. Le fasi del sonno provengono dalla fonte selezionata in Salute. Il tempo a letto viene escluso perché può sovrapporsi ad altre fasi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療には記録された区間のみを使用します。睡眠ステージは「ヘルスケア」で選択したソースに基づきます。就床時間は他のステージと重なる場合があるため除外されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 시간에는 기록된 구간만 포함됩니다. 수면 단계는 건강 앱에서 선택한 출처를 따릅니다. 침대에 있는 시간은 다른 단계와 겹칠 수 있어 제외됩니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A terapia inclui apenas os intervalos registrados. Os estágios do sono vêm da fonte selecionada no app Saúde. O tempo na cama é omitido porque pode se sobrepor a outros estágios."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для терапии учитываются только записанные интервалы. Фазы сна берутся из выбранного источника в приложении «Здоровье». Время в постели исключено, поскольку оно может пересекаться с другими фазами."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для терапії враховуються лише записані інтервали. Фази сну беруться з вибраного джерела в програмі «Здоров’я». Час у ліжку виключено, бо він може збігатися з іншими фазами."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治疗仅统计已记录的时段。睡眠阶段来自在“健康”中选定的数据源。卧床时间可能与其他阶段重叠，因此不计入。"
           }
         }
       }
@@ -175278,88 +175779,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "这家图书馆将您选择的更新发送到您的智能家，使用MQTT。"
-          }
-        }
-      }
-    },
-    "This line shows your average for the displayed period. It’s for comparison only.": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Тази линия показва средната ви стойност за показания период."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Diese Zeile zeigt Ihren Durchschnitt für den angezeigten Zeitraum an."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This line shows your average for the displayed period. It’s for comparison only."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esta línea muestra su promedio para el período mostrado."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tämä rivi näyttää keskiarvon näytetyn ajanjakson osalta."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cette ligne montre votre moyenne pour la période affichée."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Questa riga mostra la tua media per il periodo visualizzato."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "この行は表示された期間における平均値を表示します 比較のみです。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이 줄은 표시된 기간의 평균을 나타냅니다. 그것은 비교용입니다."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esta linha mostra a sua média para o período exibido."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Эта строка показывает ваш средний показатель за отображаемый период."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ця рядка показує ваш середній за показаний період."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "此行显示您在显示期间的平均值。仅用于比较。"
           }
         }
       }
@@ -178488,88 +178907,6 @@
         }
       }
     },
-    "Times in %@. Bars show intervals with both a start and an end in the report.": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Времето е %@ г. В статията се показват интервали с начало и край."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zeitzone: %@. Balken zeigen Zeiträume mit Beginn und Ende im Bericht."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Times in %@. Bars show intervals with both a start and an end in the report."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tiempos en %@. Las barras muestran intervalos con un comienzo y un final en el informe."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aika vuonna %@. Barsissa on raportin alku- ja loppupuolet."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Temps dans %@. Les barres affichent des intervalles avec un début et une fin dans le rapport."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tempo in %@. Le barre mostrano gli intervalli con sia un inizio che una fine nel rapporto."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@年のタイムズ。バーは報告の始まりと終わりの両方の間隔を示します。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@년의 시간. 바는 보고서의 시작과 끝을 모두 가진 간격을 보여줍니다."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tempos em %@. As barras mostram intervalos com início e fim no relatório."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Время в %@ году. В барах показываются интервалы с началом и концом в отчете."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Час у %@ році. Бари показують інтервалу з початком і завершенням у звіті."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "时间在%@年。条目显示了报告中开始和结束的间隔。"
-          }
-        }
-      }
-    },
     "Times in %@. Shares only times and any enabled machine ID and type. No readings.": {
       "localizations": {
         "bg": {
@@ -179715,88 +180052,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "总呼吸漏气包括通过呼吸面罩排气口的空气流动。 此报告使用五分钟平均值的第 95 个百分位数。"
-          }
-        }
-      }
-    },
-    "Total leak includes air flowing through the mask vent. This report uses the 95th percentile of recorded averages.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Total leak includes air flowing through the mask vent. This report uses the 95th percentile of recorded averages."
-          }
-        },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Общо изтичане: Включва въздуха, който излиза през отвора на маската. Този отчет използва 95-тия процентил от средните стойности, които са записани."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Gesamtleckage umfasst die Luft, die durch die Maskenöffnung strömt. Der Bericht zeigt das 95. Perzentil der aufgezeichneten Mittelwerte."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fuga total incluye el aire que sale por la válvula de la máscara. Este informe usa el percentil 95 de los promedios registrados."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kokonaisvuoto sisältää maskin poistoaukon kautta virtaavan ilman. Raportissa käytetään tallennettujen keskiarvojen 95. persentiiliä."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La fuite totale comprend l’air qui sort par l’évent du masque. Ce rapport utilise le 95e percentile des moyennes enregistrées."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Perdita totale include l'aria che fuoriesce dalla valvola della mascherina. Questo rapporto utilizza il 95° percentile delle medie registrate."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "総漏れには、マスクからの空気の排出も含まれます。このレポートでは、記録された平均値の95パーセンタイルを使用しています。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "총 누설량에는 마스크 벤트로 새는 공기가 포함됩니다. 이 보고서는 기록된 평균값의 95번째 백분위수를 사용합니다."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vazamento total inclui o ar que sai pela ventilação da máscara. Este relatório usa o percentil 95 das médias registradas."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Общая утечка включает воздух, выходящий через вентиляционное отверстие маски. В отчёте используется 95-й процентиль записанных средних значений."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Загальний витік включає повітря, яке виходить через отвір у масці. У цьому звіті використовуються дані, що відповідають 95-му процентилю середніх значень."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "总漏气量包括通过面罩排气孔的气流。本报告采用所记录平均值的第 95 百分位数。"
           }
         }
       }
@@ -200154,88 +200409,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的设备没有及时响应。走近，再试一次。"
-          }
-        }
-      }
-    },
-    "Your machine estimates breathing events per hour of therapy. The line comes from adult sleep studies. Your care team may set a different goal.": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Вашето устройство оценява броя на дихателните събития на час терапия. Линията е базирана на изследвания на съня при възрастни. Вашият екип за грижи може да определи различна цел."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ihr Gerät schätzt Atemereignisse pro Stunde der Therapie. Die Linie stammt aus Erwachsenen Schlafstudien."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your machine estimates breathing events per hour of therapy. The line comes from adult sleep studies. Your care team may set a different goal."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Su dispositivo estima los eventos respiratorios por hora de terapia. La línea proviene de estudios de sueño de adultos."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Laitteesi arvioi hengitystapahtumia terapiatuntia kohti. Luku on peräisin aikuisten unirekistereistä. Hoitotiimisi voi asettaa eri tavoitteen."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Votre appareil estime les événements respiratoires par heure de thérapie. La ligne vient d'études sur le sommeil chez les adultes."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il tuo dispositivo stima gli eventi respiratori per ora di terapia. La linea proviene da studi sul sonno degli adulti."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "デバイスは、1時間あたりの治療時間における呼吸イベントの推定値を算出します。この数値は、成人向けの睡眠研究に基づいています。医療チームが異なる目標を設定している場合があります。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이 기기는 치료 후 한 시간당 호흡 현상을 추정합니다. 이 줄은 성인 수면 연구에서 나온 것입니다."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O seu dispositivo estima os eventos respiratórios por hora de terapia. A linha vem de estudos de sono adulto."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ваше устройство оценивает количество эпизодов дыхания в час терапии. Данные взяты из исследований сна у взрослых. Ваша медицинская команда может установить другой целевой показатель."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ваш пристрій оцінює кількість дихальних рухів на годину терапії. Ця лінія взята з досліджень сну у дорослих. Ваша медична команда може встановити інший цільовий показник."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的设备估计每一个治疗小时的呼吸事件。这一线来自成人睡眠研究。你的护理团队可能设定了不同的目标。"
           }
         }
       }

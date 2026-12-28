@@ -175,7 +175,7 @@ private struct HomeAssistantIntegrationLinks: View {
                 Image(systemName: "book")
                 Text("Setup guide")
             }
-            .foregroundStyle(Color.lagoon).frame(minHeight: 44)
+            .foregroundStyle(.primary).frame(minHeight: 44)
         }
         .accessibilityHint("Opens the Home Assistant installation steps on GitHub.")
     }
@@ -504,7 +504,7 @@ private struct SessionHistoryView: View {
 
     @ViewBuilder
     private func preview(_ profile: MachineProfile, _ night: Night, _ settings: HomeSettings) -> some View {
-        let zone = night.originZone ?? profile.archive.zone
+        let zone = TimeZone.autoupdatingCurrent.identifier
         let spans = SessionHistory.intervals(night)
         Section {
             ForEach(spans.indices, id: \.self) { index in

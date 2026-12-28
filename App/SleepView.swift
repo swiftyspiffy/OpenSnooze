@@ -300,7 +300,7 @@ struct SleepLink: View {
                     }
                 }
             } footer: {
-                Text("Noon to noon in \(zone). Therapy uses recorded intervals only. Sleep stages come from the selected Health source. In-bed samples are omitted because they can overlap other stages.")
+                Text("Therapy uses recorded intervals only. Sleep stages come from the selected Health source. In-bed samples are omitted because they can overlap other stages.")
             }
         }
         .fitVerticalScroll()

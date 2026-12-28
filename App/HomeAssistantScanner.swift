@@ -46,7 +46,7 @@ struct HomeAssistantScanner: View {
                     } actions: {
                         if camera == .denied {
                             Button("Open Settings") { openURL(URL(string: UIApplication.openSettingsURLString)!) }
-                                .buttonStyle(.borderedProminent)
+                                .primaryAction()
                         }
                         Button("Enter manually") { dismiss() }
                     }

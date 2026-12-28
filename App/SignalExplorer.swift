@@ -100,11 +100,11 @@ struct SignalExplorer: View {
     private let wall: [GraphAxis]
     private var axes: [GraphAxis] { clockTime ? wall : elapsed }
 
-    init(archive: Archive, nights: [Night]) {
+    init(archive: Archive, nights: [Night], zone: String) {
         self.archive = archive
         self.nights = nights
-        elapsed = nights.map { GraphAxis($0, zone: archive.zone, clockTime: false) }
-        wall = nights.map { GraphAxis($0, zone: archive.zone, clockTime: true) }
+        elapsed = nights.map { GraphAxis($0, zone: zone, clockTime: false) }
+        wall = nights.map { GraphAxis($0, zone: zone, clockTime: true) }
     }
     private var domain: ClosedRange<Double> {
         let bounds = axes.map(\.limits)

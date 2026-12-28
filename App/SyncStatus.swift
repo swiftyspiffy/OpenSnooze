@@ -115,7 +115,7 @@ struct SaveNotice: View {
                                         Text("Restore the reports on this device to just before this import. This removes equipment entries for newly added machines. Copies already sent or synced can’t be recalled and may sync back.")
                                     }
                             }
-                        }.frame(minHeight: 44).font(.subheadline.bold()).tint(.seafoam)
+                        }.frame(minHeight: 44).font(.subheadline.bold()).tint(.white)
                     }
                 }
                 .foregroundStyle(.white).tint(.white)

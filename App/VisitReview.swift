@@ -1,7 +1,10 @@
 import SwiftUI
 
 extension VisitBookmark {
-    var label: String { day.iso + (time.map { " · " + clock($0, zone, seconds: true) + " " + zone } ?? "") }
+    var label: String {
+        let local = TimeZone.autoupdatingCurrent.identifier
+        return day.iso + (time.map { " · " + clock($0, local, seconds: true) + " " + local } ?? "")
+    }
 }
 
 struct BookmarkEditor: View {
@@ -17,7 +20,10 @@ struct BookmarkEditor: View {
         NavigationStack {
             List {
                 Section(day.label) {
-                    if let time { Text(clock(time, zone, seconds: true) + " · " + zone) }
+                    if let time {
+                        let local = TimeZone.autoupdatingCurrent.identifier
+                        Text(clock(time, local, seconds: true) + " · " + local)
+                    }
                     TextField("Question for my appointment", text: $question, axis: .vertical)
                         .lineLimit(2...5)
                     Button("Add bookmark") {

@@ -93,7 +93,7 @@ struct ReportInput: ViewModifier {
         if tool == .open || tool == .help { return true }
         guard let archive = library.archive else { return false }
         switch tool {
-        case .today: return archive.nights.contains { $0.day == Day(local: .now, zone: TimeZone(identifier: archive.zone) ?? .current) }
+        case .today: return archive.nights.contains { $0.day == Day(local: .now) }
         case .window: return supportsWindows && !archive.isSample
         case .compare: return archive.nights.count > 1
         case .machine: return library.book.machines.count > 1
@@ -111,10 +111,8 @@ struct ReportInput: ViewModifier {
             if library.nearby.enabled { library.nearby.syncNow() }
             library.showingNearby = true
         case .today:
-            if let archive = library.archive {
-                currentDay = Day(local: .now, zone: TimeZone(identifier: archive.zone) ?? .current).iso
-                selection = 0
-            }
+            currentDay = Day(local: .now).iso
+            selection = 0
         case .latest:
             if let day = library.archive?.latestUsable?.day { currentDay = day.iso; selection = 0 }
         case .machine:

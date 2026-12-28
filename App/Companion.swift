@@ -88,7 +88,7 @@ import UserNotifications
                 .modifier(HingeInput())
                 .environment(delegate.library.support)
                 .environment(delegate.library)
-                .tint(.lagoon).preferredColorScheme(theme.scheme)
+                .preferredColorScheme(theme.scheme)
         }
         .commands { ReportCommands() }
         .onChange(of: phase, initial: true) {
@@ -115,7 +115,7 @@ import UserNotifications
             if let report {
                 ProtectedRoot(library: delegate.library, settings: delegate.appLock, report: report)
                     .modifier(ReadingMode()).environment(delegate.library.support).environment(delegate.library)
-                    .tint(.lagoon).preferredColorScheme(theme.scheme)
+                    .preferredColorScheme(theme.scheme)
             }
         }
         .commandsRemoved()
@@ -123,7 +123,7 @@ import UserNotifications
         WindowGroup("Settings", id: "preferences", for: String.self) { _ in
             ProtectedRoot(library: delegate.library, settings: delegate.appLock, preferences: true)
                 .modifier(ReadingMode()).environment(delegate.library.support).environment(delegate.library)
-                .tint(.lagoon).preferredColorScheme(theme.scheme)
+                .preferredColorScheme(theme.scheme)
         }.commandsRemoved()
         #endif
     }
@@ -160,6 +160,7 @@ extension Color {
     static let chartIndigo = ink(light: UIColor(red: 0.30, green: 0.26, blue: 0.76, alpha: 1),
                                  dark: UIColor(red: 0.65, green: 0.66, blue: 1, alpha: 1))
 
+    static let actionFill = Color(red: 0.01, green: 0.40, blue: 0.39)
     static let lagoon = Color(uiColor: UIColor { traits in
         traits.userInterfaceStyle == .dark ? UIColor(red: 0.40, green: 0.89, blue: 0.80, alpha: 1)
                                            : UIColor(red: 0.01, green: 0.42, blue: 0.41, alpha: 1)
@@ -605,7 +606,7 @@ struct Welcome: View {
                 Button { library.support.count(.samplesOpened); library.archive = .example() } label: {
                     Label("Explore sample nights", systemImage: "sparkles")
                         .frame(maxWidth: .infinity, minHeight: roomy ? 36 : nil)
-                }.buttonStyle(.borderedProminent).tint(.seafoam).foregroundStyle(Color.dusk)
+                }.primaryAction()
                     .font(roomy ? .title3.bold() : .headline).controlSize(.large)
                     .frame(maxWidth: 460)
             }
@@ -617,7 +618,7 @@ struct Welcome: View {
             } label: {
                 Label("Help & feedback", systemImage: "questionmark.circle")
                     .font(.headline).frame(minHeight: 44)
-            }.tint(.seafoam)
+            }.tint(.white)
             Label("Reports stay here unless you sync or share them.", systemImage: "lock")
                 .font(roomy ? .subheadline : .footnote).foregroundStyle(.white.opacity(0.80)).padding(.horizontal, 6)
         }
@@ -721,7 +722,7 @@ private struct WelcomeSources: View {
             .frame(maxWidth: compact ? nil : .infinity, minHeight: roomy ? 54 : 44)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain).foregroundStyle(Color.seafoam)
+        .buttonStyle(.plain).foregroundStyle(.white)
         .accessibilityLabel(label)
     }
 
@@ -754,6 +755,18 @@ extension EnvironmentValues {
     @Entry var strongContrast = false
 }
 
+extension View {
+    func primaryAction() -> some View {
+        buttonStyle(.borderedProminent).tint(.actionFill).foregroundStyle(.white)
+    }
+}
+
+private struct AppToggleStyle: ToggleStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        Toggle(configuration).toggleStyle(.automatic).tint(.lagoon)
+    }
+}
+
 private struct ReadingMode: ViewModifier {
     @AppStorage("report.dense") private var dense = false
     @Environment(\.colorSchemeContrast) private var systemContrast
@@ -764,6 +777,8 @@ private struct ReadingMode: ViewModifier {
         let strong = contrast || systemContrast == .increased
         let compact = dense && !enabled && UIDevice.current.hasLargeDisplay
         content.controlSize(compact || (UIDevice.current.userInterfaceIdiom == .mac && !enabled) ? .small : .regular)
+            .tint(Color(uiColor: .label))
+            .toggleStyle(AppToggleStyle())
             .font(compact ? .subheadline : .body)
             .dynamicTypeSize((enabled ? DynamicTypeSize.xxLarge : .xSmall)...)
             .environment(\.strongContrast, strong)
@@ -845,7 +860,7 @@ struct SettingsView: View {
                     }
                     Section("About this data") {
                         DisclosureGroup("How are nights grouped?") {
-                            Text("The date is the reporting day supplied by the source. A night can include multiple sessions. Usage measures therapy time. Event times use the export’s time zone.")
+                            Text("Dates follow the source report. Times use your device’s time zone.")
                         }
                         DisclosureGroup("What does a dash mean?") {
                             Text("A dash means missing data. Averages include zeros and skip missing values.")
