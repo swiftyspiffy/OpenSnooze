@@ -104,7 +104,7 @@ import UserNotifications
                 WatchBridge.shared.retryRemoval()
                 HomeHub.shared.resume()
                 delegate.library.collectNights()
-                delegate.library.microMonitor.checkWhileActive()
+                if delegate.library.machineArea == nil { delegate.library.microMonitor.checkWhileActive() }
                 delegate.library.refreshMissing()
                 NotificationSettings.shared.refreshBedtime()
                 delegate.library.airSense.resume()
@@ -424,7 +424,7 @@ struct Root: View {
         }
         .diagnosticSheet(item: $library.connection, onDismiss: {
             library.walkthrough = nil
-            library.findMicro = false
+            library.findMachine = nil
             library.cardURL = nil
             library.cardDrop = nil
             library.screenshotDrop = []

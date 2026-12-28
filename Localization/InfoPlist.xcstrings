@@ -505,79 +505,79 @@
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Местоположението ви при отворено приложение помага да предложим домашния или пътния апарат за липсващ отчет."
+            "value": "Докато приложението е отворено, местоположението определя кое устройство да се използва за свързване и липсващи отчети – домашното или пътното."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bei geöffneter App anhand deines Standorts das Gerät für zu Hause oder unterwegs für einen fehlenden Bericht vorschlagen."
+            "value": "Bei geöffneter App bestimmt dein Standort, ob für Verbindungen und fehlende Berichte das Gerät für zu Hause oder unterwegs verwendet wird."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use your location while the app is open to suggest your home or travel machine for a missing report."
+            "value": "Use your location while the app is open to choose your home or travel machine for connections and missing reports."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usar tu ubicación con la app abierta para sugerir el equipo de casa o de viaje cuando falta un informe."
+            "value": "Usa tu ubicación mientras la app está abierta para elegir el equipo de casa o de viaje para las conexiones y los informes que faltan."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kun sovellus on auki, sijaintisi perusteella ehdotetaan koti- tai matkalaitetta puuttuvaa raporttia varten."
+            "value": "Kun sovellus on auki, sijaintisi perusteella valitaan koti- tai matkalaite yhteyksiä ja puuttuvia raportteja varten."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utiliser votre position quand l’app est ouverte pour suggérer l’appareil du domicile ou de voyage en cas de rapport manquant."
+            "value": "Lorsque l’app est ouverte, votre position permet de choisir l’appareil de domicile ou de voyage pour les connexions et les rapports manquants."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usa la posizione mentre l’app è aperta per suggerire l’apparecchio di casa o da viaggio se manca un rapporto."
+            "value": "Quando l’app è aperta, la posizione consente di scegliere il dispositivo di casa o da viaggio per le connessioni e i report mancanti."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "レポートがない場合に自宅用または旅行用の機器を提案するため、アプリを開いている間に位置情報を使用します。"
+            "value": "アプリを開いている間に位置情報を使い、接続や未取得のレポートの確認に使う自宅用または旅行用の機器を選びます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "보고서가 없을 때 가정용 또는 여행용 기기를 제안하기 위해 앱이 열려 있는 동안 위치를 사용합니다."
+            "value": "앱이 열려 있는 동안 위치를 사용하여 연결 및 누락된 보고서 확인에 사용할 가정용 또는 여행용 기기를 선택합니다."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usar sua localização com o app aberto para sugerir o aparelho de casa ou de viagem quando faltar um relatório."
+            "value": "Com o app aberto, sua localização ajuda a escolher o aparelho de casa ou de viagem para conexões e relatórios ausentes."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Определять местоположение при открытом приложении, чтобы при отсутствии отчёта предложить домашний или дорожный аппарат."
+            "value": "Пока приложение открыто, геопозиция помогает выбрать домашний или дорожный аппарат для подключения и поиска недостающих отчётов."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Визначати місцеперебування у відкритій програмі, щоб у разі відсутності звіту запропонувати домашній або дорожній апарат."
+            "value": "Поки програму відкрито, геопозиція допомагає вибрати домашній або дорожній апарат для підключень і пошуку відсутніх звітів."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 App 打开时使用你的位置，以便在缺少报告时推荐家用或旅行设备。"
+            "value": "在 App 打开时使用你的位置，为设备连接和缺失报告选择家用或旅行用设备。"
           }
         }
       }

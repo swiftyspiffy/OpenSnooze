@@ -196959,6 +196959,88 @@
         }
       }
     },
+    "Your home radius takes priority over the last machine used for connection shortcuts, Micro reconnection and missing reports.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За бързите връзки, повторното свързване с Micro и липсващите отчети радиусът около дома има предимство пред последното използвано устройство."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei Verbindungstasten, der Micro-Wiederverbindung und fehlenden Berichten hat der Radius um dein Zuhause Vorrang vor dem zuletzt verwendeten Gerät."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your home radius takes priority over the last machine used for connection shortcuts, Micro reconnection and missing reports."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El radio de casa tiene prioridad sobre el último equipo usado para los accesos directos de conexión, la reconexión del Micro y los informes que faltan."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kotialue on ensisijainen viimeksi käytettyyn laitteeseen nähden yhteyspikavalinnoissa, Micro-laitteen uudelleenyhdistämisessä ja puuttuvissa raporteissa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le rayon du domicile est prioritaire sur le dernier appareil utilisé pour les raccourcis de connexion, la reconnexion du Micro et les rapports manquants."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per le scorciatoie di connessione, la riconnessione del Micro e i report mancanti, il raggio di casa ha la precedenza sull’ultimo dispositivo usato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続ショートカット、Micro の再接続、未取得のレポートの確認では、最後に使った機器よりも自宅の半径設定が優先されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결 바로가기, Micro 재연결 및 누락된 보고서에는 마지막으로 사용한 기기보다 집 반경 설정이 우선합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O raio de casa tem prioridade sobre o último aparelho usado nos atalhos de conexão, na reconexão do Micro e nos relatórios ausentes."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для кнопок подключения, повторного подключения Micro и поиска недостающих отчётов радиус вокруг дома важнее последнего использованного аппарата."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для кнопок підключення, повторного підключення Micro та пошуку відсутніх звітів радіус навколо дому має перевагу над останнім використаним апаратом."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用连接快捷方式、重新连接 Micro 或查找缺失报告时，家庭半径设置优先于上次使用的设备。"
+          }
+        }
+      }
+    },
     "Your latest available results in one place.": {
       "localizations": {
         "bg": {

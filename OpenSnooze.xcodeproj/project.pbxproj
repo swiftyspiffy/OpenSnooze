@@ -1112,7 +1112,7 @@
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Read sleep stages and optional heart rate and blood oxygen to compare with therapy on this device. OpenSnooze never writes to Apple Health.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Read sleep stages and optional heart rate and blood oxygen to compare with therapy on this device. OpenSnooze never writes to Apple Health.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Find your nearby iPhone, iPad or Mac to sync reports, read HMS-CPAP reports or send selected events to your smart home.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Use your location while the app is open to suggest your home or travel machine for a missing report.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Use your location while the app is open to choose your home or travel machine for connections and missing reports.";
 				"INFOPLIST_KEY_NSSupportsLiveActivities[sdk=iphone*]" = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -1169,7 +1169,7 @@
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Read sleep stages and optional heart rate and blood oxygen to compare with therapy on this device. OpenSnooze never writes to Apple Health.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Read sleep stages and optional heart rate and blood oxygen to compare with therapy on this device. OpenSnooze never writes to Apple Health.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Find your nearby iPhone, iPad or Mac to sync reports, read HMS-CPAP reports or send selected events to your smart home.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Use your location while the app is open to suggest your home or travel machine for a missing report.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Use your location while the app is open to choose your home or travel machine for connections and missing reports.";
 				"INFOPLIST_KEY_NSSupportsLiveActivities[sdk=iphone*]" = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -1220,7 +1220,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 42P2RC3MX3;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -1321,7 +1321,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 42P2RC3MX3;
 				ENABLE_NS_ASSERTIONS = NO;

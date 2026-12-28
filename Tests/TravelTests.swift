@@ -134,3 +134,61 @@ private func travelReport(_ night: Night) -> Archive {
     book.remove(area.home)
     #expect(!area.valid(in: book))
 }
+
+@Test func nightShortcutsAndRecoveryUseTheSameHomeAndTravelProfiles() throws {
+    var book = MachineLibrary()
+    let home = Archive(source: AirSenseSummary.source, created: date.value, zone: "GMT",
+                       nights: [Night(day: date.advanced(-1), minutes: 420)])
+    try book.add(home, pairing: UUID())
+    try book.add(travelReport(microNight()))
+    let air = book.machines[0].id, micro = book.machines[1].id
+    let area = MachineArea(home: air, travel: micro, latitude: 0, longitude: 0, meters: 5000)
+    let inside = MachineArea.Check(area, distance: 200, accuracy: 50)
+    let outside = MachineArea.Check(area, distance: 8000, accuracy: 50)
+    let boundary = MachineArea.Check(area, distance: 4999, accuracy: 50)
+    let airRoute = MissingReports.Route(report: air, micro: nil, airSense: air)
+    let microRoute = MissingReports.Route(report: micro, micro: micro, airSense: nil)
+
+    book.selected = micro
+    let recentMicro = MissingReports(book)
+    #expect(recentMicro.route(in: book, area: area, check: inside) == airRoute)
+    #expect(recentMicro.route(in: book, area: area, check: outside) == microRoute)
+    #expect(recentMicro.route(in: book, area: area, check: boundary) == microRoute)
+    #expect(recentMicro.route(in: book, area: area, check: .init(area)) == microRoute)
+    #expect(recentMicro.route(in: book, area: nil, check: inside) == microRoute)
+    #expect(book.selected == micro)
+
+    var newer = home
+    newer.nights = [Night(day: date.advanced(1), minutes: 300)]
+    try book.add(newer, pairing: book.machines[0].pairing)
+    book.selected = air
+    let recentAir = MissingReports(book)
+    #expect(recentAir.route(in: book, area: area, check: outside) == microRoute)
+    #expect(recentAir.route(in: book, area: area, check: boundary) == airRoute)
+    #expect(recentAir.route(in: book, area: area, check: .init(area)) == airRoute)
+    #expect(recentAir.route(in: book, area: nil, check: outside).micro == nil)
+    #expect(book.selected == air)
+
+    let reversed = MachineArea(home: micro, travel: air, latitude: 0, longitude: 0, meters: 5000)
+    #expect(recentAir.route(in: book, area: reversed, check: .init(reversed, distance: 100, accuracy: 10)) == microRoute)
+    #expect(recentAir.route(in: book, area: reversed, check: .init(reversed, distance: 9000, accuracy: 10)) == airRoute)
+    #expect(recentAir.route(in: book, area: reversed, check: outside) == airRoute)
+}
+
+@Test func radiusTargetsTheExactMicroAndNeverTreatsOtherTravelMachinesAsBluetooth() throws {
+    var book = MachineLibrary()
+    try book.add(travelReport(microNight()))
+    try book.add(travelReport(microNight()), newProfile: true)
+    try book.add(Archive(source: AirSenseCard.source, created: date.value, zone: "GMT",
+                         nights: [Night(day: date.advanced(-1), minutes: 100)]))
+    book.selected = book.machines[0].id
+    let area = MachineArea(home: book.machines[1].id, travel: book.machines[2].id, latitude: 0, longitude: 0, meters: 1000)
+    let inside = MachineArea.Check(area, distance: 25, accuracy: 50)
+    let outside = MachineArea.Check(area, distance: 3000, accuracy: 50)
+    let missing = MissingReports(book)
+    #expect(missing.latestMicro == book.machines[0].id)
+    #expect(missing.route(in: book, area: area, check: inside).micro == book.machines[1].id)
+    #expect(missing.route(in: book, area: area, check: outside) == .init(report: area.travel, micro: nil, airSense: nil))
+    book.remove(area.home)
+    #expect(MissingReports(book).route(in: book, area: area, check: inside).micro == book.machines[0].id)
+}

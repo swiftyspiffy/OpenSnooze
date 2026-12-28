@@ -36,13 +36,19 @@ import WidgetKit
         }
     }
     var microReview: UUID?
-    var findMicro = false
+    var findMachine: UUID?
     // Core Bluetooth identifiers are local to this installation. Never put
     // them in MachineProfile, exports, nearby transfers or diagnostic logs.
     private(set) var microDevices = UserDefaults.standard.dictionary(forKey: "micro.devices") as? [String: String] ?? [:] {
         didSet { UserDefaults.standard.set(microDevices, forKey: "micro.devices") }
     }
-    var latestMicro: UUID? { archive?.isSample == false ? missing.latestMicro : nil }
+    var nightMicro: UUID? {
+        guard archive?.isSample == false else { return nil }
+        // An in-flight read can continue through a refresh of the same
+        // radius. A changed result will cancel it through MicroReconnect.
+        if choosingMachine && !(micro.busy && machineCheck?.area == machineArea) { return nil }
+        return machineRoute.micro
+    }
     func microDevice(for machine: UUID) -> UUID? {
         microDevices[machine.uuidString].flatMap(UUID.init(uuidString:))
     }
@@ -51,16 +57,25 @@ import WidgetKit
         guard reconnectMicro, syncMicro else { return nil }
         // The report can be protected during a Core Bluetooth relaunch.
         // Restore only the last known local binding until we can recheck it.
-        let machine = archive == nil && !nearby.canReadReports
-            ? UserDefaults.standard.string(forKey: "micro.lastMachine").flatMap(UUID.init(uuidString:))
-            : latestMicro
+        let machine: UUID?
+        if !UIApplication.shared.isProtectedDataAvailable && (archive == nil || notebook.unavailable) {
+            machine = UserDefaults.standard.string(forKey: "micro.lastMachine").flatMap(UUID.init(uuidString:))
+        } else if choosingMachine {
+            // Never start a connection from yesterday's report while an
+            // enabled radius is still being resolved.
+            machine = microMonitor.monitored?.machine
+        } else {
+            machine = nightMicro
+        }
         guard let machine, let device = microDevice(for: machine) else { return nil }
         return .init(machine: machine, device: device)
     }
 
-    private func refreshMicroSync() {
+    func refreshMicroSync() {
         let target = microTarget
-        UserDefaults.standard.set(target?.machine.uuidString, forKey: "micro.lastMachine")
+        if !choosingMachine || !syncMicro {
+            UserDefaults.standard.set(target?.machine.uuidString, forKey: "micro.lastMachine")
+        }
         // Release the single Bluetooth link for manual setup and review.
         microMonitor.monitor(connection == .micro || microReview != nil ? nil : target, library: self)
     }
@@ -120,7 +135,10 @@ import WidgetKit
         guard canCommitMicro, FileManager.default.fileExists(atPath: pendingMicro.path) else { return }
         do {
             let pending = try JSONDecoder().decode(MicroSync.Pending.self, from: Data(contentsOf: pendingMicro))
-            if pending.target == microTarget,
+            // A protected read may have finished before crossing the radius.
+            // Save it to its original binding even if a different machine is
+            // now preferred, and never redirect it to the new machine.
+            if syncMicro, reconnectMicro, microDevice(for: pending.target.machine) == pending.target.device,
                let plan = try book.microUpdate(pending.report, for: pending.target.machine) {
                 try saveMicro(plan, report: pending.report, notify: !pending.notified)
             } else {
@@ -142,6 +160,7 @@ import WidgetKit
     }
     private(set) var missing = MissingReports(MachineLibrary())
     let machineLocation = MachineLocation()
+    var machineCheck: MachineArea.Check?
     var dashboardEntry = false
     var importTarget: UUID?
     var makeNew = false

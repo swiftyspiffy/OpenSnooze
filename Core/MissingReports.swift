@@ -46,6 +46,25 @@ struct MissingReports {
         guard let machine, let zero = confirmedZero[machine] else { return used }
         return used.union(zero)
     }
+
+    struct Route: Equatable {
+        let report: UUID?
+        let micro: UUID?
+        let airSense: UUID?
+    }
+
+    // A radius selects a saved profile, never a model inferred from Home or
+    // Travel. Without a reliable match keep the existing last-session rule.
+    func route(in book: MachineLibrary, area: MachineArea?, check: MachineArea.Check?) -> Route {
+        let fallback = Route(report: lastUsed, micro: latestMicro, airSense: nil)
+        guard let area, area.valid(in: book) else { return fallback }
+        let match = check?.area == area ? check?.machine : nil
+        guard let profile = book.machines.first(where: { $0.id == (match ?? lastUsed) }),
+              !profile.archive.isSample else { return fallback }
+        let micro = match == nil ? latestMicro : (profile.archive.source == TranscendLog.source ? profile.id : nil)
+        return Route(report: profile.id, micro: micro,
+                     airSense: profile.archive.source == AirSenseSummary.source ? profile.id : nil)
+    }
 }
 
 /// Saved only in the local, protected notebook. Neither current positions nor
@@ -69,5 +88,19 @@ struct MachineArea: Equatable, Codable, Sendable {
         if distance + accuracy <= meters { return home }
         if distance - accuracy > meters { return travel }
         return nil
+    }
+
+    // Keep only the decision for this configuration in memory. A completed
+    // check with no match differs from one that hasn't finished yet.
+    struct Check: Equatable {
+        let area: MachineArea
+        let machine: UUID?
+
+        init(_ area: MachineArea, distance: Double? = nil, accuracy: Double? = nil) {
+            self.area = area
+            if let distance, let accuracy {
+                machine = area.machine(distance: distance, accuracy: accuracy)
+            } else { machine = nil }
+        }
     }
 }

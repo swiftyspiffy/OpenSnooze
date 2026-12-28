@@ -33,7 +33,9 @@ An HMS server needs to be reachable directly. Use a direct HTTPS origin with a c
 3. For hands-free saves, turn on **Sync after therapy** and tap **Done**. Optionally enable **Settings → Notifications → Report saved**. Use one device at a time. Turn off **Reconnect automatically** before using MySleepDash.
 4. Leave Bluetooth on, keep your device nearby and leave the Micro powered after use. Avoid force-quitting OpenSnooze. If the Micro reconnects after therapy, the app checks its log for completed sessions. A connection alone never counts as a session. While locked, a protected file holds the report until unlock.
 
-This experimental feature follows the Micro used for the latest night. A manual read is still needed to change machines or review reports from a different time zone. Firmware may keep the link open, and iOS can delay or interrupt a background read. Reopen OpenSnooze to check again. **Settings → Connection & activity** shows Bluetooth connections, automatic reads, unchanged logs and saves. If needed, use **Find my Micro** for a manual read.
+By default, this experimental feature follows the Micro used for the latest night. If you set a [home radius](Daily.md#missing-night), the app uses the machine assigned to your location instead. Open OpenSnooze after arriving so it can check your location before you lock the screen. Save a Bluetooth read once for each Micro. If location is uncertain, the last-used machine wins.
+
+Firmware may keep the link open, and iOS can delay or interrupt a background read. Reopen OpenSnooze to check again. **Settings → Connection & activity** shows Bluetooth connections, automatic reads, unchanged logs and saves. If needed, use **Find my Micro** for a manual read.
 
 ## AirSense 11 pairing
 

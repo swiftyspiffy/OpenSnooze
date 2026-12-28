@@ -204,7 +204,16 @@ struct AirSenseView: View {
         }
         .fitVerticalScroll()
         .helpTools(.airSense, issue: reader.issue, placement: .topBarLeading)
-        .onAppear { reader.checkPairing() }
+        .onAppear {
+            reader.checkPairing()
+            guard let id = library.findMachine else { return }
+            library.findMachine = nil
+            // Never reconnect a different saved AirSense on behalf of this profile.
+            guard let machine = library.book.machines.first(where: { $0.id == id }),
+                  machine.archive.source == AirSenseSummary.source,
+                  !reader.paired || machine.pairing == reader.historyID else { return }
+            reader.start()
+        }
         .modifier(BedsidePresenter(reader: reader, presented: $bedside,
                                    available: reader.report == nil &&
                                        (reader.phase == .connected || NotificationSettings.shared.pending == .bedside),

@@ -320,18 +320,27 @@ private struct MicroView: View {
                 } else {
                     Text("After you save a Bluetooth read, OpenSnooze remembers this Micro on this device. When your latest night is from this Micro, the app checks for completed nights while open.")
                 }
+                if library.machineArea != nil {
+                    Text("Your home radius takes priority over the last machine used for connection shortcuts, Micro reconnection and missing reports.")
+                }
             }
         }
         .fitVerticalScroll()
         .helpTools(.micro, issue: reader.issue, placement: .topBarLeading)
         .onAppear {
-            if library.findMicro {
-                library.findMicro = false
-                reader.scan()
+            if let machine = library.findMachine {
+                if let known = library.microDevice(for: machine), !library.reconnectMicro {
+                    reader.resume(known)
+                } else { reader.scan() }
             }
         }
         .onChange(of: reader.result) {
             if let report = reader.result {
+                if let machine = library.findMachine, let device = reader.resultID,
+                   library.microDevice(for: machine) == device,
+                   library.book.backupMatches(report).contains(where: { $0.id == machine }) {
+                    library.importTarget = machine
+                }
                 library.microReview = reader.resultID
                 received(report)
             }
@@ -420,7 +429,7 @@ struct MicroReconnect: ViewModifier {
     private var target: Target? {
         guard library.reconnectMicro, !library.syncMicro, ready, phase == .active, library.saved, !library.reading, !library.picking,
               library.connection == nil, library.candidate == nil, library.incoming == nil,
-              let machine = library.latestMicro, let device = library.microDevice(for: machine)
+              let machine = library.nightMicro, let device = library.microDevice(for: machine)
         else { return nil }
         return Target(machine: machine, device: device)
     }

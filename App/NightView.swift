@@ -175,23 +175,7 @@ struct Dashboard: View {
                         }
                     }
                 }
-                if reportBook == nil, !archive.isSample, let machine = library.latestMicro {
-                    let reader = library.syncMicro ? library.microMonitor : library.micro
-                    if reader.busy {
-                        SyncStatus(title: reader.status, source: .micro, connecting: !reader.readingRecords).panel()
-                    } else if library.microDevice(for: machine) == nil || reader.issue != nil {
-                        Button("Find my Micro", systemImage: "dot.radiowaves.left.and.right") {
-                            library.findMicro = true
-                            library.connection = .micro
-                        }.buttonStyle(.bordered)
-                    }
-                }
-                if !archive.isSample && library.airSense.readingAutomatically {
-                    SyncStatus(title: String(localized: "Checking your AirSense for new nights…")).panel()
-                } else if !archive.isSample && library.airSense.state.active == true && [.connected, .reading].contains(library.airSense.phase) {
-                    Button("Bedside mode", systemImage: "bed.double.fill") { bedside = true }
-                        .buttonStyle(.bordered).controlSize(.large)
-                }
+                if !archive.isSample { machineActions }
                 let summary = mode == .rows && leading.count <= 2 && !size.isAccessibilitySize
                     ? AnyLayout(HStackLayout(alignment: .top, spacing: 14))
                     : AnyLayout(VStackLayout(spacing: 14))
@@ -299,6 +283,36 @@ struct Dashboard: View {
         }
     }
 
+    @ViewBuilder private var machineActions: some View {
+        let airSense = library.airSense
+        if reportBook == nil, let machine = library.nightMicro {
+            let reader = library.syncMicro ? library.microMonitor : library.micro
+            if reader.busy {
+                SyncStatus(title: reader.status, source: .micro, connecting: !reader.readingRecords).panel()
+            } else if library.microDevice(for: machine) == nil || reader.issue != nil ||
+                        (library.machineArea != nil && !library.reconnectMicro) {
+                Button("Find my Micro", systemImage: "dot.radiowaves.left.and.right") {
+                    library.findMachine = machine
+                    library.connection = .micro
+                }.buttonStyle(.bordered)
+            }
+        }
+        if airSense.state.active == true && [.connected, .reading].contains(airSense.phase) {
+            Button("Bedside mode", systemImage: "bed.double.fill") { bedside = true }
+                .buttonStyle(.bordered).controlSize(.large)
+        } else if !library.choosingMachine {
+            let airSenseID = library.machineRoute.airSense
+            if airSense.readingAutomatically && (library.machineArea == nil || airSenseID != nil) {
+                SyncStatus(title: String(localized: "Checking your AirSense for new nights…")).panel()
+            } else if reportBook == nil, let airSenseID, airSense.phase == .idle || airSense.phase == .connecting {
+                Button("Find my AirSense", systemImage: "antenna.radiowaves.left.and.right") {
+                    library.findMachine = airSenseID
+                    library.connection = .airSense
+                }.buttonStyle(.bordered)
+            }
+        }
+    }
+
     private var source: some View {
         VStack(spacing: 5) {
             if let profile = (reportBook ?? library.book).profile(for: selected) { MachineBadge(machine: profile).font(.callout) }
@@ -338,8 +352,8 @@ private struct MissingNight: View {
     var body: some View {
         let settings = NotificationSettings.shared
         let minute = settings.isOn(.missing) ? settings.rule(.missing).minute : 8 * 60
-        if let machine = library.recoveryMachine, library.airSense.state.active != true,
-           !library.airSense.readingAutomatically {
+        if !library.choosingMachine, let machine = library.recoveryMachine, library.airSense.state.active != true,
+           !library.airSense.readingAutomatically || (library.machineArea != nil && library.machineRoute.airSense == nil) {
             TimelineView(.everyMinute) { tick in
                 if archive.missingLastNight(now: tick.date, after: minute, recorded: library.recordedDays, localZone: .current) {
                     VStack(alignment: .leading, spacing: 8) {

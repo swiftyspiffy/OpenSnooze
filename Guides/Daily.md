@@ -68,7 +68,7 @@ In **Settings → Notifications → Missing report**, choose a time after you no
 
 If you have two or more saved machines, open **Settings → Machines → Home and travel** and turn on **Use a home radius**. Pick a home machine and a travel machine. Tap the map to place the center or use your current location, choose a radius and tap **Save**. Inside the circle you’ll see the home machine, outside you’ll see the travel machine. If the location is unavailable or too close to the boundary to tell, the last machine you used wins.
 
-This option only changes Missing report. It leaves your history filter, pairing and automatic saves alone. OpenSnooze checks location while open, so the notification itself stays generic. Turn off the radius and save to remove it.
+The same choice controls **Missing report**, the **Find my Micro** or **Find my AirSense** shortcut on Night, and which saved Micro can reconnect. For example, if Home is your AirSense 11 and Travel is your Micro, returning home switches the shortcut back to the AirSense even if your latest night was on the Micro. This leaves your history filter, Bluetooth pairings and AirSense **Keep connected** setting alone. Location is checked only while OpenSnooze is open. Turn off the radius and save to return to the last-used machine.
 
 <img src="Images/missing.png" width="384" alt="Last contact was today but Last sync was yesterday. Look for Read last 14 days on the AirSense screen.">
 

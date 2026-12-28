@@ -9,9 +9,11 @@ import MapKit
     private(set) var denied = false
     @ObservationIgnored private var manager: CLLocationManager?
     @ObservationIgnored private var timeout: Task<Void, Never>?
+    @ObservationIgnored private var completion: ((CLLocation?) -> Void)?
 
-    func request(ask: Bool = false) {
+    func request(ask: Bool = false, completion: ((CLLocation?) -> Void)? = nil) {
         guard !waiting else { return }
+        self.completion = completion
         let manager = CLLocationManager()
         self.manager = manager
         manager.delegate = self
@@ -31,15 +33,16 @@ import MapKit
             manager.requestLocation()
             timeout = Task { [weak self] in
                 do { try await Task.sleep(for: .seconds(6)) } catch { return }
-                self?.clear()
+                self?.finish(nil)
             }
         default:
             denied = true
-            clear()
+            finish(nil)
         }
     }
 
     func clear() {
+        completion = nil
         finish(nil)
     }
 
@@ -50,7 +53,11 @@ import MapKit
         manager?.stopUpdatingLocation()
         manager = nil
         waiting = false
-        fix = result
+        let callback = completion
+        completion = nil
+        // Only the map editor needs to keep the actual coordinate.
+        fix = callback == nil ? result : nil
+        callback?(result)
     }
 
     // This manager is created on the main run loop, where it delivers its callbacks.
@@ -67,7 +74,7 @@ import MapKit
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         guard manager === self.manager else { return }
         denied = (error as? CLError)?.code == .denied
-        clear()
+        finish(nil)
     }
 }
 
@@ -77,12 +84,33 @@ extension Library {
         return area
     }
 
-    var recoveryMachine: MachineProfile? {
-        var id = missing.lastUsed
-        if let area = machineArea, let fix = machineLocation.fix, abs(fix.timestamp.timeIntervalSinceNow) < 600 {
-            let center = CLLocation(latitude: area.latitude, longitude: area.longitude)
-            id = area.machine(distance: fix.distance(from: center), accuracy: fix.horizontalAccuracy) ?? id
+    var machineRoute: MissingReports.Route {
+        missing.route(in: book, area: machineArea, check: machineCheck)
+    }
+
+    var choosingMachine: Bool {
+        guard let area = machineArea else { return false }
+        return machineCheck?.area != area || machineLocation.waiting
+    }
+
+    func checkMachineArea(onReturn: Bool = false) {
+        guard let area = machineArea else {
+            machineLocation.clear()
+            machineCheck = nil
+            refreshMicroSync()
+            return
         }
+        machineLocation.request { [weak self] fix in
+            guard let self, machineArea == area else { return }
+            let center = CLLocation(latitude: area.latitude, longitude: area.longitude)
+            machineCheck = MachineArea.Check(area, distance: fix?.distance(from: center), accuracy: fix?.horizontalAccuracy)
+            refreshMicroSync()
+            if onReturn { microMonitor.checkWhileActive() }
+        }
+    }
+
+    var recoveryMachine: MachineProfile? {
+        let id = machineRoute.report
         return book.machines.first { $0.id == id }
     }
 
@@ -113,20 +141,30 @@ struct MissingReportRouting: ViewModifier {
     func body(content: Content) -> some View {
         let location = library.machineLocation
         let active = phase == .active
-        let canOpen = active && ready && settings.pendingMissing && !location.waiting
+        let activeArea = active ? library.machineArea : nil
+        let canOpen = active && ready && settings.pendingMissing && !library.choosingMachine
         return content
-            .onChange(of: active ? library.machineArea : nil, initial: true) { _, area in
-                if area != nil { location.request() }
-                else { location.clear() }
+            .onChange(of: activeArea, initial: true) { _, _ in
+                location.clear()
+                if active { library.checkMachineArea(onReturn: true) }
+            }
+            .task(id: activeArea) {
+                // Renew the one-shot check while the app stays open. Keep
+                // the last resolved machine when the phone locks.
+                while activeArea != nil {
+                    do { try await Task.sleep(for: .seconds(600)) } catch { return }
+                    guard !Task.isCancelled, phase == .active, library.machineArea == activeArea else { return }
+                    library.checkMachineArea()
+                }
             }
             .onChange(of: settings.pendingMissing) { _, pending in
-                if pending, active, library.machineArea != nil { location.request() }
+                if pending, active, library.machineArea != nil { library.checkMachineArea() }
             }
             .onChange(of: library.recoveryMachine?.id) {
                 if active { library.refreshMissing() }
             }
             .onChange(of: canOpen, initial: true) {
-                guard canOpen, !location.waiting, settings.pendingMissing else { return }
+                guard canOpen, !library.choosingMachine, settings.pendingMissing else { return }
                 settings.pending = nil
                 if let machine = library.recoveryMachine { library.recoverReport(from: machine) }
                 else { library.connection = .status }
@@ -208,9 +246,12 @@ struct MachineAreaEditor: View {
             Section {
                 Toggle("Use a home radius", isOn: $enabled)
             } header: {
-                Text("Missing report")
+                Text("Home and travel")
             } footer: {
                 Text("By default, use the last machine you used. With a radius, use Home inside the circle and Travel outside. If location is uncertain, use the last machine.")
+                if enabled {
+                    Text("Your home radius takes priority over the last machine used for connection shortcuts, Micro reconnection and missing reports.")
+                }
             }
             if enabled {
                 Section {
