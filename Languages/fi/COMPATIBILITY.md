@@ -23,6 +23,8 @@ AirSense 11 -laitteen yhteenveto sisältää tietoja käytöstä, maskin käytt�
 
 [Kokeilu: Bluetooth-yhteys](Guides/Machines.md#dreamstation-2) · Voit lukea päättyneet hoitojaksot iPhonella, iPadilla tai Macilla. Kokeellinen toiminto ei näytä reaaliaikaisia tietoja. Yhdistäminen saattaa korvata yhteyden DreamMapperiin tai toiseen laitteeseen. Voit etsiä ilman yhdistämistä.
 
+Hoitojaksojen yhteenvedot ovat pakollisia. Lisätiedot ovat valinnaisia. Lukeminen keskeytyy, jos käyttötietuetta ei tueta.
+
 ### Transcend Micro
 
 [Lue valmiit hoitojaksojen tiedot Bluetoothin kautta](Guides/Machines.md#getting-data-in) hoidon jälkeen. Laitteesi ohjelmisto (firmware) määrittää, mitkä tiedot ovat käytettävissä. Reaaliaikaisia päivityksiä istuntojen aikana ei ole saatavilla.

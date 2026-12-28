@@ -12876,6 +12876,88 @@
         }
       }
     },
+    "A DreamStation 2 record failed verification. No nights were saved.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A DreamStation 2 record failed verification. No nights were saved."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверката на запис от DreamStation 2 не успя. Няма запазени нощи."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Datensatz der DreamStation 2 konnte nicht bestätigt werden. Es wurden keine Nächte gespeichert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo verificar un registro de DreamStation 2. No se guardó ninguna noche."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 -tietueen tarkistus epäonnistui. Yhtään yötä ei tallennettu."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échec de la vérification d’un enregistrement DreamStation 2. Aucune nuit n’a été enregistrée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica di un record DreamStation 2 non riuscita. Nessuna notte è stata salvata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2の記録を検証できませんでした。夜間データは保存されていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 기록 검증에 실패했습니다. 야간 기록이 저장되지 않았습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falha ao verificar um registo do DreamStation 2. Nenhuma noite foi guardada."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запись DreamStation 2 не прошла проверку. Данные ночей не сохранены."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запис DreamStation 2 не пройшов перевірку. Жодної ночі не збережено."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一条 DreamStation 2 记录未通过验证。未保存任何夜间数据。"
+          }
+        }
+      }
+    },
     "A calendar of therapy time. Brighter dates have more usage. A dash marks missing data.": {
       "localizations": {
         "bg": {
@@ -24302,6 +24384,171 @@
           "stringUnit": {
             "state": "translated",
             "value": "已经设置了吗?"
+          }
+        }
+      }
+    },
+    "Alternate hypopnea": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alternate hypopnea"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Алтернативна хипопнея"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alternative Hypopnoe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hipopnea alternativa"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaihtoehtoinen hypopnea"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hypopnée de type alternatif"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ipopnea alternativa"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別タイプの低呼吸"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 유형의 저호흡"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hipopneia alternativa"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Другой тип гипопноэ"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Інший тип гіпопное"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另一类低通气"
+          }
+        }
+      }
+    },
+    "Alternate hypopneas": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alternate hypopneas"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Алтернативни хипопнеи"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alternative Hypopnoen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hipopneas alternativas"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaihtoehtoiset hypopneat"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hypopnées de type alternatif"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ipopnee alternative"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別タイプの低呼吸回数"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 유형의 저호흡 횟수"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hipopneias alternativas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эпизоды гипопноэ другого типа"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Епізоди гіпопное іншого типу"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另一类低通气次数"
           }
         }
       }
@@ -57161,6 +57408,88 @@
         }
       }
     },
+    "Couldn’t resume the download. Try Read all available sessions.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t resume the download. Try Read all available sessions."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изтеглянето не може да продължи. Опитайте да прочетете всички налични сесии."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Download konnte nicht fortgesetzt werden. Versuche „Alle verfügbaren Sitzungen einlesen“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo reanudar la descarga. Prueba a leer todas las sesiones disponibles."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latauksen jatkaminen ei onnistunut. Kokeile lukea kaikki saatavilla olevat hoitojaksot."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de reprendre le téléchargement. Essayez de lire toutes les séances disponibles."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile riprendere il download. Prova a leggere tutte le sessioni disponibili."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダウンロードを再開できませんでした。「利用可能なすべてのセッションを読み込む」をお試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다운로드를 재개할 수 없습니다. 모든 치료 기록 보기를 시도하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível retomar a transferência. Tente ler todas as sessões disponíveis."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось продолжить загрузку. Выберите «Загрузить все доступные сеансы»."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося відновити завантаження. Спробуйте прочитати всі доступні сеанси."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法继续下载。请尝试读取所有可用的治疗记录。"
+          }
+        }
+      }
+    },
     "Couldn’t save activity on this device.": {
       "localizations": {
         "bg": {
@@ -61183,6 +61512,89 @@
         }
       }
     },
+    "Delivered pressure": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delivered pressure"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подадено налягане"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgegebener Druck"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presión suministrada"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annettu paine"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pression délivrée"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressione erogata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "供給圧"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공급 압력"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressão fornecida"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подаваемое давление"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поданий тиск"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输送压力"
+          }
+        }
+      }
+    },
     "Delivery couldn’t be confirmed. Check Calendar and your automation traces before trying again.": {
       "localizations": {
         "bg": {
@@ -64055,6 +64467,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "DreamStation 2"
+          }
+        }
+      }
+    },
+    "DreamStation 2 didn’t confirm the download. Reconnect and try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 didn’t confirm the download. Reconnect and try again."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 не потвърди изтеглянето. Свържете се отново и опитайте пак."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die DreamStation 2 hat den Download nicht bestätigt. Stelle die Verbindung wieder her und versuche es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 no confirmó la descarga. Vuelve a conectarte e inténtalo de nuevo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 ei vahvistanut latausta. Muodosta yhteys uudelleen ja yritä uudestaan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 n’a pas confirmé le téléchargement. Reconnectez-vous et réessayez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 non ha confermato il download. Riconnettiti e riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2がダウンロードを確認しませんでした。再接続してもう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2에서 다운로드를 확인하지 못했습니다. 다시 연결하고 시도하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O DreamStation 2 não confirmou a transferência. Volte a ligar e tente novamente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 не подтвердил загрузку. Подключитесь заново и повторите попытку."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 не підтвердив завантаження. Підключіться знову й повторіть спробу."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 未确认下载。请重新连接后再试。"
           }
         }
       }
@@ -86153,6 +86647,89 @@
           "stringUnit": {
             "state": "translated",
             "value": "间隔"
+          }
+        }
+      }
+    },
+    "Interval average pressure": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interval average pressure"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средно налягане за интервала"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittlerer Druck im Intervall"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presión media del intervalo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jakson keskipaine"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pression moyenne sur l’intervalle"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressione media dell’intervallo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "区間平均圧"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구간 평균 압력"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressão média do intervalo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Среднее давление за интервал"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Середній тиск за інтервал"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "区间平均压力"
           }
         }
       }
@@ -177341,6 +177918,170 @@
         }
       }
     },
+    "This DreamStation 2 didn’t offer session summaries.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This DreamStation 2 didn’t offer session summaries."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Този DreamStation 2 не предостави обобщения на сесиите."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese DreamStation 2 hat keine Sitzungsübersichten angeboten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este DreamStation 2 no ofreció resúmenes de sesiones."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tämä DreamStation 2 ei tarjonnut hoitojaksojen yhteenvetoja."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet appareil DreamStation 2 n’a pas proposé de résumés de séance."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo DreamStation 2 non ha fornito riepiloghi delle sessioni."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このDreamStation 2はセッションの概要を提供しませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 DreamStation 2에서 세션 요약을 제공하지 않았습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este DreamStation 2 não disponibilizou resumos das sessões."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот аппарат DreamStation 2 не предоставил сводки сеансов."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цей DreamStation 2 не надав зведень сеансів."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 DreamStation 2 未提供治疗摘要。"
+          }
+        }
+      }
+    },
+    "This DreamStation 2 returned an unsupported compliance record. The read stopped.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This DreamStation 2 returned an unsupported compliance record. The read stopped."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 върна неподдържан запис за придържане към терапията. Четенето спря."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese DreamStation 2 hat einen nicht unterstützten Nutzungsdatensatz gesendet. Das Auslesen wurde gestoppt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este DreamStation 2 devolvió un registro de cumplimiento no compatible. Se detuvo la lectura."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 palautti käyttötietueen, jota ei tueta. Lukeminen keskeytyi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet appareil DreamStation 2 a renvoyé un relevé d’observance non pris en charge. La lecture s’est arrêtée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 ha restituito un record di aderenza non supportato. Lettura interrotta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2が未対応の使用状況記録を返したため、読み取りを停止しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2에서 지원되지 않는 순응도 기록을 반환하여 읽기를 중지했습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O DreamStation 2 devolveu um registo de adesão não suportado. A leitura foi interrompida."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 вернул неподдерживаемую запись о соблюдении режима терапии. Чтение остановлено."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 повернув непідтримуваний запис про дотримання режиму терапії. Читання зупинено."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 DreamStation 2 返回了不支持的依从性记录，读取已停止。"
+          }
+        }
+      }
+    },
     "This MySleepDash report contains period totals. Choose a Transcend Bluetooth capture or read the Micro to get individual nights.": {
       "localizations": {
         "bg": {
@@ -194329,6 +195070,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "PDF张图表的值是估计。"
+          }
+        }
+      }
+    },
+    "Variable breathing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variable breathing"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Променливо дишане"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wechselnde Atmung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respiración variable"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaihteleva hengitys"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respiration variable"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respirazione variabile"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変動性呼吸"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "변동성 호흡"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respiração variável"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переменное дыхание"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мінливе дихання"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可变呼吸"
           }
         }
       }

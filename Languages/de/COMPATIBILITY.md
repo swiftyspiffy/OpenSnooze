@@ -23,6 +23,8 @@ Die Zusammenfassungen für das AirSense 11-Gerät enthalten Informationen zur Nu
 
 [Experimenteller Bluetooth-Modus](Guides/Machines.md#dreamstation-2) · Auf dem iPhone, iPad oder Mac können Sie nach der Therapie abgeschlossene Sitzungen auslesen. Die Funktion ist experimentell und zeigt keine Live-Daten. Beim Koppeln kann die Verbindung zu DreamMapper oder einem anderen Gerät ersetzt werden. Sie können ohne Kopplung suchen.
 
+Sitzungsübersichten sind erforderlich, Details sind optional. Bei einem nicht unterstützten Nutzungsdatensatz stoppt das Auslesen.
+
 ### Transcend Micro
 
 [Lesen Sie abgeschlossene Sitzungen über Bluetooth](Guides/Machines.md#getting-data-in) nach der Therapie. Die Firmware Ihres Geräts bestimmt, welche Messwerte verfügbar sind. Live-Updates während der Sitzung sind nicht verfügbar.

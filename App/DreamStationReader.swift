@@ -9,10 +9,7 @@ import Observation
         let peripheral: CBPeripheral
     }
 
-    struct Checkpoint: Codable {
-        let device: UUID
-        let bookmarks: DreamStationTransfer.Bookmarks
-    }
+    typealias Checkpoint = DreamStationTransfer.Checkpoint
 
     enum Phase { case idle, searching, choosing, connecting, reading }
     private(set) var phase = Phase.idle
@@ -26,14 +23,19 @@ import Observation
     private let channel = CBUUID(string: "22A4E311-A097-4517-9B81-CF32AF60B982")
     private var central: CBCentralManager?
     private var selected: CBPeripheral?
+    private var discovered: CBService?
     private var pipe: CBCharacteristic?
+    private var reconnect: Task<Void, Never>?
     private var retries = 0
     private var deadline: Task<Void, Never>?
-    private var pending = Data()
+    @ObservationIgnored private var outbox = DreamStationTransfer.Outbox()
     @ObservationIgnored private var transfer = DreamStationTransfer()
 
     func stop(_ message: String = "", _ problem: AppIssue? = nil) {
         deadline?.cancel()
+        reconnect?.cancel()
+        reconnect = nil
+        discovered = nil
         central?.delegate = nil
         if central?.isScanning == true { central?.stopScan() }
         selected?.delegate = nil
@@ -41,7 +43,7 @@ import Observation
         central = nil
         selected = nil
         pipe = nil
-        pending = Data()
+        outbox = DreamStationTransfer.Outbox()
         devices = []
         retries = 0
         phase = .idle
@@ -64,7 +66,7 @@ import Observation
         deadline?.cancel()
         deadline = Task { [weak self] in
             do { try await Task.sleep(for: .seconds(seconds)) } catch { return }
-            guard let self else { return }
+            guard let self, !Task.isCancelled else { return }
             switch phase {
             case .searching: stop(String(localized: "No DreamStation 2 found. Check Airplane Mode and make sure no other app is connected."), .scan)
             case .choosing: central?.stopScan()
@@ -109,7 +111,7 @@ import Observation
     }
 
     func read(_ device: Candidate, bookmarks: DreamStationTransfer.Bookmarks) {
-        guard let central, phase == .choosing, devices.contains(where: { $0.id == device.id }) else { return }
+        guard let central, phase == .choosing, devices.contains(where: { $0.peripheral === device.peripheral }) else { return }
         central.stopScan()
         selected = device.peripheral
         selected?.delegate = self
@@ -121,12 +123,13 @@ import Observation
     }
 
     func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
-        guard self.central === central, selected === peripheral, phase == .connecting else { return }
+        guard self.central === central, selected === peripheral, phase == .connecting,
+              reconnect == nil, peripheral.state == .connected else { return }
         peripheral.discoverServices([service])
     }
 
     func centralManager(_ central: CBCentralManager, didFailToConnect peripheral: CBPeripheral, error: Error?) {
-        guard self.central === central, selected === peripheral else { return }
+        guard self.central === central, selected === peripheral, phase == .connecting, reconnect == nil else { return }
         stop(String(localized: "Couldn’t connect. Check for another active Bluetooth connection."), .bluetooth)
     }
 
@@ -134,22 +137,33 @@ import Observation
         guard self.central === central, selected === peripheral else { return }
         // The machine can drop the link while displaying its pairing code.
         // Rejoin this device inside the original deadline, never mid-transfer.
+        guard reconnect == nil else { return }
         if phase == .connecting, retries < 2 {
             retries += 1
+            discovered = nil
             pipe = nil
-            central.connect(peripheral)
+            reconnect = Task { [weak self] in
+                do { try await Task.sleep(for: .seconds(1)) } catch { return }
+                guard let self, !Task.isCancelled, self.central === central,
+                      self.selected === peripheral, self.phase == .connecting else { return }
+                self.reconnect = nil
+                central.connect(peripheral)
+            }
         } else { stop(String(localized: "The Bluetooth connection ended. Move closer and try again."), .disconnected) }
     }
 
     func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
-        guard selected === peripheral, phase == .connecting else { return }
+        guard selected === peripheral, phase == .connecting, reconnect == nil,
+              peripheral.state == .connected, discovered == nil else { return }
         guard error == nil, let service = peripheral.services?.first(where: { $0.uuid == self.service })
         else { return failed() }
+        discovered = service
         peripheral.discoverCharacteristics([channel], for: service)
     }
 
     func peripheral(_ peripheral: CBPeripheral, didDiscoverCharacteristicsFor service: CBService, error: Error?) {
-        guard selected === peripheral, phase == .connecting, service.uuid == self.service else { return }
+        guard selected === peripheral, phase == .connecting, service === discovered,
+              peripheral.state == .connected, pipe == nil else { return }
         guard error == nil, let pipe = service.characteristics?.first(where: { $0.uuid == channel }),
               pipe.properties.contains([.notify, .writeWithoutResponse]) else { return failed() }
         self.pipe = pipe
@@ -162,8 +176,10 @@ import Observation
         guard error == nil, characteristic.isNotifying else {
             // Some systems report the failed subscription before delivering
             // the pairing disconnect. Let didDisconnect reconnect once.
+            let code = (error as? CBATTError)?.code
             if phase == .connecting, retries == 0,
-               peripheral.state != .connected || (error as? CBATTError)?.code == .insufficientAuthentication {
+               peripheral.state != .connected || code == .insufficientAuthentication || code == .insufficientEncryption {
+                pipe = nil
                 central?.cancelPeripheralConnection(peripheral)
                 return
             }
@@ -176,8 +192,8 @@ import Observation
     }
 
     private func send(_ request: Data) {
-        pending = request
-        timeout(25)
+        do { try outbox.enqueue(request) } catch { return failed() }
+        timeout(30)
         flush()
     }
 
@@ -186,19 +202,20 @@ import Observation
     }
 
     private func flush() {
-        guard let selected, let pipe, phase == .reading else { return }
+        guard let selected, let pipe, phase == .reading, !outbox.isEmpty else { return }
+        guard selected.state == .connected, pipe.isNotifying else { return failed() }
         let maximum = selected.maximumWriteValueLength(for: .withoutResponse)
-        guard maximum > 0 else { return failed() }
-        while !pending.isEmpty && selected.canSendWriteWithoutResponse {
-            let fragment = pending.prefix(maximum)
-            selected.writeValue(fragment, for: pipe, type: .withoutResponse)
-            pending.removeFirst(fragment.count)
-        }
+        do {
+            while let fragment = try outbox.next(maximum: maximum, ready: selected.canSendWriteWithoutResponse) {
+                selected.writeValue(fragment, for: pipe, type: .withoutResponse)
+            }
+        } catch { failed() }
     }
 
     func peripheral(_ peripheral: CBPeripheral, didUpdateValueFor characteristic: CBCharacteristic, error: Error?) {
         guard selected === peripheral, characteristic === pipe, phase == .reading else { return }
-        guard error == nil, pending.isEmpty, let data = characteristic.value else { return failed() }
+        guard error == nil, peripheral.state == .connected, characteristic.isNotifying,
+              outbox.isEmpty, let data = characteristic.value else { return failed() }
         do {
             let previous = (transfer.stream, transfer.count)
             if let request = try transfer.receive(data) {
@@ -212,9 +229,23 @@ import Observation
                 stop()
                 checkpoint = Checkpoint(device: peripheral.identifier, bookmarks: read.bookmarks)
                 result = read.archive
+            } else { timeout(30) } // Valid fragment of the one outstanding reply.
+        } catch let problem as DreamStationTransfer.Problem {
+            switch problem {
+            case .empty:
+                stop(String(localized: "No completed sessions found. Try again after therapy."), .deviceRead)
+            case .unsupportedHistory:
+                stop(String(localized: "This DreamStation 2 didn’t offer session summaries."), .deviceRead)
+            case .compliance:
+                stop(String(localized: "This DreamStation 2 returned an unsupported compliance record. The read stopped."), .deviceRead)
+            case .cursor, .rejected(.open, 0x10):
+                stop(String(localized: "Couldn’t resume the download. Try Read all available sessions."), .deviceRead)
+            case .damagedPacket:
+                stop(String(localized: "A DreamStation 2 record failed verification. No nights were saved."), .deviceRead)
+            case .rejected(.bookmark, _), .rejected(.endBookmark, _):
+                stop(String(localized: "DreamStation 2 didn’t confirm the download. Reconnect and try again."), .deviceRead)
+            default: failed()
             }
-        } catch DreamStationTransfer.Problem.empty {
-            stop(String(localized: "No completed sessions found. Try again after therapy."), .deviceRead)
         } catch { failed() }
     }
 

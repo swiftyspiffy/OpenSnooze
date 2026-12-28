@@ -38,9 +38,9 @@ An HMS server needs to be reachable directly. Use a direct HTTPS origin with a c
 3. Choose **Pair and read**. If prompted, compare the six digits on both devices and confirm only if they match, within 30 seconds. Use the code on your machine.
 4. Stay nearby with OpenSnooze open. A first read may take several minutes. Review the dates and usage against the machine before saving. If you cancel, the next read starts from the last saved position.
 
-OpenSnooze groups mask periods by local start time from noon to noon and excludes mask-off breaks. It uses the summary’s apnea and hypopnea counts per hour of mask time. Detailed records can add timed events, pressure and total leak. The leak number is the 95th percentile of two-minute readings, including mask vent flow. There’s no live monitoring or airflow waveform over this connection.
+OpenSnooze groups mask periods by local start time from noon to noon and excludes mask-off breaks. It calculates AHI from the summary’s obstructive apneas, clear-airway apneas and main hypopneas per hour of mask time. Alternate hypopneas appear separately. Missing counts stay blank. Detailed records can add timed events, including variable breathing. Delivered pressure and interval average pressure have separate graphs. Large leak marks show intervals. The leak number is the 95th percentile of two-minute readings, including mask vent flow. There’s no live monitoring or airflow waveform over this connection.
 
-Repeat reads include recent sessions so another session on the same night can be included. To retry an older date, enable **Read all available sessions** on the machine list. Some machines may return summaries without event details.
+Repeat reads include recent sessions so another session on the same night can be included. To retry an older date, enable **Read all available sessions** on the machine list. Some machines may return summaries without event details. OpenSnooze keeps previously saved details for matching sessions and mask intervals. A failed check or an unsupported compliance record stops the import. Acknowledging a packet may advance the machine’s own read position even if you cancel. Undo restores only your local history and saved positions.
 
 ## Automatic Micro sync
 

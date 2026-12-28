@@ -228,6 +228,9 @@ struct MachineLibrary: Codable, Equatable, Sendable {
                             continue
                         }
                     }
+                    if archive.source == DreamStationLog.source, archive.created >= previous.created {
+                        night = DreamStationLog.merging(night, with: old)
+                    }
                     guard old.minutes <= night.minutes, old.provisional == true || night.provisional != true,
                           archive.created >= previous.created || night.minutes > old.minutes else { continue }
                     if archive.source == AirMiniLog.bluetoothSource {

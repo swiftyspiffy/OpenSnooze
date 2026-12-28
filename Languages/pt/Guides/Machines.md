@@ -71,6 +71,8 @@ Você pode ler as sessões concluídas no iPhone, iPad ou Mac. Esse recurso expe
 3. **Emparelhar e ler**. Confirme o código de seis dígitos nas duas telas em 30 segundos. Use o código do seu aparelho.
 4. Mantenha esta tela aberta. Ler sessões antigas pode demorar alguns minutos. Revise as noites antes de salvar.
 
+São necessários resumos das sessões. Os detalhes são opcionais. Um registo de adesão não suportado interrompe a leitura. As hipopneias alternativas ficam fora do IAH. A pressão fornecida e a pressão média do intervalo aparecem separadamente. Após uma interrupção, volte a ligar. Anular restaura apenas os dados locais. A posição de leitura no aparelho pode já ter avançado.
+
 ## AirMini
 
 **Ler via Bluetooth** Após a terapia, feche o app AirMini e selecione seu aparelho. Se a leitura for interrompida, reconecte e tente de novo. As noites salvas são mantidas.

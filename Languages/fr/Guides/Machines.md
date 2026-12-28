@@ -71,6 +71,8 @@ Après la séance, vous pouvez lire les données sur iPhone, iPad ou Mac. Cette 
 3. **Jumeler et lire**. Veuillez confirmer le code de 6 chiffres qui s'affiche sur les deux écrans dans les 30 secondes. Utilisez le code de votre appareil.
 4. Conservez cette page ouverte. La consultation des séances précédentes peut prendre quelques minutes. Vérifiez les nuits avant d’enregistrer.
 
+Les résumés de séance sont indispensables. Les détails sont facultatifs. Un relevé d’observance non pris en charge interrompt la lecture. Les hypopnées de type alternatif sont exclues de l’IAH. La pression délivrée et la pression moyenne par intervalle sont affichées séparément. Après une interruption, reconnectez-vous. L’annulation restaure uniquement les données locales. La position de lecture de l’appareil peut avoir avancé.
+
 ## AirMini
 
 **Lire via Bluetooth** Après le traitement, fermez l’app AirMini et choisissez votre appareil. Si la lecture est interrompue, reconnectez-vous et réessayez. Les nuits enregistrées sont conservées.

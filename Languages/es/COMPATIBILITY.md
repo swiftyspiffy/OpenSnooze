@@ -23,6 +23,8 @@ Los resúmenes de AirSense 11 incluyen información sobre el uso, los intervalos
 
 [Bluetooth experimental](Guides/Machines.md#dreamstation-2) · Puedes leer las sesiones finalizadas en el iPhone, el iPad o el Mac. La función es experimental y no muestra datos en tiempo real. Emparejar puede reemplazar la conexión con DreamMapper u otro dispositivo. Puede buscar sin emparejar.
 
+Se necesitan resúmenes de las sesiones. Los detalles son opcionales. Un registro de cumplimiento no compatible detiene la lectura.
+
 ### Transcend Micro
 
 [Lea los registros de sesiones completadas a través de Bluetooth](Guides/Machines.md#getting-data-in) después de la terapia. El firmware de su dispositivo determina qué datos están disponibles. Las actualizaciones en tiempo real de las sesiones no están disponibles.

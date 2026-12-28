@@ -71,6 +71,8 @@ Puoi leggere le sessioni concluse su iPhone, iPad o Mac. Questa funzione sperime
 3. **Abbina e leggi**. Conferma il codice di sei cifre che vedi sullo schermo, sia qui che sulla macchina, entro 30 secondi. Usa il codice indicato sulla tua macchina.
 4. Mantieni questa schermata aperta. La lettura delle sessioni precedenti potrebbe richiedere alcuni minuti. Controlla le notti prima di salvare.
 
+Sono necessari i riepiloghi delle sessioni. I dettagli sono facoltativi. Un record di aderenza non supportato interrompe la lettura. Le ipopnee alternative sono escluse dall’AHI. La pressione erogata e la media dell’intervallo sono mostrate separatamente. Dopo un’interruzione, riconnettiti. L’annullamento ripristina solo i dati locali. La posizione di lettura dell’apparecchio potrebbe essere già avanzata.
+
 ## AirMini
 
 **Leggi via Bluetooth** Dopo la terapia, chiudi l’app AirMini e seleziona il dispositivo. Se la lettura si interrompe, riconnettiti e riprova. Le notti salvate vengono conservate.

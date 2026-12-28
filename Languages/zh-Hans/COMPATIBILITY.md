@@ -23,6 +23,8 @@ AirSense 11 的摘要信息包括使用情况、面罩更换间隔、压力、�
 
 [实验性蓝牙连接](Guides/Machines.md#dreamstation-2) · 您可以在 iPhone、iPad 或 Mac 上读取已结束的治疗记录。此功能尚处于试验阶段，不显示实时数据。 配对可能会取代与 DreamMapper 或其他设备的连接。 您可以选择不配对，直接搜索。
 
+需要治疗摘要，详细记录为可选项。遇到不支持的依从性记录时，读取会停止。
+
 ### Transcend Micro
 
 [通过蓝牙查看已完成的治疗记录](Guides/Machines.md#getting-data-in) 治疗结束后。 您的机器的固件决定了哪些数据可用。 实时会话更新不可用。

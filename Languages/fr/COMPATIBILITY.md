@@ -23,6 +23,8 @@ Les résumés AirSense 11 incluent les informations sur l'utilisation, les inter
 
 [Bluetooth expérimental](Guides/Machines.md#dreamstation-2) · Après la séance, vous pouvez lire les données sur iPhone, iPad ou Mac. Cette fonction expérimentale ne fournit pas de données en temps réel. L'appairage peut remplacer la connexion à DreamMapper ou à un autre appareil. Vous pouvez effectuer une recherche sans appairer.
 
+Les résumés de séance sont indispensables. Les détails sont facultatifs. Un relevé d’observance non pris en charge interrompt la lecture.
+
 ### Transcend Micro
 
 [Consultez les séances terminées via Bluetooth](Guides/Machines.md#getting-data-in) après la thérapie. Le micrologiciel de votre appareil détermine les données disponibles. Les mises à jour en direct des séances ne sont pas disponibles.

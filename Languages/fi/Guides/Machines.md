@@ -71,6 +71,8 @@ Voit lukea päättyneet hoitojaksot iPhonella, iPadilla tai Macilla. Kokeellinen
 3. **Muodosta pari ja lue**. Vahvista laitteen kuuden numeron koodi molemmilta näytöiltä 30 sekunnin sisällä. Käytä laitteessasi olevaa koodia.
 4. Pidä tämä näyttö auki. Vanhempien hoitojaksojen lataaminen voi kestää useita minuutteja. Tarkista yöt ennen tallennusta.
 
+Hoitojaksojen yhteenvedot ovat pakollisia. Lisätiedot ovat valinnaisia. Lukeminen keskeytyy, jos käyttötietuetta ei tueta. Vaihtoehtoisia hypopneoita ei lasketa AHI-arvoon. Annettu paine ja jakson keskipaine näkyvät erikseen. Muodosta yhteys uudelleen katkoksen jälkeen. Kumoaminen palauttaa vain paikalliset tiedot. Laitteen lukukohta on saattanut jo siirtyä.
+
 ## AirMini
 
 **Lue Bluetoothin kautta** Sulje AirMini-appi hoidon jälkeen ja valitse laitteesi. Jos luku keskeytyy, yhdistä ja yritä uudelleen. Tallennetut yöt säilyvät.

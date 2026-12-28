@@ -71,6 +71,8 @@ Auf dem iPhone, iPad oder Mac können Sie nach der Therapie abgeschlossene Sitzu
 3. **Koppeln und auslesen**. Bestätigen Sie bitte den angezeigten sechsstelligen Code auf beiden Bildschirmen innerhalb von 30 Sekunden. Verwenden Sie den Code von Ihrem Gerät.
 4. Bleiben Sie bitte hier. Das Anzeigen älterer Therapie-Sitzungen kann einige Minuten dauern. Nächte vor dem Speichern prüfen.
 
+Sitzungsübersichten sind erforderlich, Details sind optional. Bei einem nicht unterstützten Nutzungsdatensatz stoppt das Auslesen. Alternative Hypopnoen zählen nicht zum AHI. Abgegebener Druck und mittlerer Druck im Intervall erscheinen getrennt. Stellen Sie nach einem Abbruch die Verbindung wieder her. Rückgängig machen stellt nur lokale Daten wieder her. Die Leseposition des Geräts kann bereits weitergerückt sein.
+
 ## AirMini
 
 **Über Bluetooth auslesen** Schließe nach der Therapie die AirMini-App und wähle dein Gerät. Bei einem Abbruch erneut verbinden und auslesen. Gespeicherte Nächte bleiben erhalten.

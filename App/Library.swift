@@ -196,7 +196,15 @@ import WidgetKit
     var matches: [MachineProfile] {
         guard let candidate else { return [] }
         if let newPairing { return book.matching(candidate, pairing: newPairing) }
-        return book.backupMatches(candidate)
+        let choices = book.backupMatches(candidate)
+        if candidate.source == DreamStationLog.source, let dreamStationReview {
+            if let saved = dreamStation(dreamStationReview.device) {
+                return choices.filter { $0.id == saved.machine }
+            }
+            // A new peripheral cannot take over another machine's cursors.
+            if choices.contains(where: { dreamStationDevices[$0.id.uuidString] != nil }) { return [] }
+        }
+        return choices
     }
     var importKey: String? {
         if let newPairing { return newPairing.uuidString }
@@ -595,13 +603,12 @@ import WidgetKit
             let previous = book
             let priorDevices = dreamStationDevices
             let next = plan.book
-            try commit(next)
             if let dreamStationReview, record.source == DreamStationLog.source {
-                if let previous = dreamStation(dreamStationReview.device) {
-                    dreamStationDevices.removeValue(forKey: previous.machine.uuidString)
-                }
-                dreamStationDevices[plan.machine.id.uuidString] = try? JSONEncoder().encode(dreamStationReview)
-            }
+                dreamStationDevices = try dreamStationReview.saving(
+                    to: plan.machine.id, replacing: dreamStation(dreamStationReview.device)?.machine,
+                    in: priorDevices
+                ) { try commit(next) }
+            } else { try commit(next) }
             if let microReview, record.source == TranscendLog.source {
                 microDevices[plan.machine.id.uuidString] = microReview.uuidString
             }
@@ -621,7 +628,7 @@ import WidgetKit
             let prior = Set(destinations.flatMap { $0.pendingNightIDs })
             if shareWithHome { HomeHub.shared.installed(record, key: key) }
             undoImport = nil
-            if next.machines != previous.machines {
+            if next.machines != previous.machines || priorDevices != dreamStationDevices {
                 undoImport = UndoImport(previous: previous, dreamStationDevices: priorDevices,
                                         source: record.device ?? record.source, count: record.nights.count,
                                         queued: Set(destinations.flatMap { $0.pendingNightIDs }).subtracting(prior))

@@ -17,7 +17,7 @@ struct NightDetails {
             switch name {
             case "Mean pulse", "Mean oxygen": self = .vitals
             case _ where name.hasPrefix("myAir "): self = .comparison
-            case "Central", "Obstructive", "Hypopneas", "Apneas per hour", "Hypopneas per hour",
+            case "Central", "Obstructive", "Hypopneas", "Alternate hypopneas", "Clear airway", "Apneas per hour", "Hypopneas per hour",
                  "Time in apnea", "RERA index", "Cheyne–Stokes respiration": self = .events
             case _ where name.hasSuffix("apnea index"): self = .events
             case _ where name.hasPrefix("Leak ") || name == "Peak total leak": self = .leak
@@ -79,7 +79,7 @@ struct NightDetails {
 extension Night {
     /// These are counts of timed marks, distinct from the machine-reported rates.
     var markedEvents: [(kind: Moment.Kind, count: Int)] {
-        let types: [Moment.Kind] = [.obstructiveApnea, .centralApnea, .clearAirway, .apnea, .hypopnea, .rera]
+        let types: [Moment.Kind] = [.obstructiveApnea, .centralApnea, .clearAirway, .apnea, .hypopnea, .alternateHypopnea, .rera]
         var counts = [Moment.Kind: Int]()
         for mark in timeline ?? [] where types.contains(mark.kind) { counts[mark.kind, default: 0] += 1 }
         return types.compactMap { kind in counts[kind].map { (kind, $0) } }
@@ -96,7 +96,7 @@ extension Night {
 extension Trace {
     var sampledPressure: SampleStats? {
         guard !points.isEmpty, unit == "cmH₂O",
-              ["Pressure", "Therapy pressure", "Mask pressure"].contains(name) else { return nil }
+              ["Pressure", "Therapy pressure", "Mask pressure", "Interval average pressure"].contains(name) else { return nil }
         var stats = SampleStats()
         for point in points { stats.add(point.value) }
         return stats

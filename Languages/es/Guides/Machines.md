@@ -71,6 +71,8 @@ Puedes leer las sesiones finalizadas en el iPhone, el iPad o el Mac. La función
 3. **Emparejar y leer**. Confirme el código de seis dígitos que aparece en ambas pantallas en 30 segundos. Use el código de su máquina.
 4. Mantenga esta pantalla abierta. Leer sesiones anteriores puede tardar unos minutos. Revisa las noches antes de guardar.
 
+Se necesitan resúmenes de las sesiones. Los detalles son opcionales. Un registro de cumplimiento no compatible detiene la lectura. Las hipopneas alternativas se excluyen del IAH. La presión suministrada y la presión media del intervalo se muestran por separado. Si se interrumpe la lectura, vuelva a conectarse. Deshacer solo restaura los datos locales. El equipo puede haber avanzado su posición de lectura.
+
 ## AirMini
 
 **Leer por Bluetooth** Después de la terapia, cierra la app AirMini y elige tu equipo. Si la lectura se interrumpe, vuelve a conectarte e inténtalo de nuevo. Las noches guardadas se conservan.

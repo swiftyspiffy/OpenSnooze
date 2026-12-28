@@ -23,7 +23,7 @@ AirSense 11 summaries include usage, mask intervals, pressure, leak and events p
 
 ### Philips DreamStation 2
 
-The experimental [Bluetooth reader](Guides/Machines.md#dreamstation-2) for iPhone, iPad and Mac imports completed nights for review. It reads usage, machine event counts and available timed events, pressure and total leak. No live monitoring, flow waveform or automatic sync. Pairing may replace a DreamMapper connection. Hardware verification is pending.
+The experimental [Bluetooth reader](Guides/Machines.md#dreamstation-2) for iPhone, iPad and Mac imports completed nights for review. It requires session summaries and can import them without a detail log. When available, details add timed events, delivered pressure, interval averages and total leak. A nonempty compliance log has an unsupported format and stops the read. No live monitoring, flow waveform or automatic sync. Pairing may replace a DreamMapper connection. Hardware verification is pending.
 
 ### Transcend Micro
 

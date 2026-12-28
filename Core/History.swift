@@ -219,6 +219,17 @@ struct Night: Codable, Identifiable, Sendable, Equatable {
     }
     var provisional: Bool?
     var totalLeak: Bool?
+    // Parallel to intervals in raw DS2 reports. Session sequence numbers
+    // identify stored records, never a Bluetooth peripheral or a cursor.
+    struct DreamStationPeriod: Codable, Equatable, Sendable {
+        struct Counts: Codable, Equatable, Sendable {
+            let obstructive, clear, main, alternate: UInt16
+        }
+        let session: UInt32
+        var counts: Counts?
+        var details = false
+    }
+    var dreamStationPeriods: [DreamStationPeriod]?
     var state: String?
     var origin: String?
     var originZone: String?
@@ -295,6 +306,7 @@ struct Moment: Codable, Sendable, Hashable {
         case therapyStart, therapyStop, maskOn, maskOff, powerOff
         case obstructiveApnea, centralApnea, apnea, hypopnea, rera
         case clearAirway, csr, flowLimit, periodic, largeLeak, snore, desaturation, other
+        case alternateHypopnea, variableBreathing
         var breathing: Bool {
             switch self {
             case .therapyStart, .therapyStop, .maskOn, .maskOff, .powerOff: false
@@ -317,6 +329,8 @@ struct Moment: Codable, Sendable, Hashable {
             case .csr: String(localized: "Cheyne–Stokes respiration")
             case .flowLimit: String(localized: "Flow limitation")
             case .periodic: String(localized: "Periodic breathing")
+            case .alternateHypopnea: String(localized: "Alternate hypopnea")
+            case .variableBreathing: String(localized: "Variable breathing")
             case .largeLeak: String(localized: "Large leak")
             case .snore: String(localized: "Vibratory snore")
             case .desaturation: String(localized: "Oxygen drop")
