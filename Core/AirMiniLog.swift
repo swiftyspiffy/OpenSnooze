@@ -3,6 +3,8 @@ import Foundation
 /// AirMiniKit LoggedData notifications and airmini-sync JSON contain the
 /// same event and one-minute rows. Ignore settings and device identifiers.
 struct AirMiniLog: Sendable {
+    static let bluetoothSource = "AirMini · Bluetooth"
+
     enum Channel: String, CaseIterable, Sendable {
         case usage = "UsageEvents-TherapyStatusEvent"
         case breathing = "TherapyEvents-RespiratoryEvent"
@@ -139,7 +141,7 @@ struct AirMiniLog: Sendable {
         guard status.count <= 30_000, breathing.count <= 200_000 else { throw Problem.invalid }
     }
 
-    func report(zone: TimeZone, source: String = "AirMini · Bluetooth", now: Date = .now) throws -> Archive {
+    func report(zone: TimeZone, source: String = AirMiniLog.bluetoothSource, now: Date = .now) throws -> Archive {
         var calendar = Day.calendar
         calendar.timeZone = zone
         var result = Archive(source: source, created: now, zone: zone.identifier, nights: [],

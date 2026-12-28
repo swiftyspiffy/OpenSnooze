@@ -3,9 +3,17 @@ import PhotosUI
 import UniformTypeIdentifiers
 
 struct AirMiniButton: View {
+    #if targetEnvironment(macCatalyst)
+    static let icon = "text.viewfinder"
+    static var detail: String { String(localized: "Add a night from your dashboard") }
+    #else
+    static let icon = "antenna.radiowaves.left.and.right"
+    static var detail: String { String(localized: "Bluetooth or screenshots") }
+    #endif
+
     let library: Library
     var body: some View {
-        Button { library.connection = .airMini } label: { Label("AirMini", systemImage: "text.viewfinder") }
+        Button { library.connection = .airMini } label: { Label("AirMini", systemImage: Self.icon) }
     }
 }
 
@@ -40,14 +48,17 @@ struct AirMiniView: View {
             if checking {
                 review
             } else {
-                #if DEBUG && AIRMINI_ACCESSORY
+                #if !targetEnvironment(macCatalyst)
                 Section {
                     NavigationLink {
-                        AirMiniBluetoothView(received: received)
+                        AirMiniBluetoothView(zone: zone, received: received)
                     } label: {
-                        Label(String(localized: "Read over Bluetooth"), systemImage: "antenna.radiowaves.left.and.right")
+                        Label("Read over Bluetooth", systemImage: "antenna.radiowaves.left.and.right")
                     }
-                } footer: { Text(String(localized: "Development only. Requires access to the AirMini accessory.")) }
+                    .disabled(batch > 0)
+                } footer: {
+                    Text("Experimental. Read up to 30 days if iOS allows access to your AirMini. You can still use screenshots below.")
+                }
                 #endif
                 Section {
                     Label("Bring in a night", systemImage: "text.viewfinder")

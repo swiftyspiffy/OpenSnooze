@@ -130,6 +130,46 @@ private let channel = AirMiniLog.Channel.self
     #expect(report.nights.first?.score == nil)
 }
 
+@Test func airMiniBluetoothUsesSelectedZoneAndReviewsCompletedNightsOnlyOnce() throws {
+    var log = AirMiniLog()
+    try log.acceptChannels("""
+    {"result":{"dataIds":[{"dataId":"\(channel.usage.rawValue)","valid":true},
+     {"dataId":"\(channel.breathing.rawValue)","valid":true},
+     {"dataId":"\(channel.leak.rawValue)","valid":false}]}}
+    """)
+    try log.receive("""
+    {"params":{"data":[{"dataId":"\(channel.usage.rawValue)","complete":true,\(usage.dropFirst().dropLast())},
+     {"dataId":"\(channel.leak.rawValue)","periodic":{"startTime":"2024-05-14T23:00:00Z","values":[23]}}]}}
+    """)
+    #expect(!log.finished)
+    try log.receive("""
+    {"params":{"data":[{"dataId":"\(channel.breathing.rawValue)","complete":true,\(breathing.dropFirst().dropLast())}]}}
+    """)
+    #expect(log.finished)
+    let zone = try #require(TimeZone(secondsFromGMT: 13 * 3600))
+    let report = try log.report(zone: zone)
+    #expect(report.source == "AirMini · Bluetooth" && report.zone == zone.identifier)
+    #expect(!AirMiniDashboard.canExtend(report))
+    let night = try #require(report.nights.first)
+    #expect(night.day == mayNight.advanced(1) && night.ahi == 1 && night.leak == nil)
+    let book = MachineLibrary()
+    let plan = try book.preview(report)
+    #expect(book.machines.isEmpty && plan.added == 1)
+    let again = try plan.book.preview(report)
+    #expect(again.unchanged == 1 && again.added == 0 && again.updated == 0)
+}
+
+@Test func airMiniBluetoothRequiresAcceptedUsageChannel() {
+    var log = AirMiniLog()
+    #expect(throws: AirMiniLog.Problem.noNights) {
+        try log.acceptChannels("""
+        {"result":{"dataIds":[{"dataId":"\(channel.usage.rawValue)","valid":false},
+         {"dataId":"\(channel.pressure.rawValue)","valid":true}]}}
+        """)
+    }
+    #expect(!log.finished)
+}
+
 @Test func airMiniMissingChannelsAreNotZerosAndAnOpenMaskDoesNotInventAnEnd() throws {
     let open = #"{"events":[{"time":"2024-05-15T05:00:00Z","event":"MaskOn"}]}"#
     let input = "{\"UsageEvents-TherapyStatusEvent\":[\(usage),\(open)]}"

@@ -31,10 +31,15 @@ struct EquipmentView: View {
             }
             Section {
                 AirSenseButton(library: library)
+                #if !targetEnvironment(macCatalyst)
+                AirMiniButton(library: library)
+                #endif
                 MicroButton(library: library)
             } header: { Text("Bluetooth") }
         } trailing: {
+            #if targetEnvironment(macCatalyst)
             Section("Import nights") { AirMiniButton(library: library) }
+            #endif
             if !archive.isSample {
                 Section {
                     NavigationLink { EquipmentLog(library: library) } label: {

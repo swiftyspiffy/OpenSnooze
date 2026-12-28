@@ -14,11 +14,11 @@ struct CreditsView: View {
                     Text("We used sjbowden’s public protocol notes to interpret the records. OpenSnooze doesn’t include a Transcend SDK or code library from that project.")
                     project(String(localized: "Protocol notes by sjbowden"), "https://github.com/sjbowden/transcend-mini-CPAP/blob/main/PROTOCOL.md")
                 }
-                #if DEBUG && AIRMINI_ACCESSORY
-                credit(String(localized: "AirMini development reader"), String(localized: "AirMiniKit and libairmini"), "wrench.and.screwdriver", .chartIndigo) {
+                #if !targetEnvironment(macCatalyst)
+                credit("AirMini", String(localized: "Bluetooth reader"), "antenna.radiowaves.left.and.right", .chartIndigo) {
                     project("AirMiniKit", "https://github.com/psychoticbeef/AirMiniKit")
                     project("libairmini", "https://github.com/psychoticbeef/libairmini")
-                    notice(String(localized: "BSD licenses"), "AirMiniNotices")
+                    notice("AirMiniKit · libairmini · BSD-2-Clause", "AirMiniNotices")
                 }
                 #endif
             } header: {

@@ -1,8 +1,8 @@
-#if DEBUG
+#if DEBUG || !targetEnvironment(macCatalyst)
 import CoreBluetooth
 import SwiftUI
 
-/// Test what Core Bluetooth exposes independently of the External Accessory build.
+/// Test what Core Bluetooth exposes independently of the External Accessory reader.
 /// No access to saved pairings, therapy commands, notifications or characteristic values.
 @MainActor @Observable private final class AirMiniDiscovery: NSObject, @preconcurrency CBCentralManagerDelegate, @preconcurrency CBPeripheralDelegate {
     struct Candidate: Identifiable {

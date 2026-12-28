@@ -1,4 +1,4 @@
-#if DEBUG && AIRMINI_ACCESSORY
+#if !targetEnvironment(macCatalyst)
 import Foundation
 import Observation
 import ExternalAccessory
@@ -6,7 +6,7 @@ import Security
 import CryptoKit
 import AirMiniKit
 
-/// Development only. iOS must expose ResMed's accessory to this app. Use the
+/// iOS must expose ResMed's accessory to this app. Use the
 /// low-level transport so the SDK's UI, logging, defaults and stores stay unused.
 @MainActor @Observable final class AirMiniReader {
     private(set) var devices: [EAAccessory] = []
@@ -29,15 +29,22 @@ import AirMiniKit
         stop()
         devices = connected()
         guard devices.isEmpty else { return }
-        progress = "Choose your AirMini in the Bluetooth list."
+        progress = String(localized: "Choose your AirMini in the Bluetooth list.")
         let id = generation
-        EAAccessoryManager.shared().showBluetoothAccessoryPicker(withNameFilter: nil) { [weak self] _ in
+        EAAccessoryManager.shared().showBluetoothAccessoryPicker(withNameFilter: nil) { [weak self] error in
+            let picked = error == nil
             Task { @MainActor in
                 guard let self, self.generation == id else { return }
-                self.devices = self.connected()
+                // The picker can finish before iOS publishes the accessory protocol.
+                for attempt in 0...6 {
+                    guard self.generation == id else { return }
+                    self.devices = self.connected()
+                    if !self.devices.isEmpty || !picked || attempt == 6 { break }
+                    try? await Task.sleep(for: .milliseconds(400))
+                }
                 self.progress = nil
                 if self.devices.isEmpty {
-                    self.problem = "No AirMini is available to OpenSnooze. Close the AirMini app and try again, or use a Dashboard screenshot."
+                    self.problem = String(localized: "No AirMini is available to OpenSnooze. Close the AirMini app and try again, or use a Dashboard screenshot.")
                 }
             }
         }
@@ -51,12 +58,12 @@ import AirMiniKit
         stop()
         selected = accessory
         do { paired = try credential() != nil }
-        catch { stop("Unlock this device and try again to check your saved pairing.") }
+        catch { stop(String(localized: "Can’t access the pairing in Keychain. Unlock this device and try again.")) }
     }
 
-    func start() {
+    func start(zone: TimeZone) {
         guard let selected, progress == nil, selected.isConnected, selected.protocolStrings.contains(service) else {
-            stop("Your AirMini disconnected. Find it again.")
+            stop(String(localized: "The Bluetooth connection ended. Move closer and try again."))
             return
         }
         let transport = EATransport()
@@ -66,26 +73,42 @@ import AirMiniKit
         let id = generation
         transport.onClose = { [weak self] in
             guard let self, self.generation == id else { return }
-            self.stop("The connection closed. Move closer and try again.")
+            self.stop(String(localized: "The Bluetooth connection ended. Move closer and try again."))
         }
-        guard transport.open(accessory: selected, protocolString: service) else {
-            stop("iOS couldn’t open the AirMini connection. Close its other app and try again.")
-            return
+        progress = String(localized: "Connecting…")
+        // A newly paired accessory can be listed before EASession is ready.
+        // Retry only opening the transport, never submitting the code.
+        timer = Task { [weak self] in
+            guard let self else { return }
+            for attempt in 0...5 {
+                guard self.generation == id else { return }
+                if transport.open(accessory: selected, protocolString: self.service) {
+                    self.authenticate(client, id: id, zone: zone)
+                    return
+                }
+                guard selected.isConnected, attempt < 5 else { break }
+                do { try await Task.sleep(for: .milliseconds(400)) } catch { return }
+            }
+            self.stop(String(localized: "Couldn’t connect. Wait until your session ends, close the AirMini app, and try again."))
         }
-        progress = "Connecting to AirMini…"
+    }
+
+    private func authenticate(_ client: AirMiniDevice, id: UUID, zone: TimeZone) {
         armTimeout()
         let reconnecting = paired
         let completion: (Result<String, Error>) -> Void = { [weak self] response in
             guard let self, self.generation == id else { return }
             guard case .success(let value) = response else {
-                self.stop(reconnecting ? "Check your AirMini. If the saved pairing changed, forget it here and pair again." : "Check the four digits on the back of your AirMini and try again.")
+                self.stop(reconnecting
+                    ? String(localized: "The saved pairing was rejected. Select your AirMini again, forget the pairing and pair again.")
+                    : String(localized: "Check the four digits on the back of your AirMini and try again."))
                 return
             }
             if !reconnecting {
                 do { try self.remember(value) }
-                catch { self.stop("The pairing couldn’t be saved on this device."); return }
+                catch { self.stop(String(localized: "The pairing couldn’t be saved on this device.")); return }
             }
-            self.sync(id)
+            self.sync(id, zone: zone)
         }
         defer { pin = "" }
         do {
@@ -93,32 +116,37 @@ import AirMiniKit
                 client.reconnect(masterPairKeyHex: key, completion)
             } else if !paired, pin.count == 4, pin.allSatisfy({ $0.isASCII && $0.isNumber }) {
                 client.pair(pin: pin, completion)
-            } else { stop("Choose the machine again to check its pairing.") }
-        } catch { stop("The saved pairing is unavailable. Unlock this device and try again.") }
+            } else { stop(String(localized: "Couldn’t verify the machine. No new pairing was saved.")) }
+        } catch { stop(String(localized: "Can’t access the pairing in Keychain. Unlock this device and try again.")) }
     }
 
-    private func sync(_ id: UUID) {
-        progress = "Reading up to 30 days. Keep this screen open."
+    private func sync(_ id: UUID, zone: TimeZone) {
+        progress = String(localized: "Reading your nights. Keep this screen open.")
         client?.onNotify = { [weak self] method, payload in
             guard let self, self.generation == id, method == "LoggedData" else { return }
             do {
                 try self.log.receive(payload)
-                try self.checkProgress()
-            } catch { self.stop("Couldn’t read these nights. Nothing was imported.") }
+                try self.checkProgress(zone: zone)
+            } catch {
+                self.stop((error as? AirMiniLog.Problem)?.errorDescription ?? AirMiniLog.Problem.invalid.errorDescription)
+            }
         }
         client?.getLoggedData(AirMiniLog.Channel.allCases.map(\.rawValue), fromISO: AirMiniLog.historyStart()) { [weak self] response in
             guard let self, self.generation == id else { return }
             do {
                 try self.log.acceptChannels(response.get())
                 self.reading = true
-                try self.checkProgress()
-            } catch { self.stop("AirMini couldn’t start the read. Try after your session ends.") }
+                try self.checkProgress(zone: zone)
+            } catch {
+                self.stop((error as? AirMiniLog.Problem)?.errorDescription ??
+                          String(localized: "Couldn’t connect. Wait until your session ends, close the AirMini app, and try again."))
+            }
         }
     }
 
-    private func checkProgress() throws {
+    private func checkProgress(zone: TimeZone) throws {
         guard reading && log.finished else { armTimeout(); return }
-        let result = try log.report(zone: .current)
+        let result = try log.report(zone: zone)
         stop()
         report = result
     }
@@ -127,7 +155,7 @@ import AirMiniKit
         timer?.cancel()
         timer = Task { [weak self] in
             do { try await Task.sleep(for: .seconds(35)) } catch { return }
-            self?.stop("The AirMini stopped responding. No partial data was saved.")
+            self?.stop(String(localized: "The read took too long. Please try again."))
         }
     }
 
@@ -184,7 +212,7 @@ import AirMiniKit
 
     func forget() {
         guard let query, SecItemDelete(query as CFDictionary) == errSecSuccess else {
-            stop("Couldn’t remove this saved pairing.")
+            stop(String(localized: "Couldn’t remove this saved pairing."))
             return
         }
         paired = false

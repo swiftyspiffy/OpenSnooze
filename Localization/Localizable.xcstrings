@@ -17298,6 +17298,88 @@
         }
       }
     },
+    "After your session, close the AirMini app. Keep the machine plugged in and nearby.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "След като приключите терапията, затворете приложението AirMini. Оставете машината включена и близо до вас."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließen Sie nach der Therapie die AirMini-App. Lassen Sie das Gerät am Strom und in Ihrer Nähe."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After your session, close the AirMini app. Keep the machine plugged in and nearby."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Después de su sesión, cierre la aplicación AirMini. Deje el aparato conectado y cerca."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoitokerran jälkeen, sulje AirMini-sovellus. Pidä laite kytkettynä ja lähellä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après votre séance, fermez l'application AirMini. Laissez l'appareil branché et à portée de main."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopo la terapia chiudi l’app AirMini. Tieni il dispositivo vicino e collegato alla corrente."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セッションが終わったら、AirMiniアプリを終了してください。機器はコンセントに繋ぎ、近くに置いておいてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세션이 끝나면, AirMini 앱을 끄세요. 기기는 전원에 연결하고 가까운 곳에 두세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Após sua sessão, feche o aplicativo AirMini. Mantenha o aparelho conectado e por perto."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После окончания сеанса закройте приложение AirMini. Оставьте аппарат подключённым к сети и рядом с собой."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Після завершення сеансу закрийте застосунок AirMini. Тримайте апарат поруч і залиште його підключеним до мережі."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治疗结束后，请关闭 AirMini 应用。 保持机器连接电源，并放在您身边。"
+          }
+        }
+      }
+    },
     "After your session, keep your AirMini plugged in and nearby. If it’s already connected in Bluetooth settings, leave it connected.": {
       "localizations": {
         "bg": {
@@ -32686,6 +32768,88 @@
         }
       }
     },
+    "Bluetooth or screenshots": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth или екранни снимки"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth oder Screenshots"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth or screenshots"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth o capturas de pantalla"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth tai näyttökuvat"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth ou captures d’écran"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth o schermate"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetoothまたはスクリーンショット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth 또는 스크린샷"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth ou capturas de tela"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth или снимки экрана"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth або знімки екрана"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙或截屏"
+          }
+        }
+      }
+    },
     "Bluetooth reader": {
       "localizations": {
         "bg": {
@@ -39253,6 +39417,88 @@
         }
       }
     },
+    "Check the four digits on the back of your AirMini and try again.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверете четирите цифри от задната страна на вашето устройство AirMini и опитайте отново."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überprüfen Sie bitte die vier Ziffern auf der Rückseite Ihres AirMini und versuchen Sie es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the four digits on the back of your AirMini and try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifique los cuatro números en la parte posterior de su dispositivo AirMini e inténtelo de nuevo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista neljä numeroa AirMini-laitteen takaa ja yritä uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez les quatre chiffres au dos de votre AirMini et réessayez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla i quattro numeri sul retro del tuo AirMini e riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini の裏側にある4桁の数字を確認して、もう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini 뒷면에 있는 네 자리 숫자를 확인하시고 다시 시도해 주세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifique os quatro números na parte de trás do seu AirMini e tente novamente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте четыре цифры на задней панели вашего устройства AirMini и попробуйте еще раз."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірте чотири цифри на задній панелі вашого пристрою AirMini та спробуйте ще раз."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请检查您AirMini设备背面的四位数字，然后重试。"
+          }
+        }
+      }
+    },
     "Check the light above the Bluetooth symbol on your Micro. If it’s **blue**, you’re ready.": {
       "localizations": {
         "bg": {
@@ -45566,6 +45812,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "选择要运行的程序"
+          }
+        }
+      }
+    },
+    "Choose your AirMini in the Bluetooth list.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете вашето устройство AirMini от списъка с Bluetooth устройства."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wählen Sie Ihr AirMini aus der Bluetooth-Liste."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose your AirMini in the Bluetooth list."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccione su AirMini en la lista de dispositivos Bluetooth."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse AirMini-laite Bluetooth-listasta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez votre AirMini dans la liste Bluetooth."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona la tua AirMini dall'elenco Bluetooth."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetoothリストから、お使いのAirMiniをお選びください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth 목록에서 AirMini를 선택하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecione seu AirMini na lista de dispositivos Bluetooth."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите свой AirMini в списке Bluetooth."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оберіть свій пристрій AirMini у списку Bluetooth."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在蓝牙列表中选择您的AirMini设备。"
           }
         }
       }
@@ -54687,6 +55015,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "打开OpenSnooze号，打开iPhone。"
+          }
+        }
+      }
+    },
+    "Couldn’t remove this saved pairing.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не може да се премахне запазеното сдвояване."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die gespeicherte Kopplung konnte nicht entfernt werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t remove this saved pairing."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo eliminar el emparejamiento guardado."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tallennettua pariliitosta ei voitu poistaa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de supprimer le jumelage enregistré."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile rimuovere l’abbinamento salvato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存したペアリングを削除できませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장된 페어링을 삭제할 수 없습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível remover o emparelhamento salvo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось удалить сохранённое сопряжение."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося видалити збережене сполучення."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法移除已保存的配对。"
           }
         }
       }
@@ -64542,6 +64952,88 @@
         }
       }
     },
+    "Enter the four digits printed on the back of your AirMini.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Въведете четирите цифри, отпечатани на гърба на вашето устройство AirMini."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geben Sie die vier Ziffern ein, die auf der Rückseite Ihres AirMini stehen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the four digits printed on the back of your AirMini."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingrese los cuatro números que aparecen en la parte de atrás de su dispositivo AirMini."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirjoita neljä numeroa, jotka ovat AirMini-laitteen takana."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrez les quatre chiffres imprimés au dos de votre AirMini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inserisci i quattro numeri stampati sul retro del tuo AirMini."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMiniの裏面に印刷されている4桁の数字を入力してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini 뒷면에 적힌 네 자리 숫자를 입력하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digite os quatro números que estão na parte de trás do seu AirMini."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введите четыре цифры, напечатанные на задней панели вашего устройства AirMini."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введіть чотири цифри, надруковані на задній панелі вашого пристрою AirMini."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入您AirMini设备背面印的四个数字。"
+          }
+        }
+      }
+    },
     "Enter the numbers myself": {
       "localizations": {
         "bg": {
@@ -67577,6 +68069,88 @@
         }
       }
     },
+    "Experimental. Read up to 30 days if iOS allows access to your AirMini. You can still use screenshots below.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Експериментално. Ако iOS разреши достъп до AirMini, можете да прочетете данни за до 30 дни. Можете да използвате и екранни снимки по-долу."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimentell. Wenn iOS den Zugriff auf Ihr AirMini erlaubt, können Sie bis zu 30 Tage auslesen. Unten können Sie weiterhin Screenshots auswählen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimental. Read up to 30 days if iOS allows access to your AirMini. You can still use screenshots below."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimental. Si iOS permite el acceso a su AirMini, puede leer hasta 30 días de datos. También puede elegir capturas de pantalla más abajo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kokeellinen toiminto. Jos iOS sallii AirMinin käytön, voit lukea tiedot jopa 30 päivältä. Voit edelleen valita näyttökuvia alta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expérimental. Si iOS autorise l’accès à votre AirMini, vous pouvez lire jusqu’à 30 jours de données. Vous pouvez aussi choisir des captures d’écran ci-dessous."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sperimentale. Se iOS consente l’accesso ad AirMini, puoi leggere fino a 30 giorni di dati. Puoi anche scegliere le schermate qui sotto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "試験機能です。iOSがAirMiniへのアクセスを許可すると、最大30日分のデータを読み込めます。下からスクリーンショットも選べます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실험 기능입니다. iOS에서 AirMini 접근을 허용하면 최대 30일간의 데이터를 읽을 수 있습니다. 아래에서 스크린샷을 선택할 수도 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimental. Se o iOS permitir o acesso ao AirMini, você poderá ler até 30 dias de dados. Também é possível escolher capturas de tela abaixo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспериментальная функция. Если iOS разрешит доступ к AirMini, можно считать данные за период до 30 дней. Ниже по-прежнему можно выбрать снимки экрана."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Експериментальна функція. Якщо iOS дозволить доступ до AirMini, можна зчитати дані за період до 30 днів. Нижче також можна вибрати знімки екрана."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实验功能。如果 iOS 允许访问您的 AirMini，您可以读取最多 30 天的数据。您仍可在下方选择截屏。"
+          }
+        }
+      }
+    },
     "Expired": {
       "extractionState": "manual",
       "localizations": {
@@ -69559,13 +70133,13 @@
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Намери ми AirMini"
+            "value": "Намери моя AirMini"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Finden Sie meine AirMini"
+            "value": "Mein AirMini finden"
           }
         },
         "en": {
@@ -69601,13 +70175,13 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "私のAirMiniを見つけ"
+            "value": "AirMiniを探す"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "내 AirMini을 찾아"
+            "value": "내 AirMini 찾기"
           }
         },
         "pt": {
@@ -69619,13 +70193,13 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Найди мой AirMini"
+            "value": "Найти мой AirMini"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Знайди мій AirMini"
+            "value": "Знайти мій AirMini"
           }
         },
         "zh-Hans": {
@@ -103511,6 +104085,88 @@
         }
       }
     },
+    "No AirMini is available to OpenSnooze. Close the AirMini app and try again, or use a Dashboard screenshot.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Няма налична AirMini за OpenSnooze. Затворете приложението AirMini и опитайте отново, или използвайте снимка на екрана от таблото."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein AirMini verfügbar für OpenSnooze. Schließen Sie die AirMini-App und versuchen Sie es erneut, oder verwenden Sie einen Screenshot vom Dashboard."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No AirMini is available to OpenSnooze. Close the AirMini app and try again, or use a Dashboard screenshot."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze no encuentra ningún AirMini. Cierre la aplicación AirMini e inténtelo de nuevo o use una captura de pantalla del panel."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze ei löydä AirMini-laitetta. Sulje AirMini-sovellus ja yritä uudelleen tai käytä koontinäytön näyttökuvaa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze ne trouve aucun AirMini. Fermez l’app AirMini et réessayez ou utilisez une capture d’écran du tableau de bord."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun AirMini disponibile per OpenSnooze. Chiudi l’app AirMini e riprova oppure usa una schermata del pannello di controllo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnoozeでAirMiniをご利用いただけません。AirMiniアプリを閉じてから、もう一度お試しください。または、ダッシュボードのスクリーンショットをご利用ください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze에서 AirMini를 사용할 수 없습니다. AirMini 앱을 닫고 다시 시도하거나, 대시보드 화면 캡처를 사용해 주세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não há AirMini disponível para o OpenSnooze. Feche o aplicativo AirMini e tente novamente, ou use uma captura de tela do painel."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Устройство AirMini недоступно для OpenSnooze. Закройте приложение AirMini и попробуйте снова, или используйте скриншот панели управления."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini недоступний для OpenSnooze. Закрийте застосунок AirMini й повторіть спробу або скористайтеся знімком екрана з панелі керування."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze 无法使用 AirMini。请关闭 AirMini 应用并重试，或者使用仪表盘截图。"
+          }
+        }
+      }
+    },
     "No AirSense session events selected": {
       "localizations": {
         "bg": {
@@ -117879,6 +118535,88 @@
         }
       }
     },
+    "Pair and read": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сдвои и прочети"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koppeln und auslesen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pair and read"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparejar y leer"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muodosta pari ja lue"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jumeler et lire"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbina e leggi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペアリングして読み込む"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "페어링 및 읽기"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparelhar e ler"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сопрячь и считать"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сполучити й зчитати"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配对并读取"
+          }
+        }
+      }
+    },
     "Pair only if you recognize your machine.": {
       "localizations": {
         "bg": {
@@ -118368,6 +119106,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "配对失败"
+          }
+        }
+      }
+    },
+    "Pairing may disconnect another app. OpenSnooze saves a pairing key on this device when possible and never saves the four digits.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Свързването може да прекъсне връзката с друго приложение. OpenSnooze запазва ключа за свързване на устройството, когато е възможно, и никога не запазва четирите цифри."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Koppeln kann eine andere App getrennt werden. OpenSnooze speichert nach Möglichkeit einen Kopplungsschlüssel auf diesem Gerät. Die vier Ziffern werden nie gespeichert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pairing may disconnect another app. OpenSnooze saves a pairing key on this device when possible and never saves the four digits."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparejar puede desconectar otra aplicación. OpenSnooze guarda la clave de emparejamiento en este dispositivo cuando es posible y nunca guarda los cuatro dígitos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parin muodostaminen voi katkaista toisen sovelluksen yhteyden. OpenSnooze tallentaa pariliitosavaimen tälle laitteelle, jos mahdollista. Nelinumeroista koodia ei koskaan tallenneta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'appairage peut déconnecter une autre application. OpenSnooze enregistre une clé d'appairage sur cet appareil quand c'est possible, et n'enregistre jamais les quatre chiffres."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’abbinamento può disconnettere un’altra app. Quando possibile, OpenSnooze salva una chiave di abbinamento su questo dispositivo. Non salva mai le quattro cifre."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペアリングすると、他のアプリが接続できなくなることがあります。OpenSnoozeは、可能な場合、この機器にペアリング情報を保存しますが、4桁の数字は絶対に保存しません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기 연결 시 다른 앱이 연결 해제될 수 있습니다. OpenSnooze는 가능한 경우 연결 정보를 이 기기에 저장하지만, 절대 4자리 비밀번호는 저장하지 않습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparelhar pode desconectar outro aplicativo. O OpenSnooze guarda a chave de emparelhamento neste aparelho, quando possível, e nunca guarda os quatro dígitos."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сопряжение может отключить другое приложение. OpenSnooze по возможности сохраняет ключ сопряжения на этом устройстве и никогда не сохраняет четырёхзначный код."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підключення може від'єднати інший додаток. OpenSnooze зберігає ключ підключення на цьому пристрої, коли це можливо, і ніколи не зберігає чотири цифри."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配对可能会断开其他应用的连接。OpenSnooze 会尽可能在此设备上保存配对密钥，绝不会保存这四位数字。"
           }
         }
       }
@@ -121406,6 +122226,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在准备日志文件…"
+          }
+        }
+      }
+    },
+    "Press the Bluetooth button on your AirMini. When the light flashes blue, tap Find my AirMini.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Натиснете бутона за Bluetooth на AirMini. Когато светлината започне да мига в синьо, докоснете „Намери моя AirMini“."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drücken Sie die Bluetooth-Taste am AirMini. Wenn das Licht blau blinkt, tippen Sie auf „Mein AirMini finden“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press the Bluetooth button on your AirMini. When the light flashes blue, tap Find my AirMini."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulse el botón de Bluetooth del AirMini. Cuando la luz azul parpadee, toque «Encuentra mi AirMini»."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paina AirMinin Bluetooth-painiketta. Kun sininen valo vilkkuu, napauta Etsi AirMini."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appuyez sur le bouton Bluetooth de votre AirMini. Lorsque le voyant clignote en bleu, touchez « Trouvez mon AirMini »."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premi il pulsante Bluetooth sul tuo AirMini. Quando la luce blu lampeggia, tocca «Trova il mio AirMini»."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMiniのBluetoothボタンを押します。青色のランプが点滅したら「AirMiniを探す」をタップします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini의 Bluetooth 버튼을 누르세요. 파란색 표시등이 깜박이면 ‘내 AirMini 찾기’를 탭하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressione o botão Bluetooth do AirMini. Quando a luz azul piscar, toque em “Encontre o meu AirMini”."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите кнопку Bluetooth на AirMini. Когда индикатор начнёт мигать синим, нажмите «Найти мой AirMini»."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Натисніть кнопку Bluetooth на AirMini. Коли індикатор заблимає синім, торкніться «Знайти мій AirMini»."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按下 AirMini 上的蓝牙按钮。蓝灯闪烁时，轻点“找到我的AirMini”。"
           }
         }
       }
@@ -124859,6 +125761,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "阅读最后一晚"
+          }
+        }
+      }
+    },
+    "Read over Bluetooth": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитане чрез Bluetooth"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über Bluetooth auslesen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read over Bluetooth"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer por Bluetooth"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue Bluetoothin kautta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire via Bluetooth"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leggi via Bluetooth"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetoothで読み込む"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth로 읽기"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler via Bluetooth"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Считать по Bluetooth"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зчитати через Bluetooth"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过蓝牙读取"
           }
         }
       }
@@ -167736,6 +168720,88 @@
         }
       }
     },
+    "The pairing couldn’t be saved on this device.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не може да се запази сдвояването на това устройство."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Kopplung konnte auf diesem Gerät nicht gespeichert werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pairing couldn’t be saved on this device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo guardar el emparejamiento en este dispositivo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pariliitosta ei voitu tallentaa tälle laitteelle."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’enregistrer le jumelage sur cet appareil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile salvare l’abbinamento su questo dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この端末にペアリングを保存できませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 기기에 페어링을 저장할 수 없습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível salvar o emparelhamento neste dispositivo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось сохранить сопряжение на этом устройстве."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося зберегти сполучення на цьому пристрої."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法在此设备上保存配对信息。"
+          }
+        }
+      }
+    },
     "The pairing key changed. Confirm the account on both devices before turning sync off and on again.": {
       "localizations": {
         "bg": {
@@ -168060,6 +169126,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "报道被打断了，请把设备放在附近，再试看。"
+          }
+        }
+      }
+    },
+    "The saved pairing was rejected. Select your AirMini again, forget the pairing and pair again.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отхвърлено е запаметеното свързване. Моля, изберете отново вашето устройство AirMini, забравете текущото свързване и опитайте да го свържете отново."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die gespeicherte Kopplung wurde abgelehnt. Wählen Sie Ihr AirMini erneut aus, entfernen Sie die Kopplung und koppeln Sie das Gerät erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The saved pairing was rejected. Select your AirMini again, forget the pairing and pair again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La conexión guardada no es válida. Seleccione su dispositivo AirMini, elimine la conexión anterior e intente conectarlo de nuevo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tallennettu yhteys ei onnistunut. Valitse AirMini uudelleen, poista vanha yhteys ja muodosta yhteys uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le jumelage enregistré a été refusé. Sélectionnez à nouveau votre AirMini, oubliez le jumelage et jumelez à nouveau l’appareil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’abbinamento salvato è stato rifiutato. Seleziona di nuovo AirMini, rimuovi l’abbinamento e ripeti la procedura."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存された接続設定がうまくいきませんでした。AirMini をもう一度選択し、接続を解除してから、再度接続してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장된 연결이 실패했습니다. AirMini 기기를 다시 선택하고, 연결을 해제한 다음, 다시 연결해 주세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A conexão salva foi rejeitada. Selecione seu dispositivo AirMini novamente, desfaça a conexão e tente conectar de novo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранённое сопряжение отклонено. Снова выберите AirMini, удалите сопряжение и создайте его заново."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Збережене сполучення відхилено. Знову виберіть AirMini, видаліть попереднє сполучення та створіть нове."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存的配对信息无效。请重新选择您的AirMini设备，取消之前的配对，然后重新配对。"
           }
         }
       }
@@ -173555,6 +174703,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "此数据覆盖不同的时间段。使用“查看最新夜间”功能以获取详细信息。"
+          }
+        }
+      }
+    },
+    "This removes the local key. Your saved nights stay on this device.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Това премахва локалния ключ. Запазените нощи остават на това устройство."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der lokale Schlüssel wird entfernt. Ihre gespeicherten Nächte bleiben auf diesem Gerät."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This removes the local key. Your saved nights stay on this device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se eliminará la clave local. Las noches guardadas permanecerán en este dispositivo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paikallinen avain poistetaan. Tallennetut yöt säilyvät tällä laitteella."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La clé locale sera supprimée. Vos nuits enregistrées resteront sur cet appareil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La chiave locale verrà rimossa. Le notti salvate rimarranno su questo dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この端末のキーを削除します。保存した夜の記録は端末に残ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 기기에서 페어링 키를 삭제합니다. 저장된 야간 기록은 이 기기에 남습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A chave local será removida. Suas noites salvas permanecerão neste dispositivo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Локальный ключ будет удалён. Сохранённые ночи останутся на этом устройстве."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Локальний ключ буде видалено. Збережені ночі залишаться на цьому пристрої."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这将移除本地密钥。已保存的夜间记录仍会保留在此设备上。"
           }
         }
       }

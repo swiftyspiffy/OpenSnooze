@@ -94,7 +94,8 @@ struct ConnectionSheet: View {
     }
 
     private func review(_ archive: Archive) {
-        if (connection == .micro || connection == .hms) && !archive.isSample && !archive.incomplete {
+        let miniRead = connection == .airMini && archive.source == AirMiniLog.bluetoothSource
+        if (connection == .micro || connection == .hms || miniRead) && !archive.isSample && !archive.incomplete {
             library.didConnectMachine()
         }
         library.dashboardEntry = connection == .airMini && AirMiniDashboard.canExtend(archive)

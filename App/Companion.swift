@@ -643,7 +643,7 @@ private struct WelcomeSources: View {
                     library.connection = .airSense
                 }
                 divider
-                source("AirMini", detail: String(localized: "Add a night from your dashboard"), icon: "text.viewfinder") {
+                source("AirMini", detail: AirMiniButton.detail, icon: AirMiniButton.icon) {
                     library.connection = .airMini
                 }
                 divider

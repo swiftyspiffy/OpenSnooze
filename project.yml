@@ -15,6 +15,9 @@ settings:
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "42"
 packages:
+  AirMiniKit:
+    url: https://github.com/psychoticbeef/AirMiniKit.git
+    exactVersion: 0.1.0
   swift-mqtt:
     url: https://github.com/emqx/swift-mqtt.git
     exactVersion: 1.5.2
@@ -31,6 +34,8 @@ targets:
         embed: true
         link: false
         destinationFilters: [macCatalyst]
+      - package: AirMiniKit
+        destinationFilters: [iOS]
       - package: BigInt
       - package: swift-mqtt
         product: MQTT
@@ -43,6 +48,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.swiftyspiffy.OpenSnooze
         INFOPLIST_FILE: App/Info.plist
+        INFOPLIST_PREPROCESS: YES
+        "INFOPLIST_PREPROCESSOR_DEFINITIONS[sdk=iphone*]": AIRMINI_IOS
         "INFOPLIST_KEY_NSSupportsLiveActivities[sdk=iphone*]": YES
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: YES
@@ -64,7 +71,7 @@ targets:
         INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Find your nearby iPhone, iPad or Mac to sync reports, read HMS-CPAP reports or send selected events to your smart home."
         INFOPLIST_KEY_NSHealthShareUsageDescription: "Read sleep stages and optional heart rate and blood oxygen to compare with therapy on this device. OpenSnooze never writes to Apple Health."
         INFOPLIST_KEY_NSHealthUpdateUsageDescription: "Read sleep stages and optional heart rate and blood oxygen to compare with therapy on this device. OpenSnooze never writes to Apple Health."
-        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: "Read nights from your AirSense 11 or Transcend Micro, receive AirSense session updates, or find your nearby iPhone or iPad for optional background sync."
+        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: "Read nights from your AirSense 11, AirMini or Transcend Micro, receive AirSense session updates, or find your nearby iPhone or iPad for optional background sync."
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
   MacTools:
     type: bundle
