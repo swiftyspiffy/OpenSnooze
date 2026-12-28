@@ -111,6 +111,11 @@ enum Transfer {
                   [n.ahi,n.apnea,n.hypopnea,n.leak].compactMap({ $0 }).allSatisfy({ (0..<1_000_000).contains($0) }),
                   (n.metrics ?? []).allSatisfy({ abs($0.value) < 10_000_000 })
             else { throw Problem.invalid }
+            if n.travelPAP != nil || archive.source == TravelPAP.source {
+                guard let row = n.travelPAP, row.valid(for: n),
+                      archive.source == TravelPAP.source || archive.source == "All machines"
+                else { throw Problem.invalid }
+            }
             last = n.day
             if let flow = n.airflow {
                 let intervals = n.recordedIntervals
@@ -137,15 +142,31 @@ enum Transfer {
 
     private static let columns = "date,usage_minutes,score,ahi,apnea_index,hypopnea_index,leak_p95_lpm,total_leak_p95_lpm,mask_pairs,provisional,sample"
     private static let extended = columns + ",score_source,reading_scope"
+    private static let travelColumns = [
+        ("pressure_mean_cmh2o", "Mean pressure", "cmH₂O"), ("pressure_p95_cmh2o", "Pressure P95", "cmH₂O"),
+        ("central_apnea_index", "Central apnea index", "/h"), ("leak_mean_lpm", "Average leak", "L/min"),
+        ("travelpap_leak_p95_lpm", "Leak P95", "L/min"), ("high_leak_minutes", "High leak time", "min"),
+        ("high_leak_percent", "High leak percentage", "%"), ("machine_run_minutes", "Machine run time", "min"),
+        ("oximetry_minutes", "Oximetry time", "min"), ("mean_pulse_bpm", "Mean pulse", "bpm"),
+        ("mean_oxygen_percent", "Mean oxygen", "%")
+    ]
+    private static let travelHeader = extended + "," + travelColumns.map { $0.0 }.joined(separator: ",")
+
     static func csv(_ archive: Archive) -> Data {
         func text<T>(_ v: T?) -> String { v.map { String(describing:$0) } ?? "" }
-        var lines = [extended]
+        let travel = archive.source == TravelPAP.source
+        var lines = [travel ? travelHeader : extended]
         for n in archive.nights {
             let total = n.totalLeak == true
-            let cells = [n.day.iso, String(n.minutes), text(n.score), text(n.ahi), text(n.apnea), text(n.hypopnea),
+            var cells = [n.day.iso, String(n.minutes), text(n.score), text(n.ahi), text(n.apnea), text(n.hypopnea),
                          total ? "" : text(n.leak), total ? text(n.leak) : "", text(n.pairs),
                          n.provisional == true ? "1" : "0", archive.isSample ? "1" : "0",
                          n.score == nil ? "" : n.scoreSource.rawValue, n.readingScope?.rawValue ?? ""]
+            if travel {
+                cells += travelColumns.map { _, name, unit in
+                    text(Trend.reading(name, unit).value(n))
+                }
+            }
             lines.append(cells.joined(separator:","))
         }
         return Data((lines.joined(separator:"\r\n") + "\r\n").utf8)
@@ -154,13 +175,14 @@ enum Transfer {
     private static func readCSV(_ data: Data, zone: TimeZone) throws -> Archive {
         guard let text = String(data:data, encoding:.utf8) else { throw Problem.invalidCSV }
         let lines = text.drop(while: { $0 == "\u{feff}" }).split(whereSeparator:\.isNewline)
-        let v2 = lines.first == Substring(extended)
+        let travel = lines.first == Substring(travelHeader)
+        let v2 = travel || lines.first == Substring(extended)
         guard v2 || lines.first == Substring(columns), lines.count > 1 else { throw Problem.invalidCSV }
         var sample: Bool?
         var nights: [Night] = []
         for line in lines.dropFirst() {
             let f = line.split(separator:",",omittingEmptySubsequences:false)
-            guard f.count == (v2 ? 13 : 11), let day = Day(String(f[0])), day.iso == f[0], let minutes = Int(f[1]),
+            guard f.count == (travel ? 13 + travelColumns.count : v2 ? 13 : 11), let day = Day(String(f[0])), day.iso == f[0], let minutes = Int(f[1]),
                   f[6].isEmpty || f[7].isEmpty, ["0","1"].contains(f[9]), ["0","1"].contains(f[10]),
                   sample == nil || sample == (f[10] == "1") else { throw Problem.invalidCSV }
             sample = f[10] == "1"
@@ -177,12 +199,23 @@ enum Transfer {
             case .micro: TranscendLog.scoreLabel
             case .myAir: "myAir score"
             case .mini: "AirMini score"
+            case .lightTrip: "LightTrip score"
             case .dashboard: "CpapDash index"
             default: "Imported score"
             }
-            let night = try Night(day:day, minutes:minutes, score:parse(2), ahi:parse(3), apnea:parse(4), hypopnea:parse(5),
+            var night = try Night(day:day, minutes:minutes, score:parse(2), ahi:parse(3), apnea:parse(4), hypopnea:parse(5),
                                   leak:parse(f[7].isEmpty ? 6 : 7), pairs:parse(8), scoreName:name,
                                   provisional:f[9] == "1", totalLeak:!f[7].isEmpty, importedScope:scope)
+            if travel {
+                var readings = [Reading]()
+                for (index, column) in travelColumns.enumerated() {
+                    if let value: Double = try parse(13 + index) {
+                        guard value >= 0 else { throw Problem.invalidCSV }
+                        readings.append(Reading(name: column.1, value: value, unit: column.2))
+                    }
+                }
+                if !readings.isEmpty { night.metrics = readings }
+            }
             nights.append(night)
         }
         let archive = Archive(source:"OpenSnooze CSV", created:.now, zone:zone.identifier,

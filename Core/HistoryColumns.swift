@@ -3,7 +3,17 @@ import Foundation
 enum ReportColumn: String, CaseIterable, Codable, Identifiable {
     case date = "Date", machine = "Machine", usage = "Usage", score = "Score", ahi = "AHI"
     case leak = "Leak", totalLeak = "Total leak", pressure = "Therapy pressure", mask = "Mask on/off"
+    case meanLeak = "Average leak", leak95 = "Leak P95", meanPressure = "Mean pressure", pressure95 = "Pressure P95"
     var id: Self { self }
+
+    func available(in archive: Archive) -> Bool {
+        switch self {
+        case .meanLeak, .leak95, .meanPressure, .pressure95: archive.source == TravelPAP.source
+        case .leak, .totalLeak, .pressure, .mask: archive.source != TravelPAP.source
+        default: true
+        }
+    }
+
     var width: Double { self == .machine ? 178 : self == .date ? 144 : 126 }
 
     func value(_ night: Night) -> Double? {
@@ -16,6 +26,8 @@ enum ReportColumn: String, CaseIterable, Codable, Identifiable {
         case .leak: night.totalLeak == true ? nil : night.leak
         case .totalLeak: night.totalLeak == true ? night.leak : nil
         case .mask: Measure.mask.value(night)
+        case .meanLeak, .leak95: Trend.reading(rawValue, "L/min").value(night)
+        case .meanPressure, .pressure95: Trend.reading(rawValue, "cmH₂O").value(night)
         case .pressure: night.traces?.first { $0.name == "Therapy pressure" &&
             ["cmH₂O", "cmH2O"].contains($0.unit) }?.average
         }

@@ -3,13 +3,13 @@ import SwiftUI
 // Each guide has an example with invented values. The same view renders the
 // pictures in the written guides, without a device, account or saved reports.
 enum GuideExample: String, CaseIterable {
-    case airSense, dreamStation, machines, sync, bedside, supplies
+    case airSense, dreamStation, travelPAP, machines, sync, bedside, supplies
     case morning, schedule, siri, stages, missing, appointment, backup
     case shades, doors, homeOnly, trace, lamp, nightlyLog, mqtt
 
     var icon: String {
         switch self {
-        case .airSense, .dreamStation: "antenna.radiowaves.left.and.right"
+        case .airSense, .dreamStation, .travelPAP: "antenna.radiowaves.left.and.right"
         case .machines: "suitcase.fill"
         case .sync: "ipad.and.iphone"
         case .bedside: "clock.fill"
@@ -81,6 +81,17 @@ struct GuideIllustration: View {
             setting(String(localized: "Keep connected"))
             Divider()
             setting(String(localized: "Save nights automatically"))
+        case .travelPAP:
+            Text("Luna TravelPAP").font(.headline)
+            adaptiveRow {
+                MachineArt(model: "luna_travelpap").frame(width: 134)
+                VStack(spacing: 6) {
+                    Image(systemName: "timer").font(.title2)
+                    Text(verbatim: "00:30").font(.system(.headline, design: .rounded))
+                }.foregroundStyle(accent)
+            }.frame(maxWidth: .infinity)
+            Divider()
+            Label("Find my TravelPAP", systemImage: "antenna.radiowaves.left.and.right").foregroundStyle(accent)
         case .dreamStation:
             Text("DreamStation 2").font(.headline)
             adaptiveRow {

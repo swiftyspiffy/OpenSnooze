@@ -37,6 +37,23 @@ import WidgetKit
         }
     }
     var microReview: UUID?
+    var travelReview: TravelPAPReader.Checkpoint?
+    private(set) var travelDevices = UserDefaults.standard.dictionary(forKey: "travelpap.devices") as? [String: Data] ?? [:] {
+        didSet { UserDefaults.standard.set(travelDevices, forKey: "travelpap.devices") }
+    }
+
+    func travelPAP(_ device: UUID) -> (machine: MachineProfile, record: UInt32)? {
+        for profile in book.machines where profile.archive.source == TravelPAP.source {
+            if let data = travelDevices[profile.id.uuidString],
+               let saved = try? JSONDecoder().decode(TravelPAPReader.Checkpoint.self, from: data),
+               saved.device == device {
+                let present = profile.archive.nights.contains { $0.travelPAP?.record == saved.maximum }
+                return (profile, present ? saved.maximum : 0)
+            }
+        }
+        return nil
+    }
+
     var dreamStationReview: DreamStationReader.Checkpoint?
     private(set) var dreamStationDevices = UserDefaults.standard.dictionary(forKey: "dreamstation.devices") as? [String: Data] ?? [:] {
         didSet { UserDefaults.standard.set(dreamStationDevices, forKey: "dreamstation.devices") }
@@ -209,6 +226,12 @@ import WidgetKit
         guard let candidate else { return [] }
         if let newPairing { return book.matching(candidate, pairing: newPairing) }
         let choices = book.backupMatches(candidate)
+        if candidate.source == TravelPAP.source, let travelReview {
+            if let saved = travelPAP(travelReview.device) {
+                return choices.filter { $0.id == saved.machine.id }
+            }
+            return choices.filter { travelDevices[$0.id.uuidString] == nil }
+        }
         if candidate.source == DreamStationLog.source, let dreamStationReview {
             if let saved = dreamStation(dreamStationReview.device) {
                 return choices.filter { $0.id == saved.machine }
@@ -243,6 +266,7 @@ import WidgetKit
     struct UndoImport {
         let previous: MachineLibrary
         let dreamStationDevices: [String: Data]
+        let travelDevices: [String: Data]
         let source: String
         let count: Int
         let queued: Set<UUID>
@@ -397,6 +421,10 @@ import WidgetKit
             next.machines.first { $0.id == previous.id }?.archive.supplies != previous.archive.supplies
         }) { NotificationSettings.shared.removeReplacementDates() }
         if book.machines != next.machines { undoImport = nil }
+        if !travelDevices.isEmpty {
+            let retained = Set(next.machines.map { $0.id.uuidString })
+            travelDevices = travelDevices.filter { retained.contains($0.key) }
+        }
         if !dreamStationDevices.isEmpty {
             let retained = Set(next.machines.map { $0.id.uuidString })
             dreamStationDevices = dreamStationDevices.filter { retained.contains($0.key) }
@@ -614,9 +642,15 @@ import WidgetKit
         do {
             let key = importKey
             let previous = book
+            let priorTravel = travelDevices
             let priorDevices = dreamStationDevices
             let next = plan.book
-            if let dreamStationReview, record.source == DreamStationLog.source {
+            if let travelReview, record.source == TravelPAP.source {
+                travelDevices = try travelReview.saving(
+                    to: plan.machine.id, replacing: travelPAP(travelReview.device)?.machine.id,
+                    in: priorTravel
+                ) { try commit(next) }
+            } else if let dreamStationReview, record.source == DreamStationLog.source {
                 dreamStationDevices = try dreamStationReview.saving(
                     to: plan.machine.id, replacing: dreamStation(dreamStationReview.device)?.machine,
                     in: priorDevices
@@ -634,15 +668,15 @@ import WidgetKit
                 receipt?.imported = .night(day, machine: plan.machine.id)
             }
             if record.source != MyAirAccount.source, record.nights.last?.readingScope != .pdfChart,
-               record.airSenseCard == nil, record.lunaModel == nil, !(dashboardEntry && record.nights.count > 1) {
+               record.airSenseCard == nil, record.lunaModel == nil, record.source != TravelPAP.source, !(dashboardEntry && record.nights.count > 1) {
                 NotificationSettings.shared.receivedNight(record, pairing: newPairing, machine: plan.machine.id)
             }
             let destinations = HomeHub.shared.destinations
             let prior = Set(destinations.flatMap { $0.pendingNightIDs })
             if shareWithHome { HomeHub.shared.installed(record, key: key) }
             undoImport = nil
-            if next.machines != previous.machines || priorDevices != dreamStationDevices {
-                undoImport = UndoImport(previous: previous, dreamStationDevices: priorDevices,
+            if next.machines != previous.machines || priorDevices != dreamStationDevices || priorTravel != travelDevices {
+                undoImport = UndoImport(previous: previous, dreamStationDevices: priorDevices, travelDevices: priorTravel,
                                         source: record.device ?? record.source, count: record.nights.count,
                                         queued: Set(destinations.flatMap { $0.pendingNightIDs }).subtracting(prior))
             }
@@ -682,6 +716,7 @@ import WidgetKit
             }
             if !removed.isEmpty { notebook.update { $0.removeMachines(removed) } }
             dreamStationDevices = undo.dreamStationDevices
+            travelDevices = undo.travelDevices
             for home in HomeHub.shared.destinations { home.withdrawNights(undo.queued) }
             NotificationSettings.shared.withdrewImport()
             if let archive {
@@ -742,6 +777,8 @@ import WidgetKit
             syncMicro = false
             micro.stop()
             microDevices = [:]
+            travelDevices = [:]
+            travelReview = nil
             dreamStationDevices = [:]
             dreamStationReview = nil
             microReview = nil

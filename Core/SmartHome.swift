@@ -84,6 +84,7 @@ extension MachineProfile {
         case HMS.source: "hms_cpap"
         case TranscendLog.source: TranscendLog.device
         case DreamStationLog.source: DreamStationLog.model
+        case TravelPAP.source: TravelPAP.modelType
         default: archive.source.hasPrefix("AirMini") ? "airmini" : "other"
         }
     }

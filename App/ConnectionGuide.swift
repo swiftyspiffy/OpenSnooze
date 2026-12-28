@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Draw the controls locally so setup help also works with no internet connection.
 struct ConnectionGuide: View {
-    enum Machine { case airSense, airMini, micro, dreamStation }
+    enum Machine { case airSense, airMini, micro, dreamStation, travelPAP }
     let machine: Machine
     let start: () -> Void
     @State private var second = false
@@ -16,6 +16,7 @@ struct ConnectionGuide: View {
         switch machine {
         case .airSense: "airsense_11"
         case .micro: TranscendLog.device
+        case .travelPAP: TravelPAP.modelType
         case .dreamStation: DreamStationLog.model
         case .airMini: "airmini"
         }
@@ -26,10 +27,11 @@ struct ConnectionGuide: View {
         case .airSense: .airSense
         case .micro: .micro
         case .dreamStation: .dreamStation
-        case .airMini: .airMini
+        case .airMini, .travelPAP: .airMini
         }
     }
     private var findTitle: String {
+        if machine == .travelPAP { return String(localized: "Find my TravelPAP") }
         if dream { return String(localized: "Find my DreamStation 2") }
         if machine == .airMini { return String(localized: "Find my AirMini") }
         return air ? String(localized: "Find my AirSense") : String(localized: "Find my Micro")
@@ -59,12 +61,14 @@ struct ConnectionGuide: View {
                     #if targetEnvironment(macCatalyst)
                     Text("Keep your Mac near the machine and turn on Bluetooth in System Settings.")
                     #else
-                    if machine != .airMini && !dream {
+                    if machine != .airMini && machine != .travelPAP && !dream {
                         Text("Plug in your machine and keep your iPhone or iPad next to it.")
                     }
                     Text("On your iPhone or iPad, check **Settings → Bluetooth**. Turn it on, then come back here. Tap **Allow** if asked.")
                     #endif
-                    if dream {
+                    if machine == .travelPAP {
+                        Text("After therapy, leave your TravelPAP plugged in and idle. Close LightTrip.")
+                    } else if dream {
                         Text("After therapy, close DreamMapper and keep your DreamStation 2 plugged in. In Settings on the machine, make sure Airplane Mode is off.")
                         Label("Pairing may replace the connection to DreamMapper or another device. You can search without pairing.", systemImage: "exclamationmark.triangle")
                     } else if machine == .airMini {
@@ -75,6 +79,9 @@ struct ConnectionGuide: View {
                     } else {
                         Text("Wait until your session is over. Close MySleepDash so your Micro is free to connect.")
                     }
+                } else if machine == .travelPAP {
+                    Text("Press the Bluetooth button once. Tap Find my TravelPAP while the blue light flashes for about 30 seconds.")
+                    Text("Match the name to the serial number on your LT2000 label.")
                 } else if machine == .airMini {
                     Text("Press the Bluetooth button on your AirMini. When the light flashes blue, tap Find my AirMini.")
                     Text("Pair only if you recognize your machine.")

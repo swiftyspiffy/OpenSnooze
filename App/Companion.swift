@@ -219,7 +219,7 @@ struct Root: View {
     private func importSummary(_ item: Archive) -> some View {
         Section(item.source.localizedLabel) {
             if !item.incomplete && !item.isSample {
-                if library.newPairing != nil || item.source == TranscendLog.source || item.source == HMS.source || item.source == DreamStationLog.source {
+                if library.newPairing != nil || item.source == TranscendLog.source || item.source == HMS.source || item.source == DreamStationLog.source || item.source == TravelPAP.source {
                     TransferSteps(stage: 2)
                 }
                 Label("Ready to review", systemImage: "checkmark.circle.fill")
@@ -228,11 +228,12 @@ struct Root: View {
             LabeledContent("Nights", value: "\(item.nights.count)")
             LabeledContent("First night", value: item.nights.first?.day.label ?? "—")
             LabeledContent("Last night", value: item.nights.last?.day.label ?? "—")
-            if let model = item.lunaModel {
+            if item.lunaModel != nil || item.source == TravelPAP.source {
                 NavigationLink("View details") {
                     List {
                         ForEach(item.nights.reversed()) { night in
                             DisclosureGroup {
+                                if let score = night.score { LabeledContent(night.scoreSource.label, value: "\(score)/100") }
                                 if let ahi = night.ahi { LabeledContent("AHI", value: ahi.formatted()) }
                                 ForEach(NightDetails(night).readings, id: \.name) { reading in
                                     NightReadingRow(title: reading.name.localizedLabel, reading: reading)
@@ -241,9 +242,9 @@ struct Root: View {
                                 LabeledContent(night.day.label, value: night.usageLabel)
                             }
                         }
-                    }.navigationTitle(model.localizedTitle)
+                    }.navigationTitle(item.lunaModel?.localizedTitle ?? TravelPAP.model)
                 }
-                if model == .bpap { LunaPressureNotice() }
+                if item.lunaModel == .bpap { LunaPressureNotice() }
                 Text("Experimental. Check the dates and readings against your machine before saving.")
                     .font(.footnote).foregroundStyle(Color.detailText)
             } else if item.source == MyAirAccount.source {
@@ -464,6 +465,7 @@ struct Root: View {
             library.airSenseReview = nil
             library.microReview = nil
             library.dreamStationReview = nil
+            library.travelReview = nil
             library.dashboardEntry = false
             library.collectNights()
         }) {

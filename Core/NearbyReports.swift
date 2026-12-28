@@ -95,13 +95,16 @@ struct NearbyReport: Codable, Sendable {
                  n.timeline?.count ?? 0, (n.metrics?.count ?? 0) + (n.score == nil ? 0 : 1))
             }
             let useNew: Bool
-            if AirMiniDashboard.canExtend(result), old.dashboardEdit != night.dashboardEdit {
+            if result.source == TravelPAP.source, a.created != b.created {
+                useNew = preferRight
+            } else if AirMiniDashboard.canExtend(result), old.dashboardEdit != night.dashboardEdit {
                 useNew = (night.dashboardEdit ?? .distantPast) > (old.dashboardEdit ?? .distantPast)
             } else if rank(old) != rank(night) { useNew = rank(old) < rank(night) }
             else if a.created != b.created { useNew = preferRight }
             else { useNew = try encoder.encode(old).lexicographicallyPrecedes(encoder.encode(night)) }
             var best = useNew ? night : old
             let other = useNew ? old : night
+            if result.source == TravelPAP.source { best = best.retainingTravelDetails(from: other) }
             if result.source == AirSenseSummary.source && !best.intervals.isEmpty {
                 best.retainSamples(from: other)
             } else if best.traces == nil && best.minutes == other.minutes && best.timeline == other.timeline {

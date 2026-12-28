@@ -12,6 +12,9 @@ struct HistoryTable: View {
     @State private var layout = ColumnLayout()
     @State private var rows: [HistoryRow] = []
 
+    private var visible: [ReportColumn] { layout.visible.filter { $0.available(in: archive) } }
+    private var sortKey: ReportColumn { sort.available(in: archive) ? sort : .date }
+
     var body: some View {
         VStack(spacing: 8) {
             HStack {
@@ -25,7 +28,7 @@ struct HistoryTable: View {
                             ForEach(filtered) { row in
                                 NavigationLink(value: row.id) {
                                     HStack(spacing: 0) {
-                                        ForEach(layout.visible) { column in
+                                        ForEach(visible) { column in
                                             Text(column.label(row.night, machine: row.machine))
                                                 .foregroundStyle(column == .date ? Color.lagoon : Color.primary)
                                                 .lineLimit(1).padding(.horizontal, 8)
@@ -40,9 +43,11 @@ struct HistoryTable: View {
                             }
                         } header: { header }
                     }
-                }.frame(width: layout.visible.reduce(0) { $0 + layout.width($1) })
+                }.frame(width: visible.reduce(0) { $0 + layout.width($1) })
             }
-            if sort == .pressure || layout.visible.contains(.pressure) {
+            if archive.source == TravelPAP.source {
+                Text(String(localized: "Pressure") + " (cmH₂O) · " + String(localized: "Leak") + " (L/min)").font(.caption)
+            } else if sortKey == .pressure || visible.contains(.pressure) {
                 Text(String(localized: "Therapy pressure") + " · " + String(localized: "Sample mean") + " (cmH₂O)").font(.caption)
             }
         }
@@ -56,11 +61,16 @@ struct HistoryTable: View {
         .diagnosticSheet(isPresented: $columns) {
             NavigationStack {
                 List {
-                    ForEach(layout.order) { column in
+                    ForEach(layout.order.filter { $0.available(in: archive) }) { column in
                         Toggle(column.localizedTitle, isOn: Binding(get: { !layout.hidden.contains(column) }, set: { show in
                             if show { layout.hidden.remove(column) } else { layout.hidden.insert(column) }
                         })).disabled(column == .date)
-                    }.onMove { layout.order.move(fromOffsets: $0, toOffset: $1) }
+                    }.onMove { from, to in
+                        var ordered = layout.order.filter { $0.available(in: archive) }
+                        ordered.move(fromOffsets: from, toOffset: to)
+                        var iterator = ordered.makeIterator()
+                        layout.order = layout.order.map { $0.available(in: archive) ? (iterator.next() ?? $0) : $0 }
+                    }
                     Button("Restore default layout") { layout = ColumnLayout() }
                 }
                 .environment(\.editMode, .constant(.active)).navigationTitle("Columns")
@@ -76,12 +86,12 @@ struct HistoryTable: View {
 
     private func refresh() {
         let list = nights.map { HistoryRow(night: $0, machine: book.profile(for: $0)?.name ?? $0.displayOrigin ?? archive.device ?? archive.source.localizedLabel) }
-        rows = HistoryRow.sorted(list, by: sort, ascending: ascending)
+        rows = HistoryRow.sorted(list, by: sortKey, ascending: ascending)
     }
 
     private var header: some View {
         HStack(spacing: 0) {
-            ForEach(layout.visible) { key in
+            ForEach(visible) { key in
                 let width = layout.width(key)
                 HStack(spacing: 0) {
                     Button {
@@ -89,7 +99,7 @@ struct HistoryTable: View {
                     } label: {
                         HStack(spacing: 3) {
                             Text(key.localizedTitle).lineLimit(2)
-                            if sort == key { Image(systemName: ascending ? "chevron.up" : "chevron.down").font(.caption) }
+                            if sortKey == key { Image(systemName: ascending ? "chevron.up" : "chevron.down").font(.caption) }
                         }.frame(maxWidth: .infinity, alignment: .leading)
                     }.buttonStyle(.plain).padding(.leading, 8)
                     ResizeHandle(value: width, range: 90...360, reset: key.width) { layout.widths[key] = $0 }
@@ -126,8 +136,10 @@ struct NightMenu: ViewModifier {
                 }
             }
             Button("Copy summary", systemImage: "doc.on.doc") {
+                let leak = night.travelPAP == nil ? night.leakLabel + " " + Measure.leak.format(night.leak)
+                    : Trend.lunaMeanLeak.title + " " + Trend.lunaMeanLeak.format(Trend.lunaMeanLeak.value(night))
                 let line = [night.day.label, night.usageLabel, "AHI " + Measure.events.format(night.ahi, showUnit: false),
-                            night.leakLabel + " " + Measure.leak.format(night.leak)].joined(separator: " · ")
+                            leak].joined(separator: " · ")
                 UIPasteboard.general.setItems([["public.utf8-plain-text": line]], options: [.localOnly: true, .expirationDate: Date.now.addingTimeInterval(120)])
             }
             Button("Therapy report", systemImage: "square.and.arrow.up") { action = .export }

@@ -1,6 +1,6 @@
 # Machines and imports
 
-[All guides](README.md) · [Import a report](#getting-data-in) · [AirSense SD cards](#airsense-10-and-11-sd-cards) · [AirSense 11](#airsense-11-pairing) · [AirMini](#airmini) · [DreamStation 2](#dreamstation-2) · [Luna G3X](#luna-g3x) · [Luna G3 BPAP](#luna-g3-bpap) · [Multiple machines](#multiple-machines) · [Machine manuals](Hardware.md)
+[All guides](README.md) · [Import a report](#getting-data-in) · [AirSense SD cards](#airsense-10-and-11-sd-cards) · [AirSense 11](#airsense-11-pairing) · [AirMini](#airmini) · [DreamStation 2](#dreamstation-2) · [Luna TravelPAP](#luna-travelpap) · [Luna G3X](#luna-g3x) · [Luna G3 BPAP](#luna-g3-bpap) · [Multiple machines](#multiple-machines) · [Machine manuals](Hardware.md)
 
 ## Getting data in
 
@@ -25,6 +25,7 @@ If you don’t see your machine, app or file type, choose **Request a machine** 
   - OpenSnooze checks chart positions and totals before importing. It keeps the readings and summaries without copying your PDF, name or serial number. In **All machines**, a recorded night takes priority over PDF estimates for that date. PDF estimates do not trigger smart home sends.
 - **[HMS-CPAP / CpapDash](https://github.com/hms-homelab/hms-cpap)**. Choose **Use another source → CpapDash** or **HMS-CPAP**. Both connect to the same self-hosted dashboard API. Copy the direct HTTPS address, select the time zone used by the server and tap **Fetch & review**. Pick up to 365 recent daily summaries and up to 90 detailed nights. The client reads sessions, events, signals, vitals and optional myAir comparisons. It does not edit the server. A live or partial night can change on the next fetch. Oximetry-only rows are excluded.
 - **Philips DreamStation 2**. [Read completed sessions over Bluetooth](#dreamstation-2) on iPhone, iPad or Mac. Pairing may disconnect DreamMapper.
+- **Luna TravelPAP LT2000**. [Read daily reports over Bluetooth](#luna-travelpap) on iPhone, iPad or Mac.
 - **React Health Luna**. Scan iCode QR+ on a [G3X](#luna-g3x) or [G3 BPAP](#luna-g3-bpap), or choose a photo. No account or pairing is needed.
 - **Transcend Micro**. Import a Transcend Bluetooth capture or choose **Transcend Micro** from **Connect my CPAP**, **Settings → Machines** or Equipment. After your session, close MySleepDash and follow the illustrated steps. With the Micro plugged in, check the light over the Bluetooth button. If white, press the button briefly. Green means a device is already connected. When blue, tap **Find my Micro** and choose your machine. See the [Micro manual, pages 12–14](https://cdn.shopify.com/s/files/1/0670/0272/8513/files/104149-Rev-F.pdf#page=12). Stay on the screen while it reads the log. Confirm compatibility on your model and firmware before relying on Bluetooth. It requests R01 and R02 only. The Micro records events to the minute. Matching entries show a count, such as Hypopnea × 2. Completed sessions are grouped by start time from local noon to noon. Total leak includes the mask vent. The nightly leak statistic uses the 95th percentile of positive five-minute averages. The separate MySleepDash cloud summary contains period totals and cannot restore nightly events.
 - **OpenSnooze files**. Import a full JSON backup or an OpenSnooze nightly CSV. Review the source, date range and destination machine before saving.
@@ -53,6 +54,20 @@ Choose **Connect my CPAP → Luna G3X** or **Settings → Machines → Luna G3X 
 React Health’s [Luna patient FAQ, page 3](https://www.reacthealth.com/uploads/userfiles/files/documents/Luna%20%20PAP%20Devices%20Frequently%20Asked%20Patient%20Questions%20v_2%281%29.pdf#page=3) estimates about 40 days per code. The number varies. A report can span multiple codes. OpenSnooze reads them locally and does not send a compliance report to your provider.
 
 When the Luna is in use, the latest night has a scan shortcut. An in-app reminder appears seven days after the last recorded use. For an optional weekly notification, turn on **Weekly Luna scan reminder** on the scan screen or in **Settings → Notifications**. Saving a more recent night restarts the week. Reminders pause when OpenSnooze identifies another machine as active.
+
+## Luna TravelPAP
+
+**Experimental.** The LT2000 reader has been tested offline. Compare dates and readings with [LightTrip (US)](Hardware.md#react-health-luna-travelpap) before saving.
+
+<img src="Images/travelPAP.png" width="308" alt="Silver Luna TravelPAP with the blue Bluetooth button on the left of the top panel and a 30-second timer">
+
+1. After therapy, leave the machine plugged in and idle. Close LightTrip. Turn on Bluetooth and keep your iPhone, iPad or Mac nearby.
+2. Choose **Connect my CPAP → Luna TravelPAP** or **Settings → Machines → Luna TravelPAP**. Press the machine’s Bluetooth button once. Tap **Find my TravelPAP** while the blue light flashes for about 30 seconds.
+3. Match the name to the serial number on the machine label. Only select your own LT2000. Tap **Pair and read** and keep this screen open.
+4. Check **View details**, the destination machine and any updated dates. Choose **Save nights**. To keep a different machine separate, choose **Save as a different machine** when offered.
+5. In **Night**, tap the LightTrip score for the breakdown or open **Night details** for more readings. In **History**, select the machine, range and end date. Open **Luna TravelPAP** below the chart for the period score and usage percentages.
+
+If the light goes out, press the Bluetooth button again and repeat the search. On a repeat connection, **Read all available nights** starts from the oldest available report. A canceled, interrupted or rejected read leaves saved reports unchanged. A service or firmware warning means OpenSnooze could not verify the expected interface. See [reader notes and hardware checks](TravelPAP.md).
 
 ## DreamStation 2
 

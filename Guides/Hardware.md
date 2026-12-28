@@ -6,7 +6,7 @@
 
 For questions about the machine itself, use the manufacturer’s guide for your model and country. For help reading your report in OpenSnooze, use **? → Send feedback**.
 
-OpenSnooze has its own Swift readers for AirSense 10 and 11, DreamStation 2, Luna G3X, Luna G3 BPAP and Transcend Micro. For the projects behind each reader, open **? → About OpenSnooze → Licenses & credits → Machine connections**.
+OpenSnooze has its own Swift readers for AirSense 10 and 11, DreamStation 2, Luna G3X, Luna G3 BPAP, Luna TravelPAP and Transcend Micro. For the projects behind each reader, open **? → About OpenSnooze → Licenses & credits → Machine connections**.
 
 ## ResMed AirSense 10
 
@@ -24,6 +24,11 @@ OpenSnooze has its own Swift readers for AirSense 10 and 11, DreamStation 2, Lun
 - [See the AirMini on ResMed’s website](https://www.resmed.com/en-us/health-professionals/products/cpap/machines/airmini/) or [open the AirMini app guide for iPhone (PDF)](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/ios/1/2281191_airmini_patient-ehelp-ios_row_eng1.pdf).
 - Sync with ResMed’s AirMini app, open its Dashboard and select the day. In OpenSnooze choose **Settings → Machines → AirMini**. Check the date and every recognized reading before saving.
 - On iPhone and iPad, try [Read over Bluetooth](Machines.md#airmini) after therapy. If iOS does not offer the accessory, use Dashboard images, manual entry or a compatible file. These imports also work on Mac.
+
+## React Health Luna TravelPAP
+
+- [LT2000 product page](https://www.reacthealth.com/product/luna-travelpap) and [user manual, section 11.6](https://www.reacthealth.com/uploads/userfiles/files/documents/products/Travel%20PAP%20User%20Manual%20V2.2.pdf#page=17). The Bluetooth button and Start/Stop button have different functions.
+- [LightTrip (US)](https://apps.apple.com/us/app/lighttrip-us/id6473984159), [app guide](https://www.reacthealth.com/uploads/userfiles/files/documents/LightTrip%20%28US%29_App_User%20Manual_V1_0%20Final.pdf) and [getting started guide](https://www.reacthealth.com/uploads/userfiles/files/documents/MI_MK_0390%2C%20LightTrip%20%28US%29%20App%20Brochure%2C%20Rev%20A.pdf). See [OpenSnooze setup](Machines.md#luna-travelpap) for the experimental read-only connection.
 
 ## React Health Luna G3X
 

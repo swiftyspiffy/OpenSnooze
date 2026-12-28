@@ -47,6 +47,7 @@ struct ConnectionStatus: View {
                     DisclosureGroup("Using another machine?") {
                         AirMiniButton(library: library)
                         DreamStationButton(library: library)
+                        TravelPAPButton(library: library)
                         LunaButtons(library: library)
                         MicroButton(library: library)
                         Button("HMS-CPAP") { library.connection = .hms }
@@ -384,7 +385,7 @@ struct ImportOptions: View {
     }
 
     private var historical: Bool {
-        item.airSenseCard != nil || item.lunaModel != nil || (library.dashboardEntry && item.nights.count > 1)
+        item.airSenseCard != nil || item.lunaModel != nil || item.source == TravelPAP.source || (library.dashboardEntry && item.nights.count > 1)
     }
 
     @ViewBuilder private var sharingOptions: some View {

@@ -144,6 +144,7 @@ extension Library {
     func recoverReport(from machine: MachineProfile) {
         if let model = machine.archive.lunaModel { connection = model.connection; return }
         switch machine.archive.source {
+        case TravelPAP.source: connection = .travelPAP
         case DreamStationLog.source: connection = .dreamStation
         case TranscendLog.source: connection = .micro
         case AirSenseSummary.source: connection = .airSense

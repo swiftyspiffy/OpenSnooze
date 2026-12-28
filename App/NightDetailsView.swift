@@ -100,6 +100,9 @@ private struct NightReadings: View {
                         .font(.callout).foregroundStyle(Color.detailText)
                 }
             }
+            if let row = night.travelPAP {
+                TravelPAPDetails(row: row)
+            }
             ForEach(details.sections, id: \.group) { section in
                 Section(section.group.localizedTitle) {
                     if section.group == .pressure, source == LunaModel.bpap.source {
@@ -116,6 +119,31 @@ private struct NightReadings: View {
         .navigationTitle("Night details")
         .navigationBarTitleDisplayMode(.inline)
         .helpTools(.night, counting: .detailViews)
+    }
+}
+
+private struct TravelPAPDetails: View {
+    let row: Night.TravelDay
+
+    var body: some View {
+        Section {
+            Text("High leak time comes from the daily summary. Its percentage uses the longer of therapy time and recorded machine run time.")
+            Text("The machine may include mask vent flow in its leak readings.")
+        }.font(.footnote).foregroundStyle(Color.detailText)
+        let groups: [(String, Int?)] = [
+            (String(localized: "Pressure"), row.pressureRows), (String(localized: "Apnea"), row.apneaRows),
+            (String(localized: "Hypopnea"), row.hypopneaRows), (String(localized: "Central apnea"), row.centralRows),
+            (String(localized: "Snoring"), row.snoreRows), (String(localized: "Leak"), row.leakRows)
+        ]
+        if groups.contains(where: { $0.1 != nil }) {
+            Section {
+                ForEach(groups.indices, id: \.self) { i in
+                    if let value = groups[i].1 { LabeledContent(groups[i].0, value: value.formatted()) }
+                }
+            } header: { Text("Detail records") } footer: {
+                Text("These are record counts. Event times and overlap between apnea groups are unknown.")
+            }
+        }
     }
 }
 

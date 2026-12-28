@@ -43,7 +43,7 @@ struct Dashboard: View {
 
     var body: some View {
         let groups = DashboardLayout.load(stored).groups(for: selected, sample: archive.isSample)
-            .filter { archive.lunaModel == nil || $0 != [.timeline] }
+            .filter { (archive.lunaModel == nil && archive.source != TravelPAP.source) || $0 != [.timeline] }
             .filter { $0 != [.sleep] || SleepLink.available }
         GeometryReader { proxy in
             let fold = proxy.foldLayout
@@ -316,6 +316,11 @@ struct Dashboard: View {
                 library.connection = .dreamStation
             }.primaryAction()
         }
+        if reportBook == nil, !library.choosingMachine, library.recoveryMachine?.archive.source == TravelPAP.source {
+            Button("Find my TravelPAP", systemImage: "antenna.radiowaves.left.and.right") {
+                library.connection = .travelPAP
+            }.primaryAction()
+        }
         if reportBook == nil, let machine = library.nightMicro {
             let reader = library.syncMicro ? library.microMonitor : library.micro
             if reader.busy {
@@ -513,18 +518,19 @@ private struct Breakdown: View {
     }
 
     var body: some View {
+        let lightTrip = night.travelPAP?.points(minutes: night.minutes)
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: columns), spacing: 12) {
             ForEach(cards) { card in
                 switch card {
-                case .usage: tile(.summary(.usage), String(localized: "Usage"), "clock.fill", .lagoon, night.usagePoints, 70)
+                case .usage: tile(.summary(.usage), String(localized: "Usage"), "clock.fill", .lagoon, lightTrip?.usage ?? night.usagePoints, lightTrip == nil ? 70 : 60)
                 case .seal:
                     if night.leak == nil, let measure = night.lunaLeak {
-                        tile(measure, measure.title, "wind", .chartIndigo, nil, 20)
+                        tile(measure, measure.title, "wind", .chartIndigo, lightTrip?.leak, 20)
                     } else {
                         tile(night.totalLeak == true ? .totalLeak : .summary(.leak),
                              showPoints && night.sealPoints != nil ? String(localized: "Mask seal") : night.leakLabel, "wind", .chartIndigo, night.sealPoints, 20)
                     }
-                case .events: tile(.summary(.events), String(localized: "Events / hour"), "waveform.path.ecg", .chartRose, night.eventPoints, 5)
+                case .events: tile(.summary(.events), String(localized: "Events / hour"), "waveform.path.ecg", .chartRose, lightTrip?.events ?? night.eventPoints, lightTrip == nil ? 5 : 20)
                 case .mask:
                     if night.pairs == nil, Trend.lunaPressure.value(night) != nil {
                         tile(.lunaPressure, Trend.lunaPressure.title, "gauge.with.dots.needle.50percent", .chartAmber, nil, 5)

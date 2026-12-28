@@ -35,6 +35,7 @@ struct EquipmentView: View {
                 AirMiniButton(library: library)
                 #endif
                 DreamStationButton(library: library)
+                TravelPAPButton(library: library)
                 MicroButton(library: library)
             } header: { Text("Bluetooth") }
         } trailing: {

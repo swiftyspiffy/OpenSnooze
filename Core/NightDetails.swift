@@ -15,14 +15,14 @@ struct NightDetails {
 
         init(_ name: String) {
             switch name {
-            case "Mean pulse", "Mean oxygen": self = .vitals
+            case "Mean pulse", "Mean oxygen", "Oximetry time": self = .vitals
             case _ where name.hasPrefix("myAir "): self = .comparison
             case "Central", "Obstructive", "Hypopneas", "Alternate hypopneas", "Clear airway", "Apneas per hour", "Hypopneas per hour",
                  "Time in apnea", "RERA index", "Cheyne–Stokes respiration": self = .events
             case "Central hypopnea index", "Periodic breathing": self = .events
             case _ where name.hasSuffix("apnea index"): self = .events
             case "Mean IPAP", "IPAP P95", "Mean EPAP", "EPAP P95": self = .pressure
-            case "High leak time", "Average leak": self = .leak
+            case "High leak time", "High leak percentage", "Average leak": self = .leak
             case _ where name.hasPrefix("Leak ") || name == "Peak total leak": self = .leak
             case _ where name.contains("pressure") || name == "Pressure P95" || name.hasPrefix("Target EPAP"): self = .pressure
             case _ where name.hasPrefix("Humidifier ") || name.hasPrefix("Heated tube ") || name.hasPrefix("Ambient humidity"):

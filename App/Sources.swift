@@ -9,6 +9,7 @@ enum Connection: String, Identifiable {
     case airMiniBluetooth = "AirMini · Bluetooth"
     #endif
     case airMini = "AirMini"
+    case travelPAP = "Luna TravelPAP"
     case dreamStation = "DreamStation 2"
     case luna = "Luna G3X", lunaBPAP = "Luna G3 BPAP"
     case home = "Smart home", status = "Connection & activity"
@@ -62,6 +63,7 @@ struct ConnectionButtons: View {
         AirMiniButton(library: library)
         Button { library.connection = .hms } label: { Label("HMS-CPAP", systemImage:"server.rack") }
         DreamStationButton(library: library)
+        TravelPAPButton(library: library)
         LunaButtons(library: library)
         MicroButton(library: library)
     }
@@ -88,6 +90,7 @@ struct ConnectionSheet: View {
                 case .airMiniBluetooth: AirMiniBluetoothView(zone: .current, received: review)
                 #endif
                 case .cpapDash, .hms: ServerView(title: connection.localizedTitle, connected: library.didConnectMachine, received: review)
+                case .travelPAP: TravelPAPView(library: library, received: review)
                 case .dreamStation: DreamStationView(library: library, received: review)
                 case .micro: MicroView(library: library, received: review)
                 case .alerts: AlertOptions(library: library)
@@ -108,7 +111,7 @@ struct ConnectionSheet: View {
 
     private func review(_ archive: Archive) {
         let miniRead = archive.source == AirMiniLog.bluetoothSource
-        if (connection == .micro || connection == .dreamStation || connection == .hms || connection == .cpapDash || miniRead) && !archive.isSample && !archive.incomplete {
+        if (connection == .micro || connection == .dreamStation || connection == .travelPAP || connection == .hms || connection == .cpapDash || miniRead) && !archive.isSample && !archive.incomplete {
             library.didConnectMachine()
         }
         library.dashboardEntry = connection == .airMini && AirMiniDashboard.canExtend(archive)

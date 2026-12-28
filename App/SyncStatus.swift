@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct SyncStatus: View {
-    enum Source { case airSense, micro, dreamStation, server }
+    enum Source { case airSense, micro, dreamStation, travelPAP, server }
     let title: String
     var source = Source.airSense
     var connecting = false
@@ -36,6 +36,7 @@ struct SyncStatus: View {
     @ViewBuilder private var machine: some View {
         switch source {
         case .airSense: MachineArt(model: "airsense_11")
+        case .travelPAP: MachineArt(model: TravelPAP.modelType)
         case .dreamStation: MachineArt(model: DreamStationLog.model)
         case .micro: MachineArt(model: "transcend_micro")
         case .server:

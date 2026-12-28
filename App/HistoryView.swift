@@ -48,6 +48,9 @@ struct HistoryView: View {
                     }
                     Spacer()
                     endButton
+                    if let report = TravelPAP.Report(archive, ending: end, days: range) {
+                        NavigationLink("Luna TravelPAP") { TravelPAPReportView(report: report, end: end) }
+                    }
                     Button("Report", systemImage: "square.and.arrow.up") { sharing = true }.labelStyle(.iconOnly)
                 }.padding(.horizontal)
                 HistoryTable(archive: archive, book: reportBook ?? library.book, nights: nights)
@@ -109,7 +112,8 @@ struct HistoryView: View {
     }
 
     private func charts(_ nights: [Night], start: Day, summary: [Night]) -> some View {
-        ReportPages(wideChart: true) { mode in
+        let travel = TravelPAP.Report(archive, ending: end, days: range)
+        return ReportPages(wideChart: true) { mode in
             VStack(spacing: 16) {
                 Picker("Range", selection: $range) {
                     ForEach([7,30,90,365], id: \.self) { n in Text("\(n)d").tag(n).accessibilityLabel("\(n) days") }
@@ -128,10 +132,12 @@ struct HistoryView: View {
                     }.font(.subheadline.weight(.medium))
                     let point = focus.map { Day(local: $0, zone: .gmt) }
                     let night = nights.first { $0.day == point }
-                    let previous = measure.average(summary)
-                    let reading = point == nil ? measure.average(nights) : night.flatMap(measure.value)
+                    let lightTrip = measure == .summary(.score) && archive.source == TravelPAP.source
+                    let previous = lightTrip ? TravelPAP.Report(archive, ending: end.advanced(-range), days: range)?.score.map { Double($0.total) } : measure.average(summary)
+                    let periodValue = lightTrip ? travel?.score.map { Double($0.total) } : measure.average(nights)
+                    let reading = point == nil ? periodValue : night.flatMap(measure.value)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(point?.label ?? String(localized: "Nightly average")).foregroundStyle(Color.detailText).font(.subheadline)
+                        Text(point?.label ?? (lightTrip ? ScoreSource.lightTrip.label : String(localized: "Nightly average"))).foregroundStyle(Color.detailText).font(.subheadline)
                         if measure == .summary(.score), point == nil, Night.mixedScores(nights) {
                             Text("These scores use different methods. Choose a night to see its score.").font(.callout)
                         }
@@ -193,6 +199,15 @@ struct HistoryView: View {
                         }.font(.subheadline.bold()).frame(minHeight: 44)
                     }
                 }.panel().reportAnchor(.trend)
+                if let report = travel {
+                    NavigationLink { TravelPAPReportView(report: report, end: end) } label: {
+                        LabeledContent {
+                            if let score = report.score { Text(verbatim: "\(score.total)/100").monospacedDigit() }
+                        } label: {
+                            Label("Luna TravelPAP", systemImage: "chart.bar.doc.horizontal")
+                        }.panel()
+                    }
+                }
                 if !archive.isSample {
                     WeeklyGoal(archive: archive, end: end)
                 }
@@ -321,6 +336,27 @@ struct TherapyReport: Transferable {
         let tripPages = (machineRows.count + perPage - 1) / perPage
         let pages = mainPages + tripPages + (bookmarks.count + 6) / 7
         let span = max(1, 1 + Int(end.value.timeIntervalSince(start.value) / 86400))
+        let travel = TravelPAP.Report(archive, ending: end, days: span)
+        let titles = travel == nil ?
+            [String(localized: "Therapy time"), String(localized: "Score"), String(localized: "AHI / hour"), leak + String(localized: " (L/min)"), String(localized: "Mask on/off")] :
+            [String(localized: "Average use"), ScoreSource.lightTrip.label, String(localized: "AHI / hour"), String(localized: "Average leak"), "Pressure P95".localizedLabel]
+        func daily(_ metric: Measure, _ night: Night) -> Double? {
+            if travel != nil {
+                if metric == .leak { return Trend.lunaMeanLeak.value(night) }
+                if metric == .mask { return Trend.lunaPressure.value(night) }
+            }
+            return metric.value(night)
+        }
+        func aggregate(_ metric: Measure) -> Double? {
+            guard let travel else { return metric.average(nights) }
+            return switch metric {
+            case .usage: travel.averageUse.map(Double.init)
+            case .score: travel.score.map { Double($0.total) }
+            case .events: travel.ahi
+            case .leak: travel.leak
+            case .mask: travel.pressure95
+            }
+        }
         return UIGraphicsPDFRenderer(bounds: page).pdfData { context in
             func text(_ value: String, _ x: CGFloat, _ y: CGFloat, _ face: UIFont, _ color: UIColor, _ width: CGFloat = 540) {
                 let style = NSMutableParagraphStyle()
@@ -375,25 +411,30 @@ struct TherapyReport: Transferable {
             }
             begin(1, String(localized: "Your nights at a glance"))
             text(String(localized: "\(nights.count) recorded dates out of \(span)   ·   \(nights.filter { $0.provisional == true }.count) partial"), 36, 120, heading, ink)
-            let titles = [String(localized: "Therapy time"), String(localized: "Score"), String(localized: "AHI / hour"), leak + String(localized: " (L/min)"), String(localized: "Mask on/off")]
             for (i, metric) in metrics.enumerated() {
                 let x = 36 + 110 * CGFloat(i)
                 box(x, 145, 100, 84, wash, 9)
                 text(titles[i], x+8, 156, small, ink, 86)
-                text(metric.format(metric.average(nights), showUnit: false), x+8, 174, .boldSystemFont(ofSize: 16), teal, 86)
-                text(String(localized: "\(nights.compactMap(metric.value).count) values"), x+8, 202, small, muted, 86)
+                text(metric.format(aggregate(metric), showUnit: false), x+8, 174, .boldSystemFont(ofSize: 16), teal, 86)
+                text(String(localized: "\(nights.compactMap { daily(metric, $0) }.count) values"), x+8, 202, small, muted, 86)
             }
             if let goal { text(goal, 36, 238, heading, teal) }
             graph(.usage, y: 260, title: String(localized: "Therapy time"), unit: String(localized: "Hours per date"), color: teal)
             graph(.events, y: 434, title: String(localized: "Breathing events"), unit: String(localized: "AHI · events per hour"), color: ink)
             text(String(localized: "Reading this report"), 36, 615, heading, teal)
-            text(String(localized: "Cards show nightly averages, including partial reports. Missing readings are excluded."), 36, 638, font, muted)
+            if let travel {
+                let used = String(localized: "Days of use") + "  \(travel.used)/\(span)"
+                let four = String(localized: "At least \(4) hours") + "  \(travel.fourHours)/\(span)"
+                text([used, four, String(localized: "Therapy time") + "  " + Measure.usage.format(Double(travel.minutes))].joined(separator: "   ·   "), 36, 638, font, muted)
+            } else {
+                text(String(localized: "Cards show nightly averages, including partial reports. Missing readings are excluded."), 36, 638, font, muted)
+            }
             text(String(localized: "Blank dates in the charts have no value. A short mark at the baseline can represent zero."), 36, 657, font, muted)
-            text(mixed ? String(localized: "¹ Total leak and other leak readings are not averaged together.") : String(localized: "A dash means there was no reported value."), 36, 676, font, muted)
+            text(travel != nil ? "LightTrip · " + String(localized: "Average leak") + " (L/min) · " + "Pressure P95".localizedLabel + " (cmH₂O)" : mixed ? String(localized: "¹ Total leak and other leak readings are not averaged together.") : String(localized: "A dash means there was no reported value."), 36, 676, font, muted)
             text(Night.mixedScores(nights) ? String(localized: "* Partial night. Different score sources are not averaged.") : String(localized: "* Partial night. OpenSnooze calculates scores marked est."), 36, 695, font, muted)
             if hasEstimates { text(String(localized: "Usage and AHI marked ~ are estimates from daily PDF charts."), 36, 714, font, muted) }
             let columns: [CGFloat] = [42, 147, 235, 308, 385, 482, 576]
-            let headers = [String(localized: "Date"), String(localized: "Usage"), String(localized: "Score"), String(localized: "AHI / h"), leak + String(localized: " (L/min)"), String(localized: "Mask on/off")]
+            let headers = travel != nil ? [String(localized: "Date"), String(localized: "Usage")] + Array(titles.dropFirst()) : [String(localized: "Date"), String(localized: "Usage"), String(localized: "Score"), String(localized: "AHI / h"), leak + String(localized: " (L/min)"), String(localized: "Mask on/off")]
             for offset in stride(from: 0, to: nights.count, by: perPage) {
                 begin(2 + offset / perPage, String(localized: "Nightly readings"))
                 box(36, 114, 540, 26, ink, 4)
@@ -414,10 +455,11 @@ struct TherapyReport: Transferable {
                             case .myAir: suffix = " myAir"
                             case .dashboard: suffix = " Dash"
                             case .mini: suffix = " Mini"
+                            case .lightTrip: suffix = " LT"
                             case .imported: suffix = String(localized: " file")
                             }
                         }
-                        text(metric.format(metric.value(night), showUnit: false) + suffix, columns[j+1], y+4, font, ink, columns[j+2]-columns[j+1]-4)
+                        text(metric.format(daily(metric, night), showUnit: false) + suffix, columns[j+1], y+4, font, ink, columns[j+2]-columns[j+1]-4)
                     }
                 }
                 text(String(localized: "* Partial report   ·   est. = OpenSnooze estimate   ·   AHI is events per hour   ·   A dash means no value"), 36, 681, small, muted)

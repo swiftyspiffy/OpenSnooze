@@ -8,6 +8,9 @@ struct MachineArt: View {
             let scale = min(size.width / 120, size.height / 78)
             context.translateBy(x: (size.width - scale * 120) / 2, y: (size.height - scale * 78) / 2)
             context.scaleBy(x: scale, y: scale)
+            func finishColor(_ rgb: Int) -> Color {
+                Color(red: Double(rgb >> 16) / 255, green: Double(rgb >> 8 & 255) / 255, blue: Double(rgb & 255) / 255)
+            }
             let shell = [Color.white, Color(red: 0.8, green: 0.86, blue: 0.92), Color.gray]
             let panel = [Color(red: 0.22, green: 0.3, blue: 0.38), .black]
             let light = Color(red: 0.22, green: 0.94, blue: 0.77)
@@ -23,11 +26,38 @@ struct MachineArt: View {
             }
             box(15, 67, 91, 6, 3, [.black.opacity(0.15), .clear])
             switch model {
-            case LunaModel.g3x.modelType, LunaModel.bpap.modelType:
+            case "luna_travelpap":
+                // Brushed metal sleeve between rounded dark end caps. The blue
+                // Bluetooth button is on the left of the recessed top strip.
+                let chrome = finishColor(0x94A6BA)
+                let edge = finishColor(0x34394C)
+                box(29, 58, 60, 9, 4, [.gray, .white, chrome])
+                box(4, 13, 112, 49, 24, [chrome, edge, .black, .black, edge, .black])
+                var sleeve = Path()
+                sleeve.move(to: CGPoint(x: 34, y: 13))
+                sleeve.addLine(to: CGPoint(x: 89, y: 13))
+                sleeve.addCurve(to: CGPoint(x: 84, y: 62), control1: CGPoint(x: 79, y: 20), control2: CGPoint(x: 77, y: 53))
+                sleeve.addLine(to: CGPoint(x: 29, y: 62))
+                sleeve.addCurve(to: CGPoint(x: 34, y: 13), control1: CGPoint(x: 20, y: 54), control2: CGPoint(x: 22, y: 21))
+                context.fill(sleeve, with: .linearGradient(Gradient(colors: [chrome, .white, .white, chrome, .white, chrome]),
+                                                           startPoint: CGPoint(x: 56, y: 13), endPoint: CGPoint(x: 52, y: 62)))
+                context.stroke(sleeve, with: .color(.white.opacity(0.52)), lineWidth: 0.7)
+                box(39, 14, 39, 9, 5, [.white, chrome])
+                box(41, 15, 35, 6.5, 3, [edge, .gray])
+                box(42, 15, 10, 6.5, 3, [.cyan, .blue])
+                box(69, 16.5, 4, 4, 2, [.white, chrome])
+                for (inset, color) in [(CGFloat(0), chrome), (1, Color.black), (3, chrome), (4, Color.black)] {
+                    let rim = CGRect(x: 98, y: 22, width: 17, height: 32).insetBy(dx: inset, dy: inset * 1.6)
+                    context.fill(Path(ellipseIn: rim), with: .color(color))
+                }
+                box(11, 42, 12, 3, 1.5, [.black, edge])
+                context.draw(Text(verbatim: "LUNA").font(.system(size: 5, weight: .bold, design: .rounded))
+                    .foregroundColor(edge), at: CGPoint(x: 53, y: 41))
+            case "luna_g3x", "luna_g3_bpap":
                 // Inclined glass face, chrome dial and clear, split-level reservoir.
-                let bilevel = model == LunaModel.bpap.modelType
-                let chrome = Color(bedside: 0x94A6BA)
-                let ice = Color(bedside: 0xA0DEF9)
+                let bilevel = model == "luna_g3_bpap"
+                let chrome = finishColor(0x94A6BA)
+                let ice = finishColor(0xA0DEF9)
                 box(10, 61, 99, 6, 3, [chrome, bilevel ? .gray : .black])
                 box(4, 12, 112, 52, 8, bilevel ? shell : [chrome, .init(white: 0.2), .black])
                 box(60, 13, 55, 49, 7, [.white, .init(white: 0.79), chrome])
@@ -43,13 +73,13 @@ struct MachineArt: View {
                 face.addQuadCurve(to: CGPoint(x: 5, y: 56), control: CGPoint(x: 5, y: 63))
                 face.addLine(to: CGPoint(x: 8, y: 19))
                 face.addQuadCurve(to: CGPoint(x: 12, y: 13), control: CGPoint(x: 8, y: 13))
-                let finish: [Color] = bilevel ? [.white, Color(bedside: 0xDFE5EC)] : [.init(white: 0.22), .black]
+                let finish: [Color] = bilevel ? [.white, finishColor(0xDFE5EC)] : [.init(white: 0.22), .black]
                 context.fill(face, with: .linearGradient(Gradient(colors: finish),
                     startPoint: .zero, endPoint: CGPoint(x: 54, y: 34)))
                 box(49, 23, 15, 15, 7.5, [.white, chrome, .white])
                 if bilevel {
                     // White fascia, blue-ringed dial, backlit menu and dedicated Home key.
-                    let blue = Color(bedside: 0x087ABE)
+                    let blue = finishColor(0x087ABE)
                     context.stroke(face, with: .color(chrome.opacity(0.6)), lineWidth: 0.7)
                     box(13, 19, 32, 22, 1, [ice, .white, ice])
                     box(13, 19, 32, 3, 0.5, [blue, .indigo])
@@ -66,7 +96,7 @@ struct MachineArt: View {
                     context.stroke(home, with: .color(blue), lineWidth: 0.8)
                     box(37.5, 49, 3, 2, 0.3, [ice, blue])
                 } else {
-                    box(13, 19, 32, 23, 2, [.init(white: 0.23), Color(bedside: 0x112535)])
+                    box(13, 19, 32, 23, 2, [.init(white: 0.23), finishColor(0x112535)])
                     for x in [CGFloat(21), 26, 32, 37] {
                         box(x, 25, 2.7, 7, 1, [ice, .cyan])
                     }

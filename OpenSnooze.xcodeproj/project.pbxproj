@@ -34,6 +34,7 @@
 		1D7EAF348CE4C74FA576513A /* Sample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04DEC5436F22BAE8D3226E72 /* Sample.swift */; };
 		1E0F0013609C0078F3A20B68 /* NightComplication.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B1E4339F3A267FA46ACB908E /* NightComplication.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		1EB6BC2609ABEA3835F3A75E /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09ACB306657850B2F25AD43A /* Library.swift */; };
+		1FE98C9734DB9F1B29FA9259 /* TravelPAPView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B837EE5FD103080C41B833EF /* TravelPAPView.swift */; };
 		222144A0F2B7CDB1558A343F /* AirSenseSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1FD9E88CEB6CF45DC12851A /* AirSenseSession.swift */; };
 		227F117D2D0CC7B8EDB8020B /* Connections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5238FD12608076FDC4BDBF8A /* Connections.swift */; };
 		229721DFBC3F4A2488E5E1A5 /* AirSenseSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70242722FA2DACC941571871 /* AirSenseSummary.swift */; };
@@ -79,6 +80,7 @@
 		5DE3D463E57BAC161EE0C437 /* DesktopInterface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 164F855DA925C4AED4700F94 /* DesktopInterface.swift */; };
 		5E18BE81608D27FD93DC4E2B /* Notebook.swift in Sources */ = {isa = PBXBuildFile; fileRef = F04E1152775D366AE596FE73 /* Notebook.swift */; };
 		5E8B988125C8D70CEEE4A927 /* AppLockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 506444D47B91F737CB5EB217 /* AppLockView.swift */; };
+		5E9D33187A21969A600192F1 /* TravelPAPTransfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AB507D35B35AC6246F516F8 /* TravelPAPTransfer.swift */; };
 		5F050A2219C91A6A02D45577 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A00C6E0F8C2A09ADA3A5541F /* InfoPlist.xcstrings */; };
 		61D711619B1668EC0A140C0D /* MachineStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = F76C804C9D6EE43CA07A8CAC /* MachineStyle.swift */; };
 		64917976B97A7D7784B6DC27 /* MacTools.bundle in Resources */ = {isa = PBXBuildFile; fileRef = BC91444D4309821D3A8AD63F /* MacTools.bundle */; platformFilters = (maccatalyst, ); settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -149,8 +151,10 @@
 		C9CA17AD6AE3E4035AC0D60F /* GraphReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB086F5C8E54AD346D522B37 /* GraphReview.swift */; };
 		CC42589DCA586E00B726F298 /* AirMiniDashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD558A5122B5DFF03EE6ED7 /* AirMiniDashboard.swift */; };
 		CC62892EA50140B328378B43 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 86BD2524F6CAC55B3D29D9EC /* Assets.xcassets */; };
+		CCDA94912E65A63498F3AA27 /* TravelPAP.swift in Sources */ = {isa = PBXBuildFile; fileRef = B942552EF9CBD4600523D1B2 /* TravelPAP.swift */; };
 		CFA45A260F570B853289E5CC /* AirSenseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1E22E7C5442DC0C146DE61 /* AirSenseView.swift */; };
 		D150162295DB1B37B935FF14 /* NearbyReports.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A670F6B4D5E2850F732CEE4 /* NearbyReports.swift */; };
+		D5AF986E9E4E5B50AEAE05D2 /* TravelPAPReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB5F66A54612073ACC40B998 /* TravelPAPReader.swift */; };
 		D647D856060D8505451A8E4B /* NightDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68B7F5AD97F6614B66D62F57 /* NightDetailsView.swift */; };
 		D69BE342A04877951A00A36E /* DesktopTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C1192A383377CF564BF8BA6 /* DesktopTools.swift */; };
 		DB2C62BF87C154F0C7E0A0ED /* Workspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE594341A10698AF69AC4DED /* Workspace.swift */; };
@@ -246,6 +250,7 @@
 		076A94FAFC988761528CAC2F /* DashboardEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardEditor.swift; sourceTree = "<group>"; };
 		096EB8DA3971404FBAB9D206 /* TranscendLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscendLog.swift; sourceTree = "<group>"; };
 		09ACB306657850B2F25AD43A /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
+		0AB507D35B35AC6246F516F8 /* TravelPAPTransfer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelPAPTransfer.swift; sourceTree = "<group>"; };
 		0CCBEF5EBCEE429068783F79 /* Help.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Help.swift; sourceTree = "<group>"; };
 		118678A034C4E2F456E02D3F /* SmartHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartHomeView.swift; sourceTree = "<group>"; };
 		131300E5902CE2C29A44F744 /* Watch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Watch.entitlements; sourceTree = "<group>"; };
@@ -350,6 +355,8 @@
 		B5970D019F879D6AD6D94B2B /* NightComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightComparison.swift; sourceTree = "<group>"; };
 		B774ADC2900215AD144450B6 /* HomeSharing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSharing.swift; sourceTree = "<group>"; };
 		B7CDC1D2A9CCE41FCCF1CBBF /* ScoreWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreWidget.swift; sourceTree = "<group>"; };
+		B837EE5FD103080C41B833EF /* TravelPAPView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelPAPView.swift; sourceTree = "<group>"; };
+		B942552EF9CBD4600523D1B2 /* TravelPAP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelPAP.swift; sourceTree = "<group>"; };
 		BB086F5C8E54AD346D522B37 /* GraphReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphReview.swift; sourceTree = "<group>"; };
 		BB90B646011F980C6479F312 /* Machines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Machines.swift; sourceTree = "<group>"; };
 		BC91444D4309821D3A8AD63F /* MacTools.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacTools.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -364,6 +371,7 @@
 		C967822CF415B7225B734890 /* ConnectionGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionGuide.swift; sourceTree = "<group>"; };
 		CA85F4A3D2C3CF03BD8D3291 /* ScoreSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreSnapshot.swift; sourceTree = "<group>"; };
 		CAB07B5069690759B56B9AD0 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		CB5F66A54612073ACC40B998 /* TravelPAPReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelPAPReader.swift; sourceTree = "<group>"; };
 		CCE7504DCC2DB43CB4C81155 /* AirSenseNotices.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = AirSenseNotices.txt; sourceTree = "<group>"; };
 		CD3EA78B9F5B0EE520ADB9FB /* DeveloperLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperLog.swift; sourceTree = "<group>"; };
 		CE7C436E8ABC3A18568657A6 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
@@ -498,6 +506,8 @@
 				118678A034C4E2F456E02D3F /* SmartHomeView.swift */,
 				B2DFCB47C097E147AFBE1E3F /* Sources.swift */,
 				E166EC016D1EDAF917EA79D8 /* SyncStatus.swift */,
+				CB5F66A54612073ACC40B998 /* TravelPAPReader.swift */,
+				B837EE5FD103080C41B833EF /* TravelPAPView.swift */,
 				5C5DD157AA63B2DC562434AF /* VisitReview.swift */,
 				A32B1F60D9FB1B868419C53E /* Welcome.swift */,
 				3AFBC2B6E25142E881EBDC9D /* WelcomeLandscape.swift */,
@@ -628,6 +638,8 @@
 				B10044340B28F2B9597FF9D4 /* Support.swift */,
 				096EB8DA3971404FBAB9D206 /* TranscendLog.swift */,
 				A8AC08B612B5611BC2C0E70A /* Transfer.swift */,
+				B942552EF9CBD4600523D1B2 /* TravelPAP.swift */,
+				0AB507D35B35AC6246F516F8 /* TravelPAPTransfer.swift */,
 				96CB86B0AAAB9035E2EA08A0 /* Trend.swift */,
 				FBD99E29E2746A07D2F191F1 /* WhatsNew.swift */,
 			);
@@ -1027,6 +1039,10 @@
 				C31B77B0FC032607B1933B61 /* SyncStatus.swift in Sources */,
 				FC9C302AF677A66CEC52755C /* TranscendLog.swift in Sources */,
 				4B64FD0FFBC4BCD5D55C4156 /* Transfer.swift in Sources */,
+				CCDA94912E65A63498F3AA27 /* TravelPAP.swift in Sources */,
+				D5AF986E9E4E5B50AEAE05D2 /* TravelPAPReader.swift in Sources */,
+				5E9D33187A21969A600192F1 /* TravelPAPTransfer.swift in Sources */,
+				1FE98C9734DB9F1B29FA9259 /* TravelPAPView.swift in Sources */,
 				13E306B1E90CBADB890DE620 /* Trend.swift in Sources */,
 				C21FECDE2892E57EF5F84EEC /* VisitReview.swift in Sources */,
 				1445B4E1D92D62EFEEDD47F6 /* Welcome.swift in Sources */,

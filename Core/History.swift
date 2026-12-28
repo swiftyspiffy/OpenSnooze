@@ -174,7 +174,7 @@ struct Award: Codable, Sendable, Equatable {
 }
 
 enum ScoreSource: String, Codable, Sendable {
-    case estimated, micro, dashboard, mini, myAir, imported
+    case estimated, micro, dashboard, mini, myAir, imported, lightTrip
 
     var label: String {
         switch self {
@@ -183,6 +183,7 @@ enum ScoreSource: String, Codable, Sendable {
         case .dashboard: String(localized: "CpapDash index")
         case .mini: String(localized: "AirMini score")
         case .myAir: String(localized: "myAir score")
+        case .lightTrip: String(localized: "LightTrip score")
         case .imported: String(localized: "Imported score")
         }
     }
@@ -210,6 +211,7 @@ struct Night: Codable, Identifiable, Sendable, Equatable {
     var scoreSource: ScoreSource {
         switch scoreName {
         case "Estimated score": .estimated
+        case "LightTrip score": .lightTrip
         case "Micro estimate": .micro
         case "CpapDash index": .dashboard
         case "AirMini score": .mini
@@ -230,6 +232,17 @@ struct Night: Codable, Identifiable, Sendable, Equatable {
         var details = false
     }
     var dreamStationPeriods: [DreamStationPeriod]?
+    // Original integer precision for LightTrip aggregates. Only group counts and
+    // pressure weights have established uses. No device IDs or packet bodies.
+    struct TravelDay: Codable, Sendable, Equatable {
+        let record: UInt32
+        let pressure2, p95Pressure2, highLeakMinutes: Int?
+        let ahi10, ai10, cai10, leak10, p95Leak10: Int?
+        let oxygenMinutes, pulse, oxygen: Int?
+        var runMinutes: Int?
+        var pressureRows, apneaRows, hypopneaRows, snoreRows, leakRows, centralRows: Int?
+    }
+    var travelPAP: TravelDay?
     var state: String?
     var origin: String?
     var originZone: String?

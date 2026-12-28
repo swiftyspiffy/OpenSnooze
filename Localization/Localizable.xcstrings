@@ -18292,6 +18292,88 @@
         }
       }
     },
+    "After therapy, leave your TravelPAP plugged in and idle. Close LightTrip.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "След терапия оставете TravelPAP включен в захранването в режим на готовност. Затворете LightTrip."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lass dein TravelPAP nach der Therapie am Strom und im Standby. Schließe LightTrip."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After therapy, leave your TravelPAP plugged in and idle. Close LightTrip."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tras la terapia, deja el TravelPAP enchufado y en espera. Cierra LightTrip."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jätä TravelPAP hoidon jälkeen verkkovirtaan ja valmiustilaan. Sulje LightTrip."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après le traitement, laissez le TravelPAP branché et en veille. Fermez LightTrip."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopo la terapia, lascia TravelPAP collegato alla corrente e in standby. Chiudi LightTrip."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療後は TravelPAP を電源につないだまま待機状態にし、LightTrip を閉じてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 후 TravelPAP의 전원을 연결한 채 대기 상태로 두세요. LightTrip을 닫으세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Após a terapia, mantenha o TravelPAP ligado à tomada e em espera. Feche o LightTrip."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После терапии оставьте TravelPAP подключённым к питанию в режиме ожидания. Закройте LightTrip."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Після терапії залиште TravelPAP підключеним до живлення в режимі очікування. Закрийте LightTrip."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治疗结束后，让 TravelPAP 保持接通电源并处于待机状态。关闭 LightTrip。"
+          }
+        }
+      }
+    },
     "After therapy, wait for the SD light to stop flashing. Use a card reader or a ZIP copy of DATALOG.": {
       "localizations": {
         "bg": {
@@ -44187,6 +44269,88 @@
         }
       }
     },
+    "Checking TravelPAP…": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка на TravelPAP…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TravelPAP wird geprüft…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking TravelPAP…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobando TravelPAP…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkistetaan TravelPAP…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification du TravelPAP…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica di TravelPAP…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TravelPAP を確認中…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TravelPAP 확인 중…"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificando o TravelPAP…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка TravelPAP…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірка TravelPAP…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查 TravelPAP…"
+          }
+        }
+      }
+    },
     "Checking for missed nights": {
       "extractionState": "manual",
       "localizations": {
@@ -51156,6 +51320,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "关闭"
+          }
+        }
+      }
+    },
+    "Close LightTrip and press the Bluetooth button again. Search while the blue light flashes.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Затворете LightTrip и натиснете отново бутона за Bluetooth. Търсете, докато синята лампичка мига."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließe LightTrip und drücke die Bluetooth-Taste erneut. Suche, solange das blaue Licht blinkt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close LightTrip and press the Bluetooth button again. Search while the blue light flashes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cierra LightTrip y vuelve a pulsar el botón Bluetooth. Busca mientras parpadea la luz azul."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sulje LightTrip ja paina Bluetooth-painiketta uudelleen. Hae, kun sininen valo vilkkuu."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermez LightTrip et appuyez à nouveau sur le bouton Bluetooth. Lancez la recherche pendant que le voyant bleu clignote."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiudi LightTrip e premi di nuovo il pulsante Bluetooth. Avvia la ricerca mentre la luce blu lampeggia."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LightTrip を閉じて Bluetooth ボタンをもう一度押し、青いランプが点滅している間に検索してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LightTrip을 닫고 Bluetooth 버튼을 다시 누르세요. 파란 불이 깜박일 때 검색하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feche o LightTrip e pressione o botão Bluetooth novamente. Pesquise enquanto a luz azul pisca."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закройте LightTrip и снова нажмите кнопку Bluetooth. Начните поиск, пока мигает синий индикатор."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрийте LightTrip і ще раз натисніть кнопку Bluetooth. Шукайте, поки блимає синій індикатор."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭 LightTrip 并再次按下蓝牙按钮。请在蓝灯闪烁时搜索。"
           }
         }
       }
@@ -59378,6 +59624,88 @@
         }
       }
     },
+    "Couldn’t resume the download. Try Read all available nights.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изтеглянето не може да продължи. Опитайте „Прочети всички налични нощи“."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download konnte nicht fortgesetzt werden. Versuche „Alle verfügbaren Nächte lesen“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t resume the download. Try Read all available nights."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo reanudar la descarga. Prueba «Leer todas las noches disponibles»."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latauksen jatkaminen ei onnistunut. Kokeile toimintoa Lue kaikki saatavilla olevat yöt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de reprendre le téléchargement. Essayez « Lire toutes les nuits disponibles »."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile riprendere il download. Prova “Leggi tutte le notti disponibili”."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダウンロードを再開できませんでした。「すべての夜を読み込む」をお試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다운로드를 재개할 수 없습니다. ‘사용 가능한 모든 밤 읽기’를 시도하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível retomar o download. Tente “Ler todas as noites disponíveis”."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось продолжить загрузку. Выберите «Считать все доступные ночи»."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося відновити завантаження. Спробуйте «Зчитати всі доступні ночі»."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法继续下载。请尝试“读取所有可用夜晚”。"
+          }
+        }
+      }
+    },
     "Couldn’t resume the download. Try Read all available sessions.": {
       "localizations": {
         "en": {
@@ -60522,6 +60850,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法更新保存的设备。"
+          }
+        }
+      }
+    },
+    "Couldn’t verify the TravelPAP report. Move closer and try again.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отчетът на TravelPAP не може да се провери. Приближете се и опитайте пак."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der TravelPAP-Bericht konnte nicht geprüft werden. Geh näher heran und versuche es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t verify the TravelPAP report. Move closer and try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo verificar el informe de TravelPAP. Acércate y vuelve a intentarlo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TravelPAP-raportin tarkistus epäonnistui. Siirry lähemmäs ja yritä uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de vérifier le rapport TravelPAP. Rapprochez-vous et réessayez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile verificare il rapporto TravelPAP. Avvicinati e riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TravelPAP のレポートを検証できませんでした。機器に近づいてもう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TravelPAP 보고서를 확인할 수 없습니다. 가까이 이동한 후 다시 시도하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível verificar o relatório do TravelPAP. Aproxime-se e tente novamente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось проверить отчёт TravelPAP. Подойдите ближе и повторите попытку."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося перевірити звіт TravelPAP. Підійдіть ближче й повторіть спробу."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法验证 TravelPAP 报告。请靠近设备后重试。"
           }
         }
       }
@@ -64218,6 +64628,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "目的地名称"
+          }
+        }
+      }
+    },
+    "Detail records": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подробни записи"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detaildatensätze"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detail records"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registros detallados"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yksityiskohtaiset tietueet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrements détaillés"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrazioni dettagliate"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "詳細レコード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상세 기록"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registros detalhados"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подробные записи"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Детальні записи"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "详细记录"
           }
         }
       }
@@ -76376,6 +76868,88 @@
         }
       }
     },
+    "Find my TravelPAP": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Намери моя TravelPAP"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mein TravelPAP suchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find my TravelPAP"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar mi TravelPAP"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etsi TravelPAP"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trouver mon TravelPAP"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trova il mio TravelPAP"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TravelPAP を探す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 TravelPAP 찾기"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encontrar meu TravelPAP"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Найти мой TravelPAP"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Знайти мій TravelPAP"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查找我的 TravelPAP"
+          }
+        }
+      }
+    },
     "Finding your rhythm": {
       "extractionState": "manual",
       "localizations": {
@@ -83032,6 +83606,89 @@
         }
       }
     },
+    "High leak percentage": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Процент време с голям теч"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anteil mit hoher Leckage"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High leak percentage"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porcentaje con fuga alta"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suuren vuodon osuus"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pourcentage de fuite élevée"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percentuale di perdite elevate"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大きなリークの時間割合"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "높은 누출 시간 비율"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percentual de fuga alta"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доля времени с большой утечкой"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Частка часу зі значним витоком"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高漏气时间占比"
+          }
+        }
+      }
+    },
     "High leak time": {
       "extractionState": "manual",
       "localizations": {
@@ -83111,6 +83768,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "高漏气时长"
+          }
+        }
+      }
+    },
+    "High leak time comes from the daily summary. Its percentage uses the longer of therapy time and recorded machine run time.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Времето с голям теч идва от дневното обобщение. Процентът се изчислява спрямо по-дългото време — на терапия или на работа на апарата."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Zeit mit hoher Leckage stammt aus dem Tagesbericht. Für den Anteil zählt die längere Dauer von Therapie und erfasster Gerätelaufzeit."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High leak time comes from the daily summary. Its percentage uses the longer of therapy time and recorded machine run time."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El tiempo con fuga alta proviene del resumen diario. El porcentaje usa el mayor tiempo entre la terapia y el funcionamiento registrado."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suuren vuodon kesto saadaan päiväyhteenvedosta. Osuus lasketaan hoitoajasta tai kirjatusta käyntiajasta sen mukaan, kumpi on pidempi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La durée de fuite élevée vient du bilan quotidien. Le pourcentage utilise la plus longue des deux durées, traitement ou fonctionnement enregistré."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La durata delle perdite elevate viene dal riepilogo giornaliero. La percentuale usa il tempo più lungo tra terapia e funzionamento registrato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大きなリークの時間は日別サマリーの値です。割合の計算には治療時間と記録された機器の稼働時間の長い方を使います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "높은 누출 시간은 일일 요약에서 가져옵니다. 비율은 치료 시간과 기록된 기기 작동 시간 중 더 긴 시간을 기준으로 계산합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O tempo de fuga alta vem do resumo diário. A porcentagem usa a maior duração entre a terapia e o funcionamento registrado."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Время большой утечки взято из дневной сводки. Процент рассчитан по большему из двух значений — времени терапии или работы аппарата."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Час значного витоку взято з денного звіту. Відсоток розраховано за довшим із двох періодів — терапії чи роботи апарата."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高漏气时长来自每日摘要。计算占比时，取治疗时长和设备记录的运行时长中较长的一项。"
           }
         }
       }
@@ -96017,6 +96756,88 @@
         }
       }
     },
+    "LightTrip score": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Резултат LightTrip"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LightTrip-Punkte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LightTrip score"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puntuación de LightTrip"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LightTrip-pisteet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Score LightTrip"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punteggio LightTrip"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LightTrip スコア"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LightTrip 점수"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pontuação LightTrip"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оценка LightTrip"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оцінка LightTrip"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LightTrip 评分"
+          }
+        }
+      }
+    },
     "Lilac": {
       "localizations": {
         "bg": {
@@ -99631,6 +100452,171 @@
         }
       }
     },
+    "Luna TravelPAP": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP"
+          }
+        }
+      }
+    },
+    "Luna TravelPAP · Bluetooth": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP · Bluetooth"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP · Bluetooth"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP · Bluetooth"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP · Bluetooth"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP · Bluetooth"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP · Bluetooth"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP · Bluetooth"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP · Bluetooth"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP · Bluetooth"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP · Bluetooth"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP · Bluetooth"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP · Bluetooth"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna TravelPAP · Bluetooth"
+          }
+        }
+      }
+    },
     "MIT License": {
       "localizations": {
         "bg": {
@@ -100699,6 +101685,89 @@
           "stringUnit": {
             "state": "translated",
             "value": "机器要求"
+          }
+        }
+      }
+    },
+    "Machine run time": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Време на работа на апарата"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerätelaufzeit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Machine run time"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo de funcionamiento"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laitteen käyntiaika"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durée de fonctionnement"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo di funzionamento"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "機器の稼働時間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기 작동 시간"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo de funcionamento"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Время работы аппарата"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Час роботи апарата"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备运行时间"
           }
         }
       }
@@ -102999,6 +104068,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "匹配最后四个字符和你的Micro的序列号。"
+          }
+        }
+      }
+    },
+    "Match the name to the serial number on your LT2000 label.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сравнете името със серийния номер на етикета на LT2000."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergleiche den Namen mit der Seriennummer auf dem Etikett deines LT2000."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Match the name to the serial number on your LT2000 label."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba que el nombre coincida con el número de serie de la etiqueta del LT2000."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista, että nimi vastaa LT2000-laitteen tarran sarjanumeroa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez que le nom correspond au numéro de série sur l’étiquette de votre LT2000."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica che il nome corrisponda al numero di serie sull’etichetta del tuo LT2000."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前が LT2000 のラベルにあるシリアル番号と一致することを確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이름이 LT2000 라벨의 일련번호와 일치하는지 확인하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confira se o nome corresponde ao número de série na etiqueta do LT2000."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сверьте имя с серийным номером на наклейке LT2000."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звірте назву із серійним номером на етикетці LT2000."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请核对名称是否与 LT2000 标签上的序列号一致。"
           }
         }
       }
@@ -128317,6 +129468,89 @@
         }
       }
     },
+    "Oximetry time": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Време на оксиметрия"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oximetriedauer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oximetry time"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo de oximetría"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oksimetrian kesto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durée de l’oxymétrie"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durata dell’ossimetria"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "酸素飽和度の測定時間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "산소 포화도 측정 시간"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo de oximetria"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Время оксиметрии"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тривалість оксиметрії"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "血氧测量时长"
+          }
+        }
+      }
+    },
     "Oxygen": {
       "localizations": {
         "bg": {
@@ -128477,6 +129711,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "氧气下降"
+          }
+        }
+      }
+    },
+    "P95 is the therapy-weighted average of daily percentiles. TravelPAP leak may include mask vent flow.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P95 е средна стойност на дневните персентили, претеглена по време на терапия. Течът на TravelPAP може да включва въздуха от отвора на маската."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P95 ist der nach Therapiezeit gewichtete Mittelwert der täglichen Perzentile. TravelPAP kann den Ausatemstrom der Maske zur Leckage zählen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P95 is the therapy-weighted average of daily percentiles. TravelPAP leak may include mask vent flow."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P95 es la media de los percentiles diarios ponderada por tiempo de terapia. La fuga de TravelPAP puede incluir la ventilación de la mascarilla."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P95 on päivittäisten persentiilien hoitoajalla painotettu keskiarvo. TravelPAPin vuoto voi sisältää maskin ilma-aukon virtauksen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P95 est la moyenne des percentiles quotidiens pondérée par la durée du traitement. Les fuites du TravelPAP peuvent inclure le débit de l’évent du masque."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P95 è la media dei percentili giornalieri ponderata per il tempo di terapia. Le perdite di TravelPAP possono includere il flusso dallo sfiato della maschera."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P95 は日ごとのパーセンタイルを治療時間で加重平均した値です。TravelPAP のリークにはマスクの排気流量が含まれる場合があります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P95는 일별 백분위수를 치료 시간으로 가중 평균한 값입니다. TravelPAP 누출량에는 마스크 배기 유량이 포함될 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P95 é a média dos percentis diários ponderada pelo tempo de terapia. A fuga do TravelPAP pode incluir o fluxo de ventilação da máscara."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P95 — среднее дневных процентилей с учётом времени терапии. Утечка TravelPAP может включать поток из вентиляционного отверстия маски."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P95 — середнє денних перцентилів, зважене за часом терапії. Витік TravelPAP може включати потік із вентиляційного отвору маски."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P95 是按治疗时长加权的每日百分位数均值。TravelPAP 的漏气量可能包含面罩排气气流。"
           }
         }
       }
@@ -132750,6 +134066,88 @@
         }
       }
     },
+    "Press the Bluetooth button once. Tap Find my TravelPAP while the blue light flashes for about 30 seconds.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Натиснете веднъж бутона за Bluetooth. Докато синята лампичка мига около 30 секунди, докоснете „Намери моя TravelPAP“."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drücke einmal die Bluetooth-Taste. Tippe auf „Mein TravelPAP suchen“, während das blaue Licht etwa 30 Sekunden lang blinkt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press the Bluetooth button once. Tap Find my TravelPAP while the blue light flashes for about 30 seconds."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa una vez el botón Bluetooth. Toca «Buscar mi TravelPAP» mientras la luz azul parpadea durante unos 30 segundos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paina Bluetooth-painiketta kerran. Napauta Etsi TravelPAP, kun sininen valo vilkkuu noin 30 sekunnin ajan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appuyez une fois sur le bouton Bluetooth. Touchez « Trouver mon TravelPAP » pendant que le voyant bleu clignote, soit environ 30 secondes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premi una volta il pulsante Bluetooth. Tocca “Trova il mio TravelPAP” mentre la luce blu lampeggia per circa 30 secondi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth ボタンを1回押します。青いランプが点滅している約30秒の間に「TravelPAP を探す」をタップします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth 버튼을 한 번 누르세요. 파란 불이 약 30초간 깜박이는 동안 ‘내 TravelPAP 찾기’를 탭하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressione o botão Bluetooth uma vez. Toque em “Encontrar meu TravelPAP” enquanto a luz azul pisca por cerca de 30 segundos."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите кнопку Bluetooth один раз. Пока синий индикатор мигает (около 30 секунд), нажмите «Найти мой TravelPAP»."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Натисніть кнопку Bluetooth один раз. Поки синій індикатор блимає (близько 30 секунд), торкніться «Знайти мій TravelPAP»."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按一下蓝牙按钮。蓝灯会闪烁约 30 秒，请在此期间轻点“查找我的 TravelPAP”。"
+          }
+        }
+      }
+    },
     "Pressure": {
       "localizations": {
         "bg": {
@@ -136286,6 +137684,88 @@
         }
       }
     },
+    "Read all available nights": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочети всички налични нощи"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle verfügbaren Nächte lesen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read all available nights"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer todas las noches disponibles"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue kaikki saatavilla olevat yöt"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire toutes les nuits disponibles"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leggi tutte le notti disponibili"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての夜を読み込む"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용 가능한 모든 밤 읽기"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler todas as noites disponíveis"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Считать все доступные ночи"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зчитати всі доступні ночі"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取所有可用夜晚"
+          }
+        }
+      }
+    },
     "Read all available sessions": {
       "localizations": {
         "en": {
@@ -136610,6 +138090,89 @@
           "stringUnit": {
             "state": "translated",
             "value": "从 DreamStation 2 读取已完成的治疗记录。"
+          }
+        }
+      }
+    },
+    "Read daily reports over Bluetooth and see your LightTrip score. Experimental.": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Четете дневни отчети по Bluetooth и вижте резултата си в LightTrip. Експериментално."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lies Tagesberichte über Bluetooth und sieh dir deine LightTrip-Punkte an. Experimentell."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read daily reports over Bluetooth and see your LightTrip score. Experimental."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee informes diarios por Bluetooth y consulta tu puntuación de LightTrip. Experimental."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue päiväraportteja Bluetoothilla ja katso LightTrip-pisteesi. Kokeellinen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisez les rapports quotidiens par Bluetooth et consultez votre score LightTrip. Expérimental."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leggi i rapporti giornalieri via Bluetooth e visualizza il punteggio LightTrip. Sperimentale."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth で日別レポートを読み取り、LightTrip スコアを確認できます。試験的な機能です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth로 일일 보고서를 읽고 LightTrip 점수를 확인하세요. 실험적 기능입니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leia relatórios diários por Bluetooth e veja sua pontuação LightTrip. Experimental."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Читайте ежедневные отчёты по Bluetooth и смотрите оценку LightTrip. Экспериментальная функция."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Читайте щоденні звіти через Bluetooth і переглядайте оцінку LightTrip. Експериментальна функція."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过蓝牙读取每日报告并查看 LightTrip 评分。此功能为实验性功能。"
           }
         }
       }
@@ -168972,6 +170535,88 @@
         }
       }
     },
+    "Snoring": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хъркане"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schnarchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snoring"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ronquidos"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kuorsaus"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ronflement"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Russamento"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いびき"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코골이"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ronco"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Храп"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хропіння"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打鼾"
+          }
+        }
+      }
+    },
     "Software libraries": {
       "localizations": {
         "bg": {
@@ -182029,6 +183674,88 @@
         }
       }
     },
+    "The machine may include mask vent flow in its leak readings.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Апаратът може да включва въздуха от отвора на маската в показанията за теч."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Leckwerte können den Luftstrom aus der Ausatemöffnung der Maske enthalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The machine may include mask vent flow in its leak readings."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las mediciones de fuga pueden incluir el flujo de ventilación de la mascarilla."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuotolukemiin voi sisältyä maskin ilma-aukon virtaus."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les fuites mesurées peuvent inclure le débit de l’évent du masque."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le perdite misurate possono includere il flusso dallo sfiato della maschera."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リークの測定値にはマスクの排気口からの流量が含まれる場合があります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "누출 측정값에는 마스크 배기구의 유량이 포함될 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As leituras de fuga podem incluir o fluxo de ventilação da máscara."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В показатели утечки может входить поток через вентиляционное отверстие маски."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показники витоку можуть включати потік повітря через вентиляційний отвір маски."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "漏气读数可能包含面罩排气口的气流。"
+          }
+        }
+      }
+    },
     "The machine starts blowing air for therapy.": {
       "localizations": {
         "bg": {
@@ -185224,6 +186951,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "治疗仅统计已记录的时段。睡眠阶段来自在“健康”中选定的数据源。卧床时间可能与其他阶段重叠，因此不计入。"
+          }
+        }
+      }
+    },
+    "These are record counts. Event times and overlap between apnea groups are unknown.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Това е брой записи. Часовете на събитията и припокриването на групите апнеи са неизвестни."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angezeigt wird die Anzahl der Datensätze. Ereigniszeiten und Überschneidungen zwischen Apnoegruppen sind unbekannt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These are record counts. Event times and overlap between apnea groups are unknown."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se muestra el número de registros. Se desconocen las horas de los eventos y si los grupos de apnea se solapan."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luvut ovat tietueiden määriä. Tapahtuma-aikoja ja apnearyhmien päällekkäisyyttä ei tunneta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ces nombres indiquent les enregistrements. Les horaires des événements et le chevauchement des groupes d’apnées sont inconnus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono conteggi di record. Non si conoscono gli orari degli eventi né la sovrapposizione tra gruppi di apnee."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記録の件数です。イベントの時刻や無呼吸グループ間の重複は不明です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록 수입니다. 이벤트 시각과 무호흡 그룹 간의 중복 여부는 알 수 없습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "São contagens de registros. Os horários dos eventos e a sobreposição entre grupos de apneia são desconhecidos."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это количество записей. Время событий и пересечения между группами апноэ неизвестны."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Це кількість записів. Час подій і перетин між групами апное невідомі."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此处显示的是记录数。事件时间及不同呼吸暂停组是否重叠尚不明确。"
           }
         }
       }
@@ -199432,6 +201241,88 @@
         }
       }
     },
+    "Unsupported Bluetooth service or firmware. Check that you selected a Luna TravelPAP LT2000.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неподдържана Bluetooth услуга или фърмуер. Проверете дали сте избрали Luna TravelPAP LT2000."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth-Dienst oder Firmware wird nicht unterstützt. Prüfe, ob du ein Luna TravelPAP LT2000 ausgewählt hast."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsupported Bluetooth service or firmware. Check that you selected a Luna TravelPAP LT2000."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servicio Bluetooth o firmware no compatible. Comprueba que hayas elegido un Luna TravelPAP LT2000."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth-palvelua tai laiteohjelmistoa ei tueta. Varmista, että valitsit Luna TravelPAP LT2000:n."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service Bluetooth ou micrologiciel non pris en charge. Vérifiez que vous avez choisi un Luna TravelPAP LT2000."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servizio Bluetooth o firmware non supportato. Verifica di aver scelto Luna TravelPAP LT2000."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対応していない Bluetooth サービスまたはファームウェアです。Luna TravelPAP LT2000 を選択したか確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지원되지 않는 Bluetooth 서비스 또는 펌웨어입니다. Luna TravelPAP LT2000을 선택했는지 확인하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serviço Bluetooth ou firmware incompatível. Confira se selecionou um Luna TravelPAP LT2000."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Служба Bluetooth или прошивка не поддерживается. Проверьте, что выбран Luna TravelPAP LT2000."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Служба Bluetooth або прошивка не підтримується. Перевірте, чи вибрано Luna TravelPAP LT2000."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支持此蓝牙服务或固件。请确认选择的是 Luna TravelPAP LT2000。"
+          }
+        }
+      }
+    },
     "Unsupported code. Choose iCode QR+ on your Luna.": {
       "localizations": {
         "bg": {
@@ -200741,6 +202632,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "过去%lld年记录的使用日期"
+          }
+        }
+      }
+    },
+    "Usage points include every selected day. Average use includes only days with therapy. Leak and AHI are weighted by therapy minutes.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Точките за употреба включват всички избрани дни, а средната употреба — само дните с терапия. Течът и AHI се претеглят по минути терапия."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für die Nutzungspunkte zählen alle gewählten Tage, für die mittlere Nutzung nur Therapietage. Leckage und AHI werden nach Therapieminuten gewichtet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usage points include every selected day. Average use includes only days with therapy. Leak and AHI are weighted by therapy minutes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los puntos de uso cuentan todos los días elegidos. El uso medio solo incluye días con terapia. La fuga y el AHI se ponderan por minutos de terapia."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käyttöpisteissä huomioidaan kaikki valitut päivät, keskiarvossa vain hoitopäivät. Vuoto ja AHI painotetaan hoitominuuteilla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les points d’utilisation incluent tous les jours choisis, la moyenne seulement les jours de traitement. Les fuites et l’IAH sont pondérés par les minutes de traitement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I punti di utilizzo includono tutti i giorni scelti. La media include solo i giorni di terapia. Perdite e AHI sono ponderati per i minuti di terapia."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用点数は選択した全日を、平均使用時間は治療を行った日のみを対象にします。リークと AHI は治療時間（分）で加重平均します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용 점수에는 선택한 모든 날이 포함되고, 평균 사용 시간에는 치료한 날만 포함됩니다. 누출과 AHI는 치료 시간(분)으로 가중 평균합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A pontuação considera todos os dias selecionados. A média de uso inclui apenas dias com terapia. Fuga e IAH são ponderados pelos minutos de terapia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Баллы за использование учитывают все выбранные дни, среднее время — только дни с терапией. Утечка и ИАГ взвешены по минутам терапии."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бали за використання враховують усі вибрані дні, середній час — лише дні з терапією. Витік та ІАГ зважено за хвилинами терапії."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用得分计入所选的每一天。平均使用时长仅计算接受治疗的天数。漏气量和 AHI 按治疗分钟数加权。"
           }
         }
       }
@@ -204842,6 +206815,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "等待"
+          }
+        }
+      }
+    },
+    "Wait for therapy or the mask test to finish, then try again.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изчакайте терапията или тестът на маската да приключи и опитайте пак."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warte, bis die Therapie oder der Maskentest beendet ist, und versuche es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait for therapy or the mask test to finish, then try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espera a que termine la terapia o la prueba de la mascarilla e inténtalo de nuevo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odota hoidon tai maskitestin päättymistä ja yritä uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attendez la fin du traitement ou du test du masque, puis réessayez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attendi la fine della terapia o del test della maschera, poi riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療またはマスクテストが終わってから、もう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 또는 마스크 테스트가 끝난 후 다시 시도하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aguarde o término da terapia ou do teste da máscara e tente novamente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дождитесь окончания терапии или проверки маски и повторите попытку."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дочекайтеся завершення терапії або перевірки маски й повторіть спробу."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请等治疗或面罩测试结束后再试。"
           }
         }
       }

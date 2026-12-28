@@ -123,7 +123,7 @@ struct MetricDetails: View {
     let archive: Archive
     @State private var exploring = false
     @Environment(\.timeZone) private var zone
-    private var isLeak: Bool { trend == .summary(.leak) || trend == .totalLeak }
+    private var isLeak: Bool { trend == .summary(.leak) || trend == .totalLeak || trend == .lunaMeanLeak }
 
     @ViewBuilder private var detail: some View {
         if trend == .summary(.events) || isLeak {
@@ -267,7 +267,9 @@ struct ScoreDetails: View {
             VStack(alignment: .leading, spacing: 16) {
                 ScoreCard(night: night, sample: archive.isSample)
                 Text(night.day.label).font(.headline).padding(.horizontal, 5)
-                if night.scoreSource == .micro, let score = TranscendLog.Score(night), score.total == night.score {
+                if let score = night.travelPAP?.points(minutes: night.minutes) {
+                    LightTripPoints(score: score).panel()
+                } else if night.scoreSource == .micro, let score = TranscendLog.Score(night), score.total == night.score {
                     VStack(alignment: .leading, spacing: 12) {
                         Text("How the points add up").font(.title3.bold())
                         ScoreSegments(points: [score.usage, score.events, score.sessions], microScore: score.total)

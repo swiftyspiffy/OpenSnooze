@@ -236,6 +236,9 @@ private struct SourcePicker: View {
                 Button { library.connection = .micro } label: {
                     WelcomeTile(title: "Transcend Micro", detail: "Connect with Bluetooth", model: TranscendLog.device)
                 }.disabled(preview)
+                Button { library.connection = .travelPAP } label: {
+                    WelcomeTile(title: "Luna TravelPAP", detail: "Experimental Bluetooth", model: TravelPAP.modelType)
+                }.disabled(preview)
                 ForEach(LunaModel.allCases, id: \.self) { model in
                     Button { library.connection = model.connection } label: {
                         WelcomeTile(title: LocalizedStringKey(model.rawValue), detail: "Scan iCode QR+",

@@ -187,9 +187,9 @@ struct MachineLibrary: Codable, Equatable, Sendable {
         }
         return ImportPlan(book: next, machine: machine, detail: result.detail, added: added, updated: updated,
                           unchanged: days.count - added - updated,
-                          replacements: dashboard ? machine.archive.nights.compactMap { row in
+                          replacements: dashboard || report.source == TravelPAP.source ? machine.archive.nights.compactMap { row in
                               guard days.contains(row.day), let prior = old[row.day], row != prior else { return nil }
-                              return prior
+                              return dashboard || row.minutes < prior.minutes ? prior : nil
                           } : [])
     }
 
@@ -227,6 +227,14 @@ struct MachineLibrary: Codable, Equatable, Sendable {
                             byDay[night.day] = night
                             continue
                         }
+                    }
+                    if archive.source == TravelPAP.source {
+                        // A later download can correct a completed day, including its length.
+                        // Shorter replacements are listed for confirmation in import review.
+                        if archive.created >= previous.created {
+                            byDay[night.day] = night.retainingTravelDetails(from: old)
+                        }
+                        continue
                     }
                     if archive.source == DreamStationLog.source, archive.created >= previous.created {
                         night = DreamStationLog.merging(night, with: old)

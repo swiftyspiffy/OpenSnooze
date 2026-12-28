@@ -25,6 +25,10 @@ AirSense 11 summaries include usage, mask intervals, pressure, leak and events p
 
 [Read an AirSense 11 SD card](Guides/Machines.md#airsense-10-and-11-sd-cards) from a DATALOG folder or ZIP. This experimental reader covers completed, uncompressed BRP EDF records at 25 Hz, with optional EVE events and PLD signals. It still needs comparison with physical cards and matching manufacturer reports.
 
+### React Health Luna TravelPAP
+
+The experimental [LT2000 Bluetooth reader](Guides/Machines.md#luna-travelpap) runs on iPhone, iPad and Mac. Start a read in standby and review the dated summaries before saving. Reports include therapy time, event indices, pressure, leak, LightTrip scores and any supported sensors and detail counts the machine supplies. Hardware verification is pending. [Reader notes](Guides/TravelPAP.md) explain the limits on event timing, leak comparisons and firmware support.
+
 ### React Health Luna G3X
 
 The experimental [iCode QR+ reader](Guides/Machines.md#luna-g3x) targets the G3 X APAP (G4600). Scan with a supported iPhone or iPad, or choose a photo on iPhone, iPad or Mac. Readings can include daily use, AHI, event indices, pressure, average leak or high-leak time, periodic breathing, pulse, oxygen and ventilation. Availability depends on the record format.
