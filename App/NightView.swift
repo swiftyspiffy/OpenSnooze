@@ -132,48 +132,54 @@ struct Dashboard: View {
         return .topBarTrailing
     }
 
-    private func pages(_ groups: [[NightCard]], canPin: Bool, hasRail: Bool) -> some View {
+    private func header(at now: Date, canPin: Bool, hasRail: Bool) -> some View {
         let calendarVisible = hasRail ? showCalendar : canPin && pinCalendar
+        let today = Day(local: now, zone: TimeZone(identifier: zone) ?? .current)
+        let hour = Calendar.current.component(.hour, from: now)
+        return VStack(spacing: 14) {
+            HStack(spacing: 4) {
+                step(-1)
+                Spacer(minLength: 0)
+                Button {
+                    if hasRail { showCalendar.toggle() }
+                    else if canPin { pinCalendar.toggle() }
+                    else { choosing = true }
+                } label: {
+                    VStack(spacing: 1) {
+                        if let relative = selected.day.relative(to: today) {
+                            Text(relative).font(.subheadline).foregroundStyle(Color.detailText)
+                        }
+                        Label(selected.day.label, systemImage: calendarVisible ? "calendar.circle.fill" : "calendar").font(.headline)
+                    }.multilineTextAlignment(.center).frame(minHeight: 44)
+                }
+                .accessibilityHint(calendarVisible ? String(localized: "Hide calendar") : String(localized: "Choose a night"))
+                Spacer(minLength: 0)
+                step(1)
+            }.buttonStyle(.borderless).reportAnchor(.date)
+            if let latest = archive.latestUsable, latest.day != selected.day {
+                Button("Latest", systemImage: "arrow.right.to.line") { select(latest) }
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+            } else if !archive.isSample, reportBook == nil {
+                missingNight(at: now)
+            }
+            if showGreeting, (5..<15).contains(hour), selected.day == today || selected.day == today.advanced(-1),
+               selected.day == archive.latestForAlert?.day || (archive.isSample && selected.day == archive.nights.last?.day),
+               selected.provisional != true, selected.minutes > 0 {
+                SunriseGreeting(night: selected, previous: previous, hour: hour)
+            }
+        }
+    }
+
+    private func pages(_ groups: [[NightCard]], canPin: Bool, hasRail: Bool) -> some View {
         let split = DashboardLayout.splitIndex(groups)
         let leading = Array(groups.prefix(split))
         let rest = Array(groups.dropFirst(split))
         let linked = rest.contains([.signals]) ? leading.first { $0.first?.isMetric == true } : nil
         return ReportPages(singlePage: rest.isEmpty, compactColumns: hasRail && showCalendar) { mode in
             VStack(spacing: 14) {
-                HStack(spacing: 4) {
-                    step(-1)
-                    Spacer(minLength: 0)
-                    Button {
-                        if hasRail { showCalendar.toggle() }
-                        else if canPin { pinCalendar.toggle() }
-                        else { choosing = true }
-                    } label: {
-                        VStack(spacing: 1) {
-                            if let relative = selected.day.relative(to: Day(local: .now, zone: TimeZone(identifier: zone) ?? .current)) {
-                                Text(relative).font(.subheadline).foregroundStyle(Color.detailText)
-                            }
-                            Label(selected.day.label, systemImage: calendarVisible ? "calendar.circle.fill" : "calendar").font(.headline)
-                        }.multilineTextAlignment(.center).frame(minHeight: 44)
-                    }
-                    .accessibilityHint(calendarVisible ? String(localized: "Hide calendar") : String(localized: "Choose a night"))
-                    Spacer(minLength: 0)
-                    step(1)
-                }.buttonStyle(.borderless).reportAnchor(.date)
-                if let latest = archive.latestUsable, latest.day != selected.day {
-                    Button("Latest", systemImage: "arrow.right.to.line") { select(latest) }
-                        .frame(maxWidth: .infinity, alignment: .trailing)
-                } else if !archive.isSample, reportBook == nil {
-                    MissingNight(library: library, archive: archive)
-                }
-                if showGreeting, selected.day == archive.latestForAlert?.day || (archive.isSample && selected.day == archive.nights.last?.day),
-                   selected.provisional != true, selected.minutes > 0 {
-                    TimelineView(.everyMinute) { tick in
-                        let hour = Calendar.current.component(.hour, from: tick.date)
-                        let today = Day(local: tick.date, zone: TimeZone(identifier: zone) ?? .current)
-                        if (5..<15).contains(hour), selected.day == today || selected.day == today.advanced(-1) {
-                            SunriseGreeting(night: selected, previous: previous, hour: hour)
-                        }
-                    }
+                // Keep the clock on the always-visible header so hidden rows take no stack spacing.
+                TimelineView(.everyMinute) { tick in
+                    header(at: tick.date, canPin: canPin, hasRail: hasRail)
                 }
                 if !archive.isSample { machineActions }
                 let summary = mode == .rows && leading.count <= 2 && !size.isAccessibilitySize
@@ -283,6 +289,34 @@ struct Dashboard: View {
         }
     }
 
+    @ViewBuilder private func missingNight(at now: Date) -> some View {
+        let settings = NotificationSettings.shared
+        let minute = settings.isOn(.missing) ? settings.rule(.missing).minute : 8 * 60
+        if !library.choosingMachine, let machine = library.recoveryMachine, library.airSense.state.active != true,
+           !library.airSense.readingAutomatically || (library.machineArea != nil && library.machineRoute.airSense == nil),
+           archive.missingLastNight(now: now, after: minute, recorded: library.recordedDays, localZone: .current) {
+            VStack(alignment: .leading, spacing: 8) {
+                Label("Missing report", systemImage: "calendar.badge.exclamationmark").font(.headline)
+                if machine.pairing != nil, machine.pairing == library.airSense.historyID {
+                    LabeledContent("Last sync", value: library.airSense.latestSync?.formatted(date: .abbreviated, time: .shortened) ?? "—")
+                        .font(.subheadline)
+                } else if let last = machine.archive.nights.last(where: { $0.minutes > 0 }) {
+                    LabeledContent("Last night", value: last.day.label).font(.subheadline)
+                }
+                Button { library.recoverReport(from: machine) } label: {
+                    Label(machine.name, systemImage: "arrow.triangle.2.circlepath")
+                }.buttonStyle(.borderedProminent)
+                if library.book.machines.count > 1 {
+                    Menu("Using another machine?") {
+                        ForEach(library.book.machines) { other in
+                            Button { library.recoverReport(from: other) } label: { MachineBadge(machine: other) }
+                        }
+                    }
+                }
+            }.panel()
+        }
+    }
+
     @ViewBuilder private var machineActions: some View {
         let airSense = library.airSense
         if reportBook == nil, let machine = library.nightMicro {
@@ -342,42 +376,6 @@ struct Dashboard: View {
         }.accessibilityLabel(amount < 0 ? String(localized: "Previous recorded night") : String(localized: "Next recorded night"))
             .disabled(!archive.nights.indices.contains(index + amount))
             .keyboardShortcut(amount < 0 ? .leftArrow : .rightArrow, modifiers: [.command])
-    }
-}
-
-private struct MissingNight: View {
-    let library: Library
-    let archive: Archive
-
-    var body: some View {
-        let settings = NotificationSettings.shared
-        let minute = settings.isOn(.missing) ? settings.rule(.missing).minute : 8 * 60
-        if !library.choosingMachine, let machine = library.recoveryMachine, library.airSense.state.active != true,
-           !library.airSense.readingAutomatically || (library.machineArea != nil && library.machineRoute.airSense == nil) {
-            TimelineView(.everyMinute) { tick in
-                if archive.missingLastNight(now: tick.date, after: minute, recorded: library.recordedDays, localZone: .current) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Label("Missing report", systemImage: "calendar.badge.exclamationmark").font(.headline)
-                        if machine.pairing != nil, machine.pairing == library.airSense.historyID {
-                            LabeledContent("Last sync", value: library.airSense.latestSync?.formatted(date: .abbreviated, time: .shortened) ?? "—")
-                                .font(.subheadline)
-                        } else if let last = machine.archive.nights.last(where: { $0.minutes > 0 }) {
-                            LabeledContent("Last night", value: last.day.label).font(.subheadline)
-                        }
-                        Button { library.recoverReport(from: machine) } label: {
-                            Label(machine.name, systemImage: "arrow.triangle.2.circlepath")
-                        }.buttonStyle(.borderedProminent)
-                        if library.book.machines.count > 1 {
-                            Menu("Using another machine?") {
-                                ForEach(library.book.machines) { other in
-                                    Button { library.recoverReport(from: other) } label: { MachineBadge(machine: other) }
-                                }
-                            }
-                        }
-                    }.panel()
-                }
-            }
-        }
     }
 }
 
