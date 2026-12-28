@@ -123,6 +123,7 @@ extension Library {
 
     func recoverReport(from machine: MachineProfile) {
         switch machine.archive.source {
+        case DreamStationLog.source: connection = .dreamStation
         case TranscendLog.source: connection = .micro
         case AirSenseSummary.source: connection = .airSense
         case HMS.source: connection = .hms

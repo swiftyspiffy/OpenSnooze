@@ -279,12 +279,12 @@ struct BedsideView: View {
             expiredInterruption = dropped
         }
         .onChange(of: stayAwake && thermalState != .serious && thermalState != .critical && !editing && phase == .active && (active || paused || reconnecting), initial: true) { _, keepOn in
-            BedsideDisplay.setAwake(keepOn, for: displayID)
+            ActiveDisplay.setAwake(keepOn, for: displayID)
             #if OVERNIGHT_TEST
             capture()
             #endif
         }
-        .onDisappear { BedsideDisplay.setAwake(false, for: displayID) }
+        .onDisappear { ActiveDisplay.setAwake(false, for: displayID) }
     }
 
     @ViewBuilder private func face(_ screen: BedsideScreen, ink: Color, animate: Bool) -> some View {
@@ -372,7 +372,7 @@ struct BedsideView: View {
 }
 
 /// The idle timer belongs to UIApplication, even when multiple iPad windows are open.
-@MainActor private enum BedsideDisplay {
+@MainActor enum ActiveDisplay {
     private static var windows = Set<UUID>()
     private static var original = false
 

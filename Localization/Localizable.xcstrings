@@ -17216,6 +17216,88 @@
         }
       }
     },
+    "After therapy, close DreamMapper and keep your DreamStation 2 plugged in. In Settings on the machine, make sure Airplane Mode is off.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After therapy, close DreamMapper and keep your DreamStation 2 plugged in. In Settings on the machine, make sure Airplane Mode is off."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "След като приключите терапията, затворете приложението DreamMapper и оставете DreamStation 2 включен в контакта. В настройките на машината, уверете се, че режим \"Самолет\" е изключен."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach der Therapie: Schließen Sie DreamMapper und lassen Sie Ihr DreamStation 2 am Strom. Überprüfen Sie in den Einstellungen Ihres Geräts, ob der Flugmodus deaktiviert ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Después de usar la máquina, cierre la aplicación DreamMapper y deje su DreamStation 2 conectada. En la configuración de la máquina, asegúrese de que el \"Modo Avión\" esté desactivado."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoidon jälkeen sulje DreamMapper-sovellus ja pidä DreamStation 2 -laite kytkettynä. Laitteen asetuksissa varmista, että \"Lentokonetila\" on pois päältä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après votre séance, fermez DreamMapper et laissez votre DreamStation 2 branché. Dans les paramètres de l'appareil, vérifiez que le mode \"avion\" est désactivé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopo la terapia, chiuda l'app DreamMapper e lasci il suo DreamStation 2 collegato alla corrente. Nelle impostazioni del dispositivo, verifichi che la modalità \"Aereo\" sia disattivata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療が終わったら、DreamMapperを閉じて、DreamStation 2をコンセントに繋げたままにしてください。機械の設定画面で、「機内モード」がオフになっていることを確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료가 끝나면, DreamMapper 앱을 끄고 DreamStation 2 기기를 전원에 연결해 두세요. 기기 설정에서 \"비행기 모드\"가 꺼져 있는지 확인하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Após a terapia, feche o aplicativo DreamMapper e deixe seu aparelho DreamStation 2 conectado na tomada. Nas configurações do aparelho, verifique se o modo \"Avião\" está desligado."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После окончания сеанса, закройте приложение DreamMapper и оставьте ваш аппарат DreamStation 2 подключенным к сети. В настройках аппарата убедитесь, что режим \"В самолете\" выключен."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Після завершення сеансу, закрийте програму DreamMapper і залиште ваш пристрій DreamStation 2 підключеним до мережі. У налаштуваннях пристрою переконайтеся, що режим \"Літак\" вимкнено."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治疗结束后，请关闭 DreamMapper 应用，并确保您的 DreamStation 2 仍然连接电源。 在机器的设置中，请确认“飞行模式”已关闭。"
+          }
+        }
+      }
+    },
     "After you save a Bluetooth read, OpenSnooze remembers this Micro on this device. When your latest night is from this Micro, the app checks for completed nights while open.": {
       "localizations": {
         "bg": {
@@ -39909,6 +39991,88 @@
         }
       }
     },
+    "Check the pairing code": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the pairing code"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверете кода за свързване."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überprüfen Sie den Gerätecode."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificar código de conexión"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista parikoodi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier le code de connexion."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica il codice di associazione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペアリングコードを確認します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "페어링 코드 확인"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifique o código de pareamento."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте код подключения."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірити код підключення"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查配对码"
+          }
+        }
+      }
+    },
     "Check the report sensors. Home Assistant may skip older reports or a partial night that’s already complete.": {
       "localizations": {
         "bg": {
@@ -40643,6 +40807,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "检查你的 Apple 账户"
+          }
+        }
+      }
+    },
+    "Check your DreamStation 2": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check your DreamStation 2"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверете вашето DreamStation 2."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überprüfen Sie Ihr DreamStation 2."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifique su DreamStation 2."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista DreamStation 2 -laite."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez votre appareil DreamStation 2."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla la tua DreamStation 2."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 を確認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 점검하기"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifique sua DreamStation 2."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте ваш DreamStation 2."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірити ваш DreamStation 2."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查您的DreamStation 2"
           }
         }
       }
@@ -46058,6 +46304,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "选择你的AirSense"
+          }
+        }
+      }
+    },
+    "Choose your DreamStation 2. Look for a name starting with PR BT.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose your DreamStation 2. Look for a name starting with PR BT."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете вашия DreamStation 2. Търсете устройство с име, започващо с \"PR BT\"."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wählen Sie Ihr DreamStation 2. Suchen Sie nach einem Gerät mit dem Namen, der mit \"PR BT\" beginnt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccione su dispositivo DreamStation 2. Busque un nombre que comience con \"PR BT\"."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse laitteesi: DreamStation 2. Etsi laite, jonka nimi alkaa \"PR BT\"."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez votre appareil DreamStation 2. Recherchez un nom commençant par \"PR BT\"."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli la tua macchina DreamStation 2. Cerca un nome che inizi con \"PR BT\"."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 をお選びください。PR BT で始まる名前の機器を探してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2를 선택하세요. \"PR BT\"로 시작하는 기기를 찾아주세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha seu dispositivo DreamStation 2. Procure um nome que comece com \"PR BT\"."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите свой аппарат DreamStation 2. Ищите устройство с названием, начинающимся с \"PR BT\"."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оберіть свій пристрій DreamStation 2. Шукайте пристрій з назвою, що починається з \"PR BT\"."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择您的DreamStation 2。 查找名称以“PR BT”开头的设备。"
           }
         }
       }
@@ -54691,6 +55019,88 @@
         }
       }
     },
+    "Couldn’t read the session records. Keep your machine nearby and try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t read the session records. Keep your machine nearby and try again."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не успях да отворя данните от сесията. Моля, дръжте апарата близо и опитайте отново."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sitzungsdaten konnten nicht gelesen werden. Halten Sie Ihr Gerät in der Nähe und versuchen Sie es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron leer los registros de la sesión. Mantenga su máquina cerca e inténtelo de nuevo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ei voitu lukea hoitojaksojen tietoja. Pidä laite lähellä ja yritä uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de lire l'historique de votre séance. Gardez votre appareil à proximité et réessayez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile leggere i dati della terapia. Assicurati che la macchina sia vicina e riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セッションの記録を読み込めませんでした。機器を近くに置いて、もう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세션 기록을 읽을 수 없습니다. 기기를 가까이에 두고 다시 시도해 주세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível ler os registros da terapia. Mantenha o aparelho próximo e tente novamente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось прочитать данные сеанса. Держите аппарат рядом и попробуйте еще раз."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося прочитати записи сеансу. Тримайте апарат поруч і спробуйте ще раз."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取治疗记录。请确保您的机器在附近，然后重试。"
+          }
+        }
+      }
+    },
     "Couldn’t receive data from the Micro. Make sure MySleepDash is closed.": {
       "localizations": {
         "bg": {
@@ -61671,6 +62081,171 @@
         }
       }
     },
+    "DreamStation 2": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2"
+          }
+        }
+      }
+    },
+    "DreamStation 2 · Bluetooth": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 · Bluetooth"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 · Bluetooth"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 · Bluetooth"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 · Bluetooth"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 · Bluetooth"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 · Bluetooth"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 · Bluetooth"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 · Bluetooth"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 · Bluetooth"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 · Bluetooth"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 · Bluetooth"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 · Bluetooth"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 · Bluetooth"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
     "Due ": {
       "localizations": {
         "bg": {
@@ -66675,6 +67250,88 @@
         }
       }
     },
+    "Event records · %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Event records · %lld"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записи на събития · %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ereignisprotokolle · %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial de eventos · %lld"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tapahtumatiedot · %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historique des événements · %lld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registro eventi · %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "イベント記録：%lld件"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이벤트 기록 · %lld개"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Histórico de eventos · %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "История событий · %lld"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Журнал подій · %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "事件记录 · %lld"
+          }
+        }
+      }
+    },
     "Event time": {
       "localizations": {
         "bg": {
@@ -68065,6 +68722,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "扩展"
+          }
+        }
+      }
+    },
+    "Experimental Bluetooth": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimental Bluetooth"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Експериментална Bluetooth връзка."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimenteller Bluetooth-Modus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth experimental."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kokeilu: Bluetooth-yhteys"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth expérimental."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth (sperimentale)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実験的なBluetooth接続"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실험용 블루투스"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth Experimental"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспериментальное подключение по Bluetooth."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Експериментальне Bluetooth-з'єднання."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实验性蓝牙连接"
           }
         }
       }
@@ -70288,6 +71027,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "查找我的 AirSense"
+          }
+        }
+      }
+    },
+    "Find my DreamStation 2": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find my DreamStation 2"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Намерете моята DreamStation 2"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 suchen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encuentre mi DreamStation 2."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etsi oma DreamStation 2 -laite."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trouver mon appareil DreamStation 2."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trova la mia DreamStation 2."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 を探す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 찾기"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encontre meu DreamStation 2."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Найти мой DreamStation 2"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Знайдіть свій DreamStation 2."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查找我的DreamStation 2"
           }
         }
       }
@@ -79829,6 +80650,88 @@
         }
       }
     },
+    "If prompted, confirm the matching six-digit code on both screens within 30 seconds. Use the code on your machine.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If prompted, confirm the matching six-digit code on both screens within 30 seconds. Use the code on your machine."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Моля, потвърдете шестцифрения код на екрана, който виждате, в рамките на 30 секунди. Използвайте кода от вашето устройство."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestätigen Sie bitte den angezeigten sechsstelligen Code auf beiden Bildschirmen innerhalb von 30 Sekunden. Verwenden Sie den Code von Ihrem Gerät."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirme el código de seis dígitos que aparece en ambas pantallas en 30 segundos. Use el código de su máquina."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vahvista laitteen kuuden numeron koodi molemmilta näytöiltä 30 sekunnin sisällä. Käytä laitteessasi olevaa koodia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veuillez confirmer le code de 6 chiffres qui s'affiche sur les deux écrans dans les 30 secondes. Utilisez le code de votre appareil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conferma il codice di sei cifre che vedi sullo schermo, sia qui che sulla macchina, entro 30 secondi. Usa il codice indicato sulla tua macchina."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認を求められたら、機器に表示された6桁のコードが両方の画面で一致することを確認し、30秒以内に両方で承認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기가 올바른지 확인하려면, 화면에 표시된 6자리 코드를 30초 이내에 입력해주세요. (기기 코드 사용)"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirme o código de seis dígitos nas duas telas em 30 segundos. Use o código do seu aparelho."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пожалуйста, подтвердите шестизначный код на обоих экранах в течение 30 секунд. Используйте код, отображаемый на вашем аппарате."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Будь ласка, підтвердіть шестизначний код, який відображається на екрані, протягом 30 секунд. Використовуйте код з вашого апарату."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请确认设备上的六位验证码，并在30秒内输入。"
+          }
+        }
+      }
+    },
     "If the update was sent, open your home app. Check when the routine ran and whether a time limit blocked it.": {
       "localizations": {
         "bg": {
@@ -84586,6 +85489,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "保持这个屏幕开放，你的AirSense在附近。"
+          }
+        }
+      }
+    },
+    "Keep this screen open. Reading older sessions may take several minutes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep this screen open. Reading older sessions may take several minutes."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Моля, оставете екрана отворен. Зареждането на стари сесии може да отнеме няколко минути."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bleiben Sie bitte hier. Das Anzeigen älterer Therapie-Sitzungen kann einige Minuten dauern."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantenga esta pantalla abierta. Leer sesiones anteriores puede tardar unos minutos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pidä tämä näyttö auki. Vanhempien hoitojaksojen lataaminen voi kestää useita minuutteja."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservez cette page ouverte. La consultation des séances précédentes peut prendre quelques minutes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantieni questa schermata aperta. La lettura delle sessioni precedenti potrebbe richiedere alcuni minuti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この画面を開いたままにしてください。古い記録の読み込みに数分かかる場合があります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면을 열어두세요. 이전 기록을 불러오는 데 몇 분 정도 걸릴 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantenha esta tela aberta. Ler sessões antigas pode demorar alguns minutos."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пожалуйста, не закрывайте приложение. Просмотр старых сеансов может занять несколько минут."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тримайте екран увімкненим. Перегляд старих сеансів може зайняти кілька хвилин."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请保持此界面显示。读取历史记录可能需要几分钟。"
           }
         }
       }
@@ -104249,6 +105234,88 @@
         }
       }
     },
+    "No DreamStation 2 found. Check Airplane Mode and make sure no other app is connected.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No DreamStation 2 found. Check Airplane Mode and make sure no other app is connected."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не е намерено устройство DreamStation 2. Проверете дали е включен режим \"В самолет\" и дали друга програма не е свързана."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein DreamStation 2 gefunden. Bitte prüfen Sie, ob der Flugmodus deaktiviert ist und keine andere App eine Verbindung herstellt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontró el dispositivo DreamStation 2. Verifique que el \"Modo Avión\" esté desactivado y que ninguna otra aplicación esté conectada."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 -laitetta ei löytynyt. Tarkista, että lentokonetila ei ole päällä, ja että mikään muu sovellus ei ole yhteydessä laitteeseen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun appareil DreamStation 2 détecté. Vérifiez le mode Avion et assurez-vous qu'aucune autre application n'est connectée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna macchina DreamStation 2 rilevata. Verificare la modalità \"Aereo\" e assicurarsi che nessuna altra applicazione sia connessa."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 が見つかりません。機内モードがオフになっているか、他のアプリが接続されていないか確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 기기가 연결되지 않았습니다. 비행기 모드가 켜져 있는지 확인하고, 다른 앱이 연결되어 있지 않은지 확인해주세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum dispositivo DreamStation 2 encontrado. Verifique se o modo avião está desativado e se nenhum outro aplicativo está conectado."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не найдено устройство DreamStation 2. Проверьте режим \"В самолете\" и убедитесь, что никакое другое приложение не подключено."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не знайдено пристрій DreamStation 2. Перевірте, чи увімкнений режим \"Літак\", і переконайтеся, що жоден інший додаток не підключено."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到 DreamStation 2 设备。请检查是否开启了飞行模式，并确认没有其他应用连接到设备。"
+          }
+        }
+      }
+    },
     "No PAP nights found. Add some data to HMS-CPAP first.": {
       "localizations": {
         "bg": {
@@ -104820,6 +105887,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "未找到完整的 AirMini 呼吸机使用记录。请尝试在完整的一晚后再次使用。"
+          }
+        }
+      }
+    },
+    "No completed sessions found. Try again after therapy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No completed sessions found. Try again after therapy."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Няма намерени завършени сеанси. Опитайте отново след терапията."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine abgeschlossenen Sitzungen gefunden. Bitte versuchen Sie es nach der Therapie erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontraron sesiones completadas. Intente de nuevo después de usar el aparato."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ei valmiita hoitojaksoja. Yritä uudelleen terapian jälkeen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune séance enregistrée. Réessayez après votre traitement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna sessione completata trovata. Riprovi dopo la terapia."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療が終わってから、もう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완료된 치료 세션이 없습니다. 치료가 끝난 후 다시 시도해 주세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhuma sessão finalizada encontrada. Tente novamente após a terapia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не найдено завершенных сеансов. Попробуйте еще раз после окончания терапии."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не знайдено завершених сеансів. Спробуйте ще раз після закінчення лікування."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到已完成的治疗记录。请在治疗结束后再试。"
           }
         }
       }
@@ -118781,6 +119930,88 @@
         }
       }
     },
+    "Pair with DreamStation 2?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pair with DreamStation 2?"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Свързване с DreamStation 2?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbindung mit DreamStation 2 herstellen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Conectar con DreamStation 2?"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhdistäkö DreamStation 2 -laite?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Associer à DreamStation 2 ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Associare a DreamStation 2?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2と連携しますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2와 연결하시겠습니까?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectar com o DreamStation 2?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключить к DreamStation 2?"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підключити до DreamStation 2?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接 DreamStation 2？"
+          }
+        }
+      }
+    },
     "Pair with Home Assistant": {
       "localizations": {
         "bg": {
@@ -119188,6 +120419,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "配对可能会断开其他应用的连接。OpenSnooze 会尽可能在此设备上保存配对密钥，绝不会保存这四位数字。"
+          }
+        }
+      }
+    },
+    "Pairing may replace the connection to DreamMapper or another device. You can search without pairing.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pairing may replace the connection to DreamMapper or another device. You can search without pairing."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сдвояването може да замени връзката с DreamMapper или друго устройство. Можете да търсите и без да сдвоявате."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Koppeln kann die Verbindung zu DreamMapper oder einem anderen Gerät ersetzt werden. Sie können ohne Kopplung suchen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparejar puede reemplazar la conexión con DreamMapper u otro dispositivo. Puede buscar sin emparejar."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhdistäminen saattaa korvata yhteyden DreamMapperiin tai toiseen laitteeseen. Voit etsiä ilman yhdistämistä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'appairage peut remplacer la connexion à DreamMapper ou à un autre appareil. Vous pouvez effectuer une recherche sans appairer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'associazione con il dispositivo potrebbe sostituire la connessione a DreamMapper o ad altri dispositivi. Puoi cercare anche senza associare il dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペアリングすると、DreamMapperや他の機器との接続が変更される場合があります。ペアリングせずに検索することもできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "페어링하면 DreamMapper 또는 다른 기기와 연결이 바뀔 수 있습니다. 페어링하지 않고도 검색할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparelhar pode substituir a conexão com o DreamMapper ou outro aparelho. Você pode pesquisar sem emparelhar."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сопряжение может заменить подключение к DreamMapper или другому устройству. Вы можете выполнить поиск без сопряжения."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підключення може замінити зв'язок з програмою DreamMapper або іншим пристроєм. Ви можете шукати без попереднього підключення."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配对可能会取代与 DreamMapper 或其他设备的连接。 您可以选择不配对，直接搜索。"
           }
         }
       }
@@ -125515,6 +126828,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "阅读"
+          }
+        }
+      }
+    },
+    "Read all available sessions": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read all available sessions"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Преглед на всички записани терапии."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle verfügbaren Sitzungen einlesen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver todas las sesiones."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue kaikki terapiasessiot."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher toutes les séances."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visualizza tutte le sedute."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "利用可能なすべてのセッションを読み込む"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 치료 기록 보기"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver todas as sessões."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузить все доступные сеансы"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переглянути всі сеанси."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看所有治疗记录."
           }
         }
       }
@@ -149083,6 +150478,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "会议状态"
+          }
+        }
+      }
+    },
+    "Session summaries · %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session summaries · %lld"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обобщения на терапии · %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sitzungsübersicht · %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resúmenes de sesiones · %lld"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoitokertomukset · %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Résumé des séances · %lld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riepiloghi delle sedute · %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セッション履歴 · %lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "세션 요약 · %lld개"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumos das terapias · %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обзор сеансов · %lld"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зведення сеансів · %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治疗记录 · %lld"
           }
         }
       }
@@ -178238,6 +179715,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "总呼吸漏气包括通过呼吸面罩排气口的空气流动。 此报告使用五分钟平均值的第 95 个百分位数。"
+          }
+        }
+      }
+    },
+    "Total leak includes air flowing through the mask vent. This report uses the 95th percentile of recorded averages.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total leak includes air flowing through the mask vent. This report uses the 95th percentile of recorded averages."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Общо изтичане: Включва въздуха, който излиза през отвора на маската. Този отчет използва 95-тия процентил от средните стойности, които са записани."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Gesamtleckage umfasst die Luft, die durch die Maskenöffnung strömt. Der Bericht zeigt das 95. Perzentil der aufgezeichneten Mittelwerte."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuga total incluye el aire que sale por la válvula de la máscara. Este informe usa el percentil 95 de los promedios registrados."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kokonaisvuoto sisältää maskin poistoaukon kautta virtaavan ilman. Raportissa käytetään tallennettujen keskiarvojen 95. persentiiliä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fuite totale comprend l’air qui sort par l’évent du masque. Ce rapport utilise le 95e percentile des moyennes enregistrées."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perdita totale include l'aria che fuoriesce dalla valvola della mascherina. Questo rapporto utilizza il 95° percentile delle medie registrate."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "総漏れには、マスクからの空気の排出も含まれます。このレポートでは、記録された平均値の95パーセンタイルを使用しています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "총 누설량에는 마스크 벤트로 새는 공기가 포함됩니다. 이 보고서는 기록된 평균값의 95번째 백분위수를 사용합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazamento total inclui o ar que sai pela ventilação da máscara. Este relatório usa o percentil 95 das médias registradas."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Общая утечка включает воздух, выходящий через вентиляционное отверстие маски. В отчёте используется 95-й процентиль записанных средних значений."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загальний витік включає повітря, яке виходить через отвір у масці. У цьому звіті використовуються дані, що відповідають 95-му процентилю середніх значень."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "总漏气量包括通过面罩排气孔的气流。本报告采用所记录平均值的第 95 百分位数。"
           }
         }
       }

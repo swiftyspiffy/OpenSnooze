@@ -61,7 +61,7 @@ extension Trend {
         case .summary(.leak):
             String(localized: "Air escaping around the mask or through your mouth. The nightly number is the 95th percentile. For 95% of the recorded time the leak was at or below this amount.")
         case .totalLeak:
-            String(localized: "Total leak includes air flowing through the mask vent. This report uses the 95th percentile of five-minute averages.")
+            String(localized: "Total leak includes air flowing through the mask vent. This report uses the 95th percentile of recorded averages.")
         case .summary(.mask):
             String(localized: "How many times your mask went on and off. One pair can mean you wore it from the start of therapy until you finished.")
         case .summary(.score):

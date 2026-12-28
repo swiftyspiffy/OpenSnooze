@@ -9,6 +9,11 @@ struct CreditsView: View {
                     project(String(localized: "Protocol project"), "https://github.com/maroliar/hass-resmed-airsense/tree/01dae572e9fe0732905e11427fed826266f91354")
                     notice(String(localized: "MIT License"), "AirSenseNotices", part: .airSense)
                 }
+                credit("DreamStation 2", String(localized: "Bluetooth reader"), "antenna.radiowaves.left.and.right", .lagoon) {
+                    project("HMS Homelab · cpapdash-ds2-ble", "https://github.com/hms-homelab/cpapdash-ds2-ble/tree/v0.1.2")
+                    project("HMS Homelab · hms-cpapdash-parser", "https://github.com/hms-homelab/hms-cpapdash-parser/tree/e3341bd0cd5fe961051c2f7980374182d1d13656")
+                    notice(String(localized: "MIT License"), "DreamStationNotices")
+                }
                 credit("Transcend Micro", String(localized: "Bluetooth reader"), "airplane", .chartIndigo) {
                     Text("We wrote OpenSnooze’s Swift reader for the Transcend Micro. It uses Apple’s Core Bluetooth framework to connect to the machine and read its session log.")
                     Text("We used sjbowden’s public protocol notes to interpret the records. OpenSnooze doesn’t include a Transcend SDK or code library from that project.")

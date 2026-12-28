@@ -1,5 +1,5 @@
 // From the project root on a Mac, regenerate the illustrations with
-// swiftc -parse-as-library App/GuideIllustration.swift Guides/RenderExamples.swift -o /tmp/render-guides && /tmp/render-guides
+// swiftc -parse-as-library App/MachineArt.swift App/GuideIllustration.swift Guides/RenderExamples.swift -o /tmp/render-guides && /tmp/render-guides
 import AppKit
 import SwiftUI
 

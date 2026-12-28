@@ -1,6 +1,6 @@
 # Development
 
-[All guides](README.md) · [Build and test](#build-and-test) · [Translation](#translating-the-app) · [AirMini](#checking-airmini-bluetooth-compatibility) · [Client API](#client-api) · [Review checklist](Review.md)
+[All guides](README.md) · [Build and test](#build-and-test) · [Translation](#translating-the-app) · [AirMini](#checking-airmini-bluetooth-compatibility) · [DreamStation 2](#dreamstation-2-bluetooth) · [Client API](#client-api) · [Review checklist](Review.md)
 
 ## Build and test
 
@@ -70,11 +70,13 @@ The reader uses [AirMiniKit](https://github.com/psychoticbeef/AirMiniKit) 0.1.0 
 
 After a session, close the AirMini app, open **AirMini → Read over Bluetooth**, press the machine’s Bluetooth button and select it in the iOS picker. On first connection, enter the four digits on the back of the machine ([ResMed’s iOS guide](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=8)). Keep the screen open. OpenSnooze requests up to 30 days of mask events, respiratory events, one-minute pressure and leak. It closes the connection before review and discards interrupted transfers. No therapy controls are exposed.
 
-## DreamStation 2 Bluetooth research
+## DreamStation 2 Bluetooth
 
-OpenSnooze has no direct DreamStation 2 reader yet. [Philips documents Bluetooth pairing with DreamMapper](https://www.documents.philips.com/assets/20210407/2b047b7271df4cc39229ad0301343b57.pdf#page=2). The [CpapDash protocol notes and C++17 library](https://github.com/hms-homelab/cpapdash-ds2-ble/tree/v0.1.2) document completed session summaries and events. The live session and flow waveform are unavailable over this connection. See also the [desktop Bluetooth reader](https://github.com/hms-homelab/hms-cpap/blob/042f45c7a08543795fc2234cb1d229a035a2b4dc/src/clients/Ds2BleReader.cpp), [night import](https://github.com/hms-homelab/hms-cpap/blob/042f45c7a08543795fc2234cb1d229a035a2b4dc/src/services/Ds2NightImport.cpp) and [session parser](https://github.com/hms-homelab/hms-cpapdash-parser/blob/e3341bd0cd5fe961051c2f7980374182d1d13656/include/cpapdash/parser/PhilipsBleCard.h).
+The experimental Swift reader uses Core Bluetooth on iPhone, iPad and Mac. [Philips documents Bluetooth pairing with DreamMapper](https://www.documents.philips.com/assets/20210407/2b047b7271df4cc39229ad0301343b57.pdf#page=2). The [CpapDash protocol notes and C++17 library](https://github.com/hms-homelab/cpapdash-ds2-ble/tree/v0.1.2) document completed session summaries and events. The live session and flow waveform are unavailable over this connection. See also the [desktop Bluetooth reader](https://github.com/hms-homelab/hms-cpap/blob/042f45c7a08543795fc2234cb1d229a035a2b4dc/src/clients/Ds2BleReader.cpp), [night import](https://github.com/hms-homelab/hms-cpap/blob/042f45c7a08543795fc2234cb1d229a035a2b4dc/src/services/Ds2NightImport.cpp) and [session parser](https://github.com/hms-homelab/hms-cpapdash-parser/blob/e3341bd0cd5fe961051c2f7980374182d1d13656/include/cpapdash/parser/PhilipsBleCard.h).
 
-For an iOS prototype, use Core Bluetooth for discovery, system pairing and transport. Warn before pairing because the observed device can replace its previous bond. Start with the summary and event streams, leave clock writes disabled and save each stream’s progress only after saving its records. Check a repeat read, an interrupted transfer and a new night against a real device before enabling automatic sync.
+[DreamStationTransfer](../Core/DreamStationTransfer.swift) requests summary and event streams only, after the identity exchange and empty stream zero. It sends no clock or settings commands. [DreamStationLog](../Core/DreamStationLog.swift) validates frame contents, session IDs, block lengths, header sums and CRCs. The [MIT notice](../App/DreamStationNotices.txt) covers the adapted protocol, parser and synthetic test records. The local cursor for each stream advances only after a successful save. The newest nights are replayed to include later mask periods. Undo restores the prior cursors.
+
+Run `swift test --filter dreamStation` for the synthetic checks. On real hardware, verify the [pairing steps](Machines.md#dreamstation-2), compare usage, events and dates with the device, interrupt a read, repeat a saved read, then add another session. Test a full reread and confirm that the original machine profile and older nights are preserved. Automatic sync is off for this reader.
 
 ## Client API
 

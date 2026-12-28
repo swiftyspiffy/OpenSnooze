@@ -217,7 +217,9 @@ struct Root: View {
     private func importSummary(_ item: Archive) -> some View {
         Section(item.source.localizedLabel) {
             if !item.incomplete && !item.isSample {
-                if library.newPairing != nil || item.source == "Transcend Micro" || item.source == HMS.source { TransferSteps(stage: 2) }
+                if library.newPairing != nil || item.source == TranscendLog.source || item.source == HMS.source || item.source == DreamStationLog.source {
+                    TransferSteps(stage: 2)
+                }
                 Label("Ready to review", systemImage: "checkmark.circle.fill")
                     .font(.headline).foregroundStyle(Color.lagoon)
             }
@@ -440,6 +442,7 @@ struct Root: View {
             library.makeNew = false
             library.airSenseReview = nil
             library.microReview = nil
+            library.dreamStationReview = nil
             library.dashboardEntry = false
             library.collectNights()
         }) {
@@ -645,6 +648,10 @@ private struct WelcomeSources: View {
                 divider
                 source("AirMini", detail: AirMiniButton.detail, icon: AirMiniButton.icon) {
                     library.connection = .airMini
+                }
+                divider
+                source("DreamStation 2", detail: String(localized: "Experimental Bluetooth"), icon: "antenna.radiowaves.left.and.right") {
+                    library.connection = .dreamStation
                 }
                 divider
                 source("Transcend Micro", detail: String(localized: "Connect with Bluetooth"), icon: "dot.radiowaves.left.and.right") {

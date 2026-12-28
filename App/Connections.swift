@@ -46,6 +46,7 @@ struct ConnectionStatus: View {
                 if let library = reader.library {
                     DisclosureGroup("Using another machine?") {
                         AirMiniButton(library: library)
+                        DreamStationButton(library: library)
                         MicroButton(library: library)
                         Button("HMS-CPAP") { library.connection = .hms }
                     }

@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Draw the controls locally so setup help also works with no internet connection.
 struct ConnectionGuide: View {
-    enum Machine { case airSense, micro }
+    enum Machine { case airSense, micro, dreamStation }
     let machine: Machine
     let start: () -> Void
     @State private var second = false
@@ -11,7 +11,14 @@ struct ConnectionGuide: View {
     @AccessibilityFocusState private var readingStep: Int?
 
     private var air: Bool { machine == .airSense }
+    private var dream: Bool { machine == .dreamStation }
+    private var model: String { dream ? DreamStationLog.model : air ? "airsense_11" : "transcend_micro" }
+    private var findTitle: String {
+        if dream { return String(localized: "Find my DreamStation 2") }
+        return air ? String(localized: "Find my AirSense") : String(localized: "Find my Micro")
+    }
     private var title: String {
+        if dream { return second ? String(localized: "Check the pairing code") : String(localized: "Check your DreamStation 2") }
         if !second { return String(localized: "Get ready to connect") }
         return air ? String(localized: "Check your AirSense") : String(localized: "Look for the blue light")
     }
@@ -28,7 +35,7 @@ struct ConnectionGuide: View {
                             .frame(width: 34, height: 7)
                     }.accessibilityHidden(true)
                 }
-                SetupPicture(kind: !second ? .phone : air ? .airSense : .micro, model: air ? "airsense_11" : "transcend_micro")
+                SetupPicture(kind: !second ? .phone : dream ? .dreamStation : air ? .airSense : .micro, model: model)
                 Text(title).font(.system(.title2, design: .rounded, weight: .bold))
                     .accessibilityAddTraits(.isHeader).accessibilityFocused($readingStep, equals: second ? 2 : 1)
                 if !second {
@@ -38,11 +45,18 @@ struct ConnectionGuide: View {
                     Text("Plug in your machine and keep your iPhone or iPad next to it.")
                     Text("On your iPhone or iPad, check **Settings → Bluetooth**. Turn it on, then come back here. Tap **Allow** if asked.")
                     #endif
-                    if air {
+                    if dream {
+                        Text("After therapy, close DreamMapper and keep your DreamStation 2 plugged in. In Settings on the machine, make sure Airplane Mode is off.")
+                        Label("Pairing may replace the connection to DreamMapper or another device. You can search without pairing.", systemImage: "exclamationmark.triangle")
+                    } else if air {
                         Label("Pairing can disconnect myAir or Home Assistant. You can search without pairing.", systemImage: "exclamationmark.triangle")
                     } else {
                         Text("Wait until your session is over. Close MySleepDash so your Micro is free to connect.")
                     }
+                } else if dream {
+                    Text("Choose your DreamStation 2. Look for a name starting with PR BT.")
+                    Text("If prompted, confirm the matching six-digit code on both screens within 30 seconds. Use the code on your machine.")
+                    Text("Review nights before saving.")
                 } else if air {
                     Text("Tap the screen to wake it. If you see a message about myAir, tap **OK**.")
                     Text("A **blue Bluetooth symbol** at the top right means a device is connected. To switch, close the other app or pause its connection.")
@@ -62,7 +76,7 @@ struct ConnectionGuide: View {
                         Text("**No light?** Check the power cord. The light stays off during therapy. Try after your session ends.")
                     }
                 }
-                SetupAction(title: second ? (air ? String(localized: "Find my AirSense") : String(localized: "Find my Micro")) : String(localized: "Next"),
+                SetupAction(title: second ? findTitle : String(localized: "Next"),
                             icon: second ? "magnifyingglass" : "arrow.right") {
                     if second { start() } else { turnPage() }
                 }
@@ -124,7 +138,7 @@ struct ConnectionProblem: View {
 }
 
 struct SetupPicture: View {
-    enum Kind { case phone, airSense, micro, more }
+    enum Kind { case phone, airSense, micro, dreamStation, more }
     let kind: Kind
     var model = "airsense_11"
 
@@ -160,6 +174,22 @@ struct SetupPicture: View {
                         RoundedRectangle(cornerRadius: 17).fill(.black).padding(6)
                         airSenseScreen.padding(.horizontal, 18)
                     }.frame(width: 214, height: 120)
+                case .dreamStation:
+                    HStack(spacing: 10) {
+                        VStack(spacing: 5) {
+                            MachineArt(model: model).frame(width: 94)
+                            pairingCode
+                        }
+                        Image(systemName: "equal").font(.title2.bold()).foregroundStyle(Color.seafoam)
+                        VStack(spacing: 10) {
+                            bluetoothMark.frame(width: 12, height: 20)
+                            pairingCode
+                            Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.seafoam)
+                        }
+                        .frame(width: 86, height: 112)
+                        .background(Color.dusk, in: .rect(cornerRadius: 18))
+                        .overlay(RoundedRectangle(cornerRadius: 18).stroke(.white, lineWidth: 3))
+                    }
                 case .micro:
                     HStack(spacing: 12) {
                         Image(systemName: "arrow.right").font(.system(size: 28, weight: .bold))
@@ -185,6 +215,13 @@ struct SetupPicture: View {
         .frame(height: 144)
         .clipShape(.rect(cornerRadius: 18))
         .accessibilityHidden(true)
+    }
+
+    private var pairingCode: some View {
+        Text(verbatim: "••• •••").fixedSize()
+            .font(.system(size: 15, weight: .bold, design: .monospaced))
+            .foregroundStyle(Color.seafoam)
+            .padding(5).background(.black, in: .rect(cornerRadius: 5))
     }
 
     private var airSenseScreen: some View {

@@ -34,6 +34,7 @@ struct EquipmentView: View {
                 #if !targetEnvironment(macCatalyst)
                 AirMiniButton(library: library)
                 #endif
+                DreamStationButton(library: library)
                 MicroButton(library: library)
             } header: { Text("Bluetooth") }
         } trailing: {

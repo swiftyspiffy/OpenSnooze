@@ -261,9 +261,10 @@ private struct AboutView: View {
                     LabeledContent("Version", value: "\(support.details.version) (\(support.details.build))")
                 }
                 Section("An independent project") {
-                    Text("OpenSnooze is a community interface for reading reports. We don’t own, design, develop or manufacture AirSense 11, AirMini or Transcend Micro machines. OpenSnooze is independent of ResMed and Transcend. Product names belong to their respective owners.")
+                    Text("OpenSnooze is an independent community project. We build the interface. We don’t own, develop or manufacture the machines it works with.")
                     Link("ResMed AirSense 11", destination: URL(string: "https://www.resmed.com/en-us/products/cpap/machines/airsense-11/")!)
                     Link("ResMed AirMini", destination: URL(string: "https://www.resmed.com/en-us/health-professionals/products/cpap/machines/airmini/")!)
+                    Link("DreamStation 2", destination: URL(string: "https://www.documents.philips.com/assets/20210407/2b047b7271df4cc39229ad0301343b57.pdf#page=2")!)
                     Link("Transcend Micro manuals", destination: URL(string: "https://www.mytranscend.com/pages/transcend-user-manuals")!)
                 }
                 Section("Connect with Cole") {

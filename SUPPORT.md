@@ -20,6 +20,7 @@ For step-by-step help in the app, open **Settings → Guides**. If you’re stil
 ## Connect a machine
 
 - **AirSense 11.** Tap **Find my AirSense** and select your machine. Pairing can replace an existing Bluetooth connection. If you decide to switch, enter all four digits on the machine, including any leading zero. [Pairing help](Guides/Machines.md#airsense-11-pairing)
+- **DreamStation 2.** Wait until therapy ends. Close DreamMapper and check that Airplane Mode is off on the machine. Stay nearby with the app open. If a repeat read misses older nights, choose **Read all available sessions**. See the [illustrated steps](Guides/Machines.md#dreamstation-2) before pairing.
 - **Transcend Micro.** After therapy, close MySleepDash and leave the machine plugged in. Green means another device is connected. If the light is white, briefly press Bluetooth. When it turns blue, tap **Find my Micro**. [Check connection options](COMPATIBILITY.md#transcend-micro)
 - **AirMini.** Sync with the AirMini app first. Select a date on its Dashboard, take a screenshot showing the score and all four rows, then choose **AirMini** in OpenSnooze. [Review and save a night](Guides/Machines.md#airmini)
 - **HMS-CPAP or CpapDash.** Use the direct HTTPS server address with a certificate your device trusts. Redirects and Home Assistant ingress links won’t work. [Import instructions](Guides/Machines.md#getting-data-in)

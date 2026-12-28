@@ -36,6 +36,20 @@ import WidgetKit
         }
     }
     var microReview: UUID?
+    var dreamStationReview: DreamStationReader.Checkpoint?
+    private(set) var dreamStationDevices = UserDefaults.standard.dictionary(forKey: "dreamstation.devices") as? [String: Data] ?? [:] {
+        didSet { UserDefaults.standard.set(dreamStationDevices, forKey: "dreamstation.devices") }
+    }
+
+    func dreamStation(_ device: UUID) -> (machine: UUID, checkpoint: DreamStationReader.Checkpoint)? {
+        for profile in book.machines where profile.archive.source == DreamStationLog.source && profile.archive.zone == TimeZone.current.identifier {
+            if let data = dreamStationDevices[profile.id.uuidString],
+               let checkpoint = try? JSONDecoder().decode(DreamStationReader.Checkpoint.self, from: data),
+               checkpoint.device == device { return (profile.id, checkpoint) }
+        }
+        return nil
+    }
+
     var findMachine: UUID?
     // Core Bluetooth identifiers are local to this installation. Never put
     // them in MachineProfile, exports, nearby transfers or diagnostic logs.
@@ -194,6 +208,7 @@ import WidgetKit
     // Value snapshots share unchanged arrays. No second medical record is written to disk.
     struct UndoImport {
         let previous: MachineLibrary
+        let dreamStationDevices: [String: Data]
         let source: String
         let count: Int
         let queued: Set<UUID>
@@ -347,6 +362,10 @@ import WidgetKit
             next.machines.first { $0.id == previous.id }?.archive.supplies != previous.archive.supplies
         }) { NotificationSettings.shared.removeReplacementDates() }
         if book.machines != next.machines { undoImport = nil }
+        if !dreamStationDevices.isEmpty {
+            let retained = Set(next.machines.map { $0.id.uuidString })
+            dreamStationDevices = dreamStationDevices.filter { retained.contains($0.key) }
+        }
         if !microDevices.isEmpty {
             let retained = Set(next.machines.map { $0.id.uuidString })
             microDevices = microDevices.filter { retained.contains($0.key) }
@@ -560,8 +579,15 @@ import WidgetKit
         do {
             let key = importKey
             let previous = book
+            let priorDevices = dreamStationDevices
             let next = plan.book
             try commit(next)
+            if let dreamStationReview, record.source == DreamStationLog.source {
+                if let previous = dreamStation(dreamStationReview.device) {
+                    dreamStationDevices.removeValue(forKey: previous.machine.uuidString)
+                }
+                dreamStationDevices[plan.machine.id.uuidString] = try? JSONEncoder().encode(dreamStationReview)
+            }
             if let microReview, record.source == TranscendLog.source {
                 microDevices[plan.machine.id.uuidString] = microReview.uuidString
             }
@@ -582,7 +608,8 @@ import WidgetKit
             if shareWithHome { HomeHub.shared.installed(record, key: key) }
             undoImport = nil
             if next.machines != previous.machines {
-                undoImport = UndoImport(previous: previous, source: record.device ?? record.source, count: record.nights.count,
+                undoImport = UndoImport(previous: previous, dreamStationDevices: priorDevices,
+                                        source: record.device ?? record.source, count: record.nights.count,
                                         queued: Set(destinations.flatMap { $0.pendingNightIDs }).subtracting(prior))
             }
         } catch {
@@ -620,6 +647,7 @@ import WidgetKit
                 try commit(undo.previous)
             }
             if !removed.isEmpty { notebook.update { $0.removeMachines(removed) } }
+            dreamStationDevices = undo.dreamStationDevices
             for home in HomeHub.shared.destinations { home.withdrawNights(undo.queued) }
             NotificationSettings.shared.withdrewImport()
             if let archive {
@@ -680,6 +708,8 @@ import WidgetKit
             syncMicro = false
             micro.stop()
             microDevices = [:]
+            dreamStationDevices = [:]
+            dreamStationReview = nil
             microReview = nil
             airSenseReview = nil
             archive = nil

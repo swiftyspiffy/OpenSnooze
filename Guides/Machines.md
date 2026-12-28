@@ -21,10 +21,26 @@ If you don’t see your machine, app or file type, tap **Request** in **Supporte
   - Select the myAir PDF under **Machines** and open **History → myAir PDF summaries** for the printed 30-, 90- and 365-day figures. Daily usage estimates come from up to 365 days of bars. Daily events per hour (AHI) are plotted only for the most recent 30 days. Days without recorded use are skipped. The PDF does not give individual event times, daily leak or nightly scores.
   - OpenSnooze checks chart positions and totals before importing. It keeps the readings and summaries without copying your PDF, name or serial number. In **All machines**, a recorded night takes priority over PDF estimates for that date. PDF estimates do not trigger smart home sends.
 - **[HMS-CPAP / CpapDash](https://github.com/hms-homelab/hms-cpap)**. Choose **HMS-CPAP**, enter the direct server address, choose the time zone used by the dashboard and tap **Fetch & review**. Pick up to 365 recent daily summaries and up to 90 detailed nights. The client reads sessions, events, signals, vitals and optional myAir comparisons. It does not edit the server. A live or partial night can change on the next fetch. Oximetry-only rows are excluded.
+- **Philips DreamStation 2**. [Read completed sessions over Bluetooth](#dreamstation-2) on iPhone, iPad or Mac. Pairing may disconnect DreamMapper.
 - **Transcend Micro**. Import a Transcend Bluetooth capture or choose **Transcend Micro** from Welcome, **Settings → Machines** or Equipment. After your session, close MySleepDash and follow the illustrated steps. With the Micro plugged in, check the light over the Bluetooth button. If white, press the button briefly. Green means a device is already connected. When blue, tap **Find my Micro** and choose your machine. See the [Micro manual, pages 12–14](https://cdn.shopify.com/s/files/1/0670/0272/8513/files/104149-Rev-F.pdf#page=12). Stay on the screen while it reads the log. Confirm compatibility on your model and firmware before relying on Bluetooth. It requests R01 and R02 only. The Micro records events to the minute. Matching entries show a count, such as Hypopnea × 2. Completed sessions are grouped by start time from local noon to noon. Total leak includes the mask vent. The nightly leak statistic uses the 95th percentile of positive five-minute averages. The separate MySleepDash cloud summary contains period totals and cannot restore nightly events.
 - **OpenSnooze files**. Import a full JSON backup or an OpenSnooze nightly CSV. Review the source, date range and destination machine before saving.
 
 An HMS server needs to be reachable directly. Use a direct HTTPS origin with a certificate trusted by iOS. HTTP is blocked, including on local networks. The app declines credentials in URLs, redirects, paths and Home Assistant ingress tokens. It does not install or configure a Home Assistant integration.
+
+## DreamStation 2
+
+**Experimental.** Pairing a new device may replace your existing DreamMapper pairing. Searching alone leaves that connection in place. OpenSnooze can read completed sessions while this screen is open. It doesn’t change the machine’s clock or therapy settings.
+
+<img src="Images/dreamStation.png" width="308" alt="DreamStation 2 with its dark lid, round button and hose port, next to an example PR BT listing">
+
+1. Wait until therapy ends, close DreamMapper and leave the machine plugged in. On the machine’s **Last Session** screen open **Settings** and check that **Airplane Mode** is off. See [Philips’ pairing guide, page 2](https://www.documents.philips.com/assets/20210407/2b047b7271df4cc39229ad0301343b57.pdf#page=2).
+2. Open **DreamStation 2** on Welcome, in **Settings → Machines** or under **Equipment → Bluetooth**. Tap **Find my DreamStation 2**. Choose your own machine, usually listed as **PR BT** followed by digits.
+3. Choose **Pair and read**. If prompted, compare the six digits on both devices and confirm only if they match, within 30 seconds. Use the code on your machine.
+4. Stay nearby with OpenSnooze open. A first read may take several minutes. Review the dates and usage against the machine before saving. If you cancel, the next read starts from the last saved position.
+
+OpenSnooze groups mask periods by local start time from noon to noon and excludes mask-off breaks. It uses the summary’s apnea and hypopnea counts per hour of mask time. Detailed records can add timed events, pressure and total leak. The leak number is the 95th percentile of two-minute readings, including mask vent flow. There’s no live monitoring or airflow waveform over this connection.
+
+Repeat reads include recent sessions so another session on the same night can be included. To retry an older date, enable **Read all available sessions** on the machine list. Some machines may return summaries without event details.
 
 ## Automatic Micro sync
 

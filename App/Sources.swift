@@ -6,6 +6,7 @@ enum Connection: String, Identifiable {
     case airSense = "AirSense 11", hms = "HMS-CPAP", micro = "Transcend Micro", alerts = "Notifications"
     case card = "AirSense 11 SD card"
     case airMini = "AirMini"
+    case dreamStation = "DreamStation 2"
     case home = "Smart home", status = "Connection & activity"
     var id: Self { self }
 }
@@ -56,6 +57,7 @@ struct ConnectionButtons: View {
         Button { library.connection = .card } label: { Label("AirSense 11 SD card", systemImage: "sdcard") }
         AirMiniButton(library: library)
         Button { library.connection = .hms } label: { Label("HMS-CPAP", systemImage:"server.rack") }
+        DreamStationButton(library: library)
         MicroButton(library: library)
     }
 }
@@ -76,6 +78,7 @@ struct ConnectionSheet: View {
                 case .card: CardImportView(library: library, received: review)
                 case .airMini: AirMiniView(current: library.archive, initialDrop: library.screenshotDrop, received: review)
                 case .hms: ServerView(connected: library.didConnectMachine, received: review)
+                case .dreamStation: DreamStationView(library: library, received: review)
                 case .micro: MicroView(library: library, received: review)
                 case .alerts: AlertOptions(library: library)
                 case .status: ConnectionStatus(reader: library.airSense)
@@ -95,7 +98,7 @@ struct ConnectionSheet: View {
 
     private func review(_ archive: Archive) {
         let miniRead = connection == .airMini && archive.source == AirMiniLog.bluetoothSource
-        if (connection == .micro || connection == .hms || miniRead) && !archive.isSample && !archive.incomplete {
+        if (connection == .micro || connection == .dreamStation || connection == .hms || miniRead) && !archive.isSample && !archive.incomplete {
             library.didConnectMachine()
         }
         library.dashboardEntry = connection == .airMini && AirMiniDashboard.canExtend(archive)

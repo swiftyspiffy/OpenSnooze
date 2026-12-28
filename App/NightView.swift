@@ -214,7 +214,7 @@ struct Dashboard: View {
                          : String(localized: "The session crossed noon. Rates and leak are for the machine’s reporting day."))
                         .font(.footnote).foregroundStyle(Color.detailText)
                 } else if selected.leak != nil && groups.joined().contains(.seal) {
-                    Text(selected.totalLeak == true ? String(localized: "Total leak includes the mask vent. The 95th percentile uses five-minute averages.") : String(localized: "Leak is the nightly 95th percentile. A dash means the source supplied no value."))
+                    Text(selected.totalLeak == true ? String(localized: "Total leak includes air flowing through the mask vent. This report uses the 95th percentile of recorded averages.") : String(localized: "Leak is the nightly 95th percentile. A dash means the source supplied no value."))
                         .font(.caption).foregroundStyle(Color.detailText).frame(maxWidth: .infinity, alignment: .leading)
                 }
                 if mode != .continuous { source }
@@ -319,6 +319,11 @@ struct Dashboard: View {
 
     @ViewBuilder private var machineActions: some View {
         let airSense = library.airSense
+        if reportBook == nil, !library.choosingMachine, library.recoveryMachine?.archive.source == DreamStationLog.source {
+            Button("Find my DreamStation 2", systemImage: "antenna.radiowaves.left.and.right") {
+                library.connection = .dreamStation
+            }.buttonStyle(.bordered)
+        }
         if reportBook == nil, let machine = library.nightMicro {
             let reader = library.syncMicro ? library.microMonitor : library.micro
             if reader.busy {

@@ -21,6 +21,10 @@ AirSense 11 summaries include usage, mask intervals, pressure, leak and events p
 
 [Read an AirSense 11 SD card](Guides/Machines.md#airsense-11-sd-card) from a DATALOG folder or ZIP. This experimental reader covers completed, uncompressed BRP EDF records at 25 Hz, with optional EVE events and PLD signals. It still needs comparison with physical cards and matching manufacturer reports.
 
+### Philips DreamStation 2
+
+The experimental [Bluetooth reader](Guides/Machines.md#dreamstation-2) for iPhone, iPad and Mac imports completed nights for review. It reads usage, machine event counts and available timed events, pressure and total leak. No live monitoring, flow waveform or automatic sync. Pairing may replace a DreamMapper connection. Hardware verification is pending.
+
 ### Transcend Micro
 
 [Read completed sessions over Bluetooth](Guides/Machines.md#getting-data-in) after therapy. Experimental [automatic sync](Guides/Machines.md#automatic-micro-sync) checks for new sessions when the saved Micro reconnects. Background timing depends on the firmware and operating system. Live session updates aren’t available.

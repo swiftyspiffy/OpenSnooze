@@ -404,6 +404,7 @@ struct Trace: Codable, Equatable, Sendable, Identifiable {
     let name: String
     let unit: String
     var points: [Point]
+    var sampleSeconds: Int?
     var id: String { name }
     var average: Double? {
         guard !points.isEmpty else { return nil }
@@ -428,7 +429,7 @@ extension Trace {
 }
 
 extension Trace {
-    var gapLimit: TimeInterval { name == "Total leak" ? 450 : 100 }
+    var gapLimit: TimeInterval { sampleSeconds == 120 ? 180 : name == "Total leak" ? 450 : 100 }
 
     /// Values in another channel may have different timestamps. Match the nearest
     /// sample only within half a valid interval, never across a break in therapy.

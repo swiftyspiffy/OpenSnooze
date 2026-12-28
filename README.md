@@ -30,7 +30,7 @@ Keep reports from your home and travel CPAPs in one place. Compare last night wi
 
 **No account required.** Reports stay on your device by default. You choose what to sync or share.
 
-OpenSnooze is a community project. We’re independent of ResMed and Transcend and don’t manufacture CPAP machines. The app reads reports without changing therapy settings or giving medical advice.
+OpenSnooze is a community project. We’re independent of Philips, ResMed and Transcend and don’t manufacture CPAP machines. The app reads reports without changing therapy settings or giving medical advice.
 
 ## ✅ Requirements
 
@@ -42,7 +42,7 @@ OpenSnooze is a community project. We’re independent of ResMed and Transcend a
 
 | | Feature |
 | :---: | --- |
-| 📡 | Connect by Bluetooth to an **AirSense 11** or, after therapy, a **Transcend Micro**. Try the experimental [AirMini reader](Guides/Machines.md#airmini) on iPhone and iPad. |
+| 📡 | Connect by Bluetooth to an **AirSense 11** or, after therapy, a **Transcend Micro**. Try the experimental [DreamStation 2 reader](Guides/Machines.md#dreamstation-2) on iPhone, iPad and Mac, or the [AirMini reader](Guides/Machines.md#airmini) on iPhone and iPad. |
 | 📥 | Import **myAir** reports, **AirMini** screenshots in batches, **AirSense 11** SD card recordings or **HMS-CPAP** data. |
 | 🌙 | See how usage, mask seal, events per hour and mask removals add up to your score. |
 | 📈 | On iPhone and iPad, compare therapy with **Apple Health** sleep, heart rate and blood oxygen. Review travel dates and prepare a custom appointment PDF. |
@@ -61,6 +61,6 @@ Find illustrated walkthroughs, troubleshooting tips and instructions for buildin
 
 ## ⚖️ License
 
-OpenSnooze’s original code is available under the [MIT License](LICENSE). Third-party code and fonts retain their own terms. See the notices for [AirSense and BigInt](App/AirSenseNotices.txt), [MQTT and Promise](App/MQTTNotices.txt), [Manrope](App/ManropeLicense.txt) and the [AirMiniKit and libairmini](App/AirMiniNotices.txt).
+OpenSnooze’s original code is available under the [MIT License](LICENSE). Third-party code and fonts retain their own terms. See the notices for [AirSense and BigInt](App/AirSenseNotices.txt), [MQTT and Promise](App/MQTTNotices.txt), [Manrope](App/ManropeLicense.txt) [AirMiniKit and libairmini](App/AirMiniNotices.txt) and [DreamStation 2](App/DreamStationNotices.txt).
 
 The license grants no rights to trademarks, service logos, the developer’s photograph, or Apple’s symbols and device artwork.

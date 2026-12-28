@@ -3,13 +3,13 @@ import SwiftUI
 // Each guide has an example with invented values. The same view renders the
 // pictures in the written guides, without a device, account or saved reports.
 enum GuideExample: String, CaseIterable {
-    case airSense, machines, sync, bedside, supplies
+    case airSense, dreamStation, machines, sync, bedside, supplies
     case morning, schedule, siri, stages, missing, appointment, backup
     case shades, doors, homeOnly, trace, lamp, nightlyLog, mqtt
 
     var icon: String {
         switch self {
-        case .airSense: "antenna.radiowaves.left.and.right"
+        case .airSense, .dreamStation: "antenna.radiowaves.left.and.right"
         case .machines: "suitcase.fill"
         case .sync: "ipad.and.iphone"
         case .bedside: "clock.fill"
@@ -81,6 +81,18 @@ struct GuideIllustration: View {
             setting(String(localized: "Keep connected"))
             Divider()
             setting(String(localized: "Save nights automatically"))
+        case .dreamStation:
+            Text("DreamStation 2").font(.headline)
+            adaptiveRow {
+                MachineArt(model: "dreamstation_2").frame(width: 102)
+                Image(systemName: type.isAccessibilitySize ? "arrow.up.arrow.down" : "arrow.left.arrow.right").foregroundStyle(accent)
+                VStack(spacing: 5) {
+                    Image(systemName: "antenna.radiowaves.left.and.right")
+                    Text(verbatim: "PR BT ••••").font(.system(.caption, design: .monospaced))
+                }.foregroundStyle(accent)
+            }.frame(maxWidth: .infinity)
+            Divider()
+            Label("Check the pairing code", systemImage: "checkmark.circle").foregroundStyle(accent)
         case .machines:
             Text("Show nights from").font(.headline)
             choice(String(localized: "All machines"))

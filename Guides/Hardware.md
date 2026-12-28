@@ -2,11 +2,11 @@
 
 [All guides](README.md)
 
-**OpenSnooze is an independent community project building an open-source interface for reading reports.** We do not own, design, develop, manufacture or sell any of these machines. We have no affiliation with or endorsement from ResMed or Transcend. All product names and trademarks belong to their owners.
+**OpenSnooze is an independent community project building an open-source interface for reading reports.** We do not own, design, develop, manufacture or sell any of these machines. We have no affiliation with or endorsement from Philips, ResMed or Transcend. All product names and trademarks belong to their owners.
 
 For questions about the machine itself, use the manufacturer’s guide for your model and country. For help reading your report in OpenSnooze, use **? → Send feedback**.
 
-OpenSnooze has its own Swift readers for AirSense 11 and Transcend Micro. For the projects behind each reader, open **? → About OpenSnooze → Licenses & credits → Machine connections**.
+OpenSnooze has its own Swift readers for AirSense 11, DreamStation 2 and Transcend Micro. For the projects behind each reader, open **? → About OpenSnooze → Licenses & credits → Machine connections**.
 
 ## ResMed AirSense 11
 
@@ -19,6 +19,11 @@ OpenSnooze has its own Swift readers for AirSense 11 and Transcend Micro. For th
 - [See the AirMini on ResMed’s website](https://www.resmed.com/en-us/health-professionals/products/cpap/machines/airmini/) or [open the AirMini app guide for iPhone (PDF)](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/ios/1/2281191_airmini_patient-ehelp-ios_row_eng1.pdf).
 - Sync with ResMed’s AirMini app, open its Dashboard and select the day. In OpenSnooze choose **Settings → Machines → AirMini**. Check the date and every recognized reading before saving.
 - On iPhone and iPad, try [Read over Bluetooth](Machines.md#airmini) after therapy. If iOS does not offer the accessory, use Dashboard images, manual entry or a compatible file. These imports also work on Mac.
+
+## Philips DreamStation 2
+
+- See the [Philips Bluetooth guide, page 2](https://www.documents.philips.com/assets/20210407/2b047b7271df4cc39229ad0301343b57.pdf#page=2) for the machine’s Bluetooth setting and pairing screen.
+- After therapy, choose **Settings → Machines → DreamStation 2**. Read the [pairing warning and illustrated steps](Machines.md#dreamstation-2) first.
 
 ## Transcend Micro
 
