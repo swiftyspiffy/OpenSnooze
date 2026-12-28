@@ -81478,6 +81478,88 @@
         }
       }
     },
+    "Get step-by-step help with your CPAP, files, SD card, CpapDash or HMS-CPAP. You can also request support for another source.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Следвайте инструкциите за вашия CPAP апарат, файлове, SD карта, CpapDash или HMS-CPAP. Можете да поискате поддръжка и за друг източник."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folge der Anleitung für dein CPAP-Gerät, Dateien, SD-Karten, CpapDash oder HMS-CPAP. Du kannst auch weitere Datenquellen vorschlagen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get step-by-step help with your CPAP, files, SD card, CpapDash or HMS-CPAP. You can also request support for another source."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigue los pasos para usar tu CPAP, archivos, tarjeta SD, CpapDash o HMS-CPAP. También puedes solicitar compatibilidad con otra fuente."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat vaiheittaiset ohjeet CPAP-laitteen, tiedostojen, SD-kortin, CpapDashin tai HMS-CPAPin käyttöön. Voit myös pyytää tukea muulle lähteelle."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivez les étapes pour utiliser votre appareil de PPC, vos fichiers, une carte SD, CpapDash ou HMS-CPAP. Vous pouvez aussi demander la prise en charge d’une autre source."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segui le istruzioni per usare la CPAP, i file, la scheda SD, CpapDash o HMS-CPAP. Puoi anche richiedere il supporto per un’altra fonte."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPAP装置、ファイル、SDカード、CpapDash、HMS-CPAPの使い方を手順に沿って確認できます。他のデータソースへの対応もリクエストできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPAP 기기, 파일, SD 카드, CpapDash 또는 HMS-CPAP 사용 방법을 단계별로 확인하세요. 다른 데이터 소스에 대한 지원도 요청할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siga as instruções para usar seu CPAP, arquivos, cartão SD, CpapDash ou HMS-CPAP. Você também pode solicitar suporte a outra fonte."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Следуйте пошаговым инструкциям для СИПАП-аппарата, файлов, SD-карты, CpapDash или HMS-CPAP. Можно запросить поддержку другого источника."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скористайтеся покроковими інструкціями для CPAP-апарата, файлів, SD-картки, CpapDash чи HMS-CPAP. Можна також попросити додати інше джерело."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按照分步说明使用 CPAP 设备、文件、SD 卡、CpapDash 或 HMS-CPAP。你也可以申请支持其他数据源。"
+          }
+        }
+      }
+    },
     "Getting started": {
       "localizations": {
         "bg": {
@@ -88718,6 +88800,88 @@
         }
       }
     },
+    "Import SMART and SOFT summaries and waveforms from an SD card. On plus and max, use Bluetooth for live readings and automatic usage sync.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортирайте обобщения и графики от SD картата на SMART и SOFT. При plus и max използвайте Bluetooth за показания в реално време и автоматично синхронизиране на употребата."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importiere Übersichten und Kurven von der SD-Karte deines SMART oder SOFT. Bei plus und max kannst du per Bluetooth Live-Werte sehen und die Nutzungsdauer automatisch synchronisieren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import SMART and SOFT summaries and waveforms from an SD card. On plus and max, use Bluetooth for live readings and automatic usage sync."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa resúmenes y curvas de SMART y SOFT desde una tarjeta SD. En los modelos plus y max, usa Bluetooth para ver lecturas en directo y sincronizar el uso automáticamente."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuo SMART- ja SOFT-laitteiden yhteenvedot ja käyrät SD-kortilta. Plus- ja max-malleissa voit seurata arvoja reaaliajassa ja synkronoida käyttötiedot automaattisesti Bluetoothilla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importez les résumés et les courbes des SMART et SOFT depuis une carte SD. Sur les modèles plus et max, le Bluetooth permet de suivre les mesures en direct et de synchroniser automatiquement la durée d’utilisation."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa riepiloghi e tracciati di SMART e SOFT da una scheda SD. Sui modelli plus e max, usa il Bluetooth per vedere i valori in tempo reale e sincronizzare automaticamente i tempi di utilizzo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SMARTとSOFTのサマリーと波形をSDカードから取り込めます。plusとmaxでは、Bluetoothでリアルタイムの測定値を確認し、使用時間を自動同期できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SD 카드에서 SMART 및 SOFT의 요약과 파형을 가져오세요. plus 및 max 모델에서는 Bluetooth로 실시간 측정값을 확인하고 사용 시간을 자동으로 동기화할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importe resumos e curvas do SMART e do SOFT de um cartão SD. Nos modelos plus e max, use o Bluetooth para ver leituras em tempo real e sincronizar o tempo de uso automaticamente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортируйте сводки и графики SMART и SOFT с SD-карты. На моделях plus и max через Bluetooth можно следить за показателями в реальном времени и автоматически синхронизировать время использования."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Імпортуйте зведення й графіки SMART і SOFT із SD-картки. На моделях plus і max через Bluetooth можна бачити показники в реальному часі й автоматично синхронізувати час використання."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 SD 卡导入 SMART 和 SOFT 的摘要和波形。plus 和 max 机型还可通过蓝牙查看实时读数并自动同步使用时长。"
+          }
+        }
+      }
+    },
     "Import a folder or ZIP to inspect airflow breath by breath alongside pressure, leak and events. Matching summaries can show the same waveform.": {
       "localizations": {
         "bg": {
@@ -88878,6 +89042,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "导入 myAir 压缩包，或报告（PDF、JSON 或 CSV 格式）。"
+          }
+        }
+      }
+    },
+    "Import daily summaries from an iCode QR+ photo or scan on iPhone or iPad. Set weekly reminders. BPAP reports can show both IPAP and EPAP.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортирайте дневни обобщения от снимка на iCode QR+ или сканирайте с iPhone или iPad. Задайте седмични напомняния. Отчетите за BPAP може да показват IPAP и EPAP."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importiere Tagesübersichten aus einem iCode QR+ Foto oder scanne den Code mit dem iPhone oder iPad. Aktiviere wöchentliche Erinnerungen. BPAP-Berichte können IPAP und EPAP anzeigen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import daily summaries from an iCode QR+ photo or scan on iPhone or iPad. Set weekly reminders. BPAP reports can show both IPAP and EPAP."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa resúmenes diarios desde una foto de iCode QR+ o escanéalo con el iPhone o iPad. Activa recordatorios semanales. Los informes de BPAP pueden incluir IPAP y EPAP."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuo päiväyhteenvedot iCode QR+ -kuvasta tai skannaa koodi iPhonella tai iPadilla. Aseta viikoittaiset muistutukset. BPAP-raporteissa voivat näkyä sekä IPAP että EPAP."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importez les résumés quotidiens depuis une photo du code iCode QR+ ou scannez-le sur iPhone ou iPad. Activez les rappels hebdomadaires. Les rapports BPAP peuvent afficher l’IPAP et l’EPAP."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa riepiloghi giornalieri da una foto del codice iCode QR+ o scansionalo con iPhone o iPad. Attiva i promemoria settimanali. I rapporti BPAP possono mostrare IPAP ed EPAP."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCode QR+の写真から毎日のサマリーを取り込むか、iPhoneまたはiPadでスキャンできます。毎週のリマインダーも設定できます。BPAPレポートではIPAPとEPAPを確認できる場合があります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCode QR+ 사진에서 일별 요약을 가져오거나 iPhone 또는 iPad로 스캔하세요. 매주 알림을 설정할 수 있습니다. BPAP 보고서에는 IPAP와 EPAP가 모두 표시될 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importe resumos diários de uma foto do iCode QR+ ou escaneie o código no iPhone ou iPad. Ative lembretes semanais. Os relatórios de BPAP podem mostrar IPAP e EPAP."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортируйте дневные сводки с фото iCode QR+ или отсканируйте код на iPhone или iPad. Включите еженедельные напоминания. В отчётах BPAP могут отображаться IPAP и EPAP."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Імпортуйте щоденні зведення з фото iCode QR+ або скануйте код на iPhone чи iPad. Увімкніть щотижневі нагадування. Звіти BPAP можуть містити IPAP і EPAP."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 iCode QR+ 照片导入每日摘要，或使用 iPhone 或 iPad 扫码。可设置每周提醒。BPAP 报告可显示 IPAP 和 EPAP。"
           }
         }
       }
@@ -140422,6 +140668,88 @@
         }
       }
     },
+    "Read LT2000 reports over Bluetooth. Review pressure and leak, then check your LightTrip score for one night or a date range.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочетете отчетите от LT2000 по Bluetooth. Прегледайте налягането и утечките, а след това и оценката в LightTrip за една нощ или за период."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lies LT2000-Berichte per Bluetooth aus. Prüfe Druck und Leckage und sieh dir deinen LightTrip-Score für eine Nacht oder einen Zeitraum an."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read LT2000 reports over Bluetooth. Review pressure and leak, then check your LightTrip score for one night or a date range."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee los informes del LT2000 por Bluetooth. Revisa la presión y las fugas y consulta tu puntuación de LightTrip para una noche o un período."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue LT2000-raportit Bluetoothilla. Tarkista paine, vuoto ja LightTrip-pisteesi yhdeltä yöltä tai valitulta ajalta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisez les rapports du LT2000 par Bluetooth. Consultez la pression et les fuites, puis votre score LightTrip pour une nuit ou une période."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leggi i rapporti di LT2000 via Bluetooth. Controlla pressione e perdite, poi consulta il punteggio LightTrip per una notte o un intervallo di date."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LT2000のレポートをBluetoothで読み取れます。圧力とリークを確認し、1晩または指定した期間のLightTripスコアを確認できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth로 LT2000 보고서를 불러오세요. 압력과 누출량을 검토한 후 하룻밤 또는 선택한 기간의 LightTrip 점수를 확인하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leia relatórios do LT2000 por Bluetooth. Confira a pressão e a fuga de ar e consulte sua pontuação LightTrip de uma noite ou de um período."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузите отчёты LT2000 по Bluetooth. Проверьте давление и утечки, а затем оценку LightTrip за ночь или выбранный период."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантажуйте звіти LT2000 через Bluetooth. Переглядайте тиск, витоки й оцінку LightTrip за ніч або вибраний період."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过蓝牙读取 LT2000 报告。查看压力和漏气量，并了解某一晚或某个日期范围内的 LightTrip 评分。"
+          }
+        }
+      }
+    },
     "Read all available nights": {
       "localizations": {
         "bg": {
@@ -140668,253 +140996,6 @@
         }
       }
     },
-    "Read completed sessions from your AirMini or DreamStation 2.": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочетете завършените сесии от вашия AirMini или DreamStation 2."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lies abgeschlossene Sitzungen von deiner AirMini oder DreamStation 2 aus."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Read completed sessions from your AirMini or DreamStation 2."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lee las sesiones finalizadas de tu AirMini o DreamStation 2."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lue päättyneet hoitojaksot AirMini- tai DreamStation 2 -laitteesta."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Consultez les séances terminées sur votre AirMini ou DreamStation 2."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leggi le sessioni completate sul tuo AirMini o DreamStation 2."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AirMini または DreamStation 2 から終了したセッションを読み込めます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AirMini 또는 DreamStation 2에서 완료된 세션을 불러올 수 있습니다."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leia as sessões concluídas no seu AirMini ou DreamStation 2."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Загрузите завершённые сеансы с AirMini или DreamStation 2."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Завантажуйте завершені сеанси з AirMini або DreamStation 2."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "从 AirMini 或 DreamStation 2 读取已完成的治疗记录。"
-          }
-        }
-      }
-    },
-    "Read completed sessions from your DreamStation 2.": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прочетете завършените сесии от вашия DreamStation 2."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lies abgeschlossene Sitzungen von deiner DreamStation 2 aus."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Read completed sessions from your DreamStation 2."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lee las sesiones finalizadas de tu DreamStation 2."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lue päättyneet hoitojaksot DreamStation 2 -laitteesta."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Consultez les séances terminées sur votre DreamStation 2."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leggi le sessioni completate sul tuo DreamStation 2."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DreamStation 2 から終了したセッションを読み込めます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DreamStation 2에서 완료된 세션을 불러올 수 있습니다."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leia as sessões concluídas no seu DreamStation 2."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Загрузите завершённые сеансы с DreamStation 2."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Завантажуйте завершені сеанси з DreamStation 2."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "从 DreamStation 2 读取已完成的治疗记录。"
-          }
-        }
-      }
-    },
-    "Read daily reports over Bluetooth and see your LightTrip score. Experimental.": {
-      "extractionState": "manual",
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Четете дневни отчети по Bluetooth и вижте резултата си в LightTrip. Експериментално."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lies Tagesberichte über Bluetooth und sieh dir deine LightTrip-Punkte an. Experimentell."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Read daily reports over Bluetooth and see your LightTrip score. Experimental."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lee informes diarios por Bluetooth y consulta tu puntuación de LightTrip. Experimental."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lue päiväraportteja Bluetoothilla ja katso LightTrip-pisteesi. Kokeellinen."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lisez les rapports quotidiens par Bluetooth et consultez votre score LightTrip. Expérimental."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leggi i rapporti giornalieri via Bluetooth e visualizza il punteggio LightTrip. Sperimentale."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bluetooth で日別レポートを読み取り、LightTrip スコアを確認できます。試験的な機能です。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bluetooth로 일일 보고서를 읽고 LightTrip 점수를 확인하세요. 실험적 기능입니다."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leia relatórios diários por Bluetooth e veja sua pontuação LightTrip. Experimental."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Читайте ежедневные отчёты по Bluetooth и смотрите оценку LightTrip. Экспериментальная функция."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Читайте щоденні звіти через Bluetooth і переглядайте оцінку LightTrip. Експериментальна функція."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "通过蓝牙读取每日报告并查看 LightTrip 评分。此功能为实验性功能。"
-          }
-        }
-      }
-    },
     "Read from your server": {
       "localizations": {
         "bg": {
@@ -141157,6 +141238,170 @@
           "stringUnit": {
             "state": "translated",
             "value": "阅读最后一晚"
+          }
+        }
+      }
+    },
+    "Read nightly usage from AirMini, DreamStation 2, Luna TravelPAP or prisma plus/max.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочетете данните за нощната употреба от AirMini, DreamStation 2, Luna TravelPAP или prisma plus/max."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lies die nächtliche Nutzungsdauer von AirMini, DreamStation 2, Luna TravelPAP oder prisma plus/max aus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read nightly usage from AirMini, DreamStation 2, Luna TravelPAP or prisma plus/max."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consulta el uso nocturno de AirMini, DreamStation 2, Luna TravelPAP o prisma plus/max."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue yökohtaiset käyttötiedot AirMini-, DreamStation 2-, Luna TravelPAP- tai prisma plus/max -laitteesta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultez la durée d’utilisation par nuit de votre AirMini, DreamStation 2, Luna TravelPAP ou prisma plus/max."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leggi i dati di utilizzo notturno da AirMini, DreamStation 2, Luna TravelPAP o prisma plus/max."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini、DreamStation 2、Luna TravelPAP、prisma plus/maxから毎晩の使用時間を読み取れます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini, DreamStation 2, Luna TravelPAP 또는 prisma plus/max에서 밤마다 사용한 시간을 불러오세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consulte o uso por noite do AirMini, DreamStation 2, Luna TravelPAP ou prisma plus/max."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузите данные о времени использования за каждую ночь с AirMini, DreamStation 2, Luna TravelPAP или prisma plus/max."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантажуйте дані про час використання за кожну ніч з AirMini, DreamStation 2, Luna TravelPAP або prisma plus/max."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 AirMini、DreamStation 2、Luna TravelPAP 或 prisma plus/max 读取每晚的使用时长。"
+          }
+        }
+      }
+    },
+    "Read nightly usage from DreamStation 2, Luna TravelPAP or prisma plus/max.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочетете данните за нощната употреба от DreamStation 2, Luna TravelPAP или prisma plus/max."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lies die nächtliche Nutzungsdauer von DreamStation 2, Luna TravelPAP oder prisma plus/max aus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read nightly usage from DreamStation 2, Luna TravelPAP or prisma plus/max."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consulta el uso nocturno de DreamStation 2, Luna TravelPAP o prisma plus/max."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue yökohtaiset käyttötiedot DreamStation 2-, Luna TravelPAP- tai prisma plus/max -laitteesta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultez la durée d’utilisation par nuit de votre DreamStation 2, Luna TravelPAP ou prisma plus/max."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leggi i dati di utilizzo notturno da DreamStation 2, Luna TravelPAP o prisma plus/max."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2、Luna TravelPAP、prisma plus/maxから毎晩の使用時間を読み取れます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2, Luna TravelPAP 또는 prisma plus/max에서 밤마다 사용한 시간을 불러오세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consulte o uso por noite do DreamStation 2, Luna TravelPAP ou prisma plus/max."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузите данные о времени использования за каждую ночь с DreamStation 2, Luna TravelPAP или prisma plus/max."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантажуйте дані про час використання за кожну ніч з DreamStation 2, Luna TravelPAP або prisma plus/max."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 DreamStation 2、Luna TravelPAP 或 prisma plus/max 读取每晚的使用时长。"
           }
         }
       }
@@ -160708,88 +160953,6 @@
         }
       }
     },
-    "Scan iCode QR+ for daily summaries and turn on weekly scan reminders.": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сканирайте iCode QR+ за дневни обобщения и включете седмични напомняния за сканиране."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scanne iCode QR+ für Tagesübersichten und aktiviere wöchentliche Erinnerungen zum Scannen."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scan iCode QR+ for daily summaries and turn on weekly scan reminders."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escanea iCode QR+ para ver resúmenes diarios y activa los recordatorios semanales de escaneo."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Skannaa iCode QR+ päiväyhteenvetoja varten ja ota käyttöön viikoittaiset skannausmuistutukset."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scannez iCode QR+ pour consulter les résumés quotidiens et activez les rappels de scan hebdomadaires."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scansiona iCode QR+ per i riepiloghi giornalieri e attiva i promemoria settimanali per la scansione."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iCode QR+で日別の概要を読み取り、毎週のスキャン通知を設定できます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iCode QR+로 일별 요약을 읽고 매주 스캔 알림을 받으세요."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escaneie o iCode QR+ para obter resumos diários e ative os lembretes semanais de leitura."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сканируйте iCode QR+ для получения ежедневных сводок и включите еженедельные напоминания о сканировании."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скануйте iCode QR+ для щоденних зведень і ввімкніть щотижневі нагадування про сканування."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "扫描 iCode QR+ 获取每日摘要，并开启每周扫描提醒。"
-          }
-        }
-      }
-    },
     "Scan iCode QR+ to update your Luna nights.": {
       "localizations": {
         "bg": {
@@ -176396,88 +176559,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "开始时间"
-          }
-        }
-      }
-    },
-    "Start with your CPAP or another source. Illustrated steps guide you through pairing, file imports and server setup.": {
-      "localizations": {
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Започнете с CPAP апарата си или друг източник. Следвайте илюстрираните стъпки за сдвояване, импортиране на файлове и настройка на сървъра."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beginne mit deinem CPAP-Gerät oder einer anderen Quelle. Bilder und Anleitungen helfen beim Koppeln, beim Dateiimport und bei der Einrichtung des Servers."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start with your CPAP or another source. Illustrated steps guide you through pairing, file imports and server setup."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Empieza con tu CPAP u otra fuente. Las instrucciones ilustradas te guían para enlazar equipos, importar archivos y configurar el servidor."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aloita CPAP-laitteesta tai muusta lähteestä. Kuvalliset ohjeet auttavat parin muodostamisessa, tiedostojen tuonnissa ja palvelimen määrittämisessä."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Commencez avec votre appareil de PPC ou une autre source. Des instructions illustrées vous guident pour le jumelage, l’importation de fichiers et la configuration du serveur."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inizia dalla CPAP o da un’altra fonte. Segui le istruzioni illustrate per abbinare la macchina, importare file e configurare il server."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CPAPまたは別のデータソースを選びます。ペアリング、ファイルの読み込み、サーバの設定を図解で案内します。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CPAP 또는 다른 소스로 시작하세요. 페어링, 파일 가져오기, 서버 설정 방법을 그림과 함께 단계별로 안내합니다."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comece com o CPAP ou outra fonte. Siga as instruções ilustradas para emparelhar o aparelho, importar arquivos e configurar o servidor."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Начните с СИПАП-аппарата или другого источника. Иллюстрации помогут выполнить сопряжение, импортировать файлы и настроить сервер."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Почніть із CPAP-апарата або іншого джерела. Ілюстровані вказівки допоможуть зі сполученням, імпортом файлів і налаштуванням сервера."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "从 CPAP 或其他来源开始，跟随图文指引完成配对、导入文件或设置服务器。"
           }
         }
       }

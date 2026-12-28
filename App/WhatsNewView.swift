@@ -144,34 +144,35 @@ struct WhatsNewView: View {
 
     @ViewBuilder private func row(_ feature: WhatsNew.Feature) -> some View {
         switch feature {
+        case .setup:
+            card("sparkles", .periwinkle, "Guided setup",
+                 "Get step-by-step help with your CPAP, files, SD card, CpapDash or HMS-CPAP. You can also request support for another source.")
         case .bluetooth:
             #if targetEnvironment(macCatalyst)
             card("antenna.radiowaves.left.and.right", .seafoam, "Experimental Bluetooth",
-                 "Read completed sessions from your DreamStation 2.")
+                 "Read nightly usage from DreamStation 2, Luna TravelPAP or prisma plus/max.")
             #else
             card("antenna.radiowaves.left.and.right", .seafoam, "Experimental Bluetooth",
-                 "Read completed sessions from your AirMini or DreamStation 2.")
+                 "Read nightly usage from AirMini, DreamStation 2, Luna TravelPAP or prisma plus/max.")
             #endif
-        case .microSync:
-            card("arrow.triangle.2.circlepath", Color(bedside: 0xADB6FF), "Sync after therapy",
-                 "Let OpenSnooze reconnect to your Transcend Micro and save new sessions automatically.")
         case .weeklyGoal:
             card("target", Color(bedside: 0xFFCC83), "Weekly goal",
                  "Set a nightly target in History and see how often you meet it.")
         case .shareGraph:
             card("square.and.arrow.up", Color(bedside: 0xFFA6C4), "Share graph",
                  "Share a single graph without dates, machine names or journal notes.")
-        case .setup:
-            card("sparkles", .periwinkle, "Guided setup",
-                 "Start with your CPAP or another source. Illustrated steps guide you through pairing, file imports and server setup.")
+        case .card:
+            card("sdcard", Color(bedside: 0xFFA6C4), "AirSense 10 & 11 · SD card",
+                 "Import a folder or ZIP to inspect airflow breath by breath alongside pressure, leak and events. Matching summaries can show the same waveform.")
+        case .prisma:
+            card("sdcard", .seafoam, "Löwenstein prisma",
+                 "Import SMART and SOFT summaries and waveforms from an SD card. On plus and max, use Bluetooth for live readings and automatic usage sync.")
         case .luna:
             card("qrcode.viewfinder", .seafoam, "Luna G3X & G3 BPAP",
-                 "Scan iCode QR+ for daily summaries and turn on weekly scan reminders.")
-        case .prisma:
-            card("sdcard", .seafoam, "Löwenstein prisma", "SD card · Bluetooth (plus/max)")
+                 "Import daily summaries from an iCode QR+ photo or scan on iPhone or iPad. Set weekly reminders. BPAP reports can show both IPAP and EPAP.")
         case .travelPAP:
             card("antenna.radiowaves.left.and.right", .seafoam, "Luna TravelPAP",
-                 "Read daily reports over Bluetooth and see your LightTrip score. Experimental.")
+                 "Read LT2000 reports over Bluetooth. Review pressure and leak, then check your LightTrip score for one night or a date range.")
         case .dreamStation:
             card("antenna.radiowaves.left.and.right", .seafoam, "DreamStation 2",
                  "Follow illustrated pairing steps, review mask time and events, or reread all sessions. Saved details survive a summary-only update.")
@@ -181,9 +182,9 @@ struct WhatsNewView: View {
         case .airMini:
             card("photo.stack", Color(bedside: 0xFFCC83), "AirMini · Dashboard",
                  "Review up to 30 screenshots or try importing a usage log. Skip duplicates, correct a saved night and sync the correction.")
-        case .card:
-            card("sdcard", Color(bedside: 0xFFA6C4), "AirSense 10 & 11 · SD card",
-                 "Import a folder or ZIP to inspect airflow breath by breath alongside pressure, leak and events. Matching summaries can show the same waveform.")
+        case .microSync:
+            card("arrow.triangle.2.circlepath", Color(bedside: 0xADB6FF), "Sync after therapy",
+                 "Let OpenSnooze reconnect to your Transcend Micro and save new sessions automatically.")
         case .micro:
             card("moon.stars", .seafoam, "Micro estimate",
                  "See how usage, events and sessions contribute to your Micro score. Total leak stays separate. Matching events in the same minute show a count.")
