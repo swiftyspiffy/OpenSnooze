@@ -29,6 +29,8 @@ Os resumos do AirSense 11 incluem informações sobre o uso, intervalos de uso d
 
 ### ResMed AirMini
 
+As amostras de fuga de ar a cada minuto recebidas por Bluetooth são convertidas de L/s para L/min. Compare a mesma noite com o relatório original. Para arquivos JSON sem unidade, a interpretação continua sendo L/min.
+
 [Importar registro de uso](Guides/Machines.md#experimental-usage-log) O arquivo pode conter números de série e é lido no dispositivo. São aceitas até 30 datas. Os testes usaram apenas dados simulados.
 
 [Importar uma captura de tela do painel em inglês](Guides/Machines.md#airmini), digite os valores manualmente ou use um arquivo JSON do airmini-sync. O No iPhone e no iPad, você pode testar a leitura do AirMini via Bluetooth após a terapia se o iOS permitir o acesso. Não há dados em tempo real.

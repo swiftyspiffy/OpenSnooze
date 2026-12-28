@@ -108,16 +108,62 @@ private let channel = AirMiniLog.Channel.self
     #expect(try Transfer.read(Transfer.csv(archive)).nights.first?.ahi == 1)
 }
 
+private func accepted(_ stream: Int, _ channels: [AirMiniLog.Channel] = [.usage, .leak]) -> String {
+    let names = channels.map { #"{"dataId":"\#($0.rawValue)"}"# }.joined(separator: ",")
+    return #"{"logStreamId":\#(stream),"dataIds":[\#(names)]}"#
+}
+
+private func logged(_ stream: Int, _ rows: String) -> String {
+    #"{"jsonrpc":"2.0","method":"LoggedData","params":{"logStreamId":\#(stream),"data":[\#(rows)]}}"#
+}
+
+private func terminal(_ id: AirMiniLog.Channel, _ fields: String = "") -> String {
+    let payload = fields.isEmpty ? "" : "," + fields.dropFirst().dropLast()
+    return #"{"dataId":"\#(id.rawValue)","complete":true\#(payload)}"#
+}
+
+@Test func airMiniDelayedCompletionCannotCloseOrExtendTheRetry() throws {
+    let start = ContinuousClock.now
+    var a = AirMiniLog(now: start)
+    try a.acceptChannels(accepted(41), now: start)
+    let late = logged(41, terminal(.leak, #"{"periodic":{"startTime":"2024-05-14T23:00:00Z","interval":60,"values":[4]}}"#))
+    let retry = start.advanced(by: .seconds(36))
+    #expect(a.deadline < retry)
+    #expect(throws: AirMiniLog.Problem.timeout) { try a.receive(late, now: retry) }
+    #expect(throws: AirMiniLog.Problem.invalid) { try a.report(zone: .gmt) }
+
+    var book = MachineLibrary()
+    try book.add(try dashboard().report(addingTo: nil))
+    let saved = book.machines
+    var b = AirMiniLog(now: retry)
+    try b.acceptChannels(accepted(42), now: retry)
+    try b.receive(logged(42, terminal(.usage, usage)), now: retry)
+    let due = b.deadline
+    #expect(try !b.receive(late, now: retry.advanced(by: .seconds(30))))
+    #expect(b.deadline == due && b.pending == [.leak])
+    #expect(!b.finished && book.machines == saved)
+    #expect(throws: AirMiniLog.Problem.invalid) { try b.report(zone: .gmt) }
+
+    let correct = terminal(.leak, #"{"periodic":{"startTime":"2024-05-14T23:01:00Z","interval":60,"values":[0.4]}}"#)
+    try b.receive(logged(42, correct), now: retry.advanced(by: .seconds(32)))
+    #expect(b.finished)
+    let result = try b.report(zone: .gmt)
+    #expect(result.nights.first?.leak == 24)
+    #expect(result.nights.first?.traces?.first?.points.count == 1)
+    let preview = try book.preview(result)
+    #expect(book.machines == saved && preview.added == 1)
+}
+
 @Test func airMiniBluetoothWaitsForEveryAcceptedChannel() throws {
     var log = AirMiniLog()
     try log.acceptChannels("""
-    {"dataIds":[{"dataId":"\(channel.usage.rawValue)"},{"dataId":"\(channel.breathing.rawValue)"},
+    {"logStreamId":8,"dataIds":[{"dataId":"\(channel.usage.rawValue)"},{"dataId":"\(channel.breathing.rawValue)"},
       {"dataId":"\(channel.pressure.rawValue)","valid":false}]}
     """)
     func message(_ id: AirMiniLog.Channel, _ content: String) -> String {
         let row = content.dropFirst().dropLast()
         return """
-        {"params":{"data":[{"dataId":"\(id.rawValue)","complete":true,\(row)}]}}
+        {"method":"LoggedData","params":{"logStreamId":8,"data":[{"dataId":"\(id.rawValue)","complete":true,\(row)}]}}
         """
     }
     try log.receive(message(.usage, usage))
@@ -133,17 +179,17 @@ private let channel = AirMiniLog.Channel.self
 @Test func airMiniBluetoothUsesSelectedZoneAndReviewsCompletedNightsOnlyOnce() throws {
     var log = AirMiniLog()
     try log.acceptChannels("""
-    {"result":{"dataIds":[{"dataId":"\(channel.usage.rawValue)","valid":true},
+    {"logStreamId":8,"dataIds":[{"dataId":"\(channel.usage.rawValue)","valid":true},
      {"dataId":"\(channel.breathing.rawValue)","valid":true},
-     {"dataId":"\(channel.leak.rawValue)","valid":false}]}}
+     {"dataId":"\(channel.leak.rawValue)","valid":false}]}
     """)
     try log.receive("""
-    {"params":{"data":[{"dataId":"\(channel.usage.rawValue)","complete":true,\(usage.dropFirst().dropLast())},
+    {"method":"LoggedData","params":{"logStreamId":8,"data":[{"dataId":"\(channel.usage.rawValue)","complete":true,\(usage.dropFirst().dropLast())},
      {"dataId":"\(channel.leak.rawValue)","periodic":{"startTime":"2024-05-14T23:00:00Z","values":[23]}}]}}
     """)
     #expect(!log.finished)
     try log.receive("""
-    {"params":{"data":[{"dataId":"\(channel.breathing.rawValue)","complete":true,\(breathing.dropFirst().dropLast())}]}}
+    {"method":"LoggedData","params":{"logStreamId":8,"data":[{"dataId":"\(channel.breathing.rawValue)","complete":true,\(breathing.dropFirst().dropLast())}]}}
     """)
     #expect(log.finished)
     let zone = try #require(TimeZone(secondsFromGMT: 13 * 3600))
@@ -161,10 +207,10 @@ private let channel = AirMiniLog.Channel.self
 
 @Test func airMiniBluetoothRequiresAcceptedUsageChannel() {
     var log = AirMiniLog()
-    #expect(throws: AirMiniLog.Problem.noNights) {
+    #expect(throws: AirMiniLog.Problem.usageRejected) {
         try log.acceptChannels("""
-        {"result":{"dataIds":[{"dataId":"\(channel.usage.rawValue)","valid":false},
-         {"dataId":"\(channel.pressure.rawValue)","valid":true}]}}
+        {"logStreamId":8,"dataIds":[{"dataId":"\(channel.usage.rawValue)","valid":false},
+         {"dataId":"\(channel.pressure.rawValue)","valid":true}]}
         """)
     }
     #expect(!log.finished)
@@ -206,4 +252,199 @@ private let channel = AirMiniLog.Channel.self
     #expect(try plan.book.preview(shorter, dashboard: true).unchanged == 1)
     #expect(try plan.book.preview(first).updated == 0)
     #expect(throws: Transfer.Problem.invalid) { try library.preview(before, dashboard: true) }
+}
+
+@Test func airMiniBuffersOnlyUntilAcceptanceThenReplaysTheMatchingStream() throws {
+    let start = ContinuousClock.now
+    var log = AirMiniLog(now: start)
+    let due = log.deadline
+    let usageRow = terminal(.usage, usage)
+    let leak = terminal(.leak, #"{"periodic":{"startTime":"2024-05-14T23:00:00Z","interval":60,"values":[0.2]}}"#)
+    try log.receive(logged(7, leak), now: start)
+    try log.receive(logged(8, usageRow), now: start)
+    try log.receive(logged(8, usageRow), now: start.advanced(by: .seconds(12)))
+    #expect(log.deadline == due && log.pending.count == 4 && !log.finished)
+    try log.acceptChannels(accepted(8), now: start.advanced(by: .seconds(15)))
+    #expect(log.pending == [.leak] && log.deadline > due)
+    let waiting = log.deadline
+    for message in [logged(8, usageRow), logged(8, terminal(.pressure)),
+                    logged(7, leak), logged(8, ""), logged(8, #"{"dataId":"Other","complete":true}"#),
+                    logged(8, leak).replacingOccurrences(of: "LoggedData", with: "StreamData"),
+                    #"{"method":"LoggedData","params":{"data":[\#(leak)]}}"#] {
+        #expect(try !log.receive(message, now: start.advanced(by: .seconds(20))))
+    }
+    #expect(log.pending == [.leak] && log.deadline == waiting)
+    try log.receive(logged(8, terminal(.leak)), now: start.advanced(by: .seconds(21)))
+    #expect(log.finished)
+    #expect(try !log.receive(logged(8, leak)))
+    #expect(try log.report(zone: .gmt).nights.first?.leak == nil)
+}
+
+@Test func airMiniAcceptanceIsBoundedAndRequiresAStream() throws {
+    var log = AirMiniLog()
+    #expect(throws: AirMiniLog.Problem.missingStream) { try log.acceptChannels(#"{"dataIds":[]}"#) }
+    #expect(throws: AirMiniLog.Problem.missingStream) { try log.acceptChannels(#"{"error":{"code":-1}}"#) }
+    #expect(throws: (any Error).self) { try log.acceptChannels(#"{"logStreamId":-1}"#) }
+    #expect(throws: AirMiniLog.Problem.usageRejected) { try log.acceptChannels(accepted(5, [.leak])) }
+    let early = logged(5, terminal(.usage, usage))
+    for _ in 0..<128 { try log.receive(early) }
+    #expect(throws: AirMiniLog.Problem.invalid) { try log.receive(early) }
+    var another = AirMiniLog()
+    let big = logged(1, String(repeating: " ", count: 512 * 1024))
+    #expect(throws: AirMiniLog.Problem.invalid) { try another.receive(big) }
+    let due = another.deadline
+    #expect(throws: AirMiniLog.Problem.timeout) { try another.acceptChannels(accepted(1), now: due) }
+}
+
+@Test func airMiniTerminalBatchesAreOrderIndependentAndConvertBluetoothLeakOnly() throws {
+    let leak = #"{"periodic":{"startTime":"2024-05-14T23:00:00.125Z","interval":60,"values":[0.10,0.20,0.40]}}"#
+    let pressure = #"{"periodic":{"startTime":"2024-05-14T23:00:00Z","interval":60,"values":[6,12,24]}}"#
+    let rows = [terminal(.leak, leak), terminal(.pressure, pressure), terminal(.usage, usage), terminal(.breathing, breathing)]
+    var log = AirMiniLog()
+    try log.receive(logged(0, rows.reversed().joined(separator: ",").replacingOccurrences(of: "true", with: "1")))
+    try log.acceptChannels(#"{"logStreamId":0}"#)
+    #expect(log.finished)
+    let report = try log.report(zone: .gmt)
+    let night = try #require(report.nights.first)
+    #expect(night.minutes == 120 && night.ahi == 1 && night.leak == 24)
+    let traces = try #require(night.traces)
+    #expect(traces.map(\.unit) == ["cmH₂O", "L/min"])
+    #expect(traces.allSatisfy { $0.points.map(\.value) == [6, 12, 24] })
+    #expect(traces[1].points[2].time.timeIntervalSince(traces[0].points[0].time) == 120.125)
+    #expect(try Transfer.read(Transfer.backup(report)) == report)
+
+    let file = #"{"\#(channel.usage.rawValue)":[\#(usage)],"\#(channel.leak.rawValue)":[\#(pressure)]}"#
+    let legacy = try AirMiniLog.read(Data(file.utf8), zone: .gmt)
+    #expect(legacy.nights.first?.leak == 24)
+    #expect(legacy.nights.first?.traces?.first?.points.map(\.value) == [6, 12, 24])
+}
+
+@Test func airMiniOnlyNewSamplesAndTerminalsExtendTheDeadline() throws {
+    let start = ContinuousClock.now
+    var log = AirMiniLog(now: start)
+    try log.acceptChannels(accepted(1), now: start)
+    func packet(_ minute: String, _ value: String) -> String {
+        #"{"dataId":"\#(channel.leak.rawValue)","periodic":{"startTime":"2024-05-14T23:\#(minute):00Z","values":[\#(value)],"interval":60},"complete":0}"#
+    }
+    let late = logged(1, packet("05", "0.4"))
+    #expect(try log.receive(late, now: start.advanced(by: .seconds(10))))
+    let deadline = log.deadline
+    #expect(try !log.receive(late, now: start.advanced(by: .seconds(20))))
+    #expect(log.deadline == deadline)
+    let rows = [terminal(.leak), packet("00", "0"), terminal(.usage, usage), terminal(.leak)]
+    try log.receive(logged(1, rows.joined(separator: ",")), now: start.advanced(by: .seconds(25)))
+    let result = try #require(log.report(zone: .gmt).nights.first)
+    let trace = try #require(result.traces?.first)
+    #expect(trace.segments.count == 2 && trace.points.map(\.value) == [0, 24])
+}
+
+@Test func airMiniRejectsInvalidMinuteRowsAndStringCompletions() throws {
+    for fields in [#""values":[0.1]"#, #""values":[2],"interval":0.04"#, #""values":[2],"interval":59"#,
+                   #""values":[1e9999],"interval":60"#, #""values":["NaN"],"interval":60"#] {
+        var log = AirMiniLog()
+        try log.acceptChannels(accepted(3))
+        let row = terminal(.leak, #"{"periodic":{"startTime":"2024-05-14T23:00:00Z",\#(fields)}}"#)
+        #expect(throws: (any Error).self) { try log.receive(logged(3, row)) }
+        #expect(!log.finished)
+    }
+    var log = AirMiniLog()
+    try log.acceptChannels(accepted(3))
+    for flag in ["2", #""true""#, #""false""#] {
+        let row = terminal(.leak).replacingOccurrences(of: "true", with: flag)
+        #expect(throws: AirMiniLog.Problem.invalid) { try log.receive(logged(3, row)) }
+    }
+    #expect(log.pending == [.usage, .leak])
+}
+
+@Test func airMiniMatchesCSRToTheSourceSessionAndPreservesCoincidentEvents() throws {
+    let events = #"""
+    {"events":[
+     {"time":"2024-05-15T03:00:06.125Z","event":"CsrEnd","backdateSeconds":3.7},
+     {"time":"2024-05-15T03:00:06.125Z","event":"CsrStart","backdateSeconds":700},
+     {"time":"2024-05-15T03:00:06.125Z","event":"SpO2DesaturationEnd","backdateSeconds":45},
+     {"time":"2024-05-15T03:00:06.125Z","event":"HypopneaEnd","durationSeconds":16},
+     {"time":"2024-05-15T03:00:06.125Z","event":"ReraEnd"},
+     {"time":"2024-05-15T03:00:06.125Z","event":"CentralApneaEnd"},
+     {"time":"2024-05-15T03:00:06.125Z","event":"HypopneaEnd","durationSeconds":16},
+     {"time":"2024-05-15T01:01:00Z","event":"CsrEnd","backdateSeconds":3800}]}
+    """#
+    var log = AirMiniLog()
+    try log.acceptChannels(accepted(11, [.usage, .breathing]))
+    try log.receive(logged(11, terminal(.breathing, events)))
+    try log.receive(logged(11, terminal(.usage, usage)))
+    let night = try #require(log.report(zone: .gmt).nights.first)
+    let markers = try #require(night.timeline?.filter(\.kind.breathing))
+    #expect(markers.count == 6 && night.ahi == 1)
+    let start = night.intervals[1].start
+    #expect(markers[0].kind == .csr && !markers[0].endOnly && markers[0].time == start)
+    #expect(markers[1].kind == .csr && markers[1].endOnly && markers[1].time.timeIntervalSince(start) == 3.125)
+    #expect(markers.dropFirst(2).allSatisfy { $0.time.timeIntervalSince(start) == 6.125 })
+    #expect(markers.first { $0.kind == .hypopnea }?.seconds == 16)
+}
+
+@Test func airMiniNoonUsesLocalStartsAndDSTUsesElapsedTime() throws {
+    let zone = try #require(TimeZone(identifier: "America/Los_Angeles"))
+    let file = #"""
+    {"UsageEvents-TherapyStatusEvent":[{"events":[
+      {"event":"MaskOff","time":"2024-11-03T02:30:00-08:00"},
+      {"event":"MaskOn","time":"2024-11-03T00:30:00-07:00"},
+      {"event":"MaskOn","time":"2024-03-10T01:30:00-08:00"},
+      {"event":"PowerOff","time":"2024-03-10T03:30:00-07:00"},
+      {"event":"MaskOn","time":"2024-05-14T11:59:00-07:00"},
+      {"event":"PowerOff","time":"2024-05-14T12:09:00-07:00"},
+      {"event":"MaskOff","time":"2024-05-14T12:09:00-07:00"},
+      {"event":"MaskOn","time":"2024-05-14T12:09:00-07:00"},
+      {"event":"MaskOff","time":"2024-05-14T12:29:00-07:00"}]}]}
+    """#
+    let report = try AirMiniLog.read(Data(file.utf8), zone: zone)
+    #expect(report.nights.map(\.minutes) == [60,10,20,180])
+    #expect(report.nights.map(\.day.iso) == ["2024-03-09","2024-05-13","2024-05-14","2024-11-02"])
+    #expect(report.nights[0].timeline?.last?.kind == .powerOff)
+    #expect(report.nights[1].timeline?.last?.kind == .maskOff)
+}
+
+@Test func airMiniRereadWithRejectedSignalsPreservesSavedMeasurements() throws {
+    var original = AirMiniLog()
+    try original.acceptChannels(accepted(7, [.usage, .breathing, .leak]))
+    try original.receive(logged(7, [terminal(.usage, usage), terminal(.breathing, breathing),
+        terminal(.leak, #"{"periodic":{"startTime":"2024-05-14T23:00:00Z","interval":60,"values":[0.10]}}"#)
+    ].joined(separator: ",")))
+    let first = try original.report(zone: .gmt)
+    var book = MachineLibrary()
+    try book.add(first)
+    var retry = AirMiniLog()
+    try retry.acceptChannels(accepted(8, [.usage]))
+    try retry.receive(logged(8, terminal(.usage, usage)))
+    let result = try retry.report(zone: .gmt)
+    #expect(result.nights.first?.ahi == nil && result.nights.first?.leak == nil)
+    let preview = try book.preview(result)
+    #expect(preview.unchanged == 1 && preview.machine.archive.nights == first.nights)
+}
+
+@Test func airMiniRejectedMalformedChannelsAndUnrelatedDataHaveNoEffect() throws {
+    let stream = 9
+    var log = AirMiniLog()
+    try log.acceptChannels("""
+    {"logStreamId":9,"dataIds":[{"dataId":"\(channel.usage.rawValue)","valid":1},
+        {"dataId":"\(channel.leak.rawValue)","valid":0},{"dataId":"\(channel.breathing.rawValue)"}]}
+    """)
+    let bad = #"{"dataId":"\#(channel.leak.rawValue)","periodic":{"values":"not a minute series"},"complete":"false"}"#
+    #expect(try !log.receive(logged(stream, bad)))
+    #expect(try !log.receive(logged(102, #"{"dataId":"\#(channel.usage.rawValue)","events":false}"#)))
+    try log.receive(logged(stream, [terminal(.usage, usage), terminal(.breathing)].joined(separator: ",")))
+    let night = try #require(log.report(zone: .gmt).nights.first)
+    #expect(night.ahi == nil && night.leak == nil && night.minutes == 120)
+}
+
+@Test func airMiniNearestRankOmitsOneHighOutlierFromTwentyAndKeepsZero() throws {
+    let values = (["0.9", "0"] + Array(repeating: "0.2", count: 18)).joined(separator: ",")
+    let readings = #"{"periodic":{"startTime":"2024-05-14T23:00:00Z","interval":60,"values":[\#(values)]}}"#
+    var log = AirMiniLog()
+    try log.acceptChannels(accepted(6, [.usage, .breathing, .leak]))
+    try log.receive(logged(6, [terminal(.usage, usage), terminal(.breathing, #"{"events":[]}"#),
+                                terminal(.leak, readings)].joined(separator: ",")))
+    let night = try #require(log.report(zone: .gmt).nights.first)
+    #expect(night.leak == 12 && night.ahi == 0)
+    #expect(night.traces?.first?.points.first?.value == 54)
+    #expect(night.traces?.first?.points[1].value == 0)
 }

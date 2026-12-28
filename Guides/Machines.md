@@ -102,6 +102,14 @@ The experimental reader uses 25 Hz flow from BRP records. It can show pressure a
 3. To pair, enter the four digits on the back of the machine and tap **Pair and read**. Pairing may interrupt another app’s connection. For a saved pairing, tap **Read**.
 4. Keep the screen open. Check the dates, usage and destination before saving. The reader requests up to 30 days of completed sessions, breathing events, pressure and leak where available.
 
+If a read stops, reconnect and tap **Read** again. Each attempt checks the last 30 days. The app discards an unfinished download and keeps saved nights. A missing channel can leave a measurement blank. A reported zero remains visible.
+
+For a saved pairing, **Check machine status** requests the software version and current settings separately. OpenSnooze shows only a recognized state and a numeric version when available. It closes the connection after this one-time check. It never changes machine settings.
+
+A Bluetooth connection alone may leave the data service unavailable. If the protocol list is empty, wait a few seconds and try again. A Simplicity-only connection cannot be used for this read. If opening the connection fails, close other apps using the machine. Forget a saved pairing only if you need to pair again.
+
+The experimental reader converts the one-minute Bluetooth leak signal from L/s to L/min. It uses the 95th percentile of the available samples. Compare the same night with a known report before relying on it. Older saved nights are left as recorded until you review and save a fresh download. Unlabelled JSON files keep the existing L/min interpretation. Check the exporter's units, especially if the same night differs by a factor of 60.
+
 If iOS doesn’t make the accessory available, try **Check Bluetooth compatibility** after a failed connection or use one of the imports below. The check lists services only. To remove a saved connection, select the AirMini and tap **Forget pairing**.
 
 ### Experimental usage log

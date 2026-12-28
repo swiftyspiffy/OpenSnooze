@@ -29,6 +29,8 @@ Le informazioni riassuntive di AirSense 11 includono, quando disponibili, i dati
 
 ### ResMed AirMini
 
+I campioni di perdita al minuto ricevuti via Bluetooth vengono convertiti da L/s a L/min. Confronta la stessa notte con il rapporto originale. Per i file JSON senza unità si continua a presumere L/min.
+
 [Importa registro d’uso](Guides/Machines.md#experimental-usage-log) Il file può contenere numeri di serie e viene letto sul dispositivo. Sono supportate fino a 30 date. I test sono stati svolti solo con dati simulati.
 
 [Importare uno screenshot della dashboard in lingua inglese](Guides/Machines.md#airmini), inserire i valori manualmente oppure utilizzare un file JSON di airmini-sync. Su iPhone e iPad puoi provare a leggere i dati di AirMini via Bluetooth dopo la terapia se iOS consente l’accesso. Non sono disponibili dati in tempo reale.

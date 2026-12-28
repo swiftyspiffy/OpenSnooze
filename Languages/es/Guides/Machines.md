@@ -73,6 +73,12 @@ Puedes leer las sesiones finalizadas en el iPhone, el iPad o el Mac. La función
 
 ## AirMini
 
+**Leer por Bluetooth** Después de la terapia, cierra la app AirMini y elige tu equipo. Si la lectura se interrumpe, vuelve a conectarte e inténtalo de nuevo. Las noches guardadas se conservan.
+
+Las muestras de fuga de un minuto por Bluetooth se convierten de L/s a L/min. Compara la misma noche con el informe original. Los archivos JSON sin unidades se siguen interpretando en L/min.
+
+**Comprobar estado del equipo** Opcional. Se leen la versión y los ajustes para mostrar el estado actual. No se guarda nada.
+
 En la aplicación AirMini de ResMed, permita que el dispositivo se sincronice y luego seleccione una fecha en el [Panel de control](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=13). Tome una captura de pantalla que muestre la fecha, la puntuación y las cuatro filas de puntuación. En OpenSnooze, seleccione la captura de pantalla y revise cada campo antes de guardarla. Apple Vision lee las capturas de pantalla en inglés localmente. OpenSnooze solo guarda los valores que usted aprueba. Puede ingresar los números usted mismo para otros idiomas. Si la fecha no tiene el año, OpenSnooze sugiere una fecha solo cuando el día de la semana, el mes y el día coinciden con una noche de los últimos 30 días.
 
 Guardar agrega o actualiza una fecha en el informe actual del panel de control de AirMini. Los demás dispositivos permanecen en **Ajustes → Dispositivos**. Una puntuación de ajuste de la mascarilla nunca se considera una tasa de fuga medida.

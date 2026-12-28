@@ -12,6 +12,8 @@ private func service(_ uuid: String, _ attributes: [AirMiniGATT.Attribute]?) -> 
 }
 
 @Test func airMiniDiscoveryOnlyDisplaysRecognizableNames() {
+    #expect(AirMiniGATT.label(for: "RMD123456") == "ResMed 123456")
+    #expect(AirMiniGATT.label(for: "RMD speaker") == nil)
     #expect(AirMiniGATT.label(for: "ResMed000012") == "ResMed 000012")
     #expect(AirMiniGATT.label(for: "resmed 123456") == "ResMed 123456")
     #expect(AirMiniGATT.label(for: "AirMini-123456") == "AirMini 123456")
@@ -67,5 +69,39 @@ private func service(_ uuid: String, _ attributes: [AirMiniGATT.Attribute]?) -> 
     """)
     #expect(report.details == AirMiniGATT(sources: [.advertisement], services: [standard, channel]).details)
     #expect(AirMiniGATT(sources: [.connected], services: []).details.contains("No services exposed"))
+}
+
+@Test func airMiniAccessoryRequiresRPCRegardlessOfPublishedOrder() {
+    let rpc = "com.resmed.rpc", setup = "au.com.resmed.simplicity"
+    #expect(AirMiniAccessory.identify(protocols: [], resMed: false) == .unavailable)
+    #expect(AirMiniAccessory.identify(protocols: [], resMed: true) == .empty)
+    #expect(AirMiniAccessory.identify(protocols: ["unrelated"], resMed: true) == .unsupported)
+    #expect(AirMiniAccessory.identify(protocols: [setup], resMed: false) == .simplicityOnly)
+    for names in [[rpc], [rpc, setup], [setup, rpc]] {
+        #expect(AirMiniAccessory.identify(protocols: names, resMed: false) == .rpc)
+    }
+}
+
+@Test func airMiniBothStreamsMustOpenBeforeOneAuthorizationAttempt() {
+    for (first, second) in [("in","out"), ("out","in")] {
+        var streams = AirMiniAccessory.Streams()
+        let notices = ["session open on com.resmed.rpc", "stream open (\(first))", "stream open (\(first))",
+                       "stream error: ignored", "stream open (\(second))", "stream open (\(second))"]
+        let changes = notices.map { streams.opened($0) }
+        #expect(changes == [false, false, false, false, true, false])
+        #expect(streams.ready)
+    }
+}
+
+@Test func airMiniOptionalDetailsOnlyExposeKnownStatesAndSoftwareVersions() {
+    typealias Info = AirMiniAccessory.Details
+    let version = #"{"FlowGenerator":{"IdentificationProfiles":{"Software":{"ApplicationIdentifier":"1.23.45"},"Product":{"UniversalIdentifier":"private"}}}}"#
+    #expect(Info.software(version) == "1.23.45")
+    #expect(Info.software(version.replacingOccurrences(of: "1.23.45", with: "private")) == nil)
+    #expect(Info.status(#"{"FGState":"Standby","SerialNumber":123}"#) == .standby)
+    #expect(Info.status(#"{"FGState":"Therapy"}"#) == .therapy)
+    #expect(Info.status(#"{"FGState":"MaskFit"}"#) == .maskFit)
+    #expect(Info.status(#"{"FGState":7}"#) == nil)
+    #expect(Info.status(#"{"FGState":"unexpected"}"#) == nil)
 }
 #endif

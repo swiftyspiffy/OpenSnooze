@@ -18704,6 +18704,170 @@
         }
       }
     },
+    "AirMini declined the request for usage records.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini отказа заявката за данни за употребата."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini hat die Anfrage nach Nutzungsdaten abgelehnt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini declined the request for usage records."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini rechazó la solicitud de registros de uso."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini hylkäsi käyttötietopyynnön."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini a refusé la demande de données d’utilisation."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini ha rifiutato la richiesta dei dati di utilizzo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini が使用記録のリクエストを拒否しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini에서 사용 기록 요청을 거부했습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O AirMini recusou a solicitação de registros de uso."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini отклонил запрос данных об использовании."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini відхилив запит на отримання даних про використання."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini 拒绝了读取使用记录的请求。"
+          }
+        }
+      }
+    },
+    "AirMini didn’t identify the download. Reconnect and try again.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini не върна идентификатор за изтеглянето. Свържете се отново и опитайте пак."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini hat keine Download-ID übermittelt. Stelle die Verbindung wieder her und versuche es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini didn’t identify the download. Reconnect and try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini no indicó el identificador de la descarga. Vuelve a conectarte e inténtalo de nuevo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini ei lähettänyt latauksen tunnistetta. Yhdistä uudelleen ja yritä toistamiseen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini n’a pas fourni d’identifiant de téléchargement. Reconnectez-vous et réessayez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini non ha fornito l’ID del download. Riconnettiti e riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini からダウンロード ID が届きませんでした。再接続してやり直してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini에서 다운로드 ID를 보내지 않았습니다. 다시 연결한 후 시도하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O AirMini não enviou o identificador do download. Reconecte e tente de novo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini не передал идентификатор загрузки. Подключитесь заново и повторите попытку."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini не надав ідентифікатор завантаження. Під’єднайтеся ще раз і повторіть спробу."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini 未提供下载标识。请重新连接后再试。"
+          }
+        }
+      }
+    },
     "AirMini score": {
       "localizations": {
         "bg": {
@@ -38849,6 +39013,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "检查本地网络访问"
+          }
+        }
+      }
+    },
+    "Check machine status": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка на състоянието на апарата"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerätestatus prüfen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check machine status"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobar estado del equipo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista laitteen tila"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier l’état de l’appareil"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla lo stato del dispositivo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "機器の状態を確認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기 상태 확인"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificar estado do aparelho"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить состояние аппарата"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірити стан апарата"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查设备状态"
           }
         }
       }
@@ -121166,6 +121412,88 @@
         }
       }
     },
+    "Optional. Reads the version and settings to show the current state. Nothing is saved.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По избор. Прочита версията и настройките, за да покаже текущото състояние. Нищо не се запазва."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional. Liest Version und Einstellungen aus, um den aktuellen Status anzuzeigen. Es wird nichts gespeichert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional. Reads the version and settings to show the current state. Nothing is saved."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcional. Se leen la versión y los ajustes para mostrar el estado actual. No se guarda nada."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valinnainen. Versio ja asetukset luetaan nykyisen tilan näyttämiseksi. Mitään ei tallenneta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facultatif. La version et les réglages sont lus pour afficher l’état actuel. Rien n’est enregistré."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facoltativo. Legge versione e impostazioni per mostrare lo stato attuale. Non viene salvato nulla."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任意です。バージョンと設定を読み取り、現在の状態を表示します。データは保存されません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택 사항입니다. 현재 상태를 표시하기 위해 버전과 설정을 읽습니다. 저장되는 정보는 없습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcional. Lê a versão e os ajustes para mostrar o estado atual. Nada é salvo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По желанию. Для отображения текущего состояния считываются версия и настройки. Данные не сохраняются."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За бажанням. Для показу поточного стану зчитуються версія та налаштування. Дані не зберігаються."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可选。读取版本和设置以显示当前状态，不保存任何数据。"
+          }
+        }
+      }
+    },
     "Orbit": {
       "extractionState": "manual",
       "localizations": {
@@ -177177,6 +177505,88 @@
         }
       }
     },
+    "This accessory doesn’t offer the AirMini data protocol.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Този аксесоар не предлага протокола за данни на AirMini."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Zubehör bietet das AirMini-Datenprotokoll nicht an."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This accessory doesn’t offer the AirMini data protocol."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este accesorio no ofrece el protocolo de datos de AirMini."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tämä lisälaite ei tarjoa AirMinin dataprotokollaa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet accessoire ne propose pas le protocole de données AirMini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo accessorio non offre il protocollo dati di AirMini."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアクセサリでは AirMini のデータ用プロトコルを使用できません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 액세서리는 AirMini 데이터 프로토콜을 제공하지 않습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este acessório não oferece o protocolo de dados do AirMini."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот аксессуар не предоставляет протокол данных AirMini."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цей аксесуар не пропонує протокол даних AirMini."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此配件不提供 AirMini 数据协议。"
+          }
+        }
+      }
+    },
     "This app saves a protected copy on this device, excluded from backups. Optional nearby sync transfers reports directly between your devices. It does not retain account details or the machine serial number. Copies of files you import or share are separate.": {
       "localizations": {
         "bg": {
@@ -207390,6 +207800,252 @@
           "stringUnit": {
             "state": "translated",
             "value": "https://cpap.example.com"
+          }
+        }
+      }
+    },
+    "iOS couldn’t open both AirMini streams. Close the AirMini app and try again.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS не успя да отвори и двата потока на AirMini. Затворете приложението AirMini и опитайте отново."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS konnte nicht beide AirMini-Datenströme öffnen. Schließe die AirMini-App und versuche es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS couldn’t open both AirMini streams. Close the AirMini app and try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS no pudo abrir ambos canales de AirMini. Cierra la app AirMini y vuelve a intentarlo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS ei saanut molempia AirMini-tietovirtoja auki. Sulje AirMini-appi ja yritä uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS n’a pas pu ouvrir les deux flux AirMini. Fermez l’app AirMini et réessayez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS non è riuscito ad aprire entrambi i flussi AirMini. Chiudi l’app AirMini e riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS が AirMini の両方のストリームを開けませんでした。AirMini アプリを閉じてやり直してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS에서 AirMini의 두 스트림을 모두 열지 못했습니다. AirMini 앱을 닫고 다시 시도하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iOS não conseguiu abrir os dois fluxos do AirMini. Feche o app AirMini e tente de novo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS не удалось открыть оба потока AirMini. Закройте приложение AirMini и повторите попытку."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS не вдалося відкрити обидва потоки AirMini. Закрийте програму AirMini й повторіть спробу."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 未能同时打开 AirMini 的输入和输出流。请关闭 AirMini App 后重试。"
+          }
+        }
+      }
+    },
+    "iOS found the accessory but hasn’t listed its protocols. Wait a few seconds and search again.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS откри аксесоара, но още не показва протоколите му. Изчакайте няколко секунди и потърсете отново."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS hat das Zubehör gefunden, zeigt aber noch keine Protokolle an. Warte einige Sekunden und suche erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS found the accessory but hasn’t listed its protocols. Wait a few seconds and search again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS encontró el accesorio, pero aún no muestra sus protocolos. Espera unos segundos y vuelve a buscar."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS löysi lisälaitteen, mutta sen protokollat eivät vielä näy. Odota muutama sekunti ja hae uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS a détecté l’accessoire mais ses protocoles ne sont pas encore visibles. Attendez quelques secondes et relancez la recherche."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS ha trovato l’accessorio ma non ne mostra ancora i protocolli. Attendi qualche secondo e ripeti la ricerca."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS がアクセサリを検出しましたが、プロトコルはまだ表示されていません。数秒待ってから再検索してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS에서 액세서리를 찾았지만 아직 프로토콜을 표시하지 않습니다. 몇 초 후 다시 검색하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iOS encontrou o acessório, mas ainda não listou os protocolos. Aguarde alguns segundos e busque de novo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS обнаружила аксессуар, но список протоколов ещё не появился. Подождите несколько секунд и повторите поиск."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS виявила аксесуар, але ще не показує його протоколи. Зачекайте кілька секунд і повторіть пошук."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 已找到配件，但尚未列出其协议。请稍等几秒后重新搜索。"
+          }
+        }
+      }
+    },
+    "iOS lists Simplicity without the AirMini data protocol. Try a Dashboard screenshot.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS показва Simplicity без протокола за данни на AirMini. Опитайте с екранна снимка на таблото."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS zeigt Simplicity ohne das AirMini-Datenprotokoll an. Probiere einen Screenshot des Dashboards."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS lists Simplicity without the AirMini data protocol. Try a Dashboard screenshot."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS muestra Simplicity sin el protocolo de datos de AirMini. Prueba con una captura del panel."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS näyttää Simplicity-protokollan ilman AirMinin dataprotokollaa. Kokeile kuvakaappausta koontinäytöstä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS indique Simplicity sans le protocole de données AirMini. Essayez une capture du tableau de bord."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS mostra Simplicity senza il protocollo dati di AirMini. Prova con un’istantanea della dashboard."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS に Simplicity は表示されていますが、AirMini のデータ用プロトコルがありません。ダッシュボードのスクリーンショットをお試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS에 Simplicity가 표시되지만 AirMini 데이터 프로토콜이 없습니다. 대시보드 스크린샷을 사용해 보세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iOS mostra o Simplicity sem o protocolo de dados do AirMini. Tente uma captura de tela do painel."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS показывает Simplicity без протокола данных AirMini. Попробуйте снимок экрана панели управления."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS показує Simplicity без протоколу даних AirMini. Спробуйте знімок екрана панелі керування."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 显示了 Simplicity，但未显示 AirMini 数据协议。请尝试导入仪表盘截图。"
           }
         }
       }

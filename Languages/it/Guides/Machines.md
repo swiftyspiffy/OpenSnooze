@@ -73,6 +73,12 @@ Puoi leggere le sessioni concluse su iPhone, iPad o Mac. Questa funzione sperime
 
 ## AirMini
 
+**Leggi via Bluetooth** Dopo la terapia, chiudi l’app AirMini e seleziona il dispositivo. Se la lettura si interrompe, riconnettiti e riprova. Le notti salvate vengono conservate.
+
+I campioni di perdita al minuto ricevuti via Bluetooth vengono convertiti da L/s a L/min. Confronta la stessa notte con il rapporto originale. Per i file JSON senza unità si continua a presumere L/min.
+
+**Controlla lo stato del dispositivo** Facoltativo. Legge versione e impostazioni per mostrare lo stato attuale. Non viene salvato nulla.
+
 Nell'app AirMini di ResMed, permettere alla macchina di sincronizzarsi, quindi selezionare una data nel [Cruscotto](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=13). Scattare uno screenshot che mostri la data, il punteggio e le quattro righe di punteggio. In OpenSnooze, selezionare lo screenshot e verificare tutti i campi prima di salvare. Apple Vision legge gli screenshot in inglese localmente. OpenSnooze conserva solo i valori che si approvano. È possibile inserire i numeri manualmente per altre lingue. Se la data non include l'anno, OpenSnooze suggerisce una data solo quando il giorno della settimana, il mese e il giorno corrispondono a una notte degli ultimi 30 giorni.
 
 Salvare aggiunge o aggiorna una data nel report corrente del pannello di controllo AirMini. Le altre macchine rimangono in **Impostazioni → Dispositivi**. Un punteggio di tenuta della maschera non viene mai considerato come una misurazione della perdita d'aria.

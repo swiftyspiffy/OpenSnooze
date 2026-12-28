@@ -21,6 +21,9 @@ struct AirMiniBluetoothView: View {
                     Label(selected.name, systemImage: "checkmark.circle")
                     if reader.paired {
                         SetupAction(title: String(localized: "Read"), icon: "arrow.down.circle") { reader.start(zone: zone) }
+                        Button("Check machine status") { reader.start(zone: zone, checkOnly: true) }
+                        Text("Optional. Reads the version and settings to show the current state. Nothing is saved.")
+                            .font(.footnote).foregroundStyle(Color.detailText)
                         Button("Forget pairing", role: .destructive) { forget = true }
                     } else {
                         Text("Enter the four digits printed on the back of your AirMini.")
@@ -44,12 +47,18 @@ struct AirMiniBluetoothView: View {
                     Button("Search again", action: reader.find)
                 }
             } else {
+                if let details = reader.details {
+                    Section("Check machine status") {
+                        LabeledContent("Status", value: details.state?.title ?? String(localized: "Unavailable"))
+                        LabeledContent("Version", value: details.version ?? String(localized: "Unavailable"))
+                    }
+                }
                 Section {
                     Text("After your session, close the AirMini app. Keep the machine plugged in and nearby.")
                     Text("Press the Bluetooth button on your AirMini. When the light flashes blue, tap Find my AirMini.")
                     if let problem = reader.problem {
                         Text(problem)
-                        ReportButton(screen: .airMini, issue: .bluetooth)
+                        ReportButton(screen: .airMini, issue: reader.issue ?? .bluetooth)
                     }
                     SetupAction(title: String(localized: "Find my AirMini"), icon: "magnifyingglass", perform: reader.find)
                 } footer: {
@@ -66,11 +75,11 @@ struct AirMiniBluetoothView: View {
         }
         .fitVerticalScroll()
         .navigationTitle("AirMini · Bluetooth")
-        .helpTools(.airMini, issue: reader.problem == nil ? nil : .bluetooth)
+        .helpTools(.airMini, issue: reader.issue)
         .onChange(of: reader.report) { if let report = reader.report { received(report) } }
         .onChange(of: scene) { if scene == .background { reader.stop() } }
         // Keep the link in the stack while the compatibility check is open.
-        .onDisappear { reader.stop(reader.problem) }
+        .onDisappear { reader.stop(reader.problem, issue: reader.issue) }
         .alert("Forget this pairing?", isPresented: $forget) {
             Button("Forget", role: .destructive, action: reader.forget)
             Button("Cancel", role: .cancel) {}

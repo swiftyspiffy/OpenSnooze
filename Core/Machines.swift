@@ -230,6 +230,9 @@ struct MachineLibrary: Codable, Equatable, Sendable {
                     }
                     guard old.minutes <= night.minutes, old.provisional == true || night.provisional != true,
                           archive.created >= previous.created || night.minutes > old.minutes else { continue }
+                    if archive.source == AirMiniLog.bluetoothSource {
+                        night.retainAirMiniChannels(from: old)
+                    }
                     if pairing != nil, archive.source == AirSenseSummary.source, old.traces != nil {
                         night.retainSamples(from: old)
                     }

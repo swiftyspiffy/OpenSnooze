@@ -73,6 +73,12 @@ Você pode ler as sessões concluídas no iPhone, iPad ou Mac. Esse recurso expe
 
 ## AirMini
 
+**Ler via Bluetooth** Após a terapia, feche o app AirMini e selecione seu aparelho. Se a leitura for interrompida, reconecte e tente de novo. As noites salvas são mantidas.
+
+As amostras de fuga de ar a cada minuto recebidas por Bluetooth são convertidas de L/s para L/min. Compare a mesma noite com o relatório original. Para arquivos JSON sem unidade, a interpretação continua sendo L/min.
+
+**Verificar estado do aparelho** Opcional. Lê a versão e os ajustes para mostrar o estado atual. Nada é salvo.
+
 No aplicativo AirMini da ResMed, permita que o dispositivo sincronize, e então selecione uma data em [Painel de controle](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=13). Tire uma captura de tela mostrando a data, a pontuação e as quatro linhas de pontuação. No OpenSnooze, selecione a captura de tela e verifique todos os campos antes de salvar. O Apple Vision lê capturas de tela em inglês localmente. O OpenSnooze armazena apenas os valores que você aprova. Você pode inserir os números manualmente para outros idiomas. Se a data estiver faltando o ano, o OpenSnooze sugere uma data apenas quando o dia da semana, o mês e o dia correspondem a uma noite nos últimos 30 dias.
 
 Salvar adiciona ou atualiza uma data no relatório atual do painel AirMini. Outros dispositivos permanecem em **Ajustes → Aparelhos**. Uma pontuação de vedação da máscara nunca é considerada como uma taxa de vazamento medida.

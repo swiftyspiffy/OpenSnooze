@@ -73,6 +73,12 @@ OpenSnooze 在启动时会注册 [Core Bluetooth 状态恢复](https://developer
 
 ## AirMini
 
+**通过蓝牙读取** 治疗结束后，关闭 AirMini App 并选择自己的设备。读取中断时，请重新连接后再试。已保存的夜间记录会保留。
+
+通过蓝牙收到的每分钟漏气采样值会从 L/s 转换为 L/min。请与同一晚的原始报告核对。未标明单位的 JSON 文件仍按 L/min 处理。
+
+**检查设备状态** 可选。读取版本和设置以显示当前状态，不保存任何数据。
+
 在 ResMed 的 AirMini 应用程序中，首先让设备同步，然后选择一个日期，在 [控制面板](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=13) 上。 截取包含日期、分数和四个分数行的屏幕截图。 在 OpenSnooze 中，选择该屏幕截图，并在保存之前检查每个字段。 Apple Vision 会本地读取英文屏幕截图。 OpenSnooze 只保留您批准的值。 您可以手动输入其他语言的数值。 如果日期缺少年份，OpenSnooze 仅在星期几、月份和日期与过去 30 天的某一天相同时才会建议日期。
 
 保存操作会将一个日期添加到当前 AirMini 仪表盘报告中，或者更新已有的日期。 其他设备仍然保持在 <strong>设置 → 设备</strong> 的状态。 呼吸面罩的密封度评分永远不会被视为实际的漏气率。
