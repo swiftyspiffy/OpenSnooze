@@ -13,10 +13,11 @@ struct AirSenseMonitor: Codable, Equatable {
     var lastCheck: Date?
     var lastSync: Date?
 
-    func needsRecovery(now: Date) -> Bool {
-        guard automatic, active == false, pending == nil || pending?.expired == true ||
+    func needsRecovery(now: Date, requested: Bool = false) -> Bool {
+        guard automatic, active == false, filter?.pending == nil,
+              pending == nil || pending?.expired == true ||
                 now.timeIntervalSince(pending?.latest ?? now) > 86400 else { return false }
-        return lastCheck.map { now.timeIntervalSince($0) > 900 } ?? true
+        return requested || (lastCheck.map { now.timeIntervalSince($0) > 900 } ?? true)
     }
 
     mutating func recovered(_ archive: Archive, now: Date) {

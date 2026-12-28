@@ -68,11 +68,17 @@ Für die Eingabe einer einzelnen Zahl verwenden Sie **Erhalten Sie die neueste N
 
 Die Therapiezeile benötigt die erfassten Start- und Endzeiten. Eine reine Angabe der Gesamttherapiedauer reicht nicht aus, um anzuzeigen, wann die Maske getragen wurde. Wenn keine Phasen angezeigt werden, überprüfen Sie das Datum und den Zugriff auf die Schlafdaten in der App "Gesundheit" auf diesem Gerät. [Nähere Synchronisierung](Devices.md#sync-iphone--ipad) hinterlässt Apple Health-Daten auf dem ursprünglichen Gerät.
 
+## Wochenziel
+
+**Verlauf → Wochenziel** Legen Sie die Dauer und die Anzahl der Nächte für die sieben Tage bis einschließlich des ausgewählten Datums fest. Fehlende, unvollständige, geschätzte oder überlappende Nächte bleiben ungeklärt. Punktzahl und PDF-Ziel bleiben unverändert.
+
 <a name="missing-night"></a>
 
 ## Verpasste Nacht
 
 In **Einstellungen → Mitteilungen → Vermisster Bericht**, wählen Sie eine Zeit, die nach Ihrer üblichen Aufwachzeit liegt. Tippen Sie auf die Erinnerung, um die Verbindung zu überprüfen. Die Überprüfung verwendet das Datum von gestern und aktualisiert die Erinnerungen für die nächste Woche, wenn Sie die App öffnen.
+
+Vergleichen Sie beim erwarteten Gerät **Zuletzt geprüft** und **Letzte gespeicherte Nacht**. Tippen Sie für einen neuen Versuch auf **Erneut prüfen**.
 
 <img src="Images/missing.png" width="384" alt="Der letzte Kontakt war heute, aber die letzte Synchronisierung fand gestern statt. Suchen Sie nach der Option &quot;Letzte 14 Tage&quot; auf dem Bildschirm von AirSense.">
 
@@ -95,6 +101,8 @@ Für andere Geräte, siehe [Überprüfen Sie die Importmethode](Machines.md#gett
 4. Tippen Sie auf **PDF teilen** und wählen Sie **Speichern auf Dateien** oder einen vertrauenswürdigen Empfänger.
 
 Die erste Seite zeigt Durchschnittswerte, Nutzungsdaten und Diagramme zu Ereignissen. Die folgenden Seiten zeigen Daten für einzelne Tage, wobei Nächte mit unvollständiger Datenerfassung mit einem Sternchen gekennzeichnet sind. Das PDF-Dokument enthält persönliche Informationen. Es handelt sich um eine unabhängige Zusammenfassung. Wenn Sie einen offiziellen Bericht zur Einhaltung von Vorgaben benötigen, erkundigen Sie sich, welche Formate der Empfänger akzeptiert.
+
+**Verlauf → Bericht → Alle Geräte im PDF zusammenfassen** Enthält alle Gerätenamen, die Nutzung und fehlende Tage. Bei Überschneidungen oder fehlenden Zeitangaben gilt der längste Eintrag. Ein fehlender Eintrag ist kein gemeldeter Nullwert.
 
 <a name="backup-and-restore"></a>
 

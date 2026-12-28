@@ -75,3 +75,30 @@ struct NightDetails {
         return result
     }
 }
+
+extension Night {
+    /// These are counts of timed marks, distinct from the machine-reported rates.
+    var markedEvents: [(kind: Moment.Kind, count: Int)] {
+        let types: [Moment.Kind] = [.obstructiveApnea, .centralApnea, .clearAirway, .apnea, .hypopnea, .rera]
+        var counts = [Moment.Kind: Int]()
+        for mark in timeline ?? [] where types.contains(mark.kind) { counts[mark.kind, default: 0] += 1 }
+        return types.compactMap { kind in counts[kind].map { (kind, $0) } }
+    }
+
+    var peakLeak: (index: Int, point: Trace.Point)? {
+        let name = totalLeak == true ? "Total leak" : "Leak"
+        guard let traces, let index = traces.firstIndex(where: { $0.name == name && $0.unit == "L/min" }),
+              let point = traces[index].points.max(by: { $0.value < $1.value }) else { return nil }
+        return (index, point)
+    }
+}
+
+extension Trace {
+    var sampledPressure: SampleStats? {
+        guard !points.isEmpty, unit == "cmH₂O",
+              ["Pressure", "Therapy pressure", "Mask pressure"].contains(name) else { return nil }
+        var stats = SampleStats()
+        for point in points { stats.add(point.value) }
+        return stats
+    }
+}

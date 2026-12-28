@@ -68,11 +68,17 @@ Para ingresar un solo número, utilice **Obtenga las últimas mediciones nocturn
 
 La sección de terapia requiere que se registren las horas de inicio y fin. Un total diario por sí solo no puede indicar cuándo se utilizó la mascarilla. Si no aparecen etapas, verifique la fecha y el acceso al sueño en la aplicación Salud de este dispositivo. [Sincronización cercana](Devices.md#sync-iphone--ipad) deja muestras de Apple Health en el dispositivo original.
 
+## Objetivo semanal
+
+**Historial → Objetivo semanal** Elige la duración y el número de noches para los siete días que terminan en la fecha seleccionada. Las noches sin datos, incompletas, estimadas o solapadas quedan sin determinar. Tu puntuación y el objetivo del PDF no cambian.
+
 <a name="missing-night"></a>
 
 ## Noche faltante
 
 En **Ajustes → Notificaciones → Informe faltante**, seleccione una hora que sea posterior a su hora habitual de despertar. Toque el recordatorio para verificar la conexión. La verificación utiliza la fecha de ayer y actualiza la próxima semana de recordatorios cuando abre la aplicación.
+
+Si falta un informe, compara **Última comprobación** y **Última noche guardada** para el equipo previsto. Pulsa **Comprobar de nuevo** para volver a intentarlo.
 
 <img src="Images/missing.png" width="384" alt="La última conexión fue hoy, pero la última sincronización fue ayer. Busque la opción &quot;Ver los últimos 14 días&quot; en la pantalla de AirSense.">
 
@@ -95,6 +101,8 @@ Para otros dispositivos, [Verifique el método de importación](Machines.md#gett
 4. Toque **Compartir PDF** y seleccione **Guardar en archivos** o un destinatario de confianza.
 
 La primera página muestra promedios, gráficos de uso y gráficos de eventos. Las páginas siguientes muestran datos individuales por fecha, con un asterisco junto a las noches incompletas. El documento PDF contiene información personal. Es un resumen independiente. Si necesita un informe de cumplimiento oficial, verifique qué formatos acepta el destinatario.
+
+**Historial → Informe → Combinar todos los equipos en el PDF** Incluye los nombres de todos los equipos, el uso y las fechas sin datos. Si faltan horarios o hay solapamientos, se usa el registro más largo. Un registro ausente no equivale a un cero registrado.
 
 <a name="backup-and-restore"></a>
 

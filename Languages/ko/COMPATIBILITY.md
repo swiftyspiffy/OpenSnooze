@@ -29,6 +29,8 @@ AirSense 11 요약 정보에는 사용 시간, 마스크 교체 주기, 압력, 
 
 ### ResMed AirMini
 
+[사용 로그 가져오기](Guides/Machines.md#experimental-usage-log) 파일에 일련번호가 포함될 수 있습니다. 기기에서 최대 30일분을 읽습니다. 모의 데이터로만 테스트했습니다.
+
 [영어 대시보드 화면 캡처 이미지를 가져오기](Guides/Machines.md#airmini)에서 값을 직접 입력하거나, airmini-sync JSON 파일을 사용하십시오. iPhone과 iPad에서는 iOS가 접근을 허용하는 경우 치료 후 AirMini의 데이터를 Bluetooth로 읽는 실험 기능을 사용할 수 있습니다. 실시간 데이터는 지원하지 않습니다.
 
 ### HMS-CPAP 및 CpapDash

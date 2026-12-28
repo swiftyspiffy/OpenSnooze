@@ -1,4 +1,5 @@
 import Charts
+import UniformTypeIdentifiers
 import SwiftUI
 
 extension View {
@@ -100,11 +101,17 @@ struct SignalExplorer: View {
     private let wall: [GraphAxis]
     private var axes: [GraphAxis] { clockTime ? wall : elapsed }
 
-    init(archive: Archive, nights: [Night], zone: String) {
+    init(archive: Archive, nights: [Night], zone: String, focus: Date? = nil, trace: Int? = nil) {
         self.archive = archive
         self.nights = nights
         elapsed = nights.map { GraphAxis($0, zone: zone, clockTime: false) }
         wall = nights.map { GraphAxis($0, zone: zone, clockTime: true) }
+        if let focus, let trace, let axis = elapsed.first {
+            let offset = axis.offset(focus)
+            _cursor = State(initialValue: offset)
+            _expanded = State(initialValue: "0:\(trace)")
+            _viewport = State(initialValue: GraphAxis.window(axis.limits, center: offset, length: 1800))
+        }
     }
     private var domain: ClosedRange<Double> {
         let bounds = axes.map(\.limits)
@@ -227,7 +234,7 @@ struct SignalExplorer: View {
                         Button(clock(entry.time, axis.zone, seconds: true) + "  " + entry.kind.title) { inspect(entry, i) }
                     }
                 } label: { Label("Events", systemImage: "list.bullet") }
-                GraphPlot(axis: axis, channel: .events(moments), shown: shown, cursor: cursor, selection: selection,
+                GraphPlot(sample: archive.isSample, axis: axis, channel: .events(moments), shown: shown, cursor: cursor, selection: selection,
                           title: String(localized: "Events"), unit: "", height: 48, expand: nil)
                     .modifier(gestures(i, events: moments))
             }
@@ -246,7 +253,7 @@ struct SignalExplorer: View {
     @ViewBuilder private func graph(_ i: Int, _ axis: GraphAxis, key: String, channel: GraphChannel, title: String,
                                     unit: String, height: CGFloat) -> some View {
         if expanded == nil || expanded == key {
-            GraphPlot(axis: axis, channel: channel, shown: shown, cursor: cursor, selection: selection, title: title,
+            GraphPlot(sample: archive.isSample, axis: axis, channel: channel, shown: shown, cursor: cursor, selection: selection, title: title,
                       unit: unit, height: expanded == nil ? min(240, max(145, (height - 300) / 3 - 70)) : max(160, height - 235)) {
                 expanded = expanded == nil ? key : nil
                 event = nil
@@ -293,7 +300,7 @@ struct SignalExplorer: View {
                 Text(clock(item.date, axis.zone, seconds: true)).monospacedDigit()
                 if let duration = item.moment?.seconds { Text("\(duration) seconds") }
                 if let flows = night.airflow, flows.contains(where: { $0.start <= item.date && $0.end > item.date }) {
-                    GraphPlot(axis: axis, channel: .flow(flows), shown: (x-15)...(x+15), cursor: x, selection: nil,
+                    GraphPlot(sample: archive.isSample, axis: axis, channel: .flow(flows), shown: (x-15)...(x+15), cursor: x, selection: nil,
                               title: String(localized: "Recorded airflow"), unit: "L/min", height: 105, expand: nil)
                 }
                 MomentReadout(night: night, time: item.date, zone: axis.zone, stage: nil)
@@ -387,6 +394,7 @@ private func graphNumber(_ value: Double) -> String {
 }
 
 private struct GraphPlot: View {
+    let sample: Bool
     let axis: GraphAxis
     let channel: GraphChannel
     let shown: ClosedRange<Double>
@@ -413,6 +421,14 @@ private struct GraphPlot: View {
                     Text(label(cursor) + "  " + channel.at(axis.date(cursor))).foregroundStyle(Color.lagoon)
                 }
                 Text(unit).foregroundStyle(.secondary)
+                ShareGraphButton(sample: sample) {
+                    let range = selected ?? dates
+                    switch channel {
+                    case .trace(let trace): return GraphExcerpt(trace: trace, range: range)
+                    case .flow(let files): return GraphExcerpt(flow: files, range: range)
+                    case .events(let events): return GraphExcerpt(events: events, range: range)
+                    }
+                }.labelStyle(.iconOnly).frame(minWidth: 32, minHeight: 32)
                 if let expand {
                     Button("Full screen", systemImage: "arrow.up.left.and.arrow.down.right", action: expand).labelStyle(.iconOnly)
                 }
@@ -495,5 +511,129 @@ private struct GraphPlot: View {
             }
             if let cursor { vertical(cursor, .primary, 1.5) }
         }.background(Color.secondary.opacity(0.04))
+    }
+}
+
+private struct SharedPlot: Transferable {
+    let data: Data
+    static var transferRepresentation: some TransferRepresentation {
+        DataRepresentation(exportedContentType: .png) { $0.data }.suggestedFileName("OpenSnooze.png")
+    }
+}
+
+struct ShareGraphButton: View {
+    let sample: Bool
+    var estimates = false
+    let excerpt: () -> GraphExcerpt
+    @State private var preview: UIImage?
+    @State private var presenting = false
+
+    var body: some View {
+        Button("Share graph", systemImage: "square.and.arrow.up") {
+            let graph = excerpt()
+            if graph.length > 0 && graph.lines.contains(where: { !$0.isEmpty }) {
+                let renderer = ImageRenderer(content: ExportPlot(graph: graph, sample: sample, estimates: estimates)
+                    .environment(\.colorScheme, .light).dynamicTypeSize(.large))
+                renderer.scale = 2
+                preview = renderer.uiImage
+            }
+            presenting = true
+        }
+        .diagnosticSheet(isPresented: $presenting, onDismiss: { preview = nil }) {
+            NavigationStack {
+                VStack(spacing: 18) {
+                    if let preview, let data = preview.pngData() {
+                        Image(uiImage: preview).resizable().scaledToFit().accessibilityLabel("Share graph")
+                        Text("Only this image will be shared. Dates, machine names and notes are excluded.")
+                            .font(.footnote).foregroundStyle(Color.detailText)
+                        ShareLink(item: SharedPlot(data: data), preview: SharePreview(String(localized: "Share graph"), image: Image(uiImage: preview))) {
+                            Label("Share graph", systemImage: "square.and.arrow.up")
+                        }.labelStyle(.titleAndIcon).primaryAction()
+                    } else {
+                        ContentUnavailableView("No readings in this period", systemImage: "chart.xyaxis.line")
+                    }
+                }
+                .padding().frame(maxWidth: 800)
+                .navigationTitle("Share graph").navigationBarTitleDisplayMode(.inline)
+                .toolbar { Button("Done") { presenting = false } }
+            }
+        }
+    }
+}
+
+private struct ExportPlot: View {
+    let graph: GraphExcerpt
+    let sample: Bool
+    let estimates: Bool
+    private let ink = Color(red: 0.05, green: 0.16, blue: 0.25)
+    private let accent = Color(red: 0, green: 0.43, blue: 0.42)
+
+    private func tick(_ fraction: Double) -> String {
+        if graph.style == .days { return String(1 + Int(((graph.length - 1) * fraction).rounded())) }
+        let time = Int((graph.length * fraction).rounded())
+        return String(format: "%d:%02d:%02d", time / 3600, time / 60 % 60, time % 60)
+    }
+
+    var body: some View {
+        let values = graph.lines.flatMap { $0.map(\.value) }
+        let low = graph.style == .days ? min(0, values.min() ?? 0) : values.min() ?? 0
+        let high = graph.style == .days ? max(0, values.max() ?? 0) : values.max() ?? 0
+        let events = graph.style == .events
+        VStack(alignment: .leading, spacing: 16) {
+            HStack {
+                Text(graph.title).font(.title.bold())
+                Text(graph.unit).font(.title3)
+                Spacer()
+                VStack(alignment: .trailing) {
+                    Text(verbatim: "OpenSnooze").font(.headline).foregroundStyle(accent)
+                    if sample { Text("Sample data").font(.caption.bold()) }
+                    if estimates { Text("Estimates from PDF").font(.caption.bold()) }
+                }.fixedSize()
+            }
+            HStack(spacing: 12) {
+                VStack(alignment: .trailing) {
+                    Text(events ? String(localized: "Events") : graphNumber(high))
+                    Spacer()
+                    Text(events ? String(localized: "Sessions") : graphNumber(low))
+                }.frame(width: 104, alignment: .trailing).minimumScaleFactor(0.65)
+                Canvas { context, size in
+                    for step in 0...4 {
+                        let y = (size.height - 10) * CGFloat(step) / 4 + 5
+                        context.fill(Path(CGRect(x: 0, y: y, width: size.width, height: 1)), with: .color(ink.opacity(0.15)))
+                    }
+                    func y(_ value: Double) -> CGFloat {
+                        let fraction = events ? value : high == low ? 0.5 : (value - low) / (high - low)
+                        return 5 + (1 - fraction) * (size.height - 10)
+                    }
+                    for line in graph.lines {
+                        var path = Path()
+                        for (i, sample) in line.enumerated() {
+                            let x = size.width * sample.offset / graph.length
+                            let p = CGPoint(x: x, y: y(sample.value))
+                            if graph.style == .days {
+                                let width = max(1, size.width * 0.78 / graph.length)
+                                let rect = CGRect(x: x-width/2, y: min(p.y, y(0)), width: width, height: max(2, abs(y(0)-p.y)))
+                                context.fill(Path(rect), with: .color(accent))
+                            } else if events || line.count == 1 {
+                                context.fill(Path(ellipseIn: CGRect(x: x-4, y: p.y-4, width: 8, height: 8)), with: .color(accent))
+                            } else if i == 0 { path.move(to: p) }
+                            else { path.addLine(to: p) }
+                        }
+                        context.stroke(path, with: .color(accent), lineWidth: 2.5)
+                    }
+                }
+            }.frame(height: 264)
+            HStack(spacing: 12) {
+                Text(graph.style == .days ? String(localized: "Day") : String(localized: "Elapsed time"))
+                    .frame(width: 104, alignment: .trailing).minimumScaleFactor(0.65)
+                HStack {
+                    Text(tick(0))
+                    Spacer()
+                    Text(tick(1))
+                }.overlay { Text(tick(0.5)) }
+            }
+        }
+        .monospacedDigit().foregroundStyle(ink)
+        .padding(32).frame(width: 800).background(Color.white)
     }
 }

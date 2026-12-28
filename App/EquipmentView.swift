@@ -43,6 +43,7 @@ struct EquipmentView: View {
             #endif
             if !archive.isSample {
                 Section {
+                    NavigationLink("Compare masks") { MaskComparison(store: library.notebook, archive: archive) }
                     NavigationLink { EquipmentLog(library: library) } label: {
                         let low = library.notebook.book.supplies.filter(\.isLow).count
                         VStack(alignment: .leading, spacing: 6) {

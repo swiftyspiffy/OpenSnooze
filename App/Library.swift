@@ -94,6 +94,14 @@ import WidgetKit
         microMonitor.monitor(connection == .micro || microReview != nil ? nil : target, library: self)
     }
 
+    // In-memory only. A successful link is not proof that a report was saved.
+    struct MicroCheck {
+        enum Result { case unchanged, staged, saved, failed }
+        let machine: UUID
+        let date = Date.now
+        let result: Result
+    }
+    var microCheck: MicroCheck?
     private var pendingMicro: URL { file.deletingLastPathComponent().appending(path: "Micro-pending.json") }
     private var stagedMicro: (target: MicroSync.Target, end: Date)?
 
@@ -104,6 +112,7 @@ import WidgetKit
 
     private func saveMicro(_ plan: MachineLibrary.ImportPlan, report: Archive, notify: Bool) throws {
         try commit(plan.book)
+        microCheck = MicroCheck(machine: plan.machine.id, result: .saved)
         ActivityHistory.shared.log(.micro, .saved)
         if notify { NotificationSettings.shared.receivedNight(report, machine: plan.machine.id) }
         receipt = Receipt(message: String(localized: "Report saved"))
@@ -115,6 +124,7 @@ import WidgetKit
         do {
             if archive != nil {
                 guard let plan = try book.microUpdate(report, for: target.machine) else {
+                    microCheck = MicroCheck(machine: target.machine, result: .unchanged)
                     ActivityHistory.shared.log(.micro, .unchanged)
                     return
                 }
@@ -131,9 +141,11 @@ import WidgetKit
             try prepareDirectory()
             try JSONEncoder().encode(pending).write(to: pendingMicro, options: LocalFile.options(.completeFileProtectionUnlessOpen))
             stagedMicro = (target, end)
+            microCheck = MicroCheck(machine: target.machine, result: .staged)
             ActivityHistory.shared.log(.micro, .staged)
             if notify { NotificationSettings.shared.receivedNight(report, machine: target.machine) }
         } catch {
+            microCheck = MicroCheck(machine: target.machine, result: .failed)
             ActivityHistory.shared.log(.micro, .failure(error), issue: .save)
         }
     }
@@ -156,10 +168,12 @@ import WidgetKit
                let plan = try book.microUpdate(pending.report, for: pending.target.machine) {
                 try saveMicro(plan, report: pending.report, notify: !pending.notified)
             } else {
+                microCheck = MicroCheck(machine: pending.target.machine, result: .unchanged)
                 ActivityHistory.shared.log(.micro, .superseded)
             }
             try discardPendingMicro()
         } catch {
+            if let stagedMicro { microCheck = MicroCheck(machine: stagedMicro.target.machine, result: .failed) }
             ActivityHistory.shared.log(.micro, .failure(error), issue: .save)
         }
     }

@@ -29,6 +29,8 @@ Los resúmenes de AirSense 11 incluyen información sobre el uso, los intervalos
 
 ### ResMed AirMini
 
+[Importar registro de uso](Guides/Machines.md#experimental-usage-log) El archivo puede contener números de serie y se lee en el dispositivo. Admite hasta 30 fechas. Solo se ha probado con datos simulados.
+
 [Importar una captura de pantalla del panel de control en inglés](Guides/Machines.md#airmini), introduzca los valores manualmente o utilice un archivo JSON de airmini-sync. En el iPhone y el iPad puede probar la lectura del AirMini por Bluetooth después de la terapia si iOS permite el acceso. No hay datos en directo.
 
 ### HMS-CPAP y CpapDash

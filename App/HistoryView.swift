@@ -172,6 +172,9 @@ struct HistoryView: View {
                             Text("Nights from myAir PDFs use estimates from the daily charts. Missing values are left blank.")
                                 .font(.footnote).foregroundStyle(Color.detailText)
                         }
+                        ShareGraphButton(sample: archive.isSample, estimates: nights.contains { $0.readingScope == .pdfChart }) {
+                            GraphExcerpt(trend: measure, nights: nights, start: start, days: range)
+                        }
                         if let usual { RangeKey(usual: usual, trend: measure) }
                         if let guide { GuideCaption(guide: guide, reading: reading) }
                     } else {
@@ -190,6 +193,9 @@ struct HistoryView: View {
                         }.font(.subheadline.bold()).frame(minHeight: 44)
                     }
                 }.panel().reportAnchor(.trend)
+                if !archive.isSample {
+                    WeeklyGoal(archive: archive, end: end)
+                }
                 if let periods = archive.periods {
                     NavigationLink { MyAirPeriodsView(periods: periods) } label: {
                         Label("myAir PDF summaries", systemImage: "doc.text").frame(maxWidth: .infinity, alignment: .leading).panel()
@@ -285,6 +291,7 @@ struct TherapyReport: Transferable {
     let end: Day
     var goal: String? = nil
     var bookmarks: [VisitBookmark] = []
+    var trip: [TripReport.Row] = []
     static var transferRepresentation: some TransferRepresentation {
         DataRepresentation(exportedContentType: .pdf) { report in await report.pdf() }
             .suggestedFileName { Transfer.filename(from: $0.start, through: $0.end, extension: "pdf") }
@@ -308,7 +315,11 @@ struct TherapyReport: Transferable {
         let hasEstimates = nights.contains { $0.readingScope == .pdfChart }
         let perPage = 24
         let mainPages = 1 + (nights.count + perPage - 1) / perPage
-        let pages = mainPages + (bookmarks.count + 6) / 7
+        let machineRows = trip.flatMap { row in
+            (row.machines.isEmpty ? ["—"] : row.machines).enumerated().map { (row, $0.offset == 0, $0.element) }
+        }
+        let tripPages = (machineRows.count + perPage - 1) / perPage
+        let pages = mainPages + tripPages + (bookmarks.count + 6) / 7
         let span = max(1, 1 + Int(end.value.timeIntervalSince(start.value) / 86400))
         return UIGraphicsPDFRenderer(bounds: page).pdfData { context in
             func text(_ value: String, _ x: CGFloat, _ y: CGFloat, _ face: UIFont, _ color: UIColor, _ width: CGFloat = 540) {
@@ -413,8 +424,27 @@ struct TherapyReport: Transferable {
                 if hasEstimates { text(String(localized: "~ Estimate from a daily PDF chart."), 36, 718, small, muted) }
                 if mixed { text(String(localized: "¹ T marks total leak including vent flow."), 36, 700, small, muted) }
             }
+            for (i, item) in machineRows.enumerated() {
+                let (row, first, name) = item
+                if i.isMultiple(of: perPage) {
+                    begin(mainPages + 1 + i / perPage, String(localized: "Usage by machine"))
+                    box(36, 114, 540, 26, ink, 4)
+                    text(String(localized: "Date"), 42, 120, heading, .white, 78)
+                    text(String(localized: "Machine"), 122, 120, heading, .white, 221)
+                    text(String(localized: "Daily total"), 346, 120, heading, .white, 76)
+                    text(String(localized: "Status"), 425, 120, heading, .white, 145)
+                    text(String(localized: "Each daily total counts once. Overlapping or untimed reports use the longest record."), 36, 682, small, muted)
+                    text(String(localized: "A missing record is different from a reported zero."), 36, 700, small, muted)
+                }
+                let y = CGFloat(143 + (i % perPage) * 22)
+                if i.isMultiple(of: 2) { box(36, y, 540, 22, wash) }
+                text(row.day.iso, 42, y+4, font, ink, 78)
+                text(name.split(whereSeparator: \.isWhitespace).joined(separator: " "), 122, y+4, font, ink, 221)
+                if first { text(row.usage, 346, y+4, font, ink, 76) }
+                text(row.status, 425, y+4, small, ink, 145)
+            }
             for (i, mark) in bookmarks.enumerated() {
-                if i.isMultiple(of: 7) { begin(mainPages + 1 + i / 7, String(localized: "Appointment bookmarks")) }
+                if i.isMultiple(of: 7) { begin(mainPages + tripPages + 1 + i / 7, String(localized: "Appointment bookmarks")) }
                 let y = CGFloat(123 + i % 7 * 84)
                 text(mark.label, 36, y, heading, teal)
                 let cleaned = mark.question.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")

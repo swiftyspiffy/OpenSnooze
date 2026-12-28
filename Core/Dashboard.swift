@@ -8,6 +8,12 @@ enum NightCard: String, Codable, CaseIterable, Identifiable {
 
 struct DashboardLayout: Codable, Equatable {
     static let key = "dashboard.layout.v1"
+    static var essentials: Self {
+        let show: [NightCard] = [.usage, .events, .seal]
+        let hide = NightCard.allCases.filter { !show.contains($0) }
+        return Self(order: show + hide, hidden: Set(hide))
+    }
+
     var order = NightCard.allCases
     var pinned = Set<NightCard>()
     var hidden = Set<NightCard>()

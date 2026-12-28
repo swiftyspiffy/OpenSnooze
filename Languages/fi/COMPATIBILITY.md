@@ -29,6 +29,8 @@ AirSense 11 -laitteen yhteenveto sisältää tietoja käytöstä, maskin käytt�
 
 ### ResMed AirMini
 
+[Tuo käyttöloki](Guides/Machines.md#experimental-usage-log) Tiedosto voi sisältää sarjanumeroita. Se luetaan paikallisesti. Enintään 30 päivää. Toimintoa on testattu vain keinotekoisilla tiedoilla.
+
 [Tuo englanninkielisen kojelaudan kuvakaappaus](Guides/Machines.md#airmini), syötä arvot itse tai käytä airmini-sync JSON -tiedostoa. iPhonella ja iPadilla voit kokeilla AirMinin tietojen lukua Bluetoothin kautta hoidon jälkeen, jos iOS sallii sen. Reaaliaikaisia tietoja ei ole saatavilla.
 
 ### HMS-CPAP ja CpapDash

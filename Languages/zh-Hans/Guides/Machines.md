@@ -79,6 +79,14 @@ OpenSnooze 在启动时会注册 [Core Bluetooth 状态恢复](https://developer
 
 如需更多详细信息，请参考<strong>从“文件”导入</strong>，并使用[airmini-sync](https://github.com/adityachandak287/airmini-sync)sleep_data.json文件。OpenSnooze 会根据当地时间中午到中午的时间段，将已完成的面罩使用记录进行分组。它会根据记录到的呼吸暂停和低呼吸结束时间以及相应时间段，计算每小时的事件数量。漏气统计使用可用的一分钟样本的第95百分位数。压力、漏气和呼吸事件会在数据可用时显示。AirMini 设备不支持实时会话提醒。
 
+<a name="experimental-usage-log"></a>
+
+### 导入使用日志
+
+实验性功能。选择从 AirMini 反馈中保存的文本文件。保存前请检查日期和使用时长。将跳过已有 AirMini 记录的日期。 文件可能含有序列号。最多可在本机读取 30 个日期的记录。目前仅使用模拟数据进行过测试。
+
+`2026-12-12 Usage: 6h 15m`
+
 <a name="multiple-machines"></a>
 
 ## 多台设备

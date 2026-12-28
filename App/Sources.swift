@@ -486,7 +486,10 @@ struct MicroReconnect: ViewModifier {
                 // Preserve import review (including the sharing choice) and
                 // avoid presenting it again when the log has not changed.
                 if let changed = try? library.book.microChanges(report, for: current.machine) {
-                    guard changed else { return }
+                    guard changed else {
+                        library.microCheck = Library.MicroCheck(machine: current.machine, result: .unchanged)
+                        return
+                    }
                     library.importTarget = current.machine
                 }
                 library.microReview = current.device

@@ -32,12 +32,21 @@ struct SleepCoverage: Equatable {
 
 struct UsageProgress {
     let met, below, unknown, required, days: Int
+    init(weekEnding end: Day, archive: Archive, minutes: Int, nights: Int) {
+        self.init(nights: archive.period(ending: end, days: 7), days: 7,
+                  minutes: minutes, required: min(7, max(1, nights)))
+    }
+
     init(nights: [Night], days: Int, minutes: Int, percent: Int) {
+        self.init(nights: nights, days: days, minutes: minutes, required: (days * percent + 99) / 100)
+    }
+
+    private init(nights: [Night], days: Int, minutes: Int, required: Int) {
         let usable = nights.filter { $0.provisional != true && $0.readingScope != .pdfChart && $0.ambiguousUsage != true }
         met = usable.filter { $0.minutes >= minutes }.count
         below = usable.count - met
         unknown = days - usable.count
-        required = (days * percent + 99) / 100
+        self.required = required
         self.days = days
     }
 }
@@ -63,5 +72,43 @@ extension AirMiniDashboard {
         }
         report.nights.sort { $0.day < $1.day }
         return try Transfer.validated(report)
+    }
+}
+
+/// Use the reconciled report for both the totals and their contributing names.
+/// Include missing dates in the appendix without fabricating zero-minute nights.
+struct TripReport: Sendable {
+    struct Row: Sendable {
+        let day: Day
+        let machines: [String]
+        let usage: String
+        let status: String
+    }
+    let archive: Archive
+    private let sources: [Day: [String]]
+
+    init?(_ book: MachineLibrary) {
+        var names = [Day: [String]]()
+        guard book.machines.count > 1, let all = book.viewing(nil),
+              let report = all.report(joinNoon: true, sources: { names[$0] = $1 }) else { return nil }
+        archive = report
+        sources = names
+    }
+
+    func rows(start: Day, days: Int) -> [Row] {
+        let results = Dictionary(uniqueKeysWithValues: archive.nights.map { ($0.day, $0) })
+        return (0..<max(0, days)).map { index in
+            let day = start.advanced(index)
+            guard let night = results[day] else {
+                return Row(day: day, machines: [], usage: "—", status: String(localized: "No record"))
+            }
+            var status = [String]()
+            if night.ambiguousUsage == true { status.append(String(localized: "Check overlap")) }
+            if night.provisional == true { status.append(String(localized: "Partial report")) }
+            if night.readingScope == .pdfChart { status.append(String(localized: "Estimates from PDF")) }
+            if status.isEmpty { status.append(String(localized: "Complete")) }
+            return Row(day: day, machines: sources[day] ?? [], usage: night.usageLabel,
+                       status: status.joined(separator: " · "))
+        }
     }
 }

@@ -88,6 +88,20 @@ private struct AirSensePairing: Codable {
     @ObservationIgnored var bedsideLaunch = BedsideLaunch()
     private(set) var interruptedAt: Date?
     var lastSync: Date? { monitoring.lastSync }
+    var lastCheck: Date? { monitoring.lastCheck }
+
+    /// A user-initiated check can skip the foreground throttle, but cannot
+    /// interrupt a session, a post-therapy read, or an import under review.
+    func checkMissingNight() -> Bool {
+        guard phase == .connected, session.ready, canRead, listening, !readingAutomatically,
+              !streaming, state.active == false, monitoring.needsRecovery(now: .now, requested: true),
+              UIApplication.shared.isProtectedDataAvailable, library?.candidate == nil,
+              library?.incoming == nil, library?.reading == false, library?.picking == false else { return false }
+        checkNeeded = false
+        recovering = true
+        readNights()
+        return true
+    }
     @ObservationIgnored private var graph = AirSenseGraph()
     var recordGraph = UserDefaults.standard.bool(forKey: "airSense.graph") {
         didSet {
@@ -866,8 +880,7 @@ private struct AirSensePairing: Codable {
             do { try handle(session.stream(desired)) } catch { failed(error) }
             return
         }
-        if checkNeeded, !backgrounded, listening, monitoring.filter?.pending == nil,
-           monitoring.needsRecovery(now: .now), UIApplication.shared.isProtectedDataAvailable,
+        if checkNeeded, !backgrounded, listening, monitoring.needsRecovery(now: .now), UIApplication.shared.isProtectedDataAvailable,
            library?.candidate == nil, library?.reading == false {
             checkNeeded = false
             recovering = true

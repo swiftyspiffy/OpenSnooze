@@ -20,6 +20,16 @@ Abra **Noite → … → Comparar noites** e toque em qualquer uma das datas par
 
 No iPad, uma janela ampla mantém o calendário ao lado do relatório. Use Command–Esquerda e Command–Direita para navegar entre os dias. O histórico oferece mais espaço para os gráficos, e as seções "Configurações" e "Equipamento" utilizam duas colunas quando possível. Janelas menores retornam a uma única ordem de leitura. Para ter o mesmo histórico em ambos os dispositivos, ative a sincronização próxima ou transfira um backup JSON do OpenSnooze. Cada dispositivo mantém sua própria cópia.
 
+**Ajustes → Personalizar noite → Só os números**
+
+Mostra uso, eventos e vazamento. Suas conquistas ficam no histórico. **Restaurar meu layout**
+
+Toque em **Eventos / hora** para ver a contagem por tipo ou em **Fuga de ar** para ver o gráfico em torno do maior valor. Em **Detalhes da noite**, veja a média e os extremos das amostras de pressão disponíveis.
+
+**Explorar gráficos → Compartilhar gráfico** · **Histórico → Compartilhar gráfico**
+
+Só esta imagem será compartilhada. Datas, nomes dos aparelhos e notas ficam de fora.
+
 <a name="opensnooze-estimate"></a>
 
 ## Estimativa do OpenSnooze
@@ -45,6 +55,9 @@ Na tela "Noite" e no histórico, o círculo se preenche proporcionalmente à pon
 - **Equipamento → Registo de equipamentos e peças de reposição** Registra o primeiro uso e as substituições de peças pela máquina. Insira a data exibida no primeiro relatório referente a essa peça. O indicador de uso contabiliza todos os minutos registrados naquela máquina a partir da última substituição, incluindo noites parciais. Expanda a seção da peça e toque em uma data para comparar até 14 noites de terapia completas antes e depois dela. A data de alteração é considerada como "após". Você também pode comparar qualquer data do histórico.
 - Expanda a seção e toque em **Reservas e objetivo de utilização** para contabilizar as peças extras que você possui. Escolha **Notificar quando baixa** para definir um lembrete no nível desejado. Ao registrar uma substituição, deixe **Tome uma das minhas peças de reposição** marcado se você utilizou uma peça extra. Inserir a mesma data duas vezes utiliza apenas uma peça extra.
 - O registro de uso e o histórico de equipamentos permanecem neste dispositivo em um arquivo protegido, excluído de backups, exportações de relatórios, feedback e sincronização com outros dispositivos. Excluir todos os relatórios remove tanto o registro de uso quanto o histórico de equipamentos. Excluir um equipamento remove seus componentes, mas mantém as entradas do registro de uso que foram compartilhadas.
+
+- **Diário do sono → Nome da máscara** · **Equipamento → Comparar máscaras** Indique a máscara usada em cada entrada do diário. Só contam as noites completas e sem conflitos neste histórico. Diferenças não comprovam uma causa.
+- **Histórico → Jornal & comparações → Descanso e terapia** Compare as médias dos últimos 90 dias do relatório por avaliação matinal. Só contam as noites completas e avaliadas. Diferenças não comprovam uma causa. **Incluir sono do app Saúde da Apple**
 
 <a name="bedside-mode"></a>
 

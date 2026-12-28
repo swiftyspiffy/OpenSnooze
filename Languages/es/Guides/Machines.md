@@ -79,6 +79,14 @@ Guardar agrega o actualiza una fecha en el informe actual del panel de control d
 
 Para obtener más detalles, utilice **Importar desde Archivos** con el archivo [airmini-sync](https://github.com/adityachandak287/airmini-sync) sleep_data.json. OpenSnooze agrupa las sesiones de uso de la mascarilla completadas según la hora de inicio, desde el mediodía local hasta el mediodía siguiente. Calcula los eventos por hora a partir de los inicios registrados de apnea e hipopnea, y el tiempo transcurrido en esas sesiones. La estadística de fugas utiliza el percentil 95 de las muestras disponibles de un minuto. La presión, la fuga y los eventos respiratorios se muestran cuando están disponibles. No hay alertas de sesión en tiempo real para AirMini.
 
+<a name="experimental-usage-log"></a>
+
+### Importar registro de uso
+
+Experimental. Elige un archivo de texto guardado de los comentarios de AirMini. Revisa las fechas y horas antes de guardar. Se omiten las fechas ya registradas en AirMini. El archivo puede contener números de serie y se lee en el dispositivo. Admite hasta 30 fechas. Solo se ha probado con datos simulados.
+
+`2026-12-12 Usage: 6h 15m`
+
 <a name="multiple-machines"></a>
 
 ## Múltiples dispositivos

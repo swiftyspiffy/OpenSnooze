@@ -68,11 +68,17 @@ Per inserire un solo numero, utilizzare **Ottenere le ultime misure notturne** i
 
 La sezione relativa alla terapia deve registrare gli orari di inizio e fine. Un totale giornaliero da solo non può indicare quando la maschera era in uso. Se non vengono visualizzati alcun dato, verificare la data e l'accesso ai dati del sonno nelle impostazioni di Salute su questo dispositivo. [Sincronizzazione vicina](Devices.md#sync-iphone--ipad) lascia copie dei dati di Apple Health sul dispositivo originale.
 
+## Obiettivo settimanale
+
+**Cronologia → Obiettivo settimanale** Scegli la durata e il numero di notti per i sette giorni che terminano nella data selezionata. Le notti mancanti, parziali, stimate o sovrapposte restano indeterminate. Punteggio e obiettivo del PDF restano invariati.
+
 <a name="missing-night"></a>
 
 ## Notte mancante
 
 In **Impostazioni → Notifiche → Rapporto mancante**, selezionare un'ora successiva al normale orario di risveglio. Toccare il promemoria per verificare la connessione. La verifica utilizza la data di ieri e aggiorna i promemoria per la settimana successiva ogni volta che si apre l'app.
+
+Se manca un rapporto, confronta **Ultimo controllo** e **Ultima notte salvata** per il dispositivo previsto. Tocca **Verifica di nuovo** per riprovare.
 
 <img src="Images/missing.png" width="384" alt="L&#x27;ultimo contatto è avvenuto oggi, ma la sincronizzazione più recente risale a ieri. Consultare la sezione &quot;Leggi gli ultimi 14 giorni&quot; sullo schermo di AirSense.">
 
@@ -95,6 +101,8 @@ Per altri dispositivi, consultare [Verificare il metodo di importazione](Machine
 4. Toccate **Condividi PDF** e scegliete **Salvare nei file** oppure un destinatario affidabile.
 
 La prima pagina mostra medie, grafici sull'utilizzo e grafici degli eventi. Le pagine successive mostrano i dati per ogni giorno specifico, con un asterisco accanto alle notti in cui l'utilizzo non è stato completo. Il documento PDF contiene informazioni personali. Si tratta di un riepilogo indipendente. Se è necessario un rapporto di conformità ufficiale, verificate quali formati sono accettati dal destinatario.
+
+**Cronologia → Report → Unisci tutti i dispositivi nel PDF** Include nomi di tutti i dispositivi, uso e date mancanti. Se gli orari mancano o si sovrappongono, si usa la registrazione più lunga. Un dato mancante è diverso da uno zero registrato.
 
 <a name="backup-and-restore"></a>
 

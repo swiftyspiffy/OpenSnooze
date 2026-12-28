@@ -20,6 +20,16 @@ Abra **Noche → … → Comparar noches** y toque cualquiera de las fechas para
 
 En el iPad, una ventana amplia mantiene el calendario junto al informe. Utilice las teclas Comando + Flecha Izquierda y Comando + Flecha Derecha para navegar entre las noches. La sección "Historial" proporciona más espacio para los gráficos, y las secciones "Configuración" y "Equipo" utilizan dos columnas cuando es posible. Las ventanas más pequeñas vuelven a mostrar la información en un solo orden. Para tener el mismo historial en ambos dispositivos, active la sincronización cercana o transfiera una copia de seguridad JSON de OpenSnooze. Cada dispositivo mantiene su propia copia.
 
+**Ajustes → Personalizar noche → Solo los números**
+
+Muestra el uso, los eventos y las fugas. Los logros siguen en Historial. **Restaurar mi diseño**
+
+Toca **Eventos / hora** para ver el recuento por tipo o **Fuga de aire** para ver la gráfica en torno al valor más alto. En **Detalles de la noche** se muestran la media y el intervalo de las muestras de presión disponibles.
+
+**Explorar gráficos → Compartir gráfico** · **Historial → Compartir gráfico**
+
+Solo se compartirá esta imagen. Se excluyen las fechas, los nombres de los equipos y las notas.
+
 <a name="opensnooze-estimate"></a>
 
 ## Estimación de OpenSnooze
@@ -45,6 +55,9 @@ En la pantalla de "Noche" y en la sección de "Historial", el anillo se llena pr
 - **Equipo → Registro de equipos y piezas de repuesto** Registra el primer uso y los reemplazos de la máquina. Introduzca la fecha que aparece en el primer informe de esa pieza. El contador de uso registra todos los minutos utilizados en esa máquina desde el último reemplazo, incluyendo las noches incompletas. Expanda la información de la pieza y toque una fecha para comparar hasta 14 noches de terapia completas antes y después de ella. La fecha de cambio se considera como "después". También puede comparar cualquier fecha del historial.
 - Para ampliar una sección, toque **Ahorros y objetivo de uso** para contar las piezas adicionales que tenga disponibles. Elija **Notificar cuando sea bajo** para configurar un recordatorio en el nivel que desee. Al registrar un repuesto, deje **Tome uno de mis repuestos** activado si utilizó uno. Ingresar la misma fecha dos veces utiliza solo un repuesto.
 - El registro de uso y el registro de equipos se almacenan en este dispositivo en un archivo protegido, excluido de las copias de seguridad, las exportaciones de informes, los comentarios y la sincronización con otros dispositivos. Eliminar todos los informes borra ambos registros. Eliminar una máquina elimina sus componentes, pero conserva las entradas del registro compartido.
+
+- **Diario del sueño → Nombre de la mascarilla** · **Equipo → Comparar mascarillas** Indica la mascarilla en cada entrada del diario. Solo cuentan las noches completas sin conflictos de este historial. Las diferencias no demuestran causalidad.
+- **Historial → Diarios y comparaciones → Descanso y terapia** Compara los promedios según tu valoración matinal de los últimos 90 días del informe. Solo se incluyen noches completas valoradas. Las diferencias no demuestran causalidad. **Incluir sueño de Salud de Apple**
 
 <a name="bedside-mode"></a>
 

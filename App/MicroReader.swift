@@ -70,11 +70,13 @@ import UIKit
         }
     }
 
-    func checkWhileActive() {
+    var connected: Bool { selected?.state == .connected && !waiting && !reconnect }
+
+    func checkWhileActive(force: Bool = false) {
         guard monitored != nil, !busy else { return }
         if retry != nil { waitForMicro(); return }
         guard !waiting, let selected, selected.state == .connected,
-              timing.shouldRead(at: .now, foreground: true) else { return }
+              force || timing.shouldRead(at: .now, foreground: true) else { return }
         // The UART expects one command per connection, even when the link
         // stayed up throughout therapy.
         busy = true

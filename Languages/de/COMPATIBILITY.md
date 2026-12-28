@@ -29,6 +29,8 @@ Die Zusammenfassungen für das AirSense 11-Gerät enthalten Informationen zur Nu
 
 ### ResMed AirMini
 
+[Nutzungsprotokoll importieren](Guides/Machines.md#experimental-usage-log) Die Datei kann Seriennummern enthalten. Sie wird lokal gelesen. Bis zu 30 Tage werden unterstützt. Bislang nur mit Beispieldaten getestet.
+
 [Importieren Sie einen Screenshot des englischen Dashboards](Guides/Machines.md#airmini), geben Sie die Werte selbst ein oder verwenden Sie eine "airmini-sync" JSON-Datei. Auf iPhone und iPad können Sie nach der Therapie versuchsweise Daten vom AirMini über Bluetooth auslesen, wenn iOS den Zugriff erlaubt. Es gibt keine Live-Daten.
 
 ### HMS-CPAP und CpapDash

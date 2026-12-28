@@ -68,11 +68,17 @@ Yhden numeron käyttämiseksi Apple Shortcuts -sovelluksessa, valitse **Saat vii
 
 Hoidon aikataulussa on tärkeää tallentaa sekä aloitus- että lopetusajat. Pelkkä vuorokausimäärä ei kerro, milloin maski oli käytössä. Jos vaiheita ei näy, tarkista päivämäärä ja unen seuranta-asetukset Health-sovelluksessa tässä laitteessa. [Lähiympäristö synkronointi](Devices.md#sync-iphone--ipad) jättää Apple Health -tiedot alkuperäiseen laitteeseen.
 
+## Viikkotavoite
+
+**Historia → Viikkotavoite** Valitse kesto ja öiden määrä seitsemän päivän jaksolle, joka päättyy valittuun päivään. Puuttuvat, osittaiset, arvioidut ja päällekkäiset yöt jäävät avoimiksi. Pisteet ja PDF-tavoite eivät muutu.
+
 <a name="missing-night"></a>
 
 ## Puuttuva yö
 
 Valitse **Asetukset → Ilmoitukset → Puuttuva raportti**-kohdasta aika, joka on normaalia herätysaikaasi myöhempi. Napauta muistutusta tarkistaaksesi yhteyden. Tarkistus käyttää edellisen päivän päivämäärää, ja seuraavan viikon muistutukset päivittyvät, kun avaat sovelluksen.
+
+Jos raportti puuttuu, vertaa odotetun laitteen tietoja **Tarkistettu viimeksi** ja **Viimeksi tallennettu yö**. Yritä uudelleen valitsemalla **Tarkista uudelleen**.
 
 <img src="Images/missing.png" width="384" alt="Viimeisin yhteys oli tänään, mutta viimeisin synkronointi oli eilen. Tarkista &quot;Lue viimeiset 14 päivää&quot; -asetus AirSense-näytöltä.">
 
@@ -95,6 +101,8 @@ Muille laitteille, katso [Tarkista tuontimenetelmä](Machines.md#getting-data-in
 4. Napauta **Jaa PDF** ja valitse **Säilytetään tiedostoihin** tai luotettava vastaanottaja.
 
 Ensimmäisellä sivulla näkyvät keskiarvot, käyttö- ja tapahtumakaaviot. Seuraavilla sivuilla on yksittäiset päivämäärät, ja osittaiset yöunet on merkitty tähdellä. PDF-tiedosto sisältää henkilökohtaisia tietoja. Se on itsenäinen yhteenveto. Jos tarvitset virallisen raportin laitteen käytöstä, tarkista, mitä vastaanottaja hyväksyy.
+
+**Historia → Raportti → Yhdistä kaikki laitteet PDF-raporttiin** Sisältää kaikkien laitteiden nimet, käytön ja puuttuvat päivät. Päällekkäisistä tai ajattomista raporteista käytetään pisintä. Puuttuva merkintä on eri asia kuin kirjattu nolla.
 
 <a name="backup-and-restore"></a>
 

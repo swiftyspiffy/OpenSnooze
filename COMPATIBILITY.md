@@ -33,7 +33,7 @@ The experimental [Bluetooth reader](Guides/Machines.md#dreamstation-2) for iPhon
 
 On iPhone and iPad, [Read over Bluetooth](Guides/Machines.md#airmini) can request up to 30 days after therapy. This experimental feature depends on iOS granting OpenSnooze access to the accessory. It does not provide live updates.
 
-On all platforms you can import up to 30 English Dashboard screenshots, enter the values yourself or use an airmini-sync JSON file.
+On all platforms you can import up to 30 English Dashboard screenshots, enter the values yourself or use an airmini-sync JSON file. The experimental [usage log importer](Guides/Machines.md#experimental-usage-log) recognizes clearly labeled dates and durations in text files. Actual feedback exports still need verification.
 
 ### HMS-CPAP and CpapDash
 

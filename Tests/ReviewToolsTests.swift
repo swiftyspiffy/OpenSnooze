@@ -186,3 +186,167 @@ private func card() -> [String: Data] {
     archive.nights[0].airflow = [FlowRecording(start: now, hz: flow.hz, gain: flow.gain, offset: flow.offset, samples: flow.samples)]
     #expect(throws: Transfer.Problem.self) { try Transfer.read(Transfer.backup(archive)) }
 }
+
+@Test func maskLogKeepsExplicitSelectionsAndExcludesPartialOrOverlappingNights() throws {
+    var book = Notebook()
+    book.supplies = [SupplyLog(machine: UUID(), part: "Mask", name: "Spare", dates: [day])]
+    book.save(JournalEntry(day: day, mask: "  Blue   "))
+    book.save(JournalEntry(day: day.advanced(1), rested: 4, mask: "Blue"))
+    book.save(JournalEntry(day: day.advanced(2), rested: 2, mask: "Blue"))
+    book.save(JournalEntry(day: day.advanced(3), mask: "Other"))
+    book.save(JournalEntry(day: day.advanced(4), mask: "  "))
+    let nights = [Night(day: day, minutes: 370), Night(day: day.advanced(1), minutes: 40, provisional: true),
+                  Night(day: day.advanced(2), minutes: 330, ambiguousUsage: true), Night(day: day.advanced(3), minutes: 250)]
+    let copy = try JSONDecoder().decode(Notebook.self, from: JSONEncoder().encode(book))
+    #expect(copy.maskNames == ["Blue", "Other", "Spare"])
+    #expect(copy.entries.count == 4)
+    #expect(copy.maskNights("Blue", in: nights) == [nights[0]])
+    #expect(copy.maskNights("Spare", in: nights).isEmpty)
+    #expect(copy.restRatings(for: [nights[0],nights[1]]) == [4])
+    #expect(copy.restRatings(for: [nights[0]]).isEmpty)
+    let old = try JSONDecoder().decode(JournalEntry.self, from: JSONEncoder().encode(JournalEntry(day: day, rested: 3)))
+    #expect(old.mask == nil && old.rested == 3)
+}
+
+@Test func restReviewUsesOnlyRatedRecentReportsAndClipsOverlappingSleep() throws {
+    let days = [-90, -89, -4, -3, -2, -1, 0].map { day.advanced($0) }
+    var book = Notebook()
+    for d in days.dropLast() { book.save(JournalEntry(day: d, rested: 4)) }
+    var nights = days.map { Night(day: $0, minutes: 370) }
+    nights[2].provisional = true
+    nights[3].ambiguousUsage = true
+    nights[4].importedScope = .pdfChart
+    nights[5].originZone = "America/Los_Angeles"
+    let report = Archive(source: "Test", created: now, zone: "GMT", nights: nights)
+    let data = RestComparison(book: book, archive: report)
+    #expect(data.rows.map(\.id) == [days[5], days[1]])
+    let row = try #require(data.rows.first)
+    let start = try #require(row.window?.interval.start)
+    #expect(start == days[5].value.addingTimeInterval(8 * 3600))
+    #expect(row.asleepMinutes([]) == nil)
+    #expect(row.asleepMinutes([DateInterval(start: start.addingTimeInterval(-600), duration: 4200),
+                               DateInterval(start: start.addingTimeInterval(1200), duration: 3600)]) == 80)
+}
+
+@Test func weeklyGoalUsesSevenReportDatesAndKeepsUnknownSeparate() {
+    let nights = [Night(day: day.advanced(-7), minutes: 490), Night(day: day.advanced(-6), minutes: 450),
+                  Night(day: day.advanced(-5), minutes: 449), Night(day: day.advanced(-4), minutes: 0),
+                  Night(day: day.advanced(-3), minutes: 480, provisional: true),
+                  Night(day: day.advanced(-2), minutes: 520, ambiguousUsage: true),
+                  Night(day: day, minutes: 480, importedScope: .pdfChart)]
+    let archive = Archive(source: "Test", created: now, zone: "GMT", nights: nights)
+    let goal = UsageProgress(weekEnding: day, archive: archive, minutes: 450, nights: 4)
+    #expect(goal.required == 4 && goal.met == 1 && goal.below == 2 && goal.unknown == 4)
+}
+
+@Test func travelAppendixUsesCombinedTotalsAndActualMachineNames() throws {
+    var book = MachineLibrary()
+    let one = Night(day: day, minutes: 240)
+    let two = Night(day: day, minutes: 310)
+    try book.add(Archive(source: "A", created: now, zone: "GMT", nights: [one, Night(day: day.advanced(2), minutes: 0)]))
+    try book.add(Archive(source: "B", created: now, zone: "GMT", nights: [two, Night(day: day.advanced(3), minutes: 20, provisional: true)]))
+    book.selected = book.machines[0].id
+    let report = try #require(TripReport(book))
+    let rows = report.rows(start: day, days: 4)
+    #expect(rows.count == 4 && rows[0].machines == ["A", "B"])
+    #expect(rows[0].usage == two.usageLabel && report.archive.nights[0].ambiguousUsage == true)
+    #expect(rows[1].machines.isEmpty && rows[1].usage == "—")
+    #expect(rows[2].usage == Measure.usage.format(0))
+    #expect(rows[1].status != rows[2].status && rows[2].status != rows[3].status)
+    #expect(book.current?.nights.first?.minutes == 240)
+}
+
+@Test func travelAppendixIncludesBothTimedSourcesWithoutDoubleCounting() throws {
+    var book = MachineLibrary()
+    for (i, name) in ["Home", "Travel"].enumerated() {
+        let start = day.value.addingTimeInterval(Double(7200 * i))
+        let night = Night(day: day, minutes: 60, timeline: [
+            Moment(kind: .maskOn, time: start), Moment(kind: .maskOff, time: start.addingTimeInterval(3600))
+        ])
+        try book.add(Archive(source: name, created: now, zone: "GMT", nights: [night]))
+    }
+    let report = try #require(TripReport(book))
+    let row = try #require(report.rows(start: day, days: 1).first)
+    #expect(row.machines == ["Home", "Travel"] && row.usage == Measure.usage.format(120))
+}
+
+@Test func privateGraphsHaveRelativeTimesAndExcludeExternalLabelsAndOutsideSamples() {
+    let start = day.value
+    let trace = Trace(name: "A private name", unit: "private ID",
+                      points: [-5, 0, 30, 300, 310].map { Trace.Point(time: start.addingTimeInterval($0), value: $0) })
+    let range = start...start.addingTimeInterval(300)
+    let excerpt = GraphExcerpt(trace: trace, range: range)
+    #expect(!excerpt.title.contains("private") && excerpt.unit.isEmpty)
+    #expect(excerpt.lines.count == 2)
+    #expect(excerpt.lines.flatMap { $0.map(\.offset) } == [0, 30, 300])
+    let history = GraphExcerpt(trend: .summary(.usage), nights: [
+        Night(day: day.advanced(-1), minutes: 250), Night(day: day.advanced(1), minutes: 310)
+    ], start: day, days: 2)
+    #expect(history.lines.first?.map(\.offset) == [1.5])
+    let marks = GraphExcerpt(events: [Moment(kind: .hypopnea, time: start), Moment(kind: .maskOn, time: now)], range: range)
+    #expect(marks.lines.first?.map(\.value) == [1])
+}
+
+@Test func eventCountsStaySeparateFromRatesAndPeakLeakMatchesTheType() throws {
+    let values = [2.0, 7.0, 3.0].map { Trace.Point(time: now.addingTimeInterval($0), value: $0) }
+    let pressure = Trace(name: "Pressure", unit: "cmH₂O", points: values, sampleSeconds: 120)
+    var night = Night(day: day, minutes: 300, ahi: 1.2, timeline: [
+        Moment(kind: .maskOn, time: now), Moment(kind: .centralApnea, time: now),
+        Moment(kind: .centralApnea, time: now), Moment(kind: .hypopnea, time: now)
+    ], traces: [Trace(name: "Total leak", unit: "L/min", points: values), pressure])
+    #expect(night.markedEvents.map(\.count) == [2, 1])
+    #expect(night.peakLeak == nil && night.ahi == 1.2)
+    night.totalLeak = true
+    #expect(night.peakLeak?.point.value == 7)
+    let stats = try #require(pressure.sampledPressure)
+    #expect(stats.average == 4 && stats.low == 2 && stats.high == 7)
+    #expect(night.traces?.first?.sampledPressure == nil)
+}
+
+@Test func simpleNightPresetHidesScoresWithoutDiscardingTheOriginalLayout() throws {
+    var original = DashboardLayout()
+    original.pin(.details)
+    let snapshot = try JSONEncoder().encode(original)
+    #expect(DashboardLayout.essentials.visible == [.usage, .events, .seal])
+    #expect(DashboardLayout.load(snapshot) == original)
+    #expect(try DashboardLayout.load(JSONEncoder().encode(DashboardLayout.essentials)) == .essentials)
+}
+
+@Test func experimentalMiniTextRequiresExplicitUsageAndDiscardsDiagnosticData() throws {
+    let text = """
+    AirMini SN 123456
+    2024-12-27T06:50:01 - RPC OUT 12
+    2024-12-27 Usage 7:00
+    2024-12-28 Usage hours: 6h 25m
+    2024-12-29, Therapy time: 7.5 hours
+    2024-12-29, Therapy time: 7.5 hours
+    2024-12-30 Usage 405 minutes
+    2024-12-31 08:12
+    2025-01-01 Usage: 6:45
+    """
+    let result = try AirMiniDashboard.usageRows(Data(text.utf8), today: day, excluding: [day.advanced(-4)])
+    let report = try AirMiniDashboard.batch(result, zone: .gmt, now: now)
+    #expect(report.nights.map(\.minutes) == [385, 450, 405])
+    #expect(report.nights.allSatisfy { $0.score == nil && $0.ahi == nil && $0.timeline == nil })
+    #expect(!String(decoding: try Transfer.backup(report), as: UTF8.self).contains("123456"))
+    for bad in ["2024-12-31T10:47:59 Usage: 7:00", "2024-12-31 Usage: 6:90", "2024-12-31 Usage: 3", "2024-12-31 Usage: 2:5",
+                "2024-12-31 Usage: 5:00\n2024-12-31 Usage: 7:00"] {
+        #expect(throws: Transfer.Problem.self) { try AirMiniDashboard.usageRows(Data(bad.utf8), today: day, excluding: []) }
+    }
+}
+
+@Test func manualRecoveryBypassesOnlyTheIdleCheckDelay() {
+    var monitor = AirSenseMonitor()
+    monitor.observe(false, continuous: false, now: now)
+    #expect(!monitor.needsRecovery(now: now, requested: true))
+    monitor.setAutomatic(true)
+    monitor.lastCheck = now
+    #expect(!monitor.needsRecovery(now: now))
+    #expect(monitor.needsRecovery(now: now, requested: true))
+    monitor.observe(true, continuous: true, now: now)
+    #expect(!monitor.needsRecovery(now: now, requested: true))
+    let stop = now.addingTimeInterval(3600)
+    monitor.observe(false, continuous: true, now: stop)
+    #expect(monitor.pending != nil)
+    #expect(!monitor.needsRecovery(now: stop, requested: true))
+}

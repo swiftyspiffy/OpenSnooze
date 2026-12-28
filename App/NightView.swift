@@ -164,10 +164,13 @@ struct Dashboard: View {
             if let latest = archive.latestUsable, latest.day != selected.day {
                 Button("Latest", systemImage: "arrow.right.to.line") { select(latest) }
                     .frame(maxWidth: .infinity, alignment: .trailing)
-            } else if !archive.isSample, reportBook == nil {
-                missingNight(at: now)
             }
-            if showGreeting, (5..<15).contains(hour), selected.day == today || selected.day == today.advanced(-1),
+            if !archive.isSample {
+                if reportBook == nil, archive.latestUsable?.day == selected.day, let machine = missingMachine(at: now) {
+                    MissingNightCard(library: library, machine: machine)
+                } else { machineActions }
+            }
+            if showGreeting, DashboardLayout.load(stored) != .essentials, (5..<15).contains(hour), selected.day == today || selected.day == today.advanced(-1),
                selected.day == archive.latestForAlert?.day || (archive.isSample && selected.day == archive.nights.last?.day),
                selected.provisional != true, selected.minutes > 0 {
                 SunriseGreeting(night: selected, previous: previous, hour: hour)
@@ -186,7 +189,6 @@ struct Dashboard: View {
                 TimelineView(.everyMinute) { tick in
                     header(at: tick.date, canPin: canPin, hasRail: hasRail)
                 }
-                if !archive.isSample { machineActions }
                 let summary = mode == .rows && leading.count <= 2 && !size.isAccessibilitySize
                     ? AnyLayout(HStackLayout(alignment: .top, spacing: 14))
                     : AnyLayout(VStackLayout(spacing: 14))
@@ -282,38 +284,20 @@ struct Dashboard: View {
                    let cursor, let traces = selected.traces {
                     AtTime(traces: traces, time: cursor, zone: zone) { self.cursor = nil }
                 } else {
-                    Breakdown(night: selected, archive: archive, previous: previous, cards: group)
+                    Breakdown(night: selected, archive: archive, previous: previous, cards: group, showPoints: !DashboardLayout.load(stored).hidden.contains(.score))
                 }
             }
         }
     }
 
-    @ViewBuilder private func missingNight(at now: Date) -> some View {
+    private func missingMachine(at now: Date) -> MachineProfile? {
         let settings = NotificationSettings.shared
         let minute = settings.isOn(.missing) ? settings.rule(.missing).minute : 8 * 60
-        if !library.choosingMachine, let machine = library.recoveryMachine, library.airSense.state.active != true,
-           !library.airSense.readingAutomatically || (library.machineArea != nil && library.machineRoute.airSense == nil),
-           archive.missingLastNight(now: now, after: minute, recorded: library.recordedDays, localZone: .current) {
-            VStack(alignment: .leading, spacing: 8) {
-                Label("Missing report", systemImage: "calendar.badge.exclamationmark").font(.headline)
-                if machine.pairing != nil, machine.pairing == library.airSense.historyID {
-                    LabeledContent("Last sync", value: library.airSense.latestSync?.formatted(date: .abbreviated, time: .shortened) ?? "—")
-                        .font(.subheadline)
-                } else if let last = machine.archive.nights.last(where: { $0.minutes > 0 }) {
-                    LabeledContent("Last night", value: last.day.label).font(.subheadline)
-                }
-                Button { library.recoverReport(from: machine) } label: {
-                    Label(machine.name, systemImage: "arrow.triangle.2.circlepath")
-                }.primaryAction()
-                if library.book.machines.count > 1 {
-                    Menu("Using another machine?") {
-                        ForEach(library.book.machines) { other in
-                            Button { library.recoverReport(from: other) } label: { MachineBadge(machine: other) }
-                        }
-                    }
-                }
-            }.panel()
-        }
+        guard !library.choosingMachine, let machine = library.recoveryMachine,
+              library.airSense.state.active != true,
+              archive.missingLastNight(now: now, after: minute, recorded: library.recordedDays, localZone: .current)
+        else { return nil }
+        return machine
     }
 
     @ViewBuilder private var machineActions: some View {
@@ -508,17 +492,25 @@ private struct Breakdown: View {
     let archive: Archive
     let previous: Night?
     let cards: [NightCard]
+    let showPoints: Bool
     @AppStorage("comfortable") private var comfortable = false
     @Environment(\.dynamicTypeSize) private var size
 
+    @Environment(\.horizontalSizeClass) private var width
+    private var columns: Int {
+        if comfortable || size.isAccessibilitySize || cards.count == 1 { return 1 }
+        if cards.count == 3 { return width == .regular ? 3 : 1 }
+        return 2
+    }
+
     var body: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: comfortable || size.isAccessibilitySize || cards.count == 1 ? 1 : 2), spacing: 12) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: columns), spacing: 12) {
             ForEach(cards) { card in
                 switch card {
                 case .usage: tile(.summary(.usage), String(localized: "Usage"), "clock.fill", .lagoon, night.usagePoints, 70)
                 case .seal:
                     tile(night.totalLeak == true ? .totalLeak : .summary(.leak),
-                         night.sealPoints != nil ? String(localized: "Mask seal") : night.leakLabel, "wind", .chartIndigo, night.sealPoints, 20)
+                         showPoints && night.sealPoints != nil ? String(localized: "Mask seal") : night.leakLabel, "wind", .chartIndigo, night.sealPoints, 20)
                 case .events: tile(.summary(.events), String(localized: "Events / hour"), "waveform.path.ecg", .chartRose, night.eventPoints, 5)
                 case .mask:
                     if night.pairs == nil, Trend.sessions.value(night) != nil {
@@ -557,7 +549,7 @@ private struct Breakdown: View {
                     reading
                 }
                 ChangeLabel(trend: trend, night: night, previous: previous).foregroundStyle(strong ? Color.primary : Color.detailText)
-                if let points {
+                if showPoints, let points {
                     HStack(spacing: 9) {
                         ProgressView(value: Double(points), total: Double(maximum)).tint(tint).accessibilityHidden(true)
                         Text("\(points)/\(maximum)").font(.caption.monospacedDigit()).foregroundStyle(strong ? Color.primary : Color.detailText)
@@ -713,5 +705,66 @@ private struct EventList: View {
         .fitVerticalScroll()
         .navigationTitle("Events").navigationBarTitleDisplayMode(.inline)
         .helpTools(.events)
+    }
+}
+
+private struct MissingNightCard: View {
+    let library: Library
+    let machine: MachineProfile
+
+    var body: some View {
+        let air = library.airSense
+        let paired = machine.pairing != nil && machine.pairing == air.historyID
+        let micro = library.syncMicro ? library.microMonitor : library.micro
+        let watching = machine.id == library.nightMicro &&
+            (library.syncMicro ? micro.monitored?.machine == machine.id : library.reconnectMicro && library.microDevice(for: machine.id) != nil)
+        let busy = (paired && air.phase == .reading) || (watching && micro.busy)
+        let check = library.microCheck.flatMap { $0.machine == machine.id ? $0 : nil }
+        VStack(alignment: .leading, spacing: 9) {
+            Label(machine.name, systemImage: "calendar.badge.exclamationmark").font(.headline)
+            if busy {
+                ProgressView("Reading nights")
+            } else if paired {
+                if air.waitingForBluetooth { Text("Bluetooth is off") }
+                else if air.waitingForNight { Text("Waiting for the completed report") }
+                else if air.phase == .connected && air.lastCheck == nil { Text("Connected") }
+                else if air.phase == .connected { Text("Connected · No new report") }
+                else if air.phase == .connecting { Text("Reconnecting") }
+                else { Text("Missing report") }
+            } else if watching, micro.issue != nil {
+                Text(micro.status)
+            } else if check?.result == .failed {
+                Text("Couldn’t save your changes. Unlock this device and try again.")
+            } else if check?.result == .staged {
+                Text("Waiting to save")
+            } else if watching && micro.waiting {
+                Text("Reconnecting")
+            } else if watching && micro.connected && check == nil {
+                Text("Connected")
+            } else if watching && micro.connected {
+                Text("Connected · No new report")
+            } else if check?.result == .unchanged {
+                Text("No new report")
+            } else { Text("Missing report") }
+            if let date = paired ? air.lastCheck : check?.date {
+                LabeledContent("Last checked", value: date.formatted(date: .abbreviated, time: .shortened))
+                    .font(.subheadline)
+            }
+            if let last = AirSenseSummary.nightly(machine.archive).nights.last(where: { $0.hasRecordedUsage && $0.provisional != true }) {
+                LabeledContent("Last saved night", value: last.day.label).font(.subheadline)
+            }
+            if !busy {
+                Button("Check again", systemImage: "arrow.triangle.2.circlepath") {
+                    library.retryNight(from: machine)
+                }.primaryAction()
+                if library.book.machines.count > 1 {
+                    Menu("Using another machine?") {
+                        ForEach(library.book.machines) { other in
+                            Button { library.retryNight(from: other) } label: { MachineBadge(machine: other) }
+                        }
+                    }
+                }
+            }
+        }.panel()
     }
 }

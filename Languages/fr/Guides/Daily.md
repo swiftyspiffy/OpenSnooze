@@ -68,11 +68,17 @@ Pour spécifier un seul nombre, utilisez **Obtenez les dernières mesures noctur
 
 La ligne de traitement doit enregistrer les heures de début et de fin. Un total journalier seul ne permet pas de savoir quand le masque a été utilisé. Si aucun stade n'apparaît, vérifiez la date et les paramètres d'accès au sommeil dans l'application Santé de cet appareil. [Synchronisation proche](Devices.md#sync-iphone--ipad) conserve les données de l'application Santé sur l'appareil d'origine.
 
+## Objectif hebdomadaire
+
+**Historique → Objectif hebdomadaire** Choisissez la durée et le nombre de nuits pour la période de sept jours qui se termine à la date sélectionnée. Les nuits manquantes, partielles, estimées ou superposées restent indéterminées. Votre score et l’objectif du PDF ne changent pas.
+
 <a name="missing-night"></a>
 
 ## Nuit manquée
 
 Dans **Réglages → Notifications → Rapport manquant**, choisissez une heure qui se situe après votre heure de réveil habituelle. Appuyez sur le rappel pour vérifier la connexion. La vérification utilise la date d'hier et actualise les rappels de la semaine suivante lorsque vous ouvrez l'application.
+
+Si un rapport manque, comparez **Dernière vérification** et **Dernière nuit enregistrée** pour l’appareil attendu. Touchez **Vérifier à nouveau** pour réessayer.
 
 <img src="Images/missing.png" width="384" alt="Le dernier contact a eu lieu aujourd&#x27;hui, mais la dernière synchronisation date d&#x27;hier. Consultez l&#x27;écran AirSense et recherchez l&#x27;option &quot;Afficher les 14 derniers jours&quot;.">
 
@@ -95,6 +101,8 @@ Pour d'autres appareils, consultez [Vérifiez la méthode d'importation](Machine
 4. Appuyez sur **Partager le PDF** et choisissez **Enregistrer dans les fichiers** ou un destinataire de confiance.
 
 La première page affiche les moyennes, les données d'utilisation et des graphiques des événements. Les pages suivantes présentent les données pour chaque jour, avec un astérisque indiquant les nuits incomplètes. Ce document PDF contient des informations personnelles. Il s'agit d'un résumé indépendant. Si vous avez besoin d'un rapport de conformité officiel, vérifiez ce que le destinataire accepte.
+
+**Historique → Rapport → Regrouper tous les appareils dans le PDF** Inclut tous les noms des appareils, l’utilisation et les dates manquantes. En cas de chevauchement ou d’horaires manquants, la durée la plus longue est retenue. Une donnée manquante est différente d’un zéro enregistré.
 
 <a name="backup-and-restore"></a>
 

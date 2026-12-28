@@ -20,6 +20,16 @@ Aprire **Notte → … → Confronta notti** e toccare una delle date per modifi
 
 Su iPad, una finestra ampia mantiene il calendario accanto al rapporto. Utilizzate i tasti Comando + Freccia Sinistra e Comando + Freccia Destra per navigare tra le notti. La sezione "Cronologia" offre più spazio ai grafici, mentre le sezioni "Impostazioni" e "Dispositivi" utilizzano due colonne quando possibile. Le finestre più piccole ritornano a una visualizzazione sequenziale. Per avere la stessa cronologia su entrambi i dispositivi, attivate la sincronizzazione locale o trasferite un backup JSON di OpenSnooze. Ogni dispositivo conserva una copia separata.
 
+**Impostazioni → Personalizza la notte → Solo numeri**
+
+Mostra uso, eventi e perdite. I traguardi restano nella cronologia. **Ripristina il mio layout**
+
+Tocca **Eventi / ora** per il conteggio per tipo o **Perdita d’aria** per il grafico intorno al valore massimo. In **Dettagli della notte** trovi la media e gli estremi dei campioni di pressione disponibili.
+
+**Esplora grafici → Condividi grafico** · **Cronologia → Condividi grafico**
+
+Verrà condivisa solo questa immagine. Date, nomi dei dispositivi e note sono esclusi.
+
 <a name="opensnooze-estimate"></a>
 
 ## Stima di OpenSnooze
@@ -45,6 +55,9 @@ Nella schermata "Notte" e nella sezione "Storico", l'anello si riempie in propor
 - **Attrezzatura → Registrazione e ricambi di attrezzature** Registra la prima volta che viene utilizzata una macchina e le relative sostituzioni. Inserire la data indicata nel primo rapporto relativo a quella specifica macchina. "Utilizzo" conta tutti i minuti registrati da quella macchina a partire dall'ultima sostituzione, includendo anche le notti parziali. Espandere la sezione relativa alla macchina e toccare una data per confrontare fino a 14 notti di terapia completate prima e dopo quella data. La data di cambio viene considerata come "dopo". È inoltre possibile confrontare qualsiasi data presente nella sezione "Cronologia".
 - Per visualizzare una sezione in dettaglio, espandila e tocca **Risparmi e obiettivo di utilizzo** per contare i pezzi di ricambio disponibili. Seleziona **Avvisare quando è basso** per impostare un promemoria al livello desiderato. Quando registri una sostituzione, lascia **Prendi una delle mie riserve** selezionato se hai utilizzato un pezzo di ricambio. Inserire la stessa data due volte utilizza solo un pezzo di ricambio.
 - Il registro delle terapie e l'elenco delle apparecchiature rimangono memorizzati in questo dispositivo in un file protetto, escluso dai backup, dalle esportazioni dei report, dai feedback e dalla sincronizzazione con altri dispositivi. Eliminare tutti i report cancella anche il registro delle terapie. Eliminare una singola macchina rimuove i relativi componenti, ma mantiene le voci del registro delle terapie condivise.
+
+- **Diario del sonno → Nome maschera** · **Attrezzatura → Confronta maschere** Indica nel diario la maschera usata ogni notte. Contano solo le notti complete e senza conflitti in questa cronologia. Le differenze non dimostrano un nesso causale.
+- **Cronologia → Giornali e confronti → Riposo e terapia** Confronta le medie degli ultimi 90 giorni del report per valutazione mattutina. Contano solo le notti complete con valutazione. Le differenze non dimostrano un nesso causale. **Includi sonno da Salute di Apple**
 
 <a name="bedside-mode"></a>
 

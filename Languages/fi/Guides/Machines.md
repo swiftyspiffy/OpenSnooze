@@ -79,6 +79,14 @@ Tallenna-toiminto lisää tai päivittää yhden päivämäärän nykyisessä Ai
 
 Lisätietoja varten, käytä **Tuo Tiedostoista** -dokumenttia yhdessä [airmini-sync](https://github.com/adityachandak287/airmini-sync) sleep_data.json -tiedoston kanssa. OpenSnooze-sovellus ryhmittelee maskin käyttöjaksoja aloitusajan mukaan, paikallisen keskipäivän ja keskipäivän välillä. Se laskee tapahtumia tunnissa tallennettujen apnea- ja hypopnea-jaksojen päättymisten ja niiden keston perusteella. Vuototilastot perustuvat saatavilla olevien yhden minuutin otosten 95. prosenttilukuun. Paine, vuoto ja hengitystapahtumat näkyvät, kun tietoja on saatavilla. AirMini-laitteelle ei ole reaaliaikaisia istuntoilmoituksia.
 
+<a name="experimental-usage-log"></a>
+
+### Tuo käyttöloki
+
+Kokeellinen. Valitse AirMinin palautteesta tallennettu tekstitiedosto. Tarkista päivämäärät ja tunnit ennen tallennusta. Aiemmin tallennetut AirMini-päivät ohitetaan. Tiedosto voi sisältää sarjanumeroita. Se luetaan paikallisesti. Enintään 30 päivää. Toimintoa on testattu vain keinotekoisilla tiedoilla.
+
+`2026-12-12 Usage: 6h 15m`
+
 <a name="multiple-machines"></a>
 
 ## Useita laitteita

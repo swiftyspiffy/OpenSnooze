@@ -38,6 +38,18 @@ private struct NightReadings: View {
                 Text(night.day.label).font(.headline)
             }
             if let traces = night.traces, !traces.isEmpty {
+                ForEach(traces) { trace in
+                    if let stats = trace.sampledPressure {
+                        Section(trace.name.localizedLabel) {
+                            let metric = Trend.signal(trace.name, trace.unit)
+                            LabeledContent("Sample mean", value: metric.format(stats.average))
+                            LabeledContent("Sample range", value: metric.format(stats.low) + " – " + metric.format(stats.high))
+                            if let interval = trace.sampleSeconds {
+                                Text("Recorded every \(interval) seconds").font(.caption).foregroundStyle(Color.detailText)
+                            }
+                        }
+                    }
+                }
                 Section {
                     Signals(traces: traces, zone: zone, signal: $signal, focus: $focus, short: false)
                         .listRowInsets(EdgeInsets())
@@ -135,7 +147,7 @@ struct NightDetailsSummary: View {
     }
 }
 
-private struct NightReadingRow: View {
+struct NightReadingRow: View {
     let title: String
     let reading: Reading
 

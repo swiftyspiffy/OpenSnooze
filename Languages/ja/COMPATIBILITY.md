@@ -29,6 +29,8 @@ AirSense 11 の概要には、利用状況、マスクの交換間隔、圧力�
 
 ### ResMed AirMini
 
+[使用ログを読み込む](Guides/Machines.md#experimental-usage-log) ファイルにはシリアル番号が含まれる場合があります。端末上で最大30日分を読み取ります。テストには模擬データのみを使用しています。
+
 [英語のダッシュボード画面のスクリーンショットをインポートします](Guides/Machines.md#airmini) で、値を手動で入力するか、airmini-sync の JSON ファイルを使用してください。 iPhoneとiPadでは、iOSがアクセスを許可した場合、治療後にAirMiniからBluetoothで記録を読み込む試験機能を利用できます。リアルタイムのデータには対応していません。
 
 ### HMS-CPAP および CpapDash

@@ -31,6 +31,14 @@ struct AirMiniView: View {
     @State private var index = 0
     @State private var processed = 0
     @State private var draft: AirMiniDashboard = .init()
+    @Environment(Library.self) private var library
+    @State private var pickingLog = false
+    @State private var logURL: URL?
+    @State private var fromLog = false
+    private var savedMiniDays: Set<Day> {
+        Set(library.book.machines.filter { $0.archive.source.hasPrefix("AirMini") }
+            .flatMap { $0.archive.nights.map(\.day) })
+    }
     @State private var checking = false
     @State private var problem: String?
     @State private var pointsExpanded = false
@@ -78,6 +86,14 @@ struct AirMiniView: View {
                 } footer: {
                     Text("English screenshots are read on this device. OpenSnooze doesn’t keep the picture or change your pairing. For an airmini-sync JSON export, use Import from Files.")
                 }
+                if batch == 0 {
+                    Section {
+                        Button("Import usage log", systemImage: "doc.text") { pickingLog = true }
+                            .disabled(logURL != nil)
+                    } footer: {
+                        Text("Experimental. Choose a saved AirMini feedback text file. Review dates and hours before saving. Existing AirMini dates are skipped.")
+                    }
+                }
                 #if DEBUG
                 Section {
                     NavigationLink {
@@ -101,6 +117,36 @@ struct AirMiniView: View {
         }
         .fitVerticalScroll()
         .scrollDismissesKeyboard(.interactively)
+        .disabled(logURL != nil)
+        .fileImporter(isPresented: $pickingLog, allowedContentTypes: [.plainText, .log]) { result in
+            if case .success(let url) = result { logURL = url }
+        }
+        .task(id: logURL) {
+            guard let url = logURL else { return }
+            let date = today, existing = savedMiniDays
+            defer { logURL = nil }
+            let rows = try? await Task.detached(priority: .userInitiated) {
+                let access = url.startAccessingSecurityScopedResource()
+                defer { if access { url.stopAccessingSecurityScopedResource() } }
+                guard url.isFileURL, try url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true
+                else { throw Transfer.Problem.invalid }
+                let file = try FileHandle(forReadingFrom: url)
+                defer { try? file.close() }
+                let data = try file.read(upToCount: 8 * 1024 * 1024 + 1) ?? Data()
+                return try AirMiniDashboard.usageRows(data, today: date, excluding: existing)
+            }.value
+            guard !Task.isCancelled else { return }
+            guard let rows, let first = rows.first else {
+                problem = String(localized: "No new, unambiguous usage dates found. Try screenshots instead.")
+                return
+            }
+            problem = nil
+            entries = rows
+            draft = first
+            index = 0
+            fromLog = true
+            checking = true
+        }
         .helpTools(.airMini, issue: problem == nil ? nil : .format, placement: .topBarLeading)
         .diagnosticSheet(isPresented: $choosingDay) {
             NavigationStack {
@@ -175,7 +221,7 @@ struct AirMiniView: View {
 
     @ViewBuilder private var review: some View {
         if !entries.isEmpty {
-            Section("Screenshots") {
+            Section(fromLog ? String(localized: "Usage") : String(localized: "Screenshots")) {
                 ForEach(entries.indices, id: \.self) { i in
                     let entry = i == index ? draft : entries[i]
                     Button {
@@ -183,7 +229,7 @@ struct AirMiniView: View {
                         select(i)
                     } label: {
                         HStack {
-                            Image(systemName: i == index ? "pencil.circle.fill" : "photo")
+                            Image(systemName: i == index ? "pencil.circle.fill" : (fromLog ? "doc.text" : "photo"))
                             Text("\(i+1)").monospacedDigit()
                             Text(entry.day?.label ?? String(localized: "Choose date"))
                             Spacer()
@@ -194,7 +240,7 @@ struct AirMiniView: View {
                     }
                 }
                 if entries.count > 1 {
-                    Button("Skip this screenshot", role: .destructive) {
+                    Button(fromLog ? String(localized: "Skip") : String(localized: "Skip this screenshot"), role: .destructive) {
                         entries.remove(at: index)
                         select(min(index, entries.count-1))
                     }
@@ -230,14 +276,14 @@ struct AirMiniView: View {
                     if entries.isEmpty { entries = [draft] }
                     entries[index] = draft
                     DeveloperLog.shared.log(.miniCheck, .verifying, count: entries.count)
-                    var seen = Set<Day>()
+                    var seen = fromLog ? savedMiniDays : Set<Day>()
                     for (i, entry) in entries.enumerated() {
                         do { _ = try entry.report(addingTo: nil, zone: zone) }
                         catch { select(i); throw error }
                         if let day = entry.day, !seen.insert(day).inserted {
                             select(i)
                             DeveloperLog.shared.log(.miniCheck, .ambiguous)
-                            problem = String(localized: "Two screenshots have the same date. Correct one or skip a duplicate.")
+                            problem = fromLog ? String(localized: "This date already has a report.") : String(localized: "Two screenshots have the same date. Correct one or skip a duplicate.")
                             return
                         }
                     }
@@ -252,6 +298,7 @@ struct AirMiniView: View {
             }.disabled(draft.day == nil)
             Button("Start again") {
                 checking = false
+                fromLog = false
                 entries = []
                 index = 0
                 pointsExpanded = false

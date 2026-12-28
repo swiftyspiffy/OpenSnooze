@@ -20,6 +20,16 @@ Wischen Sie nach links **Nachtverlauf** oder rechts **Nächstes Ereignis**, um z
 
 Auf dem iPad zeigt ein breiter Bereich den Kalender neben dem Bericht. Verwenden Sie die Tastenkombinationen "Befehl" + "Links" und "Befehl" + "Rechts", um zwischen den einzelnen Nächten zu wechseln. Der Bereich "Verlauf" bietet mehr Platz für die Diagramme, und die Bereiche "Einstellungen" und "Geräte" verwenden zwei Spalten, wenn dies möglich ist. Bei schmaleren Bildschirmen wird die Anzeige auf eine einzelne Lesereihenfolge zurückgesetzt. Um den gleichen Verlauf auf beiden Geräten zu haben, aktivieren Sie die Synchronisierung in der Nähe oder übertragen Sie eine OpenSnooze-JSON-Sicherungskopie. Jedes Gerät speichert eine eigene Kopie.
 
+**Einstellungen → Nacht anpassen → Nur Zahlen**
+
+Zeigt Nutzung, Ereignisse und Leckage. Deine Meilensteine bleiben im Verlauf. **Mein Layout wiederherstellen**
+
+Tippen Sie auf **Ereignisse / Std.** für die Anzahl der Ereignisse je Art oder auf **Leckage** für die Kurve um den höchsten Messwert. Unter **Nachtdetails** finden Sie Mittelwert und Bereich der verfügbaren Druckmessungen.
+
+**Diagramme erkunden → Diagramm teilen** · **Verlauf → Diagramm teilen**
+
+Nur dieses Bild wird geteilt. Datumsangaben, Gerätenamen und Notizen sind ausgeschlossen.
+
 <a name="opensnooze-estimate"></a>
 
 ## Schätzung von OpenSnooze
@@ -45,6 +55,9 @@ Auf dem Bildschirm "Nacht" und im Bereich "Verlauf" füllt sich der Kreis propor
 - **Zubehör → Ausrüstungsprotokoll und Ersatzteile** Speichert den ersten Gebrauch und die Austauschvorgänge für jedes Gerät. Geben Sie das Datum ein, das im ersten Bericht für dieses spezifische Gerät angezeigt wird. Die Nutzungsdauer erfasst alle protokollierten Minuten für dieses Gerät seit dem letzten Austausch, einschließlich unvollständiger Nächte. Erweitern Sie den Eintrag und tippen Sie auf ein Datum, um bis zu 14 abgeschlossene Therapie-Nächte vor und nach diesem Datum zu vergleichen. Das Änderungsdatum wird als "nach" gewertet. Sie können auch jedes Datum aus der Historie vergleichen.
 - Erweitern Sie einen Abschnitt und tippen Sie auf **Sparen und Nutzungsziele**, um die Anzahl der zusätzlichen Artikel zu erfassen, die Sie zur Verfügung haben. Wählen Sie **Benachrichtigung bei niedrigem** für eine Erinnerung auf dem von Ihnen gewählten Niveau. Wenn Sie einen Ersatzartikel verwenden, lassen Sie **Nehmen Sie eine von meinen Ersatzteilen** aktiviert. Wenn Sie dasselbe Datum zweimal eingeben, wird nur ein zusätzlicher Artikel berücksichtigt.
 - Das Protokoll und der Geräteverlauf werden auf diesem Gerät in einer geschützten Datei gespeichert, die von Backups, Exporten von Berichten, Feedback und der Synchronisation mit anderen Geräten ausgeschlossen ist. Das Löschen aller Berichte löscht sowohl das Protokoll als auch den Geräteverlauf. Das Löschen eines Geräts entfernt dessen Komponenten, behält aber gemeinsame Einträge im Protokoll.
+
+- **Schlaf-Tagebuch → Maskenname** · **Zubehör → Masken vergleichen** Gib in jedem Tagebucheintrag die verwendete Maske an. Nur vollständige, eindeutige Nächte in diesem Verlauf zählen. Unterschiede belegen keine Ursache.
+- **Verlauf → Zeitschriften & Vergleiche → Erholung und Therapie** Vergleiche die Mittelwerte der letzten 90 Berichtstage nach morgendlicher Bewertung. Nur vollständige, bewertete Nächte zählen. Unterschiede belegen keine Ursache. **Schlafdaten aus Apple Health einbeziehen**
 
 <a name="bedside-mode"></a>
 

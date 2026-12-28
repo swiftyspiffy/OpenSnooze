@@ -68,11 +68,17 @@ Para inserir apenas um número, utilize **Obtenha as últimas medições noturna
 
 A linha de terapia precisa registrar os horários de início e fim. Apenas o total diário não mostra quando a máscara foi utilizada. Se nenhuma fase aparecer, verifique a data e o acesso ao sono nas configurações de Saúde neste dispositivo. [Sincronização próxima](Devices.md#sync-iphone--ipad) mantém amostras do Apple Health no dispositivo original.
 
+## Meta semanal
+
+**Histórico → Meta semanal** Escolha a duração e o número de noites para os sete dias que terminam na data selecionada. Noites ausentes, parciais, estimadas ou sobrepostas ficam indeterminadas. A pontuação e a meta do PDF não mudam.
+
 <a name="missing-night"></a>
 
 ## Noite faltante
 
 Em **Ajustes → Notificações → Relatório perdido**, escolha um horário que seja após o horário em que você normalmente acorda. Toque no lembrete para verificar a conexão. A verificação utiliza a data de ontem e atualiza a próxima semana de lembretes quando você abre o aplicativo.
+
+Se faltar um relatório, compare **Última verificação** e **Última noite salva** no aparelho esperado. Toque em **Verificar novamente** para tentar de novo.
 
 <img src="Images/missing.png" width="384" alt="O último contato foi hoje, mas a última sincronização foi ontem. Verifique a opção &quot;Visualizar últimos 14 dias&quot; na tela do AirSense.">
 
@@ -95,6 +101,8 @@ Para outros aparelhos, [verifique o método de importação](Machines.md#getting
 4. Toque em **Compartilhar PDF** e escolha **Salvar em arquivos** ou um destinatário confiável.
 
 A primeira página exibe médias, gráficos de uso e de eventos. As páginas seguintes mostram dados de datas específicas, com um asterisco ao lado das noites parciais. O arquivo PDF contém informações pessoais. É um resumo independente. Se você precisar de um relatório oficial de conformidade, verifique o que o destinatário aceita.
+
+**Histórico → Relatório → Combinar todos os aparelhos no PDF** Inclui os nomes de todos os aparelhos, uso e datas sem registro. Se os horários se sobrepõem ou estão ausentes, vale o registro mais longo. Um registro ausente é diferente de um zero registrado.
 
 <a name="backup-and-restore"></a>
 

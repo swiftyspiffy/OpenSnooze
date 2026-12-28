@@ -358,7 +358,8 @@ struct MachineLibrary: Codable, Equatable, Sendable {
         return report(joinNoon: true, reconcileImports: false).map(widget.matchesSavedReport) == true
     }
 
-    func report(joinNoon: Bool, reconcileImports: Bool = true) -> Archive? {
+    func report(joinNoon: Bool, reconcileImports: Bool = true,
+                sources: ((Day, [String]) -> Void)? = nil) -> Archive? {
         func view(_ machine: MachineProfile) -> Archive {
             joinNoon ? AirSenseSummary.nightly(machine.archive) : machine.archive
         }
@@ -432,6 +433,7 @@ struct MachineLibrary: Codable, Equatable, Sendable {
                 if left.1.hasRecordedUsage != right.1.hasRecordedUsage { return right.1.hasRecordedUsage }
                 return left.1.minutes < right.1.minutes
             }) else { return nil }
+            sources?(day, used.isEmpty ? [profile.name] : used.map { $0.0.name })
             var result = main
             result.origin = profile.name
             result.originZone = profile.archive.zone

@@ -79,6 +79,14 @@ Enregistrer ajoute ou met à jour une date dans le rapport actuel du tableau de 
 
 Pour plus de détails, consultez **Importer depuis Fichiers** en utilisant le fichier [airmini-sync](https://github.com/adityachandak287/airmini-sync) sleep_data.json. OpenSnooze regroupe les sessions de masque terminées en fonction de l'heure de début, de midi à midi. Il calcule le nombre d'événements par heure à partir des enregistrements des terminaisons de l'apnée et de la hypopnée, ainsi que de la durée de ces sessions. La statistique de fuite utilise le 95e percentile des échantillons d'une minute disponibles. La pression, la fuite et les événements respiratoires apparaissent lorsqu'ils sont disponibles. Il n'y a pas d'alertes de session en direct pour AirMini.
 
+<a name="experimental-usage-log"></a>
+
+### Importer le journal d’utilisation
+
+Expérimental. Choisissez un fichier texte enregistré à partir des commentaires AirMini. Vérifiez les dates et durées avant d’enregistrer. Les dates AirMini déjà présentes sont ignorées. Le fichier peut contenir des numéros de série. La lecture se fait sur cet appareil, pour 30 dates au maximum. Seules des données fictives ont été testées.
+
+`2026-12-12 Usage: 6h 15m`
+
 <a name="multiple-machines"></a>
 
 ## Plusieurs appareils

@@ -160,6 +160,18 @@ private struct JournalEditor: View {
             } header: { Text(draft.entry.day.label) } footer: {
                 Text("One entry per date across machines. Stays on this device and is excluded from sharing and sync.")
             }
+            Section("Mask") {
+                TextField("Mask name", text: Binding(get: { draft.entry.mask ?? "" },
+                    set: { draft.entry.mask = $0.isEmpty ? nil : String($0.prefix(60)) }))
+                if !store.book.maskNames.isEmpty {
+                    Menu("Choose a mask") {
+                        ForEach(store.book.maskNames, id: \.self) { name in
+                            Button(name) { draft.entry.mask = name }
+                        }
+                        Button("Clear") { draft.entry.mask = nil }
+                    }
+                }
+            }
             Section("Tags") {
                 ForEach(JournalEntry.suggestions, id: \.self) { tag in
                     Button {
@@ -220,13 +232,15 @@ struct JournalView: View {
     var body: some View {
         List {
             Section {
+                NavigationLink("Compare masks") { MaskComparison(store: store, archive: archive) }
+                NavigationLink("Rest and therapy") { RestReview(store: store, archive: archive) }
                 NavigationLink("Compare before and after a change") {
-                    ChangeView(nights: archive.nights, date: (archive.nights.last?.day ?? Day(local: .now)).advanced(-13).value)
+                    ChangeView(book: store.book, nights: archive.nights, date: (archive.nights.last?.day ?? Day(local: .now)).advanced(-13).value)
                 }
                 Picker("Compare nights by", selection: $tag) {
                     ForEach(JournalEntry.suggestions, id: \.self) { Text($0.localizedLabel) }
                 }
-                GroupAverages(groups: store.book.tagged(tag, in: archive.nights), first: String(localized: "Tagged"), second: String(localized: "Other"))
+                GroupAverages(book: store.book, groups: store.book.tagged(tag, in: archive.nights), first: String(localized: "Tagged"), second: String(localized: "Other"))
             } footer: { Text("Uses completed nights in this history with journal entries. Other means you logged the night without that tag. Differences don’t tell us what caused them.") }
             Section("On this device") {
                 if store.book.entries.isEmpty {
@@ -241,6 +255,7 @@ struct JournalView: View {
                     Button { journal.begin(entry.day, in: store, night: archive.nights.first { $0.day == entry.day }) } label: {
                         VStack(alignment: .leading, spacing: 5) {
                             Text(entry.day.label).font(.headline)
+                            if let mask = entry.mask { Label(mask, systemImage: "facemask") }
                             if let rating = entry.rested { Text("\(rating) / 5").foregroundStyle(Color.lagoon) }
                             if !entry.tags.isEmpty { Text(entry.tags.sorted().map(\.localizedLabel).joined(separator: " · ")).foregroundStyle(Color.lagoon) }
                             if !entry.note.isEmpty { Text(entry.note).lineLimit(2) }
@@ -265,6 +280,7 @@ struct JournalView: View {
 }
 
 private struct GroupAverages: View {
+    let book: Notebook
     let groups: NightGroups
     let first: String
     let second: String
@@ -278,7 +294,20 @@ private struct GroupAverages: View {
                 }.padding(.vertical, 4)
             }
         }
+        let left = book.restRatings(for: groups.first)
+        let right = book.restRatings(for: groups.second)
+        if !left.isEmpty || !right.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Morning check-in").font(.headline)
+                rating(first, left)
+                rating(second, right)
+            }.padding(.vertical, 4)
+        }
         if groups.first.isEmpty || groups.second.isEmpty { Text("Add nights on both sides to compare averages.").foregroundStyle(Color.detailText) }
+    }
+    private func rating(_ title: String, _ ratings: [Int]) -> some View {
+        let length = String(localized: "\(ratings.count) nights")
+        return LabeledContent("\(title) · \(length)", value: meanRestRating(ratings)).monospacedDigit()
     }
     private func value(_ title: String, _ nights: [Night], _ metric: Measure) -> some View {
         let count = nights.compactMap(metric.value).count
@@ -289,6 +318,7 @@ private struct GroupAverages: View {
 }
 
 private struct ChangeView: View {
+    let book: Notebook
     let nights: [Night]
     @State var date: Date
     var body: some View {
@@ -296,7 +326,7 @@ private struct ChangeView: View {
             DatePicker("First night after change", selection: $date, displayedComponents: .date).environment(\.timeZone, .gmt)
             let groups = NightGroups.change(Day(local: date, zone: .gmt), nights: nights)
             Section {
-                GroupAverages(groups: groups, first: String(localized: "Before"), second: String(localized: "After"))
+                GroupAverages(book: book, groups: groups, first: String(localized: "Before"), second: String(localized: "After"))
             } header: { Text("Up to 14 nights each side") } footer: {
                 Text("Averages include recorded values from completed nights with therapy. The change date counts as after. Different leak types are kept separate. A change in results doesn’t establish a cause.")
             }
@@ -337,7 +367,7 @@ struct EquipmentLog: View {
                             Button("Spares & usage goal") { restocking = item }
                             ForEach(item.dates.sorted(by: >)) { day in
                                 NavigationLink {
-                                    ChangeView(nights: machine.archive.nights, date: day.value)
+                                    ChangeView(book: store.book, nights: machine.archive.nights, date: day.value)
                                 } label: { Label(day.label, systemImage: "chart.bar") }
                                 .swipeActions {
                                     if item.dates.count > 1 {
@@ -520,5 +550,82 @@ private struct PartCard: View {
                     .font(.callout.bold()).foregroundStyle(.primary)
             }
         }.padding(.vertical, 8)
+    }
+}
+
+struct MaskComparison: View {
+    let store: NotebookStore
+    let archive: Archive
+    @Environment(JournalSession.self) private var journal
+    @State private var choosing = false
+    @State private var pending: Night?
+
+    var body: some View {
+        List {
+            Section {
+                Button("Log a mask", systemImage: "plus.circle") { choosing = true }
+            } footer: {
+                Text("Choose the mask you used in each journal entry. Only complete, unambiguous nights in this history count. A difference between masks doesn’t establish a cause.")
+            }
+            let recorded = store.book.maskNames.map { name in
+                (name: name, nights: store.book.maskNights(name, in: archive.nights))
+            }.filter { !$0.nights.isEmpty }
+            ForEach(recorded, id: \.name) { group in
+                Section {
+                    LabeledContent("Recorded nights", value: "\(group.nights.count)")
+                    RestAverages(nights: group.nights, ratings: store.book.restRatings(for: group.nights))
+                } header: { Text(group.name) }
+            }
+            if recorded.count < 2 {
+                Text("Log two different masks to compare them.").foregroundStyle(Color.detailText)
+            }
+        }
+        .navigationTitle("Compare masks").navigationBarTitleDisplayMode(.inline)
+        .modifier(NotebookAccess(store: store))
+        .diagnosticSheet(isPresented: $choosing, onDismiss: {
+            if let pending { journal.begin(pending.day, in: store, night: pending); self.pending = nil }
+        }) {
+            if let latest = archive.latestUsable {
+                NightPicker(title: String(localized: "Choose a night"), nights: archive.nights, selected: latest.day) {
+                    pending = $0
+                }
+            }
+        }
+    }
+}
+
+private func meanRestRating(_ ratings: [Int]) -> String {
+    guard !ratings.isEmpty else { return "—" }
+    let mean = Double(ratings.reduce(0, +)) / Double(ratings.count)
+    return mean.formatted(.number.precision(.fractionLength(1))) + " / 5"
+}
+
+struct RestAverages: View {
+    let nights: [Night]
+    var ratings: [Int] = []
+    var sleep: [Double] = []
+
+    var body: some View {
+        if !ratings.isEmpty {
+            average(String(localized: "Morning check-in"), meanRestRating(ratings), ratings.count)
+        }
+        if !sleep.isEmpty {
+            average(String(localized: "Asleep"), Measure.usage.format(sleep.reduce(0,+) / Double(sleep.count)), sleep.count)
+        }
+        ForEach([Trend.summary(.usage), .summary(.events), .summary(.leak), .totalLeak]) { trend in
+            let count = nights.compactMap(trend.value).count
+            if count > 0 { average(trend.title, trend.format(trend.average(nights)), count) }
+        }
+    }
+
+    private func average(_ label: String, _ value: String, _ count: Int) -> some View {
+        LabeledContent {
+            Text(value).monospacedDigit().fontWeight(.medium)
+        } label: {
+            VStack(alignment: .leading) {
+                Text(label)
+                Text("\(count) nights").font(.caption).foregroundStyle(Color.detailText)
+            }
+        }
     }
 }

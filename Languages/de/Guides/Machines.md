@@ -79,6 +79,14 @@ Das Speichern fügt einen Datensatz hinzu oder aktualisiert einen Eintrag im akt
 
 Für detailliertere Informationen verwenden Sie **Aus Dateien importieren** zusammen mit der Datei [airmini-sync](https://github.com/adityachandak287/airmini-sync) sleep_data.json. OpenSnooze gruppiert abgeschlossene Maskierungs-Sitzungen nach Startzeit, von Mittag bis Mittag. Es berechnet Ereignisse pro Stunde basierend auf den aufgezeichneten Enden von Apnoe- und Hypopnoe-Ereignissen sowie der Dauer dieser Sitzungen. Die Leckage-Statistik verwendet das 95. Perzentil der verfügbaren einminütigen Messwerte. Druck, Leckage und Atemereignisse werden angezeigt, wenn sie verfügbar sind. Es gibt keine Live-Sitzungsbenachrichtigungen für AirMini.
 
+<a name="experimental-usage-log"></a>
+
+### Nutzungsprotokoll importieren
+
+Experimentell. Wähle eine gespeicherte AirMini-Feedback-Textdatei. Prüfe Daten und Stunden vor dem Speichern. Bereits erfasste AirMini-Tage werden übersprungen. Die Datei kann Seriennummern enthalten. Sie wird lokal gelesen. Bis zu 30 Tage werden unterstützt. Bislang nur mit Beispieldaten getestet.
+
+`2026-12-12 Usage: 6h 15m`
+
 <a name="multiple-machines"></a>
 
 ## Mehrere Geräte

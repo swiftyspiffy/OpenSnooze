@@ -5,6 +5,7 @@ struct JournalEntry: Identifiable, Equatable, Codable {
     var tags = Set<String>()
     var note = ""
     var rested: Int?
+    var mask: String?
     var id: Day { day }
     static let suggestions = ["Travel", "New mask", "Congestion", "Alcohol", "Medication change", "Late bedtime", "Felt rested"]
 }
@@ -75,10 +76,30 @@ struct Notebook: Codable, Equatable {
 
     mutating func save(_ entry: JournalEntry) {
         entries.removeAll { $0.day == entry.day }
-        if entry.rested != nil || !entry.tags.isEmpty || !entry.note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+        var entry = entry
+        let mask = (entry.mask ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        entry.mask = mask.isEmpty ? nil : String(mask.prefix(60))
+        if entry.mask != nil || entry.rested != nil || !entry.tags.isEmpty || !entry.note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             entries.append(entry)
             entries.sort { $0.day > $1.day }
         }
+    }
+
+    var maskNames: [String] {
+        let equipment = supplies.filter { $0.part == "Mask" }.map(\.name)
+        let names = (equipment + entries.compactMap(\.mask)).map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+        return Set(names).filter { !$0.isEmpty }.sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+    }
+
+    // Only explicit nightly choices count. Owning or replacing a mask doesn't establish use.
+    func maskNights(_ mask: String, in nights: [Night]) -> [Night] {
+        let days = Set(entries.filter { $0.mask == mask }.map(\.day))
+        return nights.filter { $0.canCompare && days.contains($0.day) }
+    }
+
+    func restRatings(for nights: [Night]) -> [Int] {
+        let days = Set(nights.map(\.day))
+        return entries.compactMap { days.contains($0.day) ? $0.rested : nil }.filter { (1...5).contains($0) }
     }
 
     func tagged(_ tag: String, in nights: [Night]) -> NightGroups {
@@ -107,5 +128,40 @@ struct NightGroups {
             return Night.mixedLeakTypes(all) ? nil : all.first { $0.leak != nil }?.leakLabel
         }
         return all.contains { metric.value($0) != nil } ? metric.localizedTitle : nil
+    }
+}
+
+extension Night {
+    var canCompare: Bool {
+        minutes > 0 && provisional != true && ambiguousUsage != true && readingScope != .pdfChart
+    }
+}
+
+struct RestComparison {
+    struct Row: Identifiable {
+        let night: Night
+        let rating: Int
+        let window: SleepWindow?
+        var id: Day { night.day }
+
+        func asleepMinutes(_ intervals: [DateInterval]) -> Double? {
+            guard let window else { return nil }
+            let spans = window.merged(intervals)
+            return spans.isEmpty ? nil : spans.reduce(0) { $0 + $1.duration } / 60
+        }
+    }
+    let rows: [Row]
+
+    init(book: Notebook, archive: Archive) {
+        let ratings = Dictionary(book.entries.compactMap { entry -> (Day, Int)? in
+            guard let rating = entry.rested, (1...5).contains(rating) else { return nil }
+            return (entry.day, rating)
+        }, uniquingKeysWith: { first, _ in first })
+        let end = archive.nights.last?.day
+        rows = archive.nights.reversed().compactMap { night in
+            guard let end, night.day >= end.advanced(-89), night.canCompare, let rating = ratings[night.day] else { return nil }
+            return Row(night: night, rating: rating, window: SleepWindow(day: night.day,
+                timeZone: night.originZone ?? archive.zone, adjustment: night.noonAdjustment))
+        }
     }
 }

@@ -62,9 +62,13 @@ With enough timing information, **Recorded sleep** separates time asleep during 
 
 Enable **Heart rate** or **Blood oxygen** separately. Choose a source for each chart. Dots show individual readings, with the typical interval between readings below. Slide across the charts to compare times. The closest measurement is shown only within a minute of the cursor, with its actual time. No line connects readings across gaps.
 
+## Weekly goal
+
+In the chart view of **History**, expand **Weekly goal**. Turn on **Weekly usage goal**, choose a duration and choose how many of the seven nights should reach it. The window ends on the date selected in History. A confirmed zero counts below the target. Missing, partial, estimated and conflicting records remain unknown. Changing this goal leaves scores and the separate PDF goal alone.
+
 ## Missing night
 
-In **Settings → Notifications → Missing report**, choose a time after you normally wake up. Tap the reminder or the machine name on the Night card to recover a missing report. OpenSnooze suggests the machine with the most recent recorded use, even when you’re browsing a different history. On the same reporting date it uses the later session end when both are known. A new sync from an idle machine does not replace a travel night. Tap **Using another machine?** on the card to choose a different one.
+In **Settings → Notifications → Missing report**, choose a time after you normally wake up. The Night card shows the expected machine, the last saved night and the last check when available. A Bluetooth connection can be active while the report is still pending. Tap **Check again** to retry a connected Micro or AirSense when automatic reads are available. Otherwise the app opens the matching connection or import screen. OpenSnooze suggests the machine with the most recent recorded use, even when you’re browsing a different history. On the same reporting date it uses the later session end when both are known. A new sync from an idle machine does not replace a travel night. Tap **Using another machine?** on the card to choose a different one.
 
 If you have two or more saved machines, open **Settings → Machines → Home and travel** and turn on **Use a home radius**. Pick a home machine and a travel machine. Tap the map to place the center or use your current location, choose a radius and tap **Save**. Inside the circle you’ll see the home machine, outside you’ll see the travel machine. If the location is unavailable or too close to the boundary to tell, the last machine you used wins.
 
@@ -89,6 +93,8 @@ For other machines, [check the import method](Machines.md#getting-data-in). If t
 4. Optionally set **Personal usage goal** to a duration and percentage. The target rounds up to whole nights. Missing, partial, estimated and conflicting dates are unknown. A confirmed zero falls below the target. The PDF includes the goal only while the switch is on.
 5. To add a question, open **History → … → Appointment bookmarks**. Select a bar first or use the period end date. For a specific time, add a bookmark from the graph explorer. Return to the report for the same machine selection and check each bookmark you want to include. Other questions and journal entries stay private.
 6. Tap **Share PDF** and choose **Save to Files** or a trusted recipient. Use **Manufacturer reports** for device-specific instructions.
+
+If you have multiple machines, **Combine all machines in PDF** switches the full report to the combined history and adds daily totals, machine names, missing dates and overlap flags. Only bookmarks for the combined history are available in this mode. A total counts once even when the same date has several machine rows. When sessions overlap or lack times, the longest report counts. Review machine names before sharing.
 
 The first page shows averages and usage and event charts. The following pages show individual dates, with an asterisk beside partial nights. The PDF contains personal information. It’s an independent summary. If you need an official compliance report, check what the recipient accepts.
 

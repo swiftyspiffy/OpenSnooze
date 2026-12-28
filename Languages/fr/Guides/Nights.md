@@ -20,6 +20,16 @@ Ouvrez **Nuit → … → Comparer les nuits** et appuyez sur la date souhaitée
 
 Sur l'iPad, une large fenêtre affiche le calendrier à côté du rapport. Utilisez les touches Cmd + Flèche Gauche et Cmd + Flèche Droite pour naviguer entre les nuits. L'historique offre plus d'espace pour les graphiques, et les sections Paramètres et Équipement utilisent deux colonnes lorsqu'elles le permettent. Les fenêtres étroites reprennent un affichage en une seule colonne. Pour synchroniser l'historique entre les deux appareils, activez la synchronisation locale ou transférez une sauvegarde OpenSnooze au format JSON. Chaque appareil conserve sa propre copie.
 
+**Réglages → Personnaliser la nuit → Chiffres uniquement**
+
+Affiche l’utilisation, les événements et les fuites. Vos étapes restent dans l’historique. **Rétablir ma disposition**
+
+Touchez **Événements / h** pour voir le nombre d’événements par type ou **Fuite** pour examiner la courbe autour du maximum. La rubrique **Détails de la nuit** indique la moyenne et les valeurs extrêmes des mesures de pression disponibles.
+
+**Explorer les graphiques → Partager le graphique** · **Historique → Partager le graphique**
+
+Seule cette image sera partagée. Les dates, noms d’appareils et notes sont exclus.
+
 <a name="opensnooze-estimate"></a>
 
 ## Estimation OpenSnooze
@@ -45,6 +55,9 @@ Sur l'écran "Nuit" et dans l'historique, le cercle se remplit proportionnelleme
 - **Équipement → Log & pièces de rechange de l'équipement** Enregistre la première utilisation et les remplacements effectués par l'appareil. Entrez la date indiquée sur le premier rapport concernant cette pièce. L'utilisation compte toutes les minutes enregistrées par cet appareil depuis le dernier remplacement, y compris les nuits incomplètes. Développez la section et appuyez sur une date pour comparer jusqu'à 14 nuits de traitement complètes avant et après cette date. La date de changement est comptabilisée comme étant "après". Vous pouvez également comparer n'importe quelle date figurant dans l'historique.
 - Développez une section et appuyez sur **Épargne et objectif d'utilisation** pour compter les pièces de rechange dont vous disposez. Choisissez **Notifier en cas de faiblesse** pour définir un rappel à votre niveau préféré. Lorsque vous enregistrez un remplacement, laissez **Prends une de mes pièces de rechange** activé si vous en avez utilisé un. Entrer la même date deux fois ne consomme qu'une seule pièce de rechange.
 - Le journal de bord et le registre des équipements sont stockés sur cet appareil dans un fichier protégé, et ne sont pas inclus dans les sauvegardes, les exportations de rapports, les commentaires ni la synchronisation locale. La suppression de tous les rapports efface les deux. La suppression d'un appareil supprime ses composants, mais conserve les entrées du journal partagées.
+
+- **Journal de sommeil → Nom du masque** · **Équipement → Comparer les masques** Indiquez le masque utilisé dans chaque entrée du journal. Seules les nuits complètes et sans conflit de cet historique comptent. Les écarts ne prouvent pas de lien causal.
+- **Historique → Journal & comparaisons → Repos et traitement** Comparez les moyennes des 90 derniers jours du rapport selon votre évaluation du matin. Seules les nuits complètes et évaluées comptent. Les écarts ne prouvent pas de lien causal. **Inclure le sommeil d’Apple Santé**
 
 <a name="bedside-mode"></a>
 

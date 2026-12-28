@@ -20,6 +20,16 @@ Avaa **Yö → … → Vertaa öitä** ja napauta joko päivämäärää muuttaa
 
 iPad-laitteella leveä ikkuna näyttää kalenterin raportin vieressä. Käytä Command–vasen- ja Command–oikea-näppäimiä siirtyäksesi eri vuorokausien välillä. Historiatoiminto antaa kaavioille enemmän tilaa, ja Asetukset- ja Laitteet-kohdat käyttävät kahta saraketta, kun se on mahdollista. Kapeammat ikkunat palauttavat yksinkertaisen lukujärjestyksen. Jotta historia olisi sama molemmissa laitteissa, ota lähellä olevien laitteiden synkronointi käyttöön tai siirrä OpenSnooze-sovelluksen JSON-varmuuskopio. Jokainen laite säilyttää oman kopionsa.
 
+**Asetukset → Mukauta yö → Vain luvut**
+
+Näyttää käytön, tapahtumat ja vuodon. Saavutukset säilyvät historiassa. **Palauta oma asettelu**
+
+Napauta kohtaa **Tapahtumat / h** nähdäksesi tapahtumien määrät tyypeittäin tai kohtaa **Ilmavuoto** nähdäksesi kuvaajan suurimman arvon ympäriltä. Kohdassa **Yön tiedot** näkyvät saatavilla olevien painemittausten keskiarvo ja vaihteluväli.
+
+**Tutki kaavioita → Jaa kaavio** · **Historia → Jaa kaavio**
+
+Vain tämä kuva jaetaan. Päivämäärät, laitenimet ja muistiinpanot jätetään pois.
+
 <a name="opensnooze-estimate"></a>
 
 ## OpenSnoozen arvio
@@ -45,6 +55,9 @@ Yönäkymässä ja historiassa ympyrä täyttyy suhteessa saavutettuun tulokseen
 - **Varusteet → Laitteiden kirjaus & varaosat** Tallentaa laitteen ensimmäisen käyttökerran ja vaihdot. Syötä ensimmäisessä raportissa näkyvä päivämäärä kyseiselle laitteelle. Käyttöraportti laskee kaikki laitteella kirjatut minuutit viimeisimmästä vaihdosta, mukaan lukien osittaiset yöt. Laajenna laitteen tietoja ja napauta päivämäärää nähdäksesi vertailun enintään 14 valmiiseen hoitojaksoon ennen ja jälkeen sen. Vaihdon päivämäärä lasketaan jälkimmäiseksi. Voit myös vertailla mitä tahansa päivämäärää historiasta.
 - Laajenna osio ja napauta **Säästöjä ja käyttötavoitteita** laskeaksesi ylimääräiset varaosat, jotka sinulla on. Valitse **Ilmoittakaa, kun se on alhainen** asettaaksesi muistutuksen haluamallesi tasolle. Kun kirjaat varaosan vaihdon, jätä **Ota yksi varavarastani** päälle, jos käytit varaosaa. Jos syötät saman päivämäärän kahdesti, se käyttää vain yhden varaosan.
 - Päiväkirja ja laiteloki säilytetään tällä laitteella suojatussa tiedostossa, joka on erillään varmuuskopioista, raporttien viennistä, palautteesta ja lähellä olevista synkronoinneista. Kaikkien raporttien poistaminen tyhjentää molemmat. Yhden laitteen poistaminen poistaa sen osat, mutta säilyttää jaetut päiväkirjamerkinnät.
+
+- **Unipäiväkirja → Maskin nimi** · **Varusteet → Vertaa maskeja** Merkitse jokaiseen päiväkirjamerkintään käyttämäsi maski. Vain tämän historian täydelliset ja ristiriidattomat yöt lasketaan. Erot eivät osoita syytä.
+- **Historia → Lehti & vertailut → Lepo ja hoito** Vertaa viimeisten 90 raporttipäivän keskiarvoja aamuarvion mukaan. Mukaan otetaan vain kokonaiset, arvioidut yöt. Erot eivät osoita syytä. **Sisällytä Applen Terveys-apin unitiedot**
 
 <a name="bedside-mode"></a>
 

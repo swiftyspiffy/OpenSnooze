@@ -148,3 +148,39 @@ extension AirMiniDashboard {
     }
 }
 #endif
+
+extension AirMiniDashboard {
+    /// Feedback logs may contain serials, connection times and RPC diagnostics.
+    /// Accept only explicit daily usage, never the timestamps of log messages.
+    static func usageRows(_ data: Data, today: Day, excluding: Set<Day>) throws -> [Self] {
+        guard data.count <= 8 * 1024 * 1024, let text = String(data: data, encoding: .utf8) else {
+            throw Transfer.Problem.invalid
+        }
+        var rows = [Day: Int]()
+        for line in text.split(whereSeparator: \.isNewline) where line.utf8.count <= 256 {
+            let cleaned = line.trimmingCharacters(in: .whitespaces).lowercased()
+            guard let fields = cleaned.wholeMatch(of: /(?:date\s*[:=]\s*)?(\d{4}-\d{2}-\d{2})[\s,;|]+(?:usage(?: hours| time)?|hours used|therapy time)\s*[:=,;|]?\s*(.+)/),
+                  let day = Day(String(fields.1)), day >= Day("2008-01-01")!, day <= today,
+                  !excluding.contains(day) else { continue }
+            let duration = fields.2
+            let value: Int
+            if let parts = duration.wholeMatch(of: /(\d{1,2})(?::(?=\d{2})| *h(?:ours?)? *)(\d{1,2})(?: *m(?:in(?:utes?)?)?)?/),
+               let hours = Int(parts.1), let minutes = Int(parts.2), minutes < 60 {
+                value = hours * 60 + minutes
+            } else if let hours = duration.wholeMatch(of: /(\d{1,2}(?:\.\d{1,4})?) *h(?:ours?)?/),
+                      let number = Double(hours.1) {
+                value = Int((number * 60).rounded())
+            } else if let minutes = duration.wholeMatch(of: /(\d{1,4}) *min(?:utes?)?/), let number = Int(minutes.1) {
+                value = number
+            } else { continue }
+            guard (1...1440).contains(value) else { continue }
+            if let previous = rows[day], previous != value { throw Transfer.Problem.invalid }
+            rows[day] = value
+            guard rows.count <= 30 else { throw Transfer.Problem.invalid }
+        }
+        guard !rows.isEmpty else { throw Transfer.Problem.invalid }
+        return rows.sorted { $0.key < $1.key }.map { day, value in
+            Self(day: day, hours: String(value / 60), minutes: String(value % 60))
+        }
+    }
+}

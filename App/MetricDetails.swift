@@ -119,6 +119,47 @@ struct MetricDetails: View {
     let trend: Trend
     let night: Night
     let archive: Archive
+    @State private var exploring = false
+    @Environment(\.timeZone) private var zone
+    private var isLeak: Bool { trend == .summary(.leak) || trend == .totalLeak }
+
+    @ViewBuilder private var detail: some View {
+        if trend == .summary(.events) || isLeak {
+            let group: NightDetails.Group = isLeak ? .leak : .events
+            let readings = NightDetails(night).sections.first { $0.group == group }?.items ?? []
+            let events = isLeak ? [] : night.markedEvents
+            let peak = isLeak ? night.peakLeak : nil
+            if !readings.isEmpty || !events.isEmpty || peak != nil {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(group.localizedTitle).font(.headline)
+                    ForEach(readings.indices, id: \.self) { i in
+                        NightReadingRow(title: readings[i].name.localizedLabel, reading: readings[i])
+                    }
+                    if !events.isEmpty {
+                        Text("Recorded event counts").font(.subheadline.bold())
+                        ForEach(events, id: \.kind) { event in
+                            LabeledContent(event.kind.title, value: "\(event.count)")
+                        }
+                        Button("Explore graphs", systemImage: "waveform.path.ecg") { exploring = true }
+                    }
+                    if let peak {
+                        LabeledContent("Highest sample", value: trend.format(peak.point.value))
+                        Button {
+                            exploring = true
+                        } label: {
+                            Label(clock(peak.point.time, zone.identifier) + " · " + String(localized: "Explore graphs"),
+                                  systemImage: "waveform.path.ecg")
+                        }
+                    }
+                }
+                .panel()
+                .diagnosticSheet(isPresented: $exploring) {
+                    SignalExplorer(archive: archive, nights: [night], zone: zone.identifier,
+                                   focus: peak?.point.time, trace: peak?.index)
+                }
+            }
+        }
+    }
 
     var body: some View {
         let previous = archive.previousUse(before: night)
@@ -136,6 +177,7 @@ struct MetricDetails: View {
                 }
                 .padding(20).frame(maxWidth: .infinity, alignment: .leading)
                 .foregroundStyle(.white).background { NightSky() }.clipShape(.rect(cornerRadius: 24))
+                detail
                 VStack(alignment: .leading, spacing: 14) {
                     Text("What it means").font(.headline)
                     Text(trend.explanation).fixedSize(horizontal: false, vertical: true)

@@ -104,6 +104,12 @@ The experimental reader uses 25 Hz flow from BRP records. It can show pressure a
 
 If iOS doesn’t make the accessory available, try **Check Bluetooth compatibility** after a failed connection or use one of the imports below. The check lists services only. To remove a saved connection, select the AirMini and tap **Forget pairing**.
 
+### Experimental usage log
+
+If you have saved a text attachment from the AirMini app’s feedback draft, choose **AirMini → Import usage log**. You can try a summary or a numbered log without sending the feedback. Some versions contain only diagnostic messages. Keep the file private because it may contain device identifiers.
+
+OpenSnooze looks for up to 30 dates with explicitly labeled durations, such as `2026-12-12 Usage: 6h 15m`. It skips dates already saved for an AirMini. Check the suggested dates and hours, skip any unwanted rows and review the import. Only the values you confirm are saved. This experimental reader has been tested with synthetic rows. If it can’t find usable entries, use screenshots or enter the values manually.
+
 ### Screenshots, manual entry and files
 
 In ResMed’s AirMini app, let the machine sync, then choose a date on the [Dashboard](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=13). Take a screenshot showing the date, score and four score rows. In OpenSnooze, choose the screenshot and check every field before saving. Apple Vision reads English screenshots locally. OpenSnooze keeps only the values you approve. You can enter the numbers yourself for other languages. If the date lacks a year, OpenSnooze suggests a date only when its weekday, month and day match a night in the last 30 days.

@@ -22,7 +22,7 @@ struct SleepLink: View {
     @State private var loading = true
     @State private var failed = false
 
-    private enum Stage: String, CaseIterable, Identifiable {
+    fileprivate enum Stage: String, CaseIterable, Identifiable {
         case therapy = "Therapy", awake = "Awake", rem = "REM", core = "Core", deep = "Deep", unspecified = "Unspecified"
         var id: Self { self }
         var color: Color {
@@ -404,5 +404,107 @@ private struct HealthPoints: View {
                 Text(failed ? String(localized: "Unable to read Apple Health. Check access and try again.") : String(localized: "No readings are available to this app for this night. Check sleep data and access in Health on this device."))
             }
         }
+    }
+}
+
+/// Health data is queried only on request and is never written into the notebook.
+struct RestReview: View {
+    let store: NotebookStore
+    let archive: Archive
+    @State private var includeSleep = false
+    @State private var loading = false
+    @State private var failed = false
+    @State private var sources = [String: String]()
+    @State private var minutes = [String: [Day: Double]]()
+    @State private var source = ""
+
+    var body: some View {
+        let data = RestComparison(book: store.book, archive: archive)
+        List {
+            Section {
+                if data.rows.isEmpty {
+                    Label("Rate your rest in a journal entry to start comparing nights.", systemImage: "book.closed")
+                } else if SleepLink.available && !archive.isSample {
+                    Toggle("Include Apple Health sleep", isOn: $includeSleep)
+                    if includeSleep {
+                        if loading { ProgressView("Reading sleep stages…") }
+                        else if failed || sources.isEmpty { Text("No sleep readings available for these nights.") }
+                        else {
+                            Picker("Source", selection: $source) {
+                                ForEach(sources.keys.sorted(), id: \.self) { key in
+                                    Text(sources[key] ?? key).tag(key)
+                                }
+                            }
+                        }
+                    }
+                }
+            } footer: {
+                Text("Compare averages by morning rating over the last 90 reporting dates. Only complete nights with a rating count. Differences don’t establish a cause.")
+            }
+            ForEach((1...5).reversed(), id: \.self) { rating in
+                let rows = data.rows.filter { $0.rating == rating }
+                if !rows.isEmpty {
+                    Section {
+                        RestAverages(nights: rows.map(\.night),
+                                     sleep: includeSleep ? rows.compactMap { minutes[source]?[$0.id] } : [])
+                        DisclosureGroup("Recorded nights") {
+                            ForEach(rows) { row in
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(row.id.label).font(.headline)
+                                    LabeledContent("Usage", value: row.night.usageLabel)
+                                    if let ahi = row.night.ahi {
+                                        LabeledContent("Events per hour", value: Measure.events.format(ahi, showUnit: false))
+                                    }
+                                    if includeSleep, let value = minutes[source]?[row.id] {
+                                        LabeledContent("Asleep", value: Measure.usage.format(value))
+                                    }
+                                }
+                            }
+                        }
+                    } header: { Text("\(rating) / 5") }
+                }
+            }
+        }
+        .navigationTitle("Rest and therapy")
+        .navigationBarTitleDisplayMode(.inline)
+        .task(id: includeSleep ? data.rows.map(\.id) : []) {
+            minutes = [:]
+            sources = [:]
+            failed = false
+            guard includeSleep, SleepLink.available, !archive.isSample else { return }
+            await read(data.rows)
+        }
+    }
+
+    private func read(_ rows: [RestComparison.Row]) async {
+        let windows = rows.compactMap { $0.window?.interval }
+        guard let start = windows.map(\.start).min(), let end = windows.map(\.end).max() else { return }
+        loading = true
+        defer { if !Task.isCancelled { loading = false } }
+        let health = HKHealthStore()
+        let type = HKCategoryType(.sleepAnalysis)
+        do {
+            try await health.requestAuthorization(toShare: [], read: [type])
+            try Task.checkCancellation()
+            let range = HKQuery.predicateForSamples(withStart: start, end: end)
+            let query = HKSampleQueryDescriptor(predicates: [.categorySample(type: type, predicate: range)],
+                                                sortDescriptors: [SortDescriptor(\.startDate)])
+            let samples = try await query.result(for: health)
+            try Task.checkCancellation()
+            let groups = Dictionary(grouping: samples.filter { sample in
+                guard let stage = SleepLink.Stage.from(sample.value) else { return false }
+                return stage != .awake && sample.endDate > sample.startDate
+            }) { $0.sourceRevision.source.bundleIdentifier }
+            for (key, values) in groups {
+                let intervals = values.map { DateInterval(start: $0.startDate, end: $0.endDate) }
+                var totals = [Day: Double]()
+                for row in rows { totals[row.id] = row.asleepMinutes(intervals) }
+                if !totals.isEmpty {
+                    sources[key] = values.first?.sourceRevision.source.name
+                    minutes[key] = totals
+                }
+            }
+            source = sources.keys.sorted().max { (minutes[$0]?.count ?? 0) < (minutes[$1]?.count ?? 0) } ?? ""
+        } catch { if !Task.isCancelled { failed = true } }
     }
 }

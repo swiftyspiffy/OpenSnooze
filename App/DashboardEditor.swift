@@ -36,6 +36,8 @@ struct DashboardEditor: View {
     @AppStorage(DashboardLayout.key) private var stored = Data()
     @Environment(\.dismiss) private var dismiss
     @State private var layout = DashboardLayout()
+    @AppStorage("dashboard.previous") private var previous = Data()
+    @State private var restore = Data()
 
     private func supported(_ card: NightCard) -> Bool { card != .sleep || SleepLink.available }
 
@@ -46,6 +48,20 @@ struct DashboardEditor: View {
                     Text("Drag to rearrange. Tap a card to pin it to the top or hide it. Some cards only appear when data is available.")
                         .font(.callout).foregroundStyle(Color.detailText)
                 }
+                Section {
+                    if layout != .essentials {
+                        Button("Just the numbers", systemImage: "rectangle.grid.1x2") {
+                            if restore.isEmpty { restore = (try? JSONEncoder().encode(layout)) ?? Data() }
+                            layout = .essentials
+                        }
+                    }
+                    if !restore.isEmpty {
+                        Button("Restore my layout", systemImage: "arrow.uturn.backward") {
+                            layout = DashboardLayout.load(restore)
+                            restore = Data()
+                        }
+                    }
+                } footer: { Text("Show usage, events and leak. Your milestones stay in History.") }
                 let visible = layout.visible.filter(supported)
                 let pinned = visible.filter { layout.pinned.contains($0) }
                 let others = visible.filter { !layout.pinned.contains($0) }
@@ -70,13 +86,13 @@ struct DashboardEditor: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction) }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") {
-                        if let data = try? JSONEncoder().encode(layout) { stored = data }
+                        if let data = try? JSONEncoder().encode(layout) { stored = data; previous = restore }
                         dismiss()
                     }
                 }
             }
         }
-        .onAppear { layout = DashboardLayout.load(stored) }
+        .onAppear { layout = DashboardLayout.load(stored); restore = previous }
     }
 
     private func cards(_ title: String, items: [NightCard]) -> some View {

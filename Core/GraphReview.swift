@@ -94,3 +94,77 @@ extension FlowRecording {
         return points
     }
 }
+
+/// A separate plot model prevents exporting dashboard chrome, dates, profile
+/// names or arbitrary text from imported signal headers.
+struct GraphExcerpt: Sendable {
+    struct Point: Sendable {
+        let offset: Double
+        let value: Double
+    }
+    enum Style: Sendable { case line, events, days }
+    let style: Style
+    let title: String
+    let unit: String
+    let length: Double
+    let lines: [[Point]]
+
+    private static func labels(_ trend: Trend) -> (String, String) {
+        switch trend {
+        case .signal(let name, let unit), .reading(let name, let unit):
+            let known = ["Leak", "Total leak", "Pressure", "Mask pressure", "Therapy pressure",
+                         "Breathing rate", "Tidal volume", "Minute ventilation", "Recorded airflow",
+                         "Central apnea index", "Obstructive apnea index", "Unclassified apnea index",
+                         "Mask pressure median", "Leak median", "Leak P95", "Mask pressure P95"]
+            let safe = known.contains(name) || HMS.fields.contains { $0.1 == name }
+            let units = ["L/min", "cmH₂O", "/min", "breaths/min", "bpm", "%", "mL", "/h", "s", "min"]
+            return (safe ? name.localizedLabel : String(localized: "Readings"), units.contains(unit) ? unit.localizedLabel : "")
+        default: return (trend.title, trend.unit)
+        }
+    }
+
+    init(trend: Trend, nights: [Night], start: Day, days: Int) {
+        style = .days
+        (title, unit) = Self.labels(trend)
+        length = Double(days)
+        lines = [nights.compactMap { night in
+            let day = night.day.value.timeIntervalSince(start.value) / 86400
+            guard day >= 0, day < Double(days), let value = trend.value(night) else { return nil }
+            return Point(offset: day + 0.5, value: value)
+        }]
+    }
+
+    init(trace: Trace, range: ClosedRange<Date>) {
+        style = .line
+        (title, unit) = Self.labels(.signal(trace.name, trace.unit))
+        length = range.upperBound.timeIntervalSince(range.lowerBound)
+        lines = Self.crop(trace.segments, to: range)
+    }
+
+    init(flow: [FlowRecording], range: ClosedRange<Date>) {
+        style = .line
+        title = String(localized: "Recorded airflow")
+        unit = "L/min"
+        length = range.upperBound.timeIntervalSince(range.lowerBound)
+        lines = Self.crop(flow.map { $0.envelope(in: range, bins: 1200) }, to: range)
+    }
+
+    init(events: [Moment], range: ClosedRange<Date>) {
+        style = .events
+        title = String(localized: "Events")
+        unit = ""
+        length = range.upperBound.timeIntervalSince(range.lowerBound)
+        lines = [events.filter { range.contains($0.time) }.map {
+            Point(offset: $0.time.timeIntervalSince(range.lowerBound), value: $0.kind.breathing ? 1 : 0)
+        }]
+    }
+
+    private static func crop(_ segments: [[Trace.Point]], to range: ClosedRange<Date>) -> [[Point]] {
+        segments.compactMap { segment in
+            let points = segment.filter { range.contains($0.time) }.map {
+                Point(offset: $0.time.timeIntervalSince(range.lowerBound), value: $0.value)
+            }
+            return points.isEmpty ? nil : points
+        }
+    }
+}

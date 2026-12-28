@@ -58,6 +58,7 @@ struct VisitReview: View {
     @State var first: Date
     @State var last: Date
     @State private var include = Set<UUID>()
+    @State private var combined = false
     @AppStorage("goal.minutes") private var minutes = 240
     @AppStorage("goal.percent") private var percent = 70
     @AppStorage("goal.enabled") private var goal = false
@@ -69,14 +70,19 @@ struct VisitReview: View {
     private var available: [VisitBookmark] {
         guard !archive.isSample else { return [] }
         return (notebook.book.bookmarks ?? []).filter {
-            $0.machine == book.selected && $0.day >= start && $0.day <= end
+            $0.machine == (combined ? nil : book.selected) && $0.day >= start && $0.day <= end
         }.sorted { $0.day < $1.day }
     }
 
     var body: some View {
-        let nights = archive.period(ending: end, days: span)
+        let trip = combined ? TripReport(book) : nil
+        let report = trip?.archive ?? archive
+        let nights = report.period(ending: end, days: span)
         let progress = UsageProgress(nights: nights, days: span, minutes: minutes, percent: percent)
         let marks = available.filter { include.contains($0.id) }
+        let document = TherapyReport(archive: report, nights: nights, start: start, end: end,
+                                     goal: goal ? progress.pdf(minutes, percent) : nil, bookmarks: marks,
+                                     trip: trip?.rows(start: start, days: span) ?? [])
         NavigationStack {
             List {
                 Section("Report dates") {
@@ -84,6 +90,14 @@ struct VisitReview: View {
                     DatePicker("Through", selection: $last, in: first...Day("2200-12-31")!.value, displayedComponents: .date)
                     LabeledContent("Recorded nights", value: "\(nights.count) / \(span)")
                     if !archive.isSample {
+                        if book.machines.count > 1 {
+                            Toggle("Combine all machines in PDF", isOn: $combined)
+                                .onChange(of: combined) { include.removeAll() }
+                            if combined {
+                                Text("Includes all machine names, usage and missing dates. Overlapping or untimed reports use the longest record.")
+                                    .font(.footnote).foregroundStyle(Color.detailText)
+                            }
+                        }
                         NavigationLink("Review travel nights") { TripReview(book: book, notebook: notebook, start: start, end: end) }
                     }
                 }
@@ -124,12 +138,10 @@ struct VisitReview: View {
                 }
                 Section {
                     #if targetEnvironment(macCatalyst)
-                    DesktopExport(report: TherapyReport(archive: archive, nights: nights, start: start, end: end,
-                                                        goal: goal ? progress.pdf(minutes, percent) : nil, bookmarks: marks))
+                    DesktopExport(report: document)
                         .disabled(nights.isEmpty)
                     #endif
-                    ShareLink(item: TherapyReport(archive: archive, nights: nights, start: start, end: end,
-                                                  goal: goal ? progress.pdf(minutes, percent) : nil, bookmarks: marks),
+                    ShareLink(item: document,
                               preview: SharePreview(String(localized: "Therapy report"))) { Label("Share PDF", systemImage: "doc") }
                         .disabled(nights.isEmpty)
                 } footer: {
@@ -141,6 +153,39 @@ struct VisitReview: View {
             .helpTools(.pdf, placement: .topBarLeading)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.keyboardShortcut(.cancelAction) } }
         }
+    }
+}
+
+struct WeeklyGoal: View {
+    let archive: Archive
+    let end: Day
+    @AppStorage("weekly.enabled") private var enabled = false
+    @AppStorage("weekly.nights") private var nights = 5
+    @AppStorage("weekly.minutes") private var minutes = 240
+    @State private var editing = false
+
+    var body: some View {
+        let week = UsageProgress(weekEnding: end, archive: archive, minutes: minutes, nights: nights)
+        VStack(alignment: .leading, spacing: 10) {
+            DisclosureGroup(isExpanded: $editing) {
+                Toggle("Weekly usage goal", isOn: $enabled)
+                if enabled {
+                    Stepper(Measure.usage.format(Double(minutes)), value: $minutes, in: 15...1440, step: 15)
+                    Stepper("\(nights) nights", value: $nights, in: 1...7)
+                    Text("Missing, partial, estimated and overlapping nights stay unknown. Your score and PDF goal stay unchanged.")
+                        .font(.footnote).foregroundStyle(Color.detailText)
+                }
+            } label: {
+                Label("Weekly goal", systemImage: "target").font(.headline)
+            }
+            if enabled {
+                Text(end.advanced(-6).short + " – " + end.short + " · " + Measure.usage.format(Double(minutes)))
+                    .font(.subheadline)
+                ProgressView(value: Double(min(week.met, week.required)), total: Double(week.required)).tint(.lagoon)
+                Text(week.summary).font(.footnote).foregroundStyle(Color.detailText)
+                Text(week.outcome).font(.subheadline.bold())
+            }
+        }.panel()
     }
 }
 

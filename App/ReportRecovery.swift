@@ -121,6 +121,24 @@ extension Library {
         NotificationSettings.shared.refreshMissing(archive, recorded: recordedDays)
     }
 
+    func retryNight(from machine: MachineProfile) {
+        if machine.archive.source == TranscendLog.source {
+            if microMonitor.monitored?.machine == machine.id, microMonitor.connected {
+                microMonitor.checkWhileActive(force: true)
+                return
+            }
+            if nightMicro == machine.id, reconnectMicro, !syncMicro, let device = microDevice(for: machine.id) {
+                micro.resume(device)
+                return
+            }
+            findMachine = machine.id
+        } else if machine.archive.source == AirSenseSummary.source {
+            if machine.pairing != nil, machine.pairing == airSense.historyID, airSense.checkMissingNight() { return }
+            findMachine = machine.id
+        }
+        recoverReport(from: machine)
+    }
+
     func recoverReport(from machine: MachineProfile) {
         switch machine.archive.source {
         case DreamStationLog.source: connection = .dreamStation
