@@ -159,10 +159,12 @@ struct LiveSection: View {
 struct MachinePicker: View {
     let machines: [MachineProfile]
     @Binding var selection: UUID?
+    let title: LocalizedStringKey
 
-    init(machines: [MachineProfile], selection: Binding<UUID?>) {
+    init(machines: [MachineProfile], selection: Binding<UUID?>, title: LocalizedStringKey = "Show nights from") {
         self.machines = machines
         _selection = selection
+        self.title = title
     }
 
     init(library: Library) {
@@ -173,7 +175,7 @@ struct MachinePicker: View {
 
     var body: some View {
         if machines.count > 1 {
-            Picker("Show nights from", selection: $selection) {
+            Picker(title, selection: $selection) {
                 Text("All machines").tag(nil as UUID?)
                 ForEach(machines) { MachineBadge(machine: $0).tag(Optional($0.id)) }
             }

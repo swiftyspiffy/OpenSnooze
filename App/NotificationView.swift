@@ -147,7 +147,7 @@ struct AlertOptions: View {
                     }
                     if let archive = library.archive, !archive.supplies.isEmpty, !archive.isSample {
                         NavigationLink {
-                            ReplacementReminders(archive: archive, scope: library.reminderScope)
+                            ReplacementReminders(archive: archive, scope: library.book.reminderScope)
                         } label: {
                             Label("Replacement dates", systemImage: "calendar.badge.clock")
                                 .frame(minHeight: 44).padding(.horizontal, 4)

@@ -3,6 +3,17 @@ import Foundation
 extension Archive {
     var latestUsable: Night? { nights.last(where: \.hasRecordedUsage) ?? nights.last }
 
+    // The main dashboard is recreated when the machine filter changes. An empty
+    // selection follows the latest report across machines and app launches.
+    func nightSelection(for day: Day) -> String {
+        day == latestUsable?.day ? "" : day.iso
+    }
+
+    func night(forSelection selection: String) -> Night? {
+        if let day = Day(selection), let night = nights.first(where: { $0.day == day }) { return night }
+        return latestUsable
+    }
+
     func refreshedNight(_ selected: Day, previousLatest: Day?) -> Night? {
         if selected != previousLatest, let same = nights.first(where: { $0.day == selected }) { return same }
         return latestUsable

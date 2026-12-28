@@ -82,6 +82,52 @@ private func timed(_ minutes: Int, start: Int = 0, ahi: Double = 2) -> Night {
     #expect(book.selected == nil && book.current?.nights.first?.minutes == 400)
 }
 
+@Test func inspectingAndResyncingMicroKeepsNewerAirSenseNight() throws {
+    let home = example(AirSenseSummary.source, nights: [
+        Night(day: day, minutes: 0), Night(day: day.advanced(1), minutes: 433),
+        Night(day: day.advanced(2), minutes: 0, provisional: true)
+    ])
+    let travel = example(TranscendLog.source, nights: [
+        Night(day: day.advanced(-1), minutes: 390), Night(day: day, minutes: 404)
+    ])
+    var book = MachineLibrary()
+    try book.add(home, pairing: UUID())
+    try book.add(travel)
+    let micro = book.machines[1].id
+    let equipment = try #require(book.viewing(micro))
+    #expect(equipment.current?.latestUsable?.day == day)
+    #expect(equipment.reminderScope == micro.uuidString + "-")
+    #expect(book.reminderScope.isEmpty)
+    #expect(book.selected == nil)
+
+    let repeatRead = try book.preview(travel, target: micro)
+    #expect(repeatRead.unchanged == 2)
+    let saved = try MachineLibrary.decode(JSONEncoder().encode(repeatRead.book))
+    #expect(saved.selected == nil)
+    #expect(saved.current?.latestUsable?.day == day.advanced(1))
+    #expect(saved.current?.latestUsable?.minutes == 433)
+    #expect(saved.current?.nights.first { $0.day == day }?.minutes == 404)
+    #expect(try equipment.preview(travel, target: micro).book.selected == micro)
+}
+
+@Test func switchingMachineFiltersFollowsLatestOrKeepsABrowsedNight() throws {
+    let earlier = day.advanced(-1)
+    let trip = example(TranscendLog.source, nights: [Night(day: earlier, minutes: 390), Night(day: day, minutes: 404)])
+    var book = MachineLibrary()
+    try book.add(trip)
+    try book.add(example(AirSenseSummary.source, nights: [
+        Night(day: day.advanced(1), minutes: 433), Night(day: day.advanced(2), minutes: 0, provisional: true)
+    ]), pairing: UUID())
+    let all = try #require(book.current)
+    let latest = trip.nightSelection(for: day)
+    #expect(all.night(forSelection: latest)?.day == day.advanced(1))
+    #expect(trip.night(forSelection: all.nightSelection(for: day.advanced(1)))?.day == day)
+    #expect(all.night(forSelection: trip.nightSelection(for: earlier))?.day == earlier)
+    #expect(all.night(forSelection: day.iso)?.day == day)
+    #expect(all.night(forSelection: day.advanced(-7).iso)?.day == day.advanced(1))
+    #expect(all.night(forSelection: day.advanced(2).iso)?.provisional == true)
+}
+
 @Test func sameDayOnlyCombinesProvenSeparateSessions() throws {
     var book = MachineLibrary()
     try book.add(example(nights: [timed(120, ahi: 1)]))

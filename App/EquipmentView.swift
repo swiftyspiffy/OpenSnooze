@@ -2,10 +2,20 @@ import SwiftUI
 import UserNotifications
 
 struct EquipmentView: View {
-    let archive: Archive
+    let original: Archive
     let library: Library
+    @State private var selection: UUID?
+
+    init(archive: Archive, library: Library) {
+        original = archive
+        self.library = library
+        _selection = State(initialValue: library.book.selected)
+    }
 
     var body: some View {
+        // Inspecting equipment must not change the report shared by Night, History and widgets.
+        let book = library.book.viewing(selection) ?? library.book
+        let archive = original.isSample || book.selected == library.book.selected ? original : book.current ?? original
         SettingsColumns {
             Section("Equipment in report") {
                 if library.saved {
@@ -13,19 +23,19 @@ struct EquipmentView: View {
                         HStack(spacing: 12) {
                             ForEach(library.book.machines) { machine in
                                 Button {
-                                    library.change { $0.selected = machine.id }
+                                    selection = machine.id
                                 } label: {
                                     VStack {
                                         MachineArt(model: machine.modelType).frame(height: 64)
                                         MachineBadge(machine: machine).font(.footnote.bold()).multilineTextAlignment(.center)
                                     }.padding(10).frame(width: 150)
-                                        .background(machine.tint.opacity(library.book.selected == machine.id ? 0.18 : 0.06), in: .rect(cornerRadius: 14))
+                                        .background(machine.tint.opacity(book.selected == machine.id ? 0.18 : 0.06), in: .rect(cornerRadius: 14))
                                 }.buttonStyle(.plain)
                             }
                         }
                     }.scrollBounceBehavior(.basedOnSize, axes: .horizontal)
                 }
-                MachinePicker(library: library)
+                MachinePicker(machines: book.machines, selection: $selection, title: "Filter")
                 LabeledContent("Machine", value: archive.device ?? (library.book.machines.count > 1 ? String(localized: "All machines") : String(localized: "Unavailable")))
                 LabeledContent("Mask", value: archive.mask ?? String(localized: "Unavailable"))
             }
@@ -55,8 +65,9 @@ struct EquipmentView: View {
                     }
                 }
             }
-            ReplacementSection(archive: archive, scope: library.reminderScope)
+            ReplacementSection(archive: archive, scope: book.reminderScope)
         }
+        .onChange(of: book.selected) { selection = book.selected }
         .navigationTitle("Equipment").navigationBarTitleDisplayMode(.inline)
         .onAppear { DeveloperLog.shared.log(.equipment, .ready) }
         .helpTools(.equipment)

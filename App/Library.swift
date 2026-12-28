@@ -429,11 +429,6 @@ import WidgetKit
         WatchBridge.shared.update(watchShared ? PersonalSnapshot(archive) : nil)
     }
 
-    var reminderScope: String {
-        guard let id = book.selected, id != book.machines.first?.id else { return "" }
-        return id.uuidString + "-"
-    }
-
     private func commit(_ next: MachineLibrary, fromPeer: Bool = false) throws {
         let operation = DeveloperLog.shared.begin(.write, count: next.machines.count)
         guard (!saved || !book.machines.isEmpty), let current = next.current else {

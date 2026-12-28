@@ -207,6 +207,8 @@ Open **History → Review travel nights**. For a custom period use **History →
 2. In **Settings → Machines**, tap each machine and choose **Personalize**. Try “Home” with a house and “Travel” with an airplane. Pick a color for each. The icon and color stay on this device.
 3. Under **Show nights from**, select **All machines** to see both histories together. Choose a single machine to see its original readings. The same selection is available from Night and History.
 
+Selecting a machine in **Equipment** only changes that tab. If you’re viewing the latest night when you switch to **All machines** in Night, you’ll see the newest report across your machines. If you’re browsing an older night, tap **Latest** to catch up.
+
 New imports retain existing history. Older single-report files are read on launch. Direct AirSense pairing IDs stay local. Reports with different time zones are kept separate so travel cannot shift a recorded date.
 
 All machines shows one row per reporting date. Non-overlapping sessions with complete intervals are added together and AHI is weighted by minutes when both sources provide it. Scores and leak percentiles cannot be reconstructed for a split night. When intervals overlap or timing is unknown the longer report is shown and labeled. When an AirSense session crosses noon, a matching myAir summary can repeat the minutes moved to the prior night. All machines counts those minutes once when the Bluetooth timeline confirms the split and the original daily totals match. Choose an individual machine to inspect either original. Total leak and leak have separate trends and are never averaged together.

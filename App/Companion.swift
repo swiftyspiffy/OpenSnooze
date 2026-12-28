@@ -345,7 +345,7 @@ struct Root: View {
                     TabView(selection: $selection) {
                         Tab("Night", systemImage: "moon.stars", value: 0) {
                             NavigationStack {
-                                Dashboard(archive: archive, selected: archive.nights.first { $0.day.iso == currentDay } ?? archive.latestUsable ?? last, remembered: $currentDay)
+                                Dashboard(archive: archive, selected: archive.night(forSelection: currentDay) ?? last, remembered: $currentDay)
                                     .toolbar { machineTools }
                             }.toolbar(wide ? .hidden : .automatic, for: .tabBar)
                         }

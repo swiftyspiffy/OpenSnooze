@@ -109,9 +109,11 @@ struct Dashboard: View {
         }
         .fullScreenCover(isPresented: $bedside) { BedsideView(reader: library.airSense) }
         .task(id: library.revision) { collection = Milestones(archive: archive, book: reportBook ?? library.book) }
-        .onChange(of: selected.day, initial: true) { remembered?.wrappedValue = selected.day.iso }
+        .onChange(of: selected.day, initial: true) {
+            remembered?.wrappedValue = reportBook == nil ? archive.nightSelection(for: selected.day) : selected.day.iso
+        }
         .onChange(of: remembered?.wrappedValue) {
-            if let next = archive.nights.first(where: { $0.day.iso == remembered?.wrappedValue }) { select(next) }
+            if let remembered, let next = archive.night(forSelection: remembered.wrappedValue) { select(next) }
         }
         .onChange(of: archive) { old, updated in
             if let night = updated.refreshedNight(selected.day, previousLatest: old.latestUsable?.day) {

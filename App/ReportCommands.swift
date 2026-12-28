@@ -86,7 +86,7 @@ struct ReportInput: ViewModifier {
         ["psstat", "pscloud"].compactMap { UTType(filenameExtension: $0) }
 
     private var night: Night? {
-        library.archive?.nights.first { $0.day.iso == currentDay } ?? library.archive?.latestUsable ?? library.archive?.nights.last
+        library.archive?.night(forSelection: currentDay)
     }
 
     private func allowed(_ tool: WorkTool) -> Bool {
@@ -112,10 +112,11 @@ struct ReportInput: ViewModifier {
             if library.nearby.enabled { library.nearby.syncNow() }
             library.showingNearby = true
         case .today:
-            currentDay = Day(local: .now).iso
+            currentDay = library.archive?.nightSelection(for: Day(local: .now)) ?? ""
             selection = 0
         case .latest:
-            if let day = library.archive?.latestUsable?.day { currentDay = day.iso; selection = 0 }
+            currentDay = ""
+            selection = 0
         case .machine:
             let ids = [nil] + library.book.machines.map { Optional($0.id) }
             let next = ids[((ids.firstIndex(of: library.book.selected) ?? 0) + 1) % ids.count]
@@ -129,7 +130,7 @@ struct ReportInput: ViewModifier {
     @ViewBuilder private func sheet(_ tool: WorkTool) -> some View {
         if let archive = library.archive, let night, tool == .find {
             NightPicker(title: String(localized: "Choose a night"), nights: archive.nights, selected: night.day) {
-                currentDay = $0.day.iso
+                currentDay = archive.nightSelection(for: $0.day)
                 selection = 0
             }
         } else if tool == .compare, let archive = library.archive, let night,

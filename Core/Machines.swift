@@ -369,6 +369,12 @@ struct MachineLibrary: Codable, Equatable, Sendable {
 
     var current: Archive? { report(joinNoon: true) }
 
+    // Keep the original unprefixed reminder IDs for the first machine.
+    var reminderScope: String {
+        guard let id = selected, id != machines.first?.id else { return "" }
+        return id.uuidString + "-"
+    }
+
     // Resolve a one-off view without changing the selection published to Watch and widgets.
     func viewing(_ machine: UUID?) -> Self? {
         var copy = self
