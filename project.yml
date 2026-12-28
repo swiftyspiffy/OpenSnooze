@@ -66,7 +66,7 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App/Companion.entitlements
         "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": App/Mac.entitlements
         INFOPLIST_KEY_NSFaceIDUsageDescription: "Use Face ID to unlock OpenSnooze and protect your reports when app lock is on."
-        INFOPLIST_KEY_NSCameraUsageDescription: "Scan the OpenSnooze QR code shown in Home Assistant to fill in your connection address. No photos or videos are saved."
+        INFOPLIST_KEY_NSCameraUsageDescription: "Scan Luna G3X therapy summaries or a Home Assistant connection code. No photos or videos are saved."
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Use your location while the app is open to choose your home or travel machine for connections and missing reports."
         INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Find your nearby iPhone, iPad or Mac to sync reports, read HMS-CPAP reports or send selected events to your smart home."
         INFOPLIST_KEY_NSHealthShareUsageDescription: "Read sleep stages and optional heart rate and blood oxygen to compare with therapy on this device. OpenSnooze never writes to Apple Health."

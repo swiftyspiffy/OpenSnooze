@@ -90,79 +90,79 @@
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сканирайте QR кода на OpenSnooze, показан в Home Assistant, за да попълните адреса за свързване. Не се запазват снимки или видеоклипове."
+            "value": "Сканирайте обобщенията от Luna G3X или код за свързване с Home Assistant. Не се записват снимки или видеоклипове."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scannen Sie den OpenSnooze QR-Code, der in Home Assistant angezeigt wird, um Ihre Verbindungseinstellungen einzugeben. Es werden keine Fotos oder Videos gespeichert."
+            "value": "Scanne Therapieberichte des Luna G3X oder einen Verbindungscode für Home Assistant. Fotos und Videos werden nicht gespeichert."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scan the OpenSnooze QR code shown in Home Assistant to fill in your connection address. No photos or videos are saved."
+            "value": "Scan Luna G3X therapy summaries or a Home Assistant connection code. No photos or videos are saved."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escanee el código QR de OpenSnooze que se muestra en Home Assistant para completar la dirección de conexión. No se guardan fotos ni videos."
+            "value": "Escanea resúmenes de terapia de Luna G3X o un código de conexión de Home Assistant. No se guardan fotos ni vídeos."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skannaa OpenSnooze-sovelluksen QR-koodi, joka näkyy Home Assistantissa, jotta voit täyttää yhteysasetukset. Valokuvia tai videoita ei tallenneta."
+            "value": "Skannaa Luna G3X:n hoitoyhteenvetoja tai Home Assistantin yhteyskoodi. Kuvia tai videoita ei tallenneta."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scannez le code QR OpenSnooze affiché dans Home Assistant pour saisir votre adresse de connexion. Aucune photo ni vidéo n'est enregistrée."
+            "value": "Scannez les résumés de traitement du Luna G3X ou un code de connexion Home Assistant. Aucune photo ni vidéo n’est enregistrée."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scansiona il codice QR di OpenSnooze visualizzato in Home Assistant per inserire l'indirizzo di connessione. Non vengono salvate foto o video."
+            "value": "Scansiona i riepiloghi della terapia di Luna G3X o un codice di connessione di Home Assistant. Foto e video non vengono salvati."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Assistantに表示されるOpenSnoozeのQRコードをスキャンして、接続先アドレスを入力します。写真や動画は保存されません。"
+            "value": "Luna G3Xの治療概要またはHome Assistantの接続コードをスキャンします。写真や動画は保存されません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Assistant에 표시되는 OpenSnooze QR 코드를 스캔하여 연결 주소를 입력하세요. 사진이나 동영상은 저장되지 않습니다."
+            "value": "Luna G3X 치료 요약 또는 Home Assistant 연결 코드를 스캔합니다. 사진이나 동영상은 저장되지 않습니다."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digitalize o código QR do OpenSnooze exibido no Home Assistant para preencher o endereço de conexão. Fotos ou vídeos não são salvos."
+            "value": "Escaneie resumos de terapia do Luna G3X ou um código de conexão do Home Assistant. Nenhuma foto ou vídeo é salvo."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Отсканируйте QR-код OpenSnooze, отображаемый в Home Assistant, чтобы заполнить адрес подключения. Фотографии или видео не сохраняются."
+            "value": "Сканируйте сводки терапии Luna G3X или код подключения к Home Assistant. Фото и видео не сохраняются."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Відскануйте QR-код OpenSnooze, який відображається в Home Assistant, щоб заповнити адресу підключення. Фотографії чи відео не зберігаються."
+            "value": "Скануйте зведення терапії Luna G3X або код підключення Home Assistant. Фото й відео не зберігаються."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "扫描 Home Assistant 中显示的 OpenSnooze 二维码，以填写连接地址。不会保存任何照片或视频。"
+            "value": "扫描 Luna G3X 治疗摘要或 Home Assistant 连接码。不会保存照片或视频。"
           }
         }
       }

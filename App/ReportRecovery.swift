@@ -114,6 +114,8 @@ extension Library {
         return book.machines.first { $0.id == id }
     }
 
+    var lunaReminder: LunaReminder? { LunaReminder(recoveryMachine) }
+
     var recordedDays: Set<Day> { missing.recorded(for: recoveryMachine?.id) }
 
     func refreshMissing() {
@@ -142,6 +144,7 @@ extension Library {
     func recoverReport(from machine: MachineProfile) {
         switch machine.archive.source {
         case DreamStationLog.source: connection = .dreamStation
+        case LunaQR.source: connection = .luna
         case TranscendLog.source: connection = .micro
         case AirSenseSummary.source: connection = .airSense
         case HMS.source: connection = .hms
@@ -165,7 +168,13 @@ struct MissingReportRouting: ViewModifier {
         let active = phase == .active
         let activeArea = active ? library.machineArea : nil
         let canOpen = active && ready && settings.pendingMissing && !library.choosingMachine
+        let openLuna = active && ready && settings.pending == .luna && !library.choosingMachine
         return content
+            .onChange(of: openLuna, initial: true) {
+                guard openLuna, settings.pending == .luna else { return }
+                settings.pending = nil
+                if settings.lunaEnabled && library.lunaReminder != nil { library.connection = .luna }
+            }
             .onChange(of: activeArea, initial: true) { _, _ in
                 location.clear()
                 if active { library.checkMachineArea(onReturn: true) }

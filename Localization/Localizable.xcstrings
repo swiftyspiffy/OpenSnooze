@@ -24634,6 +24634,88 @@
         }
       }
     },
+    "Already scanned. Show the next code.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вече е сканиран. Покажете следващия код."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereits gescannt. Zeige den nächsten Code."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already scanned. Show the next code."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya se escaneó. Muestra el siguiente código."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skannattu jo. Näytä seuraava koodi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjà scanné. Présentez le code suivant."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Già scansionato. Mostra il codice successivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキャン済みです。次のコードを表示してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미 스캔했습니다. 다음 코드를 보여 주세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já escaneado. Mostre o próximo código."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уже отсканировано. Покажите следующий код."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уже відскановано. Покажіть наступний код."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已扫描。请显示下一个二维码。"
+          }
+        }
+      }
+    },
     "Already set up? Search now": {
       "localizations": {
         "bg": {
@@ -30638,6 +30720,171 @@
         }
       }
     },
+    "Average leak": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средно изтичане"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittlere Leckage"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average leak"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuga media"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keskimääräinen vuoto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuite moyenne"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perdita media"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均リーク量"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "평균 누출량"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuga média"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средняя утечка"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Середній витік"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均漏气量"
+          }
+        }
+      }
+    },
+    "Average leak during therapy, as reported by the Luna.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средно изтичане по време на терапия според Luna."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die vom Luna gemeldete mittlere Leckage während der Therapie."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average leak during therapy, as reported by the Luna."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuga media durante la terapia según el Luna."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lunan ilmoittama keskimääräinen vuoto hoidon aikana."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuite moyenne pendant le traitement selon le Luna."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perdita media durante la terapia rilevata da Luna."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lunaが記録した治療中の平均リーク量です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna가 기록한 치료 중 평균 누출량입니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuga média durante a terapia, conforme registrada pelo Luna."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средняя утечка во время терапии по данным Luna."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Середній витік під час терапії за даними Luna."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna 记录的治疗期间平均漏气量。"
+          }
+        }
+      }
+    },
     "Average oxygen level": {
       "extractionState": "manual",
       "localizations": {
@@ -34747,6 +34994,88 @@
         }
       }
     },
+    "Bluetooth, QR+ or SD card": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth, QR+ или SD карта"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth, QR+ oder SD-Karte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth, QR+ or SD card"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth, QR+ o tarjeta SD"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth, QR+ tai SD-kortti"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth, QR+ ou carte SD"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth, QR+ o scheda SD"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth、QR+、SDカード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth, QR+ 또는 SD 카드"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth, QR+ ou cartão SD"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth, QR+ или SD-карта"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth, QR+ або SD-картка"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙、QR+ 或 SD 卡"
+          }
+        }
+      }
+    },
     "Bolder text, more space and simpler charts.": {
       "localizations": {
         "bg": {
@@ -37948,6 +38277,89 @@
           "stringUnit": {
             "state": "translated",
             "value": "中央呼吸暂停指数"
+          }
+        }
+      }
+    },
+    "Central hypopnea index": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Индекс на централните хипопнеи"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Index zentraler Hypopnoen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Central hypopnea index"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Índice de hipopneas centrales"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sentraalinen hypopneaindeksi"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indice d’hypopnées centrales"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indice di ipopnee centrali"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中枢性低呼吸指数"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "중추성 저호흡 지수"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Índice de hipopneias centrais"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Индекс центральных гипопноэ"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Індекс центральних гіпопное"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中枢性低通气指数"
           }
         }
       }
@@ -44921,6 +45333,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "在应用设置中选择“语言”。如果没有此选项，请在“设置”→“通用”→“语言与地区”中添加另一种语言。"
+          }
+        }
+      }
+    },
+    "Choose QR+ photo": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете снимка на QR+"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR+ Foto auswählen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose QR+ photo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir foto de QR+"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse QR+-kuva"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir une photo du QR+"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli foto del QR+"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR+の写真を選択"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR+ 사진 선택"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher foto do QR+"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрать фото QR+"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вибрати фото QR+"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择 QR+ 照片"
           }
         }
       }
@@ -58059,6 +58553,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "我无法打开那张图片。"
+          }
+        }
+      }
+    },
+    "Couldn’t read iCode QR+. Try a clearer view of the entire code.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неуспешно разчитане на iCode QR+. Покажете целия код по-ясно."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCode QR+ konnte nicht gelesen werden. Achte darauf, dass der gesamte Code gut sichtbar ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t read iCode QR+. Try a clearer view of the entire code."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo leer iCode QR+. Intenta encuadrar mejor el código completo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCode QR+ -koodia ei voitu lukea. Varmista, että koko koodi näkyy selvästi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture d’iCode QR+ impossible. Cadrez tout le code plus nettement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile leggere iCode QR+. Inquadra meglio l’intero codice."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCode QR+を読み取れませんでした。コード全体が鮮明に映るようにしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCode QR+를 읽지 못했습니다. 전체 코드가 선명하게 보이도록 하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível ler o iCode QR+. Enquadre o código inteiro com mais nitidez."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось прочитать iCode QR+. Убедитесь, что весь код виден чётко."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося прочитати iCode QR+. Переконайтеся, що весь код видно чітко."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取 iCode QR+。请确保整个二维码清晰可见。"
           }
         }
       }
@@ -72674,6 +73250,88 @@
         }
       }
     },
+    "Experimental. Check the dates and readings against your machine before saving.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Експериментално. Преди запис сверете датите и показанията с апарата."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimentell. Gleiche Datum und Messwerte vor dem Speichern mit dem Gerät ab."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimental. Check the dates and readings against your machine before saving."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimental. Comprueba las fechas y las lecturas en tu equipo antes de guardar."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kokeellinen. Tarkista päivämäärät ja arvot laitteesta ennen tallentamista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonction expérimentale. Vérifiez les dates et les mesures sur votre appareil avant d’enregistrer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funzione sperimentale. Verifica date e valori sul dispositivo prima di salvare."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "試験的な機能です。保存前に日付と数値を機器の表示と照合してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실험적 기능입니다. 저장 전에 날짜와 측정값을 기기와 대조하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimental. Confira as datas e as leituras no aparelho antes de salvar."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспериментальная функция. Перед сохранением сверьте даты и показания с аппаратом."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Експериментальна функція. Перед збереженням звірте дати та показники з апаратом."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实验性功能。保存前请对照设备核实日期和读数。"
+          }
+        }
+      }
+    },
     "Experimental. Choose a saved AirMini feedback text file. Review dates and hours before saving. Existing AirMini dates are skipped.": {
       "localizations": {
         "bg": {
@@ -74650,84 +75308,84 @@
         }
       }
     },
-    "Files, SD card or server": {
+    "Files, SD card, CpapDash, HMS-CPAP": {
       "localizations": {
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Файлове, SD карта или сървър"
+            "value": "Файлове, SD карта, CpapDash, HMS-CPAP"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dateien, SD-Karte oder Server"
+            "value": "Dateien, SD-Karte, CpapDash, HMS-CPAP"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Files, SD card or server"
+            "value": "Files, SD card, CpapDash, HMS-CPAP"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Archivos, tarjeta SD o servidor"
+            "value": "Archivos, tarjeta SD, CpapDash, HMS-CPAP"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tiedostot, SD-kortti tai palvelin"
+            "value": "Tiedostot, SD-kortti, CpapDash, HMS-CPAP"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fichiers, carte SD ou serveur"
+            "value": "Fichiers, carte SD, CpapDash, HMS-CPAP"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "File, scheda SD o server"
+            "value": "File, scheda SD, CpapDash, HMS-CPAP"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ファイル、SDカード、サーバ"
+            "value": "ファイル、SDカード、CpapDash、HMS-CPAP"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "파일, SD 카드 또는 서버"
+            "value": "파일, SD 카드, CpapDash, HMS-CPAP"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arquivos, cartão SD ou servidor"
+            "value": "Arquivos, cartão SD, CpapDash, HMS-CPAP"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Файлы, SD-карта или сервер"
+            "value": "Файлы, SD-карта, CpapDash, HMS-CPAP"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Файли, SD-карта або сервер"
+            "value": "Файли, SD-картка, CpapDash, HMS-CPAP"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "文件、SD 卡或服务器"
+            "value": "文件、SD 卡、CpapDash、HMS-CPAP"
           }
         }
       }
@@ -82209,6 +82867,89 @@
         }
       }
     },
+    "High leak time": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Време с голямо изтичане"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeit mit hoher Leckage"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High leak time"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo con fuga alta"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suuren vuodon kesto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durée des fuites importantes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo con perdite elevate"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高リーク時間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "과다 누출 시간"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo com fuga elevada"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Время с большой утечкой"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Час значного витоку"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高漏气时长"
+          }
+        }
+      }
+    },
     "Highest pressure": {
       "extractionState": "manual",
       "localizations": {
@@ -85418,6 +86159,88 @@
         }
       }
     },
+    "If the screen shows several codes, scan each one.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ако екранът показва няколко кода, сканирайте всеки от тях."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei mehreren Codes jeden einzeln scannen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the screen shows several codes, scan each one."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si aparecen varios códigos, escanéalos todos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jos näytöllä näkyy useita koodeja, skannaa ne kaikki."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si plusieurs codes s’affichent, scannez-les tous."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se compaiono più codici, scansionali tutti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "複数のコードが表示されたら、すべてスキャンします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면에 코드가 여러 개 표시되면 모두 스캔하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se aparecer mais de um código, escaneie todos."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если на экране несколько кодов, отсканируйте каждый."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Якщо на екрані кілька кодів, відскануйте кожен."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果屏幕显示多个二维码，请逐一扫描。"
+          }
+        }
+      }
+    },
     "If the update was sent, open your home app. Check when the routine ran and whether a time limit blocked it.": {
       "localizations": {
         "bg": {
@@ -87382,6 +88205,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "在n8n中创建一个私人Webhook，选择POST并发布工作流程。"
+          }
+        }
+      }
+    },
+    "In standby, turn the dial to Report and press it.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В режим на готовност завъртете бутона до „Отчет“ и го натиснете."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Standby den Drehknopf auf „Bericht“ drehen und drücken."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In standby, turn the dial to Report and press it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En modo de espera, gira el dial hasta Informe y púlsalo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käännä valitsin valmiustilassa kohtaan Raportti ja paina sitä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En veille, tournez la molette jusqu’à Rapport et appuyez dessus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In standby, ruota la manopola fino a Report e premila."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待機中にダイヤルを回して「レポート」を選び、押します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대기 상태에서 다이얼을 돌려 보고서를 선택하고 누르세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No modo de espera, gire o seletor até Relatório e pressione-o."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В режиме ожидания поверните регулятор до пункта «Отчёт» и нажмите на него."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У режимі очікування поверніть регулятор до пункту «Звіт» і натисніть його."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在待机状态下，转动旋钮选中“报告”，然后按下旋钮。"
           }
         }
       }
@@ -98066,6 +98971,170 @@
         }
       }
     },
+    "Luna G3X": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X"
+          }
+        }
+      }
+    },
+    "Luna G3X · QR+": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X · QR+"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X · QR+"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X · QR+"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X · QR+"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X · QR+"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X · QR+"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X · QR+"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X · QR+"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X · QR+"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X · QR+"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X · QR+"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X · QR+"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X · QR+"
+          }
+        }
+      }
+    },
     "MIT License": {
       "localizations": {
         "bg": {
@@ -104160,6 +105229,89 @@
           "stringUnit": {
             "state": "translated",
             "value": "每分钟通气量 · P95"
+          }
+        }
+      }
+    },
+    "Minute ventilation average": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средна минутна вентилация"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittleres Atemminutenvolumen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minute ventilation average"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ventilación minuto media"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keskimääräinen minuuttiventilaatio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ventilation minute moyenne"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ventilazione minuto media"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均分時換気量"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "평균 분당 환기량"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ventilação minuto média"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средняя минутная вентиляция"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Середня хвилинна вентиляція"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均每分钟通气量"
           }
         }
       }
@@ -114840,6 +115992,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "不用了，谢谢"
+          }
+        }
+      }
+    },
+    "No therapy nights found.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не са открити нощи с терапия."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Therapienächte gefunden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No therapy nights found."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontraron noches de terapia."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoitoöitä ei löytynyt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune nuit de traitement trouvée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna notte di terapia trovata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療の記録が見つかりません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 기록이 없습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhuma noite de terapia encontrada."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ночи с терапией не найдены."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не знайдено ночей із терапією."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到夜间治疗记录。"
           }
         }
       }
@@ -130854,6 +132088,89 @@
         }
       }
     },
+    "Pressure P95": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Налягане P95"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Druck P95"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressure P95"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presión P95"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paine P95"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pression P95"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressione P95"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "圧力 P95"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "압력 P95"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressão P95"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Давление P95"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тиск P95"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "压力 P95"
+          }
+        }
+      }
+    },
     "Pressure relief": {
       "extractionState": "manual",
       "localizations": {
@@ -130933,6 +132250,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "减轻压力"
+          }
+        }
+      }
+    },
+    "Pressure was at or below this level for 95% of therapy time.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "През 95% от времето на терапия налягането е било на или под това ниво."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Während 95% der Therapiezeit lag der Druck auf oder unter diesem Wert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressure was at or below this level for 95% of therapy time."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La presión fue igual o inferior a este nivel durante el 95% del tiempo de terapia."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paine oli enintään tällä tasolla 95% hoitoajasta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pression était inférieure ou égale à ce niveau pendant 95% du traitement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per il 95% della terapia, la pressione non ha superato questo livello."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療時間の95%で圧力がこの値以下でした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 시간의 95% 동안 압력이 이 수준 이하였습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A pressão ficou igual ou abaixo desse nível durante 95% da terapia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В течение 95% времени терапии давление не превышало этот уровень."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Протягом 95% часу терапії тиск не перевищував цей рівень."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 95% 的治疗时间内，压力未超过此值。"
           }
         }
       }
@@ -132990,6 +134389,88 @@
         }
       }
     },
+    "QR+ · %lld / %lld": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR+ · %lld / %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR+ · %lld / %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR+ · %lld / %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR+ · %lld / %lld"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR+ · %lld / %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR+ · %lld / %lld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR+ · %lld / %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR+ · %lld / %lld"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR+ · %lld / %lld"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR+ · %lld / %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR+ · %lld / %lld"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR+ · %lld / %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR+ · %lld / %lld"
+          }
+        }
+      }
+    },
     "Question for my appointment": {
       "localizations": {
         "en": {
@@ -134631,6 +136112,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "阅读最后一晚"
+          }
+        }
+      }
+    },
+    "Read on this device. OpenSnooze saves only daily summaries.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обработката е на това устройство. OpenSnooze записва само дневни обобщения."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Auswertung erfolgt auf diesem Gerät. OpenSnooze speichert nur Tagesübersichten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read on this device. OpenSnooze saves only daily summaries."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La lectura se realiza en este dispositivo. OpenSnooze solo guarda resúmenes diarios."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiedot luetaan tällä laitteella. OpenSnooze tallentaa vain päiväyhteenvedot."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La lecture se fait sur cet appareil. OpenSnooze n’enregistre que les résumés quotidiens."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La lettura avviene su questo dispositivo. OpenSnooze salva solo i riepiloghi giornalieri."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このデバイス上で読み取ります。OpenSnoozeは日別の概要のみを保存します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 기기에서 읽습니다. OpenSnooze는 일별 요약만 저장합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A leitura é feita neste dispositivo. O OpenSnooze salva apenas resumos diários."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обработка выполняется на этом устройстве. OpenSnooze сохраняет только сводки за день."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обробка відбувається на цьому пристрої. OpenSnooze зберігає лише щоденні зведення."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数据在本机读取。OpenSnooze 仅保存每日摘要。"
           }
         }
       }
@@ -146132,6 +147695,89 @@
         }
       }
     },
+    "Respiratory rate average": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средна дихателна честота"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittlere Atemfrequenz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respiratory rate average"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frecuencia respiratoria media"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keskimääräinen hengitystaajuus"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fréquence respiratoire moyenne"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frequenza respiratoria media"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均呼吸数"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "평균 호흡수"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frequência respiratória média"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средняя частота дыхания"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Середня частота дихання"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均呼吸频率"
+          }
+        }
+      }
+    },
     "Respiratory rate max": {
       "extractionState": "manual",
       "localizations": {
@@ -153520,6 +155166,252 @@
         }
       }
     },
+    "Scan iCode QR+": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканирайте iCode QR+"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCode QR+ scannen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan iCode QR+"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escanear iCode QR+"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skannaa iCode QR+"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanner iCode QR+"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scansiona iCode QR+"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCode QR+をスキャン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCode QR+ 스캔"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escanear iCode QR+"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканировать iCode QR+"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканувати iCode QR+"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描 iCode QR+"
+          }
+        }
+      }
+    },
+    "Scan iCode QR+ for daily summaries and turn on weekly scan reminders.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканирайте iCode QR+ за дневни обобщения и включете седмични напомняния за сканиране."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanne iCode QR+ für Tagesübersichten und aktiviere wöchentliche Erinnerungen zum Scannen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan iCode QR+ for daily summaries and turn on weekly scan reminders."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escanea iCode QR+ para ver resúmenes diarios y activa los recordatorios semanales de escaneo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skannaa iCode QR+ päiväyhteenvetoja varten ja ota käyttöön viikoittaiset skannausmuistutukset."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scannez iCode QR+ pour consulter les résumés quotidiens et activez les rappels de scan hebdomadaires."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scansiona iCode QR+ per i riepiloghi giornalieri e attiva i promemoria settimanali per la scansione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCode QR+で日別の概要を読み取り、毎週のスキャン通知を設定できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCode QR+로 일별 요약을 읽고 매주 스캔 알림을 받으세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escaneie o iCode QR+ para obter resumos diários e ative os lembretes semanais de leitura."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканируйте iCode QR+ для получения ежедневных сводок и включите еженедельные напоминания о сканировании."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скануйте iCode QR+ для щоденних зведень і ввімкніть щотижневі нагадування про сканування."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描 iCode QR+ 获取每日摘要，并开启每周扫描提醒。"
+          }
+        }
+      }
+    },
+    "Scan iCode QR+ to update your Luna nights.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканирайте iCode QR+, за да обновите нощите от Luna."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanne iCode QR+, um deine Luna-Nächte zu aktualisieren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan iCode QR+ to update your Luna nights."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escanea iCode QR+ para actualizar tus noches de Luna."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Päivitä Luna-yöt skannaamalla iCode QR+."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scannez iCode QR+ pour actualiser vos nuits Luna."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scansiona iCode QR+ per aggiornare le tue notti Luna."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCode QR+をスキャンしてLunaの記録を更新してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCode QR+를 스캔하여 Luna 기록을 업데이트하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escaneie o iCode QR+ para atualizar suas noites do Luna."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отсканируйте iCode QR+, чтобы обновить данные о ночах с Luna."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відскануйте iCode QR+, щоб оновити дані про ночі з Luna."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请扫描 iCode QR+ 更新 Luna 夜间记录。"
+          }
+        }
+      }
+    },
     "Scheduled": {
       "extractionState": "manual",
       "localizations": {
@@ -155569,6 +157461,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "见你的夜晚"
+          }
+        }
+      }
+    },
+    "Select iCode QR+ and keep the whole code in view.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете iCode QR+ и дръжте целия код в кадър."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCode QR+ auswählen und den ganzen Code im Bild halten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select iCode QR+ and keep the whole code in view."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona iCode QR+ y mantén todo el código a la vista."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse iCode QR+ ja pidä koko koodi näkyvissä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez iCode QR+ et gardez le code entier dans le cadre."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona iCode QR+ e inquadra l’intero codice."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCode QR+を選び、コード全体を画面に収めます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCode QR+를 선택하고 코드 전체가 보이도록 하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecione iCode QR+ e mantenha todo o código visível."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите iCode QR+ и держите весь код в кадре."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть iCode QR+ і тримайте весь код у кадрі."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择 iCode QR+，确保整个二维码都在画面中。"
           }
         }
       }
@@ -187433,6 +189407,89 @@
         }
       }
     },
+    "Tidal volume average": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Среден дихателен обем"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittleres Atemzugvolumen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidal volume average"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumen corriente medio"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keskimääräinen kertahengitystilavuus"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume courant moyen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume corrente medio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均一回換気量"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "평균 일회 호흡량"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume corrente médio"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средний дыхательный объём"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Середній дихальний об’єм"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均潮气量"
+          }
+        }
+      }
+    },
     "Tidal volume max": {
       "extractionState": "manual",
       "localizations": {
@@ -187843,6 +189900,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "呼吸暂停时间"
+          }
+        }
+      }
+    },
+    "Time the Luna recorded a high leak during therapy.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Време, през което Luna е отчела голямо изтичане по време на терапия."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dauer, für die das Luna während der Therapie eine hohe Leckage gemeldet hat."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time the Luna recorded a high leak during therapy."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo durante el que el Luna registró una fuga alta durante la terapia."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aika, jolloin Luna havaitsi suuren vuodon hoidon aikana."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durée des fuites importantes détectées par le Luna pendant le traitement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durata delle perdite elevate registrate da Luna durante la terapia."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lunaが治療中に高リークを記録した時間です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 중 Luna가 과다 누출을 기록한 시간입니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo em que o Luna registrou fuga elevada durante a terapia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Время, в течение которого Luna регистрировала большую утечку во время терапии."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Час, протягом якого Luna реєструвала значний витік під час терапії."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna 记录的治疗期间高漏气时长。"
           }
         }
       }
@@ -196467,6 +198606,88 @@
         }
       }
     },
+    "Unsupported code. Choose iCode QR+ on the Luna G3X.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неподдържан код. Изберете iCode QR+ на Luna G3X."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code nicht unterstützt. Wähle iCode QR+ auf dem Luna G3X."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsupported code. Choose iCode QR+ on the Luna G3X."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código no compatible. Elige iCode QR+ en el Luna G3X."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koodia ei tueta. Valitse Luna G3X:stä iCode QR+."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code non pris en charge. Choisissez iCode QR+ sur le Luna G3X."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codice non supportato. Scegli iCode QR+ su Luna G3X."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "非対応のコードです。Luna G3XでiCode QR+を選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지원하지 않는 코드입니다. Luna G3X에서 iCode QR+를 선택하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código incompatível. Escolha iCode QR+ no Luna G3X."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Код не поддерживается. Выберите iCode QR+ на Luna G3X."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Код не підтримується. Виберіть iCode QR+ на Luna G3X."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支持此码。请在 Luna G3X 上选择 iCode QR+。"
+          }
+        }
+      }
+    },
     "Unsupported file or invalid records": {
       "extractionState": "manual",
       "localizations": {
@@ -198596,6 +200817,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用其他来源"
+          }
+        }
+      }
+    },
+    "Use codes from the same report or start again.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Използвайте кодове от същия отчет или започнете отначало."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwende Codes aus demselben Bericht oder beginne von vorn."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use codes from the same report or start again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa códigos del mismo informe o vuelve a empezar."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käytä saman raportin koodeja tai aloita alusta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez les codes du même rapport ou recommencez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa i codici dello stesso report o ricomincia."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同じレポートのコードを使うか、最初からやり直してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "같은 보고서의 코드를 사용하거나 처음부터 다시 시작하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use códigos do mesmo relatório ou recomece."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используйте коды из одного отчёта или начните заново."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використовуйте коди з одного звіту або почніть знову."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请使用同一份报告中的二维码，或重新开始。"
           }
         }
       }
@@ -205739,6 +208042,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "周末"
+          }
+        }
+      }
+    },
+    "Weekly Luna scan reminder": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Седмично напомняне за сканиране на Luna"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wöchentliche Erinnerung an den Luna-Scan"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly Luna scan reminder"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordatorio semanal para escanear el Luna"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viikoittainen Lunan skannausmuistutus"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rappel hebdomadaire du scan Luna"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promemoria settimanale per la scansione di Luna"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎週Lunaのスキャンを通知"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매주 Luna 스캔 알림"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lembrete semanal para escanear o Luna"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Еженедельное напоминание о сканировании Luna"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Щотижневе нагадування про сканування Luna"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每周提醒扫描 Luna"
           }
         }
       }

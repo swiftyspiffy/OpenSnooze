@@ -23,6 +23,36 @@ struct MachineArt: View {
             }
             box(15, 67, 91, 6, 3, [.black.opacity(0.15), .clear])
             switch model {
+            case LunaQR.model:
+                // Inclined glass face, chrome dial and clear, split-level reservoir.
+                let chrome = Color(bedside: 0x94A6BA)
+                let ice = Color(bedside: 0xA0DEF9)
+                box(10, 61, 99, 6, 3, [chrome, .black])
+                box(4, 12, 112, 52, 8, [chrome, .init(white: 0.2), .black])
+                box(60, 13, 55, 49, 7, [.white, .init(white: 0.79), chrome])
+                box(65, 15, 47, 13, 3, [.white, ice.opacity(0.36), chrome])
+                box(65, 30, 49, 29, 4, [ice, .white, chrome])
+                box(70, 36, 42, 17, 2, [.white.opacity(0.8), .cyan.opacity(0.32)])
+                box(102, 33, 8, 1.3, 0.6, [.teal, .mint])
+                var face = Path()
+                face.move(to: CGPoint(x: 12, y: 13))
+                face.addLine(to: CGPoint(x: 63, y: 13))
+                face.addLine(to: CGPoint(x: 72, y: 63))
+                face.addLine(to: CGPoint(x: 12, y: 63))
+                face.addQuadCurve(to: CGPoint(x: 5, y: 56), control: CGPoint(x: 5, y: 63))
+                face.addLine(to: CGPoint(x: 8, y: 19))
+                face.addQuadCurve(to: CGPoint(x: 12, y: 13), control: CGPoint(x: 8, y: 13))
+                context.fill(face, with: .linearGradient(Gradient(colors: [.init(white: 0.22), .black]),
+                    startPoint: .zero, endPoint: CGPoint(x: 54, y: 34)))
+                box(13, 19, 32, 23, 2, [.init(white: 0.23), Color(bedside: 0x112535)])
+                for x in [CGFloat(21), 26, 32, 37] {
+                    box(x, 25, 2.7, 7, 1, [ice, .cyan])
+                }
+                box(21, 36, 18, 1.3, 0.6, [.cyan, ice])
+                box(49, 23, 15, 15, 7.5, [.white, chrome, .white])
+                box(50.5, 24.5, 12, 12, 6, [.init(white: 0.25), .black])
+                box(33, 48, 12, 8, 2, [.init(white: 0.24), .black])
+                box(37, 51, 4, 2, 1, [chrome, .gray])
             case "airsense_10":
                 // Dark sloping face, square screen, silver control dial and clear water tub.
                 let rim = Color(red: 0.44, green: 0.52, blue: 0.62)

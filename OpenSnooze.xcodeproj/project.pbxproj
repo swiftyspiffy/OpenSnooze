@@ -43,6 +43,7 @@
 		26F91DAB22DB5A2AB5109198 /* ScoreWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7CDC1D2A9CCE41FCCF1CBBF /* ScoreWidget.swift */; };
 		2A53AB3BB4F00C00A47F390E /* CreditsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36C8061695B29FDA6B0E334B /* CreditsView.swift */; };
 		2CAF2960F800EFB5A1A68A07 /* ScoreSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA85F4A3D2C3CF03BD8D3291 /* ScoreSnapshot.swift */; };
+		2DD55CC765D4A94ED284ADC9 /* LunaQR.swift in Sources */ = {isa = PBXBuildFile; fileRef = F593576BC3B6D624475B6BED /* LunaQR.swift */; };
 		316CD20A03C3455E8A4BD7C8 /* HistoryColumns.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9C652C2BF14765866FA5CD9 /* HistoryColumns.swift */; };
 		3336DE498BBAF5DB2F9B3564 /* Support.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10044340B28F2B9597FF9D4 /* Support.swift */; };
 		344B7BF77E9C3D752A420E80 /* PersonalSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5494044CB49AF14B67061BF0 /* PersonalSnapshot.swift */; };
@@ -88,6 +89,7 @@
 		6B914EA840C2AEB2E34C8B8C /* ScoreFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = C26EAAC96DA2EDEFBE28C45B /* ScoreFeedback.swift */; };
 		6C45962A7DEEA06CBF79B404 /* BedsideBattery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CD6A4C2B378838B94C38AE5 /* BedsideBattery.swift */; };
 		6DEE0CE10AB053208E2B7C36 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 22F564D18D9AAE34E689B234 /* Localizable.xcstrings */; };
+		6E5B7B351B43F42F1BE824C5 /* LunaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D0F5C01A0E618B3638BF996 /* LunaView.swift */; };
 		6FE26122E35EC528DFFCD3D7 /* PersonalTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ACE7D5F1D27F9AF9BE2A34C /* PersonalTools.swift */; };
 		7154BA86A094775BFB30AEA7 /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DD1ACB95D481970D6DA4AFD /* History.swift */; };
 		73FB9E2E8A72FB8BC3C5B365 /* PersonalSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5494044CB49AF14B67061BF0 /* PersonalSnapshot.swift */; };
@@ -294,6 +296,7 @@
 		68B7F5AD97F6614B66D62F57 /* NightDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightDetailsView.swift; sourceTree = "<group>"; };
 		6A5DEC3D9B676D5966C106C5 /* NearbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyView.swift; sourceTree = "<group>"; };
 		6C1192A383377CF564BF8BA6 /* DesktopTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopTools.swift; sourceTree = "<group>"; };
+		6D0F5C01A0E618B3638BF996 /* LunaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LunaView.swift; sourceTree = "<group>"; };
 		6E117AFD324E026E480D69A4 /* SignalExplorer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalExplorer.swift; sourceTree = "<group>"; };
 		6EABE628253A37B258EDCA98 /* NightView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightView.swift; sourceTree = "<group>"; };
 		70242722FA2DACC941571871 /* AirSenseSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirSenseSummary.swift; sourceTree = "<group>"; };
@@ -385,6 +388,7 @@
 		F04E1152775D366AE596FE73 /* Notebook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notebook.swift; sourceTree = "<group>"; };
 		F111CF3A5DC4DA284D19D954 /* BedsideColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BedsideColors.swift; sourceTree = "<group>"; };
 		F493BD66BC3368A050E1B623 /* NightInsights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightInsights.swift; sourceTree = "<group>"; };
+		F593576BC3B6D624475B6BED /* LunaQR.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LunaQR.swift; sourceTree = "<group>"; };
 		F5D71DA2FE92CCB501782136 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		F76C804C9D6EE43CA07A8CAC /* MachineStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MachineStyle.swift; sourceTree = "<group>"; };
 		F8069A2CF8ECAB72E71BE9F4 /* AirMiniBluetoothView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirMiniBluetoothView.swift; sourceTree = "<group>"; };
@@ -459,6 +463,7 @@
 				FC8D6C2E6024DA10808A1930 /* HomeTransport.swift */,
 				F5D71DA2FE92CCB501782136 /* Info.plist */,
 				09ACB306657850B2F25AD43A /* Library.swift */,
+				6D0F5C01A0E618B3638BF996 /* LunaView.swift */,
 				5AB0BFDE11F93382AC88C075 /* Mac.entitlements */,
 				E120045B2C28EC6557332C74 /* MachineArt.swift */,
 				F76C804C9D6EE43CA07A8CAC /* MachineStyle.swift */,
@@ -596,6 +601,7 @@
 				B774ADC2900215AD144450B6 /* HomeSharing.swift */,
 				575A0E27DA9AE12EC72283BB /* LiveReadings.swift */,
 				C0271FDBD56E33E1F68B9888 /* LocalFile.swift */,
+				F593576BC3B6D624475B6BED /* LunaQR.swift */,
 				BB90B646011F980C6479F312 /* Machines.swift */,
 				48A4DC7B774B7B52BD12EB6F /* MissingReports.swift */,
 				DD0D0F8E750A9F904C0D5B05 /* MyAirAccount.swift */,
@@ -963,6 +969,8 @@
 				1EB6BC2609ABEA3835F3A75E /* Library.swift in Sources */,
 				C18F5593E50CF9A0B1479D03 /* LiveReadings.swift in Sources */,
 				8BA5D7629DBC39D92FB92C61 /* LocalFile.swift in Sources */,
+				2DD55CC765D4A94ED284ADC9 /* LunaQR.swift in Sources */,
+				6E5B7B351B43F42F1BE824C5 /* LunaView.swift in Sources */,
 				5B29BFBD95C5349CBB4ACAC4 /* MachineArt.swift in Sources */,
 				61D711619B1668EC0A140C0D /* MachineStyle.swift in Sources */,
 				46E9999CE185EC5579EB4990 /* Machines.swift in Sources */,
@@ -1159,7 +1167,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = OpenSnooze;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Read nights from your AirSense 11, AirMini, DreamStation 2 or Transcend Micro, receive AirSense session updates, or find your nearby iPhone or iPad for optional background sync.";
-				INFOPLIST_KEY_NSCameraUsageDescription = "Scan the OpenSnooze QR code shown in Home Assistant to fill in your connection address. No photos or videos are saved.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scan Luna G3X therapy summaries or a Home Assistant connection code. No photos or videos are saved.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Use Face ID to unlock OpenSnooze and protect your reports when app lock is on.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Read sleep stages and optional heart rate and blood oxygen to compare with therapy on this device. OpenSnooze never writes to Apple Health.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Read sleep stages and optional heart rate and blood oxygen to compare with therapy on this device. OpenSnooze never writes to Apple Health.";
@@ -1218,7 +1226,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = OpenSnooze;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Read nights from your AirSense 11, AirMini, DreamStation 2 or Transcend Micro, receive AirSense session updates, or find your nearby iPhone or iPad for optional background sync.";
-				INFOPLIST_KEY_NSCameraUsageDescription = "Scan the OpenSnooze QR code shown in Home Assistant to fill in your connection address. No photos or videos are saved.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scan Luna G3X therapy summaries or a Home Assistant connection code. No photos or videos are saved.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Use Face ID to unlock OpenSnooze and protect your reports when app lock is on.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Read sleep stages and optional heart rate and blood oxygen to compare with therapy on this device. OpenSnooze never writes to Apple Health.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Read sleep stages and optional heart rate and blood oxygen to compare with therapy on this device. OpenSnooze never writes to Apple Health.";

@@ -6,7 +6,7 @@
 
 For questions about the machine itself, use the manufacturer’s guide for your model and country. For help reading your report in OpenSnooze, use **? → Send feedback**.
 
-OpenSnooze has its own Swift readers for AirSense 10 and 11, DreamStation 2 and Transcend Micro. For the projects behind each reader, open **? → About OpenSnooze → Licenses & credits → Machine connections**.
+OpenSnooze has its own Swift readers for AirSense 10 and 11, DreamStation 2, Luna G3X and Transcend Micro. For the projects behind each reader, open **? → About OpenSnooze → Licenses & credits → Machine connections**.
 
 ## ResMed AirSense 10
 
@@ -24,6 +24,11 @@ OpenSnooze has its own Swift readers for AirSense 10 and 11, DreamStation 2 and 
 - [See the AirMini on ResMed’s website](https://www.resmed.com/en-us/health-professionals/products/cpap/machines/airmini/) or [open the AirMini app guide for iPhone (PDF)](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/ios/1/2281191_airmini_patient-ehelp-ios_row_eng1.pdf).
 - Sync with ResMed’s AirMini app, open its Dashboard and select the day. In OpenSnooze choose **Settings → Machines → AirMini**. Check the date and every recognized reading before saving.
 - On iPhone and iPad, try [Read over Bluetooth](Machines.md#airmini) after therapy. If iOS does not offer the accessory, use Dashboard images, manual entry or a compatible file. These imports also work on Mac.
+
+## React Health Luna G3X
+
+- The [G3 X APAP manual](https://www.reacthealth.com/uploads/userfiles/files/documents/G3%20X%20APAP%20manual%20V1_0.pdf) describes pressure and flow sensing, SD card storage of treatment and error data, and cellular reporting to React Health Connect.
+- See the [Report menu and iCode QR+ instructions, page 29](https://www.reacthealth.com/uploads/userfiles/files/documents/G3%20X%20APAP%20manual%20V1_0.pdf#page=29). OpenSnooze uses the [code displayed in standby](Machines.md#luna-g3x). The machine’s cellular reporting works separately.
 
 ## Philips DreamStation 2
 

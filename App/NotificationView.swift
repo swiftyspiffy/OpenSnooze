@@ -111,6 +111,9 @@ struct AlertOptions: View {
                     NotificationHeading(String(localized: "Your reports"))
                     link(.summary)
                     NotificationCard { link(.weekly) }
+                    if library.lunaReminder != nil {
+                        NotificationCard { LunaReminderToggle(library: library).padding(.vertical, 14) }
+                    }
                 }
                 VStack(alignment: .leading, spacing: 10) {
                     ForEach(settings.extra, id: \.key) { item in

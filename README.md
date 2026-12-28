@@ -44,6 +44,7 @@ OpenSnooze is a community project. We’re independent of Philips, ResMed and Tr
 | :---: | --- |
 | 📡 | Connect by Bluetooth to an **AirSense 11** or, after therapy, a **Transcend Micro**. Try the experimental [DreamStation 2 reader](Guides/Machines.md#dreamstation-2) on iPhone, iPad and Mac, or the [AirMini reader](Guides/Machines.md#airmini) on iPhone and iPad. |
 | 📥 | Import **myAir** reports, **AirMini** screenshots in batches, **AirSense 10 and 11** SD card recordings or **HMS-CPAP** data. |
+| 📷 | Scan a [Luna G3X iCode QR+](Guides/Machines.md#luna-g3x) or open a photo to review daily summaries. Optional weekly scan reminders are available for Luna users. |
 | 🌙 | See how usage, mask seal, events per hour and mask removals add up to your score. |
 | 📈 | On iPhone and iPad, compare therapy with **Apple Health** sleep, heart rate and blood oxygen. Review travel dates and prepare a custom appointment PDF. |
 | 🛏️ | Customize a dim bedside clock with the readings you want to see during therapy. |

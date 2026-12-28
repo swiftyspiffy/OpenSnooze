@@ -32,14 +32,14 @@ struct Welcome: View {
                         NavigationLink {
                             SourcePicker(library: library, machines: true, preview: preview)
                         } label: {
-                            WelcomeTile(title: "Connect my CPAP", detail: "Read over Bluetooth",
+                            WelcomeTile(title: "Connect my CPAP", detail: "Bluetooth, QR+ or SD card",
                                         symbol: "antenna.radiowaves.left.and.right", tint: .seafoam, prominent: true)
                         }
                         .accessibilityIdentifier("welcome.machines")
                         NavigationLink {
                             SourcePicker(library: library, machines: false, preview: preview)
                         } label: {
-                            WelcomeTile(title: "Use another source", detail: "Files, SD card or server",
+                            WelcomeTile(title: "Use another source", detail: "Files, SD card, CpapDash, HMS-CPAP",
                                         symbol: "folder.fill", tint: .periwinkle, prominent: true)
                         }
                         .accessibilityIdentifier("welcome.sources")
@@ -235,6 +235,9 @@ private struct SourcePicker: View {
                 }.disabled(preview)
                 Button { library.connection = .micro } label: {
                     WelcomeTile(title: "Transcend Micro", detail: "Connect with Bluetooth", model: TranscendLog.device)
+                }.disabled(preview)
+                Button { library.connection = .luna } label: {
+                    WelcomeTile(title: "Luna G3X", detail: "Scan iCode QR+", model: LunaQR.model, tint: .periwinkle)
                 }.disabled(preview)
                 NavigationLink {
                     SourceGuide(library: library, source: .card, preview: preview, cardModel: .ten)

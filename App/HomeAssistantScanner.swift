@@ -21,9 +21,14 @@ struct HomeAssistantScanner: View {
                     ProgressView("Opening camera…")
                 case .ready:
                     QRReader { code in
-                        guard phase == .active else { return }
-                        if let code { ActivityHistory.shared.log(.qr, .succeeded); scanned(code) }
-                        else if !wrongCode { ActivityHistory.shared.log(.qr, .invalid); wrongCode = true }
+                        guard phase == .active else { return false }
+                        if let address = code.flatMap(HomeSettings.pairingAddress(from:)) {
+                            ActivityHistory.shared.log(.qr, .succeeded)
+                            scanned(address)
+                            return true
+                        }
+                        if !wrongCode { ActivityHistory.shared.log(.qr, .invalid); wrongCode = true }
+                        return false
                     } unavailable: {
                         ActivityHistory.shared.log(.qr, .unavailable)
                         camera = .unavailable
@@ -75,8 +80,8 @@ struct HomeAssistantScanner: View {
     }
 }
 
-private struct QRReader: UIViewControllerRepresentable {
-    let received: (String?) -> Void
+struct QRReader: UIViewControllerRepresentable {
+    let received: (String?) -> Bool
     let unavailable: () -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
@@ -84,7 +89,7 @@ private struct QRReader: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> DataScannerViewController {
         let scanner = DataScannerViewController(
             recognizedDataTypes: [.barcode(symbologies: [.qr])],
-            recognizesMultipleItems: false, isHighFrameRateTrackingEnabled: false,
+            qualityLevel: .accurate, recognizesMultipleItems: false, isHighFrameRateTrackingEnabled: false,
             isHighlightingEnabled: true
         )
         scanner.delegate = context.coordinator
@@ -96,7 +101,9 @@ private struct QRReader: UIViewControllerRepresentable {
         return scanner
     }
 
-    func updateUIViewController(_ scanner: DataScannerViewController, context: Context) {}
+    func updateUIViewController(_ scanner: DataScannerViewController, context: Context) {
+        context.coordinator.reader = self
+    }
 
     static func dismantleUIViewController(_ scanner: DataScannerViewController, coordinator: Coordinator) {
         scanner.delegate = nil
@@ -104,19 +111,29 @@ private struct QRReader: UIViewControllerRepresentable {
     }
 
     @MainActor final class Coordinator: NSObject, DataScannerViewControllerDelegate {
-        let reader: QRReader
+        var reader: QRReader
         init(_ reader: QRReader) { self.reader = reader }
 
         func dataScanner(_ scanner: DataScannerViewController, didAdd items: [RecognizedItem],
                          allItems: [RecognizedItem]) {
-            guard scanner.delegate != nil, case let .barcode(code) = items.first else { return }
-            guard let address = code.payloadStringValue.flatMap(HomeSettings.pairingAddress(from:)) else {
-                reader.received(nil)
-                return
+            read(items, scanner)
+        }
+
+        // Some screens cycle codes without leaving the camera frame.
+        func dataScanner(_ scanner: DataScannerViewController, didUpdate items: [RecognizedItem],
+                         allItems: [RecognizedItem]) {
+            read(items, scanner)
+        }
+
+        private var previous: String?
+        private func read(_ items: [RecognizedItem], _ scanner: DataScannerViewController) {
+            guard scanner.delegate != nil, case let .barcode(code) = items.first,
+                  let payload = code.payloadStringValue, payload != previous else { return }
+            previous = payload
+            if reader.received(payload) {
+                scanner.delegate = nil
+                scanner.stopScanning()
             }
-            scanner.delegate = nil
-            scanner.stopScanning()
-            reader.received(address)
         }
 
         func dataScanner(_ scanner: DataScannerViewController,

@@ -4,7 +4,7 @@ import Foundation
 struct WhatsNew: Identifiable, Sendable {
     enum Feature: CaseIterable, Sendable {
         case bluetooth, microSync, weeklyGoal, shareGraph
-        case setup, dreamStation, airMiniStatus, airMini, card, micro, home, missing, imports
+        case setup, luna, dreamStation, airMiniStatus, airMini, card, micro, home, missing, imports
         case navigation, layout, details, compare, health
         case milestones, journal, masks, travel, pdf
         case bedside, pause
@@ -28,7 +28,7 @@ struct WhatsNew: Identifiable, Sendable {
     static let announcements = [
         // Include the full change list since the 1.0 App Store submission (build 33).
         Patch(id: "1.1", features: [.bluetooth, .microSync, .weeklyGoal, .shareGraph], topics: [
-            Topic(id: .machines, features: [.setup, .dreamStation, .airMiniStatus, .airMini, .card, .micro, .home, .missing, .imports]),
+            Topic(id: .machines, features: [.setup, .luna, .dreamStation, .airMiniStatus, .airMini, .card, .micro, .home, .missing, .imports]),
             Topic(id: .night, features: [.navigation, .layout, .details, .compare, .health]),
             Topic(id: .history, features: [.milestones, .journal, .masks, .travel, .pdf]),
             Topic(id: .bedside, features: [.bedside, .pause]),

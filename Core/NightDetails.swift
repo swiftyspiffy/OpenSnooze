@@ -19,9 +19,11 @@ struct NightDetails {
             case _ where name.hasPrefix("myAir "): self = .comparison
             case "Central", "Obstructive", "Hypopneas", "Alternate hypopneas", "Clear airway", "Apneas per hour", "Hypopneas per hour",
                  "Time in apnea", "RERA index", "Cheyne–Stokes respiration": self = .events
+            case "Central hypopnea index", "Periodic breathing": self = .events
             case _ where name.hasSuffix("apnea index"): self = .events
+            case "High leak time", "Average leak": self = .leak
             case _ where name.hasPrefix("Leak ") || name == "Peak total leak": self = .leak
-            case _ where name.contains("pressure") || name.hasPrefix("Target EPAP"): self = .pressure
+            case _ where name.contains("pressure") || name == "Pressure P95" || name.hasPrefix("Target EPAP"): self = .pressure
             case _ where name.hasPrefix("Humidifier ") || name.hasPrefix("Heated tube ") || name.hasPrefix("Ambient humidity"):
                 self = .climate
             case _ where ["Respiratory rate ", "Minute ventilation ", "Tidal volume ", "Flow ", "Blower flow "].contains(where: name.hasPrefix):
@@ -56,6 +58,8 @@ struct NightDetails {
         // target for the typical value, or mix total leak with mask leak.
         let choices = [
             ("Respiratory rate median", "breaths/min", "Breathing rate", "lungs.fill"),
+            ("Average leak", "L/min", "Average leak", "wind"),
+            ("Pressure P95", "cmH₂O", "Pressure P95", "gauge.with.dots.needle.50percent"),
             ("Leak median", "L/min", "Typical mask leak", "wind"),
             ("Mask pressure median", "cmH₂O", "Mask pressure", "gauge.with.dots.needle.50percent"),
             ("Mean pulse", "bpm", "Average pulse", "heart.fill"),

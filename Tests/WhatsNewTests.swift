@@ -21,7 +21,7 @@ import Testing
     let changes = patch.features + patch.topics.flatMap(\.features)
     #expect(changes.count == Set(changes).count)
     #expect(changes.contains(.setup) && changes.contains(.card))
-    #expect(changes.contains(.dreamStation))
+    #expect(changes.contains(.dreamStation) && changes.contains(.luna))
     #expect(changes.contains(.watch))
     let published = WhatsNew.announcements.flatMap { $0.features + $0.topics.flatMap(\.features) }
     #expect(Set(published) == Set(WhatsNew.Feature.allCases))

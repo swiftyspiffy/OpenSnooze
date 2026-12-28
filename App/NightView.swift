@@ -43,6 +43,7 @@ struct Dashboard: View {
 
     var body: some View {
         let groups = DashboardLayout.load(stored).groups(for: selected, sample: archive.isSample)
+            .filter { archive.source != LunaQR.source || $0 != [.timeline] }
             .filter { $0 != [.sleep] || SleepLink.available }
         GeometryReader { proxy in
             let fold = proxy.foldLayout
@@ -166,7 +167,15 @@ struct Dashboard: View {
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
             if !archive.isSample {
-                if reportBook == nil, archive.latestUsable?.day == selected.day, let machine = missingMachine(at: now) {
+                if reportBook == nil, !library.choosingMachine, archive.latestUsable?.day == selected.day,
+                   let reminder = library.lunaReminder {
+                    if reminder.due(on: today) {
+                        Text("Scan iCode QR+ to update your Luna nights.").font(.subheadline)
+                    }
+                    Button("Scan iCode QR+", systemImage: "qrcode.viewfinder") {
+                        library.connection = .luna
+                    }.primaryAction()
+                } else if reportBook == nil, archive.latestUsable?.day == selected.day, let machine = missingMachine(at: now) {
                     MissingNightCard(library: library, machine: machine)
                 } else { machineActions }
             }
@@ -509,11 +518,17 @@ private struct Breakdown: View {
                 switch card {
                 case .usage: tile(.summary(.usage), String(localized: "Usage"), "clock.fill", .lagoon, night.usagePoints, 70)
                 case .seal:
-                    tile(night.totalLeak == true ? .totalLeak : .summary(.leak),
-                         showPoints && night.sealPoints != nil ? String(localized: "Mask seal") : night.leakLabel, "wind", .chartIndigo, night.sealPoints, 20)
+                    if night.leak == nil, let measure = night.lunaLeak {
+                        tile(measure, measure.title, "wind", .chartIndigo, nil, 20)
+                    } else {
+                        tile(night.totalLeak == true ? .totalLeak : .summary(.leak),
+                             showPoints && night.sealPoints != nil ? String(localized: "Mask seal") : night.leakLabel, "wind", .chartIndigo, night.sealPoints, 20)
+                    }
                 case .events: tile(.summary(.events), String(localized: "Events / hour"), "waveform.path.ecg", .chartRose, night.eventPoints, 5)
                 case .mask:
-                    if night.pairs == nil, Trend.sessions.value(night) != nil {
+                    if night.pairs == nil, Trend.lunaPressure.value(night) != nil {
+                        tile(.lunaPressure, Trend.lunaPressure.title, "gauge.with.dots.needle.50percent", .chartAmber, nil, 5)
+                    } else if night.pairs == nil, Trend.sessions.value(night) != nil {
                         let points = night.scoreSource == .micro ? TranscendLog.Score(night)?.sessions : nil
                         tile(.sessions, String(localized: "Sessions"), "moon.zzz.fill", .chartAmber, points, 5)
                     } else {

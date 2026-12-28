@@ -2,10 +2,11 @@ import Foundation
 
 /// Only an explicit tap on a delivered alert can request navigation.
 enum AlertDestination: Equatable, Sendable {
-    case bedside, missing, report(ReportDestination)
+    case bedside, missing, luna, report(ReportDestination)
 
     static func resolve(identifier: String, data: Data?, opened: Bool) -> Self? {
         guard opened else { return nil }
+        if identifier == LunaReminder.key { return .luna }
         if identifier == AlertEvent.started.key { return .bedside }
         if identifier.hasPrefix(AlertEvent.missing.key + ".") { return .missing }
         return ReportDestination.resolve(identifier: identifier, data: data).map(Self.report)

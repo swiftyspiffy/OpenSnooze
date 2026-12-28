@@ -82,7 +82,7 @@ private extension Trend {
         switch self {
         case .summary(.usage): .lagoon
         case .summary(.events): .chartRose
-        case .summary(.leak), .totalLeak: .chartIndigo
+        case .summary(.leak), .totalLeak, .lunaMeanLeak, .lunaHighLeak: .chartIndigo
         case .summary(.score): .lagoon
         default: .chartAmber
         }
@@ -92,7 +92,8 @@ private extension Trend {
         switch self {
         case .summary(.usage): "clock.fill"
         case .summary(.events): "waveform.path.ecg"
-        case .summary(.leak), .totalLeak: "wind"
+        case .summary(.leak), .totalLeak, .lunaMeanLeak, .lunaHighLeak: "wind"
+        case .lunaPressure: "gauge.with.dots.needle.50percent"
         case .summary(.mask): "facemask.fill"
         default: "moon.zzz.fill"
         }

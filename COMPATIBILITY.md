@@ -25,6 +25,12 @@ AirSense 11 summaries include usage, mask intervals, pressure, leak and events p
 
 [Read an AirSense 11 SD card](Guides/Machines.md#airsense-10-and-11-sd-cards) from a DATALOG folder or ZIP. This experimental reader covers completed, uncompressed BRP EDF records at 25 Hz, with optional EVE events and PLD signals. It still needs comparison with physical cards and matching manufacturer reports.
 
+### React Health Luna G3X
+
+The experimental [iCode QR+ reader](Guides/Machines.md#luna-g3x) targets the G3 X APAP (G4600). Scan with a supported iPhone or iPad, or choose a photo on iPhone, iPad or Mac. Readings can include daily use, AHI, event indices, pressure, average leak or high-leak time, periodic breathing, pulse, oxygen and ventilation. Availability depends on the record format.
+
+This reader works with daily summaries only. It doesn’t import plain iCode text, SD files, live Bluetooth or cloud data. [Format notes and validation limits](Guides/LunaQR.md) describe the generated test cases. Physical machine testing is pending.
+
 ### Philips DreamStation 2
 
 The experimental [Bluetooth reader](Guides/Machines.md#dreamstation-2) for iPhone, iPad and Mac imports completed nights for review. It requires session summaries and can import them without a detail log. When available, details add timed events, delivered pressure, interval averages and total leak. A nonempty compliance log has an unsupported format and stops the read. No live monitoring, flow waveform or automatic sync. Pairing may replace a DreamMapper connection. Hardware verification is pending.

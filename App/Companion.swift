@@ -228,7 +228,24 @@ struct Root: View {
             LabeledContent("Nights", value: "\(item.nights.count)")
             LabeledContent("First night", value: item.nights.first?.day.label ?? "—")
             LabeledContent("Last night", value: item.nights.last?.day.label ?? "—")
-            if item.source == MyAirAccount.source {
+            if item.source == LunaQR.source {
+                NavigationLink("View details") {
+                    List {
+                        ForEach(item.nights.reversed()) { night in
+                            DisclosureGroup {
+                                if let ahi = night.ahi { LabeledContent("AHI", value: ahi.formatted()) }
+                                ForEach(NightDetails(night).readings, id: \.name) { reading in
+                                    NightReadingRow(title: reading.name.localizedLabel, reading: reading)
+                                }
+                            } label: {
+                                LabeledContent(night.day.label, value: night.usageLabel)
+                            }
+                        }
+                    }.navigationTitle("Luna G3X")
+                }
+                Text("Experimental. Check the dates and readings against your machine before saving.")
+                    .font(.footnote).foregroundStyle(Color.detailText)
+            } else if item.source == MyAirAccount.source {
                 VStack(alignment: .leading, spacing: 8) {
                     LabeledContent("Nights with a score", value: String(item.nights.filter { $0.score != nil }.count))
                     LabeledContent("With events per hour", value: String(item.nights.filter { $0.ahi != nil }.count))

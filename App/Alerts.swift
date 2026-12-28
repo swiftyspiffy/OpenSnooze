@@ -43,6 +43,9 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
     private var lastOperation: Task<Bool, Never>?
     private var observedUse: Date?
     private var quietUntil: Date?
+    private(set) var lunaEnabled = UserDefaults.standard.bool(forKey: LunaReminder.key) {
+        didSet { UserDefaults.standard.set(lunaEnabled, forKey: LunaReminder.key) }
+    }
     private let testID = "notify.test"
 
     private init() {
@@ -278,6 +281,45 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
         }
     }
 
+    func setLunaReminder(_ enabled: Bool, library: Library) async {
+        _ = await perform { [self] in
+            if enabled {
+                guard library.lunaReminder != nil else { return }
+                try await permit()
+                guard library.lunaReminder != nil else { return }
+                try await scheduleLuna()
+                guard library.lunaReminder != nil else { cancelLuna(); return }
+            } else { cancelLuna() }
+            lunaEnabled = enabled
+        }.value
+    }
+
+    func refreshLuna(_ reminder: LunaReminder?, removed: Bool, loading: Bool) {
+        guard lunaEnabled else { return }
+        perform { [self] in
+            guard lunaEnabled else { return }
+            if reminder != nil {
+                if loading, await center.pendingNotificationRequests().contains(where: { $0.identifier == LunaReminder.key }) { return }
+                try await scheduleLuna()
+            } else {
+                cancelLuna()
+                if removed { lunaEnabled = false }
+            }
+        }
+    }
+
+    private func scheduleLuna() async throws {
+        let text = AlertText(title: "OpenSnooze", body: String(localized: "Scan iCode QR+ to update your Luna nights."))
+        let weekly = UNTimeIntervalNotificationTrigger(timeInterval: LunaReminder.interval, repeats: true)
+        try await add(LunaReminder.key, text, true, trigger: weekly)
+        center.removeDeliveredNotifications(withIdentifiers: [LunaReminder.key])
+    }
+
+    private func cancelLuna() {
+        center.removePendingNotificationRequests(withIdentifiers: [LunaReminder.key])
+        center.removeDeliveredNotifications(withIdentifiers: [LunaReminder.key])
+    }
+
     func refreshMissing(_ archive: Archive?, recorded: Set<Day>) {
         guard isOn(.missing), let archive, !archive.isSample else { return }
         perform { [self] in
@@ -317,6 +359,7 @@ final class Alerts: NSObject, UNUserNotificationCenterDelegate, Sendable {
 
     func removeReportAndReminders() {
         perform { [self] in
+            lunaEnabled = false
             center.removeAllPendingNotificationRequests()
             center.removeAllDeliveredNotifications()
             extra = []

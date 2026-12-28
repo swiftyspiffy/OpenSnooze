@@ -268,6 +268,7 @@ private struct AboutView: View {
                     Link("ResMed AirSense 10", destination: URL(string: "https://www.resmed.com/en-us/products/cpap/machines/airsense-10/")!)
                     Link("ResMed AirSense 11", destination: URL(string: "https://www.resmed.com/en-us/products/cpap/machines/airsense-11/")!)
                     Link("ResMed AirMini", destination: URL(string: "https://www.resmed.com/en-us/health-professionals/products/cpap/machines/airmini/")!)
+                    Link("Luna G3X", destination: URL(string: "https://www.reacthealth.com/uploads/userfiles/files/documents/G3%20X%20APAP%20manual%20V1_0.pdf#page=29")!)
                     Link("DreamStation 2", destination: URL(string: "https://www.documents.philips.com/assets/20210407/2b047b7271df4cc39229ad0301343b57.pdf#page=2")!)
                     Link("Transcend Micro manuals", destination: URL(string: "https://www.mytranscend.com/pages/transcend-user-manuals")!)
                 }
