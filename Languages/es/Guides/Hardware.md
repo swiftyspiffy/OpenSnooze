@@ -18,7 +18,7 @@ OpenSnooze cuenta con sus propios lectores Swift para los dispositivos AirSense 
 
 - [Consulte la página web de ResMed para obtener más información sobre el dispositivo AirMini](https://www.resmed.com/en-us/health-professionals/products/cpap/machines/airmini/) o [Abra la guía de la aplicación AirMini para iPhone (en formato PDF)](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/ios/1/2281191_airmini_patient-ehelp-ios_row_eng1.pdf).
 - Sincronice con la aplicación AirMini de ResMed, abra su panel de control y seleccione el día. En OpenSnooze, elija **Ajustes → Dispositivos → AirMini**. Verifique la fecha y todas las lecturas reconocidas antes de guardar.
-- Esta aplicación distribuida es compatible con [Imágenes del panel de control, entrada manual y archivos compatibles](Machines.md#airmini). No incluye un lector Bluetooth AirMini.
+- Esta aplicación distribuida es compatible con [Imágenes del panel de control, entrada manual y archivos compatibles](Machines.md#airmini). En el iPhone y el iPad puede probar la lectura del AirMini por Bluetooth después de la terapia si iOS permite el acceso. No hay datos en directo.
 
 ## Transcend Micro
 

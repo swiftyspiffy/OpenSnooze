@@ -62,4 +62,4 @@ OpenSnooze は ResMed や Transcend とは独立したコミュニティプロ�
 
 OpenSnooze 独自のコードには [MIT ライセンス](../LICENSE) が適用されます。外部のライブラリとフォントにはそれぞれの利用条件が適用されます。このライセンスは、商標、ロゴ、開発者の写真、Apple のシンボルやデバイス画像に関する権利を付与するものではありません。
 
-[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../AirMiniDevelopment/AirMiniNotices.txt)
+[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../App/AirMiniNotices.txt)

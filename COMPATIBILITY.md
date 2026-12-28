@@ -27,7 +27,9 @@ AirSense 11 summaries include usage, mask intervals, pressure, leak and events p
 
 ### ResMed AirMini
 
-[Import up to 30 English Dashboard screenshots](Guides/Machines.md#airmini), enter the values yourself or use an airmini-sync JSON file. OpenSnooze doesn’t connect directly to the AirMini over Bluetooth or receive live updates from it.
+On iPhone and iPad, [Read over Bluetooth](Guides/Machines.md#airmini) can request up to 30 days after therapy. This experimental feature depends on iOS granting OpenSnooze access to the accessory. It does not provide live updates.
+
+On all platforms you can import up to 30 English Dashboard screenshots, enter the values yourself or use an airmini-sync JSON file.
 
 ### HMS-CPAP and CpapDash
 

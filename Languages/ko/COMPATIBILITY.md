@@ -25,7 +25,7 @@ AirSense 11 요약 정보에는 사용 시간, 마스크 교체 주기, 압력, 
 
 ### ResMed AirMini
 
-[영어 대시보드 화면 캡처 이미지를 가져오기](Guides/Machines.md#airmini)에서 값을 직접 입력하거나, airmini-sync JSON 파일을 사용하십시오. OpenSnooze는 블루투스를 통해 AirMini에 직접 연결되지 않으며, 실시간 업데이트를 받지도 않습니다.
+[영어 대시보드 화면 캡처 이미지를 가져오기](Guides/Machines.md#airmini)에서 값을 직접 입력하거나, airmini-sync JSON 파일을 사용하십시오. iPhone과 iPad에서는 iOS가 접근을 허용하는 경우 치료 후 AirMini의 데이터를 Bluetooth로 읽는 실험 기능을 사용할 수 있습니다. 실시간 데이터는 지원하지 않습니다.
 
 ### HMS-CPAP 및 CpapDash
 

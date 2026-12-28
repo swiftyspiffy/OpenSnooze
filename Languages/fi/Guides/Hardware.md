@@ -18,7 +18,7 @@ OpenSnooze -sovelluksella on omat Swift-lukijansa AirSense 11 - ja Transcend Mic
 
 - [Katso lisätietoja AirMini-laitteesta ResMedin verkkosivuilta](https://www.resmed.com/en-us/health-professionals/products/cpap/machines/airmini/) tai [Avaa AirMini-sovelluksen käyttöohje iPhone-laitteelle (PDF-tiedosto)](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/ios/1/2281191_airmini_patient-ehelp-ios_row_eng1.pdf).
 - Synkronoi ResMedin AirMini-sovelluksen kanssa, avaa sen kojelauta (Dashboard) ja valitse päivämäärä. Valitse OpenSnooze-ohjelmassa **Asetukset → Laitteet → AirMini**. Tarkista päivämäärä ja kaikki tunnistetut tiedot ennen tallentamista.
-- Tämä hajautettu sovellus tukee [Etusivun kuvat, manuaalinen syöttö ja tuetut tiedostomuodot](Machines.md#airmini). Suoraa AirMini Bluetooth -lukijaa ei tueta.
+- Tämä hajautettu sovellus tukee [Etusivun kuvat, manuaalinen syöttö ja tuetut tiedostomuodot](Machines.md#airmini). iPhonella ja iPadilla voit kokeilla AirMinin tietojen lukua Bluetoothin kautta hoidon jälkeen, jos iOS sallii sen. Reaaliaikaisia tietoja ei ole saatavilla.
 
 ## Transcend Micro
 

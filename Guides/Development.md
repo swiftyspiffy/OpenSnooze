@@ -52,7 +52,7 @@ An optional developer tool lists untranslated UI strings with `python3 tools/loc
 
 ## Checking AirMini Bluetooth compatibility
 
-In a Debug build only, choose **Settings → Machines → AirMini → Check Bluetooth compatibility**. The App Store build offers screenshot, manual and file imports. This optional check uses Core Bluetooth. It cannot import nights.
+On iPhone and iPad, choose **Check Bluetooth compatibility** after a failed AirMini connection. In Debug, you can also open the check directly from **Settings → Machines → AirMini**. This optional check uses Core Bluetooth. It cannot import nights.
 
 1. After your session, leave the AirMini powered on. Keep an existing Bluetooth connection in Settings. Otherwise press the AirMini Bluetooth button and look for the flashing blue light.
 2. Tap **Find my AirMini**. Select only a machine you recognize. If the name has six digits, compare them with the end of the serial number. Other ResMed machines can appear. Cancel any unexpected pairing prompt.
@@ -62,13 +62,19 @@ The [AirMini manual, pages 27–28](https://document.resmed.com/en-us/documents/
 
 The check looks for nearby advertisements and system connections matching selected services. [FD56](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Assigned_Numbers/out/en/index-en.html) identifies ResMed. [1A700001](https://github.com/plusmalias/rfwatch/blob/60abc7f6fcdc7b0f0e523eefb97a1b124aaf049c/core/src/main/resources/devices/uuid128.tsv#L125) is an unverified community hint. Neither identifies a specific model. A write and notify/indicate pair in one nonstandard service warrants investigation, but cannot establish protocol compatibility. A negative check is inconclusive because iOS can filter services and the check skips unrecognized device names.
 
-## AirMini Bluetooth development build
+## AirMini Bluetooth reader
 
-The standard project excludes the AirMini accessory protocol and its SDK dependencies. For local hardware testing, generate the separate project with `xcodegen generate --spec project-airmini.yml` and use the OpenSnooze scheme in OpenSnoozeAirMini.xcodeproj with Debug selected. Use the standard project for TestFlight and App Store distribution. [Apple’s External Accessory documentation](https://developer.apple.com/documentation/externalaccessory) explains manufacturer authorization. Confirm ResMed’s MFi approval and review encryption disclosures before distributing accessory support.
+The main OpenSnooze scheme includes the experimental reader on iPhone and iPad. Check the built app’s `UISupportedExternalAccessoryProtocols` for `com.resmed.rpc`. Mac Catalyst keeps screenshot, manual and JSON imports and omits the accessory protocol and SDK. [Apple’s External Accessory documentation](https://developer.apple.com/documentation/externalaccessory) explains manufacturer authorization. Confirm ResMed’s MFi approval and review encryption disclosures before distribution.
 
-The development project uses [AirMiniKit](https://github.com/psychoticbeef/AirMiniKit) 0.1.0 and [libairmini](https://github.com/psychoticbeef/libairmini) through iOS External Accessory and com.resmed.rpc. See the [licenses](../AirMiniDevelopment/AirMiniNotices.txt). OpenSnooze uses the transport and device wrapper directly. It keeps reconnect keys in the local Keychain when a stable accessory identifier is available. It does not persist the four-digit key or raw messages.
+The reader uses [AirMiniKit](https://github.com/psychoticbeef/AirMiniKit) 0.1.0 and [libairmini](https://github.com/psychoticbeef/libairmini) 0.1.0. See the [licenses](../App/AirMiniNotices.txt). OpenSnooze uses the transport and device wrapper directly. It keeps reconnect keys in the local Keychain when a stable accessory identifier is available. It does not persist the four-digit code or raw messages.
 
 After a session, close the AirMini app, open **AirMini → Read over Bluetooth**, press the machine’s Bluetooth button and select it in the iOS picker. On first connection, enter the four digits on the back of the machine ([ResMed’s iOS guide](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=8)). Keep the screen open. OpenSnooze requests up to 30 days of mask events, respiratory events, one-minute pressure and leak. It closes the connection before review and discards interrupted transfers. No therapy controls are exposed.
+
+## DreamStation 2 Bluetooth research
+
+OpenSnooze has no direct DreamStation 2 reader yet. [Philips documents Bluetooth pairing with DreamMapper](https://www.documents.philips.com/assets/20210407/2b047b7271df4cc39229ad0301343b57.pdf#page=2). The [CpapDash protocol notes and C++17 library](https://github.com/hms-homelab/cpapdash-ds2-ble/tree/v0.1.2) document completed session summaries and events. The live session and flow waveform are unavailable over this connection. See also the [desktop Bluetooth reader](https://github.com/hms-homelab/hms-cpap/blob/042f45c7a08543795fc2234cb1d229a035a2b4dc/src/clients/Ds2BleReader.cpp), [night import](https://github.com/hms-homelab/hms-cpap/blob/042f45c7a08543795fc2234cb1d229a035a2b4dc/src/services/Ds2NightImport.cpp) and [session parser](https://github.com/hms-homelab/hms-cpapdash-parser/blob/e3341bd0cd5fe961051c2f7980374182d1d13656/include/cpapdash/parser/PhilipsBleCard.h).
+
+For an iOS prototype, use Core Bluetooth for discovery, system pairing and transport. Warn before pairing because the observed device can replace its previous bond. Start with the summary and event streams, leave clock writes disabled and save each stream’s progress only after saving its records. Check a repeat read, an interrupted transfer and a new night against a real device before enabling automatic sync.
 
 ## Client API
 

@@ -25,7 +25,7 @@ AirSense 11 -laitteen yhteenveto sisältää tietoja käytöstä, maskin käytt�
 
 ### ResMed AirMini
 
-[Tuo englanninkielisen kojelaudan kuvakaappaus](Guides/Machines.md#airmini), syötä arvot itse tai käytä airmini-sync JSON -tiedostoa. OpenSnooze ei muodosta suoraa Bluetooth-yhteyttä AirMini-laitteeseen eikä vastaanota sieltä reaaliaikaisia päivityksiä.
+[Tuo englanninkielisen kojelaudan kuvakaappaus](Guides/Machines.md#airmini), syötä arvot itse tai käytä airmini-sync JSON -tiedostoa. iPhonella ja iPadilla voit kokeilla AirMinin tietojen lukua Bluetoothin kautta hoidon jälkeen, jos iOS sallii sen. Reaaliaikaisia tietoja ei ole saatavilla.
 
 ### HMS-CPAP ja CpapDash
 

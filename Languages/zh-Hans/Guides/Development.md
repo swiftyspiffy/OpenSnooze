@@ -51,7 +51,7 @@ python3 tools/localization/validate_catalog.py \
 
 ## 检查 AirMini 的蓝牙兼容性
 
-仅在调试版本中，选择 <strong>设置 → 设备 → AirMini → 检查Bluetooth的兼容性</strong>。 应用商店版本提供截图、用户手册和文件导入功能。 此可选功能使用 Core Bluetooth 技术。 它无法导入睡眠数据。
+如果无法连接 AirMini，请选择“检查Bluetooth的兼容性”。此检查不会导入数据。
 
 1. 在治疗结束后，请保持 AirMini 设备处于开启状态。请在设置中保持现有的蓝牙连接。如果未连接，请按下 AirMini 设备的蓝牙按钮，并寻找闪烁的蓝色指示灯。
 2. 点击 <strong>找到我的AirMini</strong>。仅选择您认识的设备。如果设备名称有六位数字，请将其与序列号的末尾进行比较。 其他 ResMed 品牌的设备也可能出现。 取消任何意外的配对提示。
@@ -61,13 +61,13 @@ python3 tools/localization/validate_catalog.py \
 
 此检查会查找与所选服务相匹配的附近广告和系统连接。[FD56](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Assigned_Numbers/out/en/index-en.html) 标识了 ResMed。 [1A700001](https://github.com/plusmalias/rfwatch/blob/60abc7f6fcdc7b0f0e523eefb97a1b124aaf049c/core/src/main/resources/devices/uuid128.tsv#L125) 是一个未经验证的社区提示。两者都没有标识特定的型号。 如果某个非标准服务同时包含写入和通知/指示功能，则需要进行调查，但无法确定协议兼容性。 负面检查结果无法确定，因为 iOS 可以过滤服务，并且检查会跳过未识别的设备名称。
 
-## AirMini 蓝牙开发版本
+## AirMini · 通过蓝牙读取
 
-标准项目不包含 AirMini 附件协议及其 SDK 依赖项。对于本地硬件测试，请生成单独的项目，使用 `xcodegen generate --spec project-airmini.yml` 中的方法，并在 OpenSnoozeAirMini.xcodeproj 中选择“OpenSnooze”方案，并选择“调试”模式。使用标准项目进行 TestFlight 和 App Store 分发。 [苹果公司的外部配件文档](https://developer.apple.com/documentation/externalaccessory) 解释了制造商授权。在分发附件支持之前，请确认 ResMed 的 MFi 认证，并查看加密声明。
+如果 iOS 允许访问，您可以在治疗结束后，在 iPhone 和 iPad 上试用通过蓝牙读取 AirMini 记录的功能。不支持实时数据。 [苹果公司的外部配件文档](https://developer.apple.com/documentation/externalaccessory) 解释了制造商授权。在分发附件支持之前，请确认 ResMed 的 MFi 认证，并查看加密声明。
 
-该开发项目使用了 [AirMiniKit](https://github.com/psychoticbeef/AirMiniKit) 0.1.0 和 [libairmini](https://github.com/psychoticbeef/libairmini)，并通过 iOS 外部配件以及 com.resmed.rpc 进行连接。请参考 [许可协议](../../../AirMiniDevelopment/AirMiniNotices.txt)。 OpenSnooze 直接使用传输层和设备包装器。当可用的稳定配件标识符时，它会将重连密钥保存在本地密钥链中。它不会持久保存四位数的密钥或原始消息。
+OpenSnooze 使用 [AirMiniKit](https://github.com/psychoticbeef/AirMiniKit) 0.1.0 和 [libairmini](https://github.com/psychoticbeef/libairmini)，并通过 iOS 外部配件以及 com.resmed.rpc 进行连接。请参考 [许可协议](../../../App/AirMiniNotices.txt)。 OpenSnooze 直接使用传输层和设备包装器。当可用的稳定配件标识符时，它会将重连密钥保存在本地密钥链中。它不会持久保存四位数的密钥或原始消息。
 
-使用完毕后，关闭 AirMini 应用程序，打开 <strong>AirMini → 通过蓝牙进行读取</strong>，按下设备的蓝牙按钮，然后在 iOS 设备上选择该设备。首次连接时，输入设备背面上的四位数字 ([ResMed iOS 用户指南](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=8))。保持屏幕常亮。 OpenSnooze 会请求最多 30 天的面罩事件、呼吸事件、一分钟的压力和漏气数据。它会在查看数据前关闭连接，并会丢弃中断的传输。该应用程序不会暴露任何治疗控制选项。
+使用完毕后，关闭 AirMini 应用程序，打开 <strong>AirMini → 通过蓝牙读取</strong>，按下设备的蓝牙按钮，然后在 iOS 设备上选择该设备。首次连接时，输入设备背面上的四位数字 ([ResMed iOS 用户指南](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=8))。保持屏幕常亮。 OpenSnooze 会请求最多 30 天的面罩事件、呼吸事件、一分钟的压力和漏气数据。它会在查看数据前关闭连接，并会丢弃中断的传输。该应用程序不会暴露任何治疗控制选项。
 
 <a name="client-api"></a>
 

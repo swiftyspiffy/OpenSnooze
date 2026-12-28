@@ -25,7 +25,7 @@ AirSense 11 の概要には、利用状況、マスクの交換間隔、圧力�
 
 ### ResMed AirMini
 
-[英語のダッシュボード画面のスクリーンショットをインポートします](Guides/Machines.md#airmini) で、値を手動で入力するか、airmini-sync の JSON ファイルを使用してください。OpenSnooze は、Bluetooth を介して AirMini に直接接続することも、AirMini からのリアルタイムのデータを受信することもありません。
+[英語のダッシュボード画面のスクリーンショットをインポートします](Guides/Machines.md#airmini) で、値を手動で入力するか、airmini-sync の JSON ファイルを使用してください。 iPhoneとiPadでは、iOSがアクセスを許可した場合、治療後にAirMiniからBluetoothで記録を読み込む試験機能を利用できます。リアルタイムのデータには対応していません。
 
 ### HMS-CPAP および CpapDash
 

@@ -51,7 +51,7 @@ python3 tools/localization/validate_catalog.py \
 
 ## AirMini Bluetoothの互換性確認について
 
-デバッグビルドの場合のみ、<strong>設定 → 機器 → AirMini → Bluetooth 互換性を確認する</strong> を選択してください。App Store で配布されるバージョンでは、スクリーンショット、マニュアル、およびファイルのインポートが可能です。このオプション機能は、Core Bluetooth を使用します。ナイトデータのインポートはできません。
+AirMiniに接続できない場合は「Bluetooth 互換性を確認する」を選択してください。この確認ではデータを取り込みません。
 
 1. 使用後、AirMiniの電源はオフにせず、そのままにしておいてください。設定で既存のBluetooth接続を維持してください。もし接続が切れている場合は、AirMiniのBluetoothボタンを押して、点滅する青色のランプを探してください。
 2. <strong>私のAirMiniを見つけ</strong> をタップします。認識できる機器のみを選択してください。機器名が6桁の数字で始まる場合、その数字がシリアル番号の末尾と一致するかどうかを確認してください。その他のResMed製の機器も表示されることがあります。予期しないペアリングのプロンプトが表示された場合は、キャンセルしてください。
@@ -61,13 +61,13 @@ python3 tools/localization/validate_catalog.py \
 
 このチェック機能は、選択されたサービスに合致する近隣の広告やシステム接続を検索します。[FD56](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Assigned_Numbers/out/en/index-en.html) はResMedを示します。[1A700001](https://github.com/plusmalias/rfwatch/blob/60abc7f6fcdc7b0f0e523eefb97a1b124aaf049c/core/src/main/resources/devices/uuid128.tsv#L125) は検証されていないコミュニティからの情報です。いずれも特定のモデルを特定するものではありません。1つの非標準サービスにおいて、書き込みと通知/表示の組み合わせが見られる場合は調査が必要ですが、プロトコルの互換性を確立することはできません。また、チェックの結果がマイナスの場合、iOSがサービスをフィルタリングしている可能性や、チェックが認識できないデバイス名をスキップしている可能性があるため、結果は不確定です。
 
-## AirMini Bluetooth 開発版
+## AirMini · Bluetoothで読み込む
 
-標準プロジェクトには、AirMiniのアクセサリプロトコルおよび関連するSDKは含まれていません。ローカルでのハードウェアテストを行う場合は、`xcodegen generate --spec project-airmini.yml`で別のプロジェクトを作成し、OpenSnoozeAirMini.xcodeprojでOpenSnoozeのビルド設定を選択し、Debug（デバッグ）モードを選択して使用してください。TestFlightやApp Storeでの配信には、標準プロジェクトを使用してください。[Appleの外部アクセサリに関するドキュメント](https://developer.apple.com/documentation/externalaccessory)では、メーカーの認証について説明しています。アクセサリのサポートを提供する前に、ResMedのMFi認証を確認し、暗号化に関する情報を必ず確認してください。
+iPhoneとiPadでは、iOSがアクセスを許可した場合、治療後にAirMiniからBluetoothで記録を読み込む試験機能を利用できます。リアルタイムのデータには対応していません。 [Appleの外部アクセサリに関するドキュメント](https://developer.apple.com/documentation/externalaccessory)では、メーカーの認証について説明しています。アクセサリのサポートを提供する前に、ResMedのMFi認証を確認し、暗号化に関する情報を必ず確認してください。
 
-この開発プロジェクトでは、[AirMiniKit](https://github.com/psychoticbeef/AirMiniKit) 0.1.0 および [libairmini](https://github.com/psychoticbeef/libairmini) を、iOSの外部アクセサリ機能と "com.resmed.rpc" を通じて使用します。詳細は [ライセンス](../../../AirMiniDevelopment/AirMiniNotices.txt) を参照してください。OpenSnoozeは、直接的にトランスポート機能とデバイスラッパーを使用します。安定したアクセサリ識別子がある場合、再接続キーをローカルのキーチェーンに保存します。ただし、4桁のキーや生データメッセージは保存しません。
+OpenSnoozeでは、[AirMiniKit](https://github.com/psychoticbeef/AirMiniKit) 0.1.0 および [libairmini](https://github.com/psychoticbeef/libairmini) を、iOSの外部アクセサリ機能と "com.resmed.rpc" を通じて使用します。詳細は [ライセンス](../../../App/AirMiniNotices.txt) を参照してください。OpenSnoozeは、直接的にトランスポート機能とデバイスラッパーを使用します。安定したアクセサリ識別子がある場合、再接続キーをローカルのキーチェーンに保存します。ただし、4桁のキーや生データメッセージは保存しません。
 
-セッション終了後、AirMiniアプリを閉じ、<strong>AirMini → Bluetooth経由で読み込みます</strong>を開きます。次に、機器のBluetoothボタンを押して、iOSの選択画面で該当の機器を選択します。初めて接続する際は、機器の背面にある4桁の数字を入力します ([ResMed iOS ユーザーガイド](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=8))。画面を開いたままにしておいてください。OpenSnoozeは、最大30日分のマスクイベント、呼吸イベント、1分ごとの圧力とリークに関するデータを取得します。レビューの前に接続を閉じ、中断されたデータ転送は破棄されます。治療に関する設定項目は表示されません。
+セッション終了後、AirMiniアプリを閉じ、<strong>AirMini → Bluetoothで読み込む</strong>を開きます。次に、機器のBluetoothボタンを押して、iOSの選択画面で該当の機器を選択します。初めて接続する際は、機器の背面にある4桁の数字を入力します ([ResMed iOS ユーザーガイド](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=8))。画面を開いたままにしておいてください。OpenSnoozeは、最大30日分のマスクイベント、呼吸イベント、1分ごとの圧力とリークに関するデータを取得します。レビューの前に接続を閉じ、中断されたデータ転送は破棄されます。治療に関する設定項目は表示されません。
 
 <a name="client-api"></a>
 

@@ -25,7 +25,7 @@ AirSense 11 的摘要信息包括使用情况、面罩更换间隔、压力、�
 
 ### ResMed AirMini
 
-[导入英文仪表盘截图](Guides/Machines.md#airmini)，您可以手动输入数值，也可以使用 airmini-sync 的 JSON 文件。OpenSnooze 应用程序不会直接通过蓝牙连接到 AirMini，也不会从 AirMini 接收实时更新。
+[导入英文仪表盘截图](Guides/Machines.md#airmini)，您可以手动输入数值，也可以使用 airmini-sync 的 JSON 文件。 如果 iOS 允许访问，您可以在治疗结束后，在 iPhone 和 iPad 上试用通过蓝牙读取 AirMini 记录的功能。不支持实时数据。
 
 ### HMS-CPAP 和 CpapDash
 

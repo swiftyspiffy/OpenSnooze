@@ -13,7 +13,7 @@ When several machines match, choose the destination before saving. Check the cou
 If you don’t see your machine, app or file type, tap **Request** in **Supported Machines** or **Supported Software & Files** on the welcome screen. Enter the brand and model or the software name and review your request before sending.
 
 - **AirSense 11 over Bluetooth**. Choose **Supported Machines → AirSense 11** on the welcome screen or **AirSense 11** in **Settings → Machines** or Equipment. This read-only connection works directly from the phone or iPad. Read the [pairing instructions](#airsense-11-pairing) before connecting.
-- **ResMed AirMini**. Choose **Supported Machines → AirMini** on the welcome screen or **AirMini** in **Settings → Machines** or Equipment. Review a Dashboard screenshot or enter the numbers for a night. Choose **Import from Files** for an airmini-sync JSON export.
+- **ResMed AirMini**. Choose **Supported Machines → AirMini** on the welcome screen or **AirMini** in **Settings → Machines** or Equipment. On iPhone and iPad you can try **Read over Bluetooth**. You can also review a Dashboard screenshot or enter the numbers for a night. Choose **Import from Files** for an airmini-sync JSON export.
 - **myAir account ZIP**. Request a copy of your account data from myAir. Save the original ZIP to Files. In OpenSnooze tap **Settings → Reports & files → Import from Files**, choose the ZIP without unzipping it, check the dates and counts, then tap **Save nights**. Select **myAir account export** under **Machines** to see its scores separately. The ZIP has more daily detail than the PDF.
   - OpenSnooze reads daily use, AHI (events per hour), myAir scores and points, mask counts, leak percentiles, milestones and available streaks. Archived nights with recorded use count. Deleted records and days with no use are skipped. AHI does not give the time of each event.
   - Only the therapy tables are read, on your device. Account details, machine identifiers and other health records are excluded. Saving the ZIP history won’t trigger a new night alert or a smart home send. Reimporting the same ZIP updates the same dates. If you also imported a PDF, recorded nights take priority over chart estimates.
@@ -78,6 +78,17 @@ The experimental reader uses 25 Hz flow from BRP records. It can show pressure a
 **All machines** can display airflow alongside a Bluetooth or HMS summary when the date, usage and every recorded interval match. Overlapping records with uncertain timing keep their separate histories and use the longest duration in the combined view. Card imports and multi-night Dashboard imports skip new-night alerts and smart home deliveries.
 
 ## AirMini
+
+### Experimental Bluetooth on iPhone and iPad
+
+1. After therapy, close ResMed’s AirMini app. Keep the machine plugged in and nearby. In **Settings → Machines → AirMini**, choose the time zone for your nights and tap **Read over Bluetooth**.
+2. Press the machine’s Bluetooth button. When the light flashes blue, tap **Find my AirMini**. Choose your machine in the iOS picker if prompted and select it in OpenSnooze.
+3. To pair, enter the four digits on the back of the machine and tap **Pair and read**. Pairing may interrupt another app’s connection. For a saved pairing, tap **Read**.
+4. Keep the screen open. Check the dates, usage and destination before saving. The reader requests up to 30 days of completed sessions, breathing events, pressure and leak where available.
+
+If iOS doesn’t make the accessory available, try **Check Bluetooth compatibility** after a failed connection or use one of the imports below. The check lists services only. To remove a saved connection, select the AirMini and tap **Forget pairing**.
+
+### Screenshots, manual entry and files
 
 In ResMed’s AirMini app, let the machine sync, then choose a date on the [Dashboard](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=13). Take a screenshot showing the date, score and four score rows. In OpenSnooze, choose the screenshot and check every field before saving. Apple Vision reads English screenshots locally. OpenSnooze keeps only the values you approve. You can enter the numbers yourself for other languages. If the date lacks a year, OpenSnooze suggests a date only when its weekday, month and day match a night in the last 30 days.
 

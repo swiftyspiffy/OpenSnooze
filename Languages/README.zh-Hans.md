@@ -62,4 +62,4 @@ OpenSnooze 是独立的社区项目，与 ResMed 和 Transcend 没有关联。�
 
 OpenSnooze 的原创代码采用 [MIT 许可证](../LICENSE)。第三方库和字体遵循各自的许可条款。本许可证不授予与商标、标志、开发者照片、Apple 符号或设备图片有关的任何权利。
 
-[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../AirMiniDevelopment/AirMiniNotices.txt)
+[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../App/AirMiniNotices.txt)

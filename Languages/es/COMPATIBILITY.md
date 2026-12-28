@@ -25,7 +25,7 @@ Los resúmenes de AirSense 11 incluyen información sobre el uso, los intervalos
 
 ### ResMed AirMini
 
-[Importar una captura de pantalla del panel de control en inglés](Guides/Machines.md#airmini), introduzca los valores manualmente o utilice un archivo JSON de airmini-sync. OpenSnooze no se conecta directamente al AirMini a través de Bluetooth ni recibe actualizaciones en tiempo real de este dispositivo.
+[Importar una captura de pantalla del panel de control en inglés](Guides/Machines.md#airmini), introduzca los valores manualmente o utilice un archivo JSON de airmini-sync. En el iPhone y el iPad puede probar la lectura del AirMini por Bluetooth después de la terapia si iOS permite el acceso. No hay datos en directo.
 
 ### HMS-CPAP y CpapDash
 
