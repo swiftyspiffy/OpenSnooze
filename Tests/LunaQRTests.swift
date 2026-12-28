@@ -67,13 +67,72 @@ private typealias F = QRFixture
         .replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
     var scan = LunaQR()
     try scan.add(url)
-    let n = try #require(try scan.archive().nights.first)
+    let report = try scan.archive(model: .bpap)
+    let n = try #require(report.nights.first)
+    #expect(report.device == "React Health Luna G3 BPAP")
+    #expect(report.source == "Luna G3 BPAP · QR+")
+    #expect(try Transfer.read(Transfer.backup(report)) == report)
     let values = Dictionary(uniqueKeysWithValues: (n.metrics ?? []).map { ($0.name, $0.value) })
     #expect(n.ahi == 4.4 && n.hypopnea == 3 && n.apnea == 1.4)
     #expect(values["Average leak"] == 14.5)
+    #expect(values["Mean IPAP"] == 10 && values["IPAP P95"] == 13)
+    #expect(values["Mean EPAP"] == 8.5 && values["EPAP P95"] == 12.5)
+    #expect(values["Mean pressure"] == nil && Trend.lunaPressure.value(n) == nil)
+    let pressures = try #require(NightDetails(n).sections.first { $0.group == .pressure })
+    #expect(pressures.items.count == 4)
+    for reading in pressures.items {
+        #expect(reading.unit == "cmH₂O")
+        #expect(Trend.available(in: report.nights).contains(.reading(reading.name, reading.unit)))
+    }
+    #expect(Trend.lunaRespiratoryRate.value(n) == 12)
     #expect(values["Tidal volume average"] == 500)
     #expect(values["Respiratory rate average"] == 12)
     #expect(values["Minute ventilation average"] == 6)
+}
+
+@Test func lunaBPAPKeepsSinglePressureRowsAndOmitsMissingBilevelFields() throws {
+    var row = F.row(4, extended: true)
+    row.replaceSubrange(4...7, with: [16, 0, 255, 28])
+    var scan = LunaQR()
+    try scan.add(Data(F.page(F.block(29, 30, [row]), parts: 2)).base64EncodedString())
+    try scan.add(F.code([3], parts: 2))
+    let nights = try scan.archive(model: .bpap).nights
+    #expect(nights.count == 2)
+    #expect(Trend.lunaPressure.value(nights[0]) == 12.5)
+    #expect(Trend.reading("IPAP P95", "cmH₂O").value(nights[0]) == nil)
+    let values = Dictionary(uniqueKeysWithValues: (nights[1].metrics ?? []).map { ($0.name, $0.value) })
+    #expect(values["Mean EPAP"] == 8 && values["IPAP P95"] == 14)
+    #expect(values["Mean IPAP"] == nil && values["EPAP P95"] == nil)
+}
+
+@Test func lunaBPAPRescansAndRemindersStayWithTheRightModel() throws {
+    var book = MachineLibrary()
+    var scan = LunaQR()
+    try scan.add(F.code([1, 2]))
+    let x = try scan.archive()
+    #expect(x.source == "Luna G3X · QR+" && x.device == "React Health Luna G3X")
+    try book.add(x)
+    let home = try #require(book.machines.first)
+    let report = try scan.archive(model: .bpap)
+    #expect(book.backupMatches(report).isEmpty)
+    #expect(throws: Transfer.Problem.invalid) { try book.preview(report, target: home.id) }
+    try book.add(report)
+    var again = LunaQR()
+    try again.add(F.code([2, 3]))
+    let plan = try book.preview(again.archive(model: .bpap))
+    #expect(plan.unchanged == 1 && plan.added == 1 && plan.updated == 0)
+    #expect(plan.machine.modelType == "luna_g3_bpap")
+    #expect(plan.book.machines.count == 2 && plan.book.machines.first == home)
+    let missing = MissingReports(plan.book)
+    let area = MachineArea(home: home.id, travel: plan.machine.id, latitude: 0, longitude: 0, meters: 1000)
+    func active(_ distance: Double?) -> LunaModel? {
+        let check = MachineArea.Check(area, distance: distance, accuracy: 10)
+        let id = missing.route(in: plan.book, area: area, check: check).report
+        return LunaReminder(plan.book.machines.first { $0.id == id })?.model
+    }
+    #expect(active(nil) == .bpap)
+    #expect(active(10) == .g3x)
+    #expect(active(2000) == .bpap)
 }
 
 @Test func lunaCompactRecordsUseTheirBatchDayAndPackedOffset() throws {

@@ -165,7 +165,7 @@ struct WhatsNewView: View {
             card("sparkles", .periwinkle, "Guided setup",
                  "Start with your CPAP or another source. Illustrated steps guide you through pairing, file imports and server setup.")
         case .luna:
-            card("qrcode.viewfinder", .seafoam, "Luna G3X",
+            card("qrcode.viewfinder", .seafoam, "Luna G3X & G3 BPAP",
                  "Scan iCode QR+ for daily summaries and turn on weekly scan reminders.")
         case .dreamStation:
             card("antenna.radiowaves.left.and.right", .seafoam, "DreamStation 2",

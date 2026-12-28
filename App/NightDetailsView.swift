@@ -4,13 +4,13 @@ import Charts
 struct NightDetailsLink: View {
     let night: Night
     let reportZone: String
-    let isAirSense: Bool
+    let source: String
 
     var body: some View {
         let details = NightDetails(night)
         if !details.readings.isEmpty || night.traces?.isEmpty == false || !night.intervals.isEmpty {
             NavigationLink {
-                NightReadings(night: night, reportZone: reportZone, isAirSense: isAirSense, details: details)
+                NightReadings(night: night, reportZone: reportZone, source: source, details: details)
             } label: {
                 NightDetailsSummary(details: details)
                     .panel()
@@ -25,7 +25,7 @@ struct NightDetailsLink: View {
 private struct NightReadings: View {
     let night: Night
     let reportZone: String
-    let isAirSense: Bool
+    let source: String
     @State private var signal = ""
     @State private var focus: Date?
     let details: NightDetails
@@ -60,7 +60,7 @@ private struct NightReadings: View {
                 } footer: {
                     Text("Gaps mean no readings were recorded. The graph shows samples, which may cover only part of the night.")
                 }
-            } else if isAirSense {
+            } else if source == AirSenseSummary.source {
                 Section {
                     Label("Want to see pressure and leak over time?", systemImage: "chart.xyaxis.line").font(.headline)
                     Text("This night has no live samples. For future nights, open Settings → Connection & activity. Turn on Live readings and Save overnight graphs, then stay connected during therapy.")
@@ -102,6 +102,9 @@ private struct NightReadings: View {
             }
             ForEach(details.sections, id: \.group) { section in
                 Section(section.group.localizedTitle) {
+                    if section.group == .pressure, source == LunaModel.bpap.source {
+                        LunaPressureNotice()
+                    }
                     ForEach(section.items.indices, id: \.self) { index in
                         let reading = section.items[index]
                         NightReadingRow(title: reading.name.localizedLabel, reading: reading)

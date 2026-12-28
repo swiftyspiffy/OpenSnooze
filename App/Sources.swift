@@ -10,7 +10,7 @@ enum Connection: String, Identifiable {
     #endif
     case airMini = "AirMini"
     case dreamStation = "DreamStation 2"
-    case luna = "Luna G3X"
+    case luna = "Luna G3X", lunaBPAP = "Luna G3 BPAP"
     case home = "Smart home", status = "Connection & activity"
     var id: Self { self }
 }
@@ -62,7 +62,7 @@ struct ConnectionButtons: View {
         AirMiniButton(library: library)
         Button { library.connection = .hms } label: { Label("HMS-CPAP", systemImage:"server.rack") }
         DreamStationButton(library: library)
-        Button("Luna G3X · QR+", systemImage: "qrcode.viewfinder") { library.connection = .luna }
+        LunaButtons(library: library)
         MicroButton(library: library)
     }
 }
@@ -80,7 +80,8 @@ struct ConnectionSheet: View {
                     library.airSenseReview = result
                     review(result.archive)
                 }
-                case .luna: LunaView(library: library, received: review)
+                case .luna: LunaView(library: library, model: .g3x, received: review)
+                case .lunaBPAP: LunaView(library: library, model: .bpap, received: review)
                 case .card: CardImportView(library: library, received: review)
                 case .airMini: AirMiniView(current: library.archive, initialDrop: library.screenshotDrop, received: review)
                 #if !targetEnvironment(macCatalyst)

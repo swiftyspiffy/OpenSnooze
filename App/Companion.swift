@@ -228,7 +228,7 @@ struct Root: View {
             LabeledContent("Nights", value: "\(item.nights.count)")
             LabeledContent("First night", value: item.nights.first?.day.label ?? "—")
             LabeledContent("Last night", value: item.nights.last?.day.label ?? "—")
-            if item.source == LunaQR.source {
+            if let model = item.lunaModel {
                 NavigationLink("View details") {
                     List {
                         ForEach(item.nights.reversed()) { night in
@@ -241,8 +241,9 @@ struct Root: View {
                                 LabeledContent(night.day.label, value: night.usageLabel)
                             }
                         }
-                    }.navigationTitle("Luna G3X")
+                    }.navigationTitle(model.localizedTitle)
                 }
+                if model == .bpap { LunaPressureNotice() }
                 Text("Experimental. Check the dates and readings against your machine before saving.")
                     .font(.footnote).foregroundStyle(Color.detailText)
             } else if item.source == MyAirAccount.source {

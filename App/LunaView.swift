@@ -7,8 +7,35 @@ import AVFoundation
 import VisionKit
 #endif
 
+extension LunaModel {
+    var connection: Connection { self == .g3x ? .luna : .lunaBPAP }
+}
+
+struct LunaButtons: View {
+    let library: Library
+
+    var body: some View {
+        ForEach(LunaModel.allCases, id: \.self) { model in
+            Button(model.source.localizedLabel, systemImage: "qrcode.viewfinder") {
+                library.connection = model.connection
+            }
+        }
+    }
+}
+
+struct LunaPressureNotice: View {
+    var body: some View {
+        Link(destination: URL(string: "https://www.reacthealth.com/blog/post/medical-device-correction-update")!) {
+            Label("Some 30VT units can report incorrect pressures with Targeted VT enabled. Read the React Health notice.",
+                  systemImage: "exclamationmark.triangle")
+                .font(.footnote).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
 struct LunaView: View {
     let library: Library
+    let model: LunaModel
     let received: (Archive) -> Void
     @State private var scan = LunaQR()
     @State private var photo: PhotosPickerItem?
@@ -22,7 +49,7 @@ struct LunaView: View {
         ScrollView {
             VStack(spacing: 20) {
                 ZStack(alignment: .bottomTrailing) {
-                    MachineArt(model: LunaQR.model).frame(width: 210, height: 142)
+                    MachineArt(model: model.modelType).frame(width: 210, height: 142)
                         .shadow(color: .black.opacity(0.4), radius: 9, y: 7)
                     Image(systemName: "qrcode").font(.system(size: 38, weight: .medium))
                         .padding(10).foregroundStyle(.black).background(.white, in: .rect(cornerRadius: 14))
@@ -32,7 +59,11 @@ struct LunaView: View {
                     .accessibilityAddTraits(.isHeader)
                 VStack(alignment: .leading, spacing: 18) {
                     step(1, "In standby, turn the dial to Report and press it.")
-                    step(2, "Select iCode QR+ and keep the whole code in view.")
+                    if model == .bpap {
+                        step(2, "Open iCode QR/QR+ if shown, then select iCode QR+.")
+                    } else {
+                        step(2, "Select iCode QR+ and keep the whole code in view.")
+                    }
                     step(3, "If the screen shows several codes, scan each one.")
                 }.padding(18).background(Color(bedside: 0x182C46), in: .rect(cornerRadius: 21))
                 if let report {
@@ -62,7 +93,7 @@ struct LunaView: View {
                 }
                 Label("Read on this device. OpenSnooze saves only daily summaries.", systemImage: "lock.fill")
                     .font(.footnote).foregroundStyle(.white.opacity(0.88))
-                if library.lunaReminder != nil {
+                if library.lunaReminder?.model == model {
                     LunaReminderToggle(library: library).padding().background(Color(bedside: 0x182C46), in: .rect(cornerRadius: 20))
                     if NotificationSettings.shared.issue != nil { NotificationIssue().panel() }
                 }
@@ -132,7 +163,7 @@ struct LunaView: View {
             let added = try scan.add(text)
             problem = added ? nil : String(localized: "Already scanned. Show the next code.")
             if scan.complete {
-                report = try scan.archive()
+                report = try scan.archive(model: model)
                 return true
             }
         } catch LunaQR.Problem.mixed {
@@ -140,11 +171,9 @@ struct LunaView: View {
         } catch LunaQR.Problem.empty {
             if scan.complete { reset() }
             problem = String(localized: "No therapy nights found.")
-        } catch LunaQR.Problem.unsupported {
-            problem = String(localized: "Unsupported code. Choose iCode QR+ on the Luna G3X.")
         } catch {
             if scan.complete { reset() }
-            problem = String(localized: "Unsupported code. Choose iCode QR+ on the Luna G3X.")
+            problem = String(localized: "Unsupported code. Choose iCode QR+ on your Luna.")
         }
         return false
     }

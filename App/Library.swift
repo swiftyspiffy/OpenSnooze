@@ -195,7 +195,7 @@ import WidgetKit
     private var lastLunaReminder: LunaReminder?
     private func updateLunaReminder(loading: Bool = false) {
         let active = lunaReminder
-        let removed = !book.machines.contains { $0.archive.source == LunaQR.source && !$0.archive.isSample }
+        let removed = !book.machines.contains { $0.archive.lunaModel != nil && !$0.archive.isSample }
         guard loading || active != lastLunaReminder || removed else { return }
         lastLunaReminder = active
         NotificationSettings.shared.refreshLuna(active, removed: removed, loading: loading)
@@ -634,7 +634,7 @@ import WidgetKit
                 receipt?.imported = .night(day, machine: plan.machine.id)
             }
             if record.source != MyAirAccount.source, record.nights.last?.readingScope != .pdfChart,
-               record.airSenseCard == nil, record.source != LunaQR.source, !(dashboardEntry && record.nights.count > 1) {
+               record.airSenseCard == nil, record.lunaModel == nil, !(dashboardEntry && record.nights.count > 1) {
                 NotificationSettings.shared.receivedNight(record, pairing: newPairing, machine: plan.machine.id)
             }
             let destinations = HomeHub.shared.destinations

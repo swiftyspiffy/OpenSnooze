@@ -77,13 +77,13 @@ struct MachineRoute: Codable, Equatable, Sendable {
 extension MachineProfile {
     var routeKey: String { (pairing ?? id).uuidString }
     var modelType: String {
-        switch archive.source {
+        if let model = archive.lunaModel { return model.modelType }
+        return switch archive.source {
         case AirSenseSummary.source: "airsense_11"
         case AirSenseCard.Model.ten.source: AirSenseCard.Model.ten.modelType
         case HMS.source: "hms_cpap"
         case TranscendLog.source: TranscendLog.device
         case DreamStationLog.source: DreamStationLog.model
-        case LunaQR.source: LunaQR.model
         default: archive.source.hasPrefix("AirMini") ? "airmini" : "other"
         }
     }

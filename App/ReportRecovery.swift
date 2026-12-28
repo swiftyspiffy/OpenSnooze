@@ -142,9 +142,9 @@ extension Library {
     }
 
     func recoverReport(from machine: MachineProfile) {
+        if let model = machine.archive.lunaModel { connection = model.connection; return }
         switch machine.archive.source {
         case DreamStationLog.source: connection = .dreamStation
-        case LunaQR.source: connection = .luna
         case TranscendLog.source: connection = .micro
         case AirSenseSummary.source: connection = .airSense
         case HMS.source: connection = .hms
@@ -173,7 +173,7 @@ struct MissingReportRouting: ViewModifier {
             .onChange(of: openLuna, initial: true) {
                 guard openLuna, settings.pending == .luna else { return }
                 settings.pending = nil
-                if settings.lunaEnabled && library.lunaReminder != nil { library.connection = .luna }
+                if settings.lunaEnabled, let reminder = library.lunaReminder { library.connection = reminder.model.connection }
             }
             .onChange(of: activeArea, initial: true) { _, _ in
                 location.clear()

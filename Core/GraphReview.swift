@@ -115,6 +115,7 @@ struct GraphExcerpt: Sendable {
             let known = ["Leak", "Total leak", "Pressure", "Mask pressure", "Therapy pressure",
                          "Breathing rate", "Tidal volume", "Minute ventilation", "Recorded airflow",
                          "Central apnea index", "Obstructive apnea index", "Unclassified apnea index",
+                         "Mean IPAP", "IPAP P95", "Mean EPAP", "EPAP P95",
                          "Pressure P95", "Average leak", "High leak time", "Central hypopnea index", "Periodic breathing",
                          "Tidal volume average", "Respiratory rate average", "Minute ventilation average",
                          "Mask pressure median", "Leak median", "Leak P95", "Mask pressure P95"]

@@ -23,12 +23,13 @@ struct MachineArt: View {
             }
             box(15, 67, 91, 6, 3, [.black.opacity(0.15), .clear])
             switch model {
-            case LunaQR.model:
+            case LunaModel.g3x.modelType, LunaModel.bpap.modelType:
                 // Inclined glass face, chrome dial and clear, split-level reservoir.
+                let bilevel = model == LunaModel.bpap.modelType
                 let chrome = Color(bedside: 0x94A6BA)
                 let ice = Color(bedside: 0xA0DEF9)
-                box(10, 61, 99, 6, 3, [chrome, .black])
-                box(4, 12, 112, 52, 8, [chrome, .init(white: 0.2), .black])
+                box(10, 61, 99, 6, 3, [chrome, bilevel ? .gray : .black])
+                box(4, 12, 112, 52, 8, bilevel ? shell : [chrome, .init(white: 0.2), .black])
                 box(60, 13, 55, 49, 7, [.white, .init(white: 0.79), chrome])
                 box(65, 15, 47, 13, 3, [.white, ice.opacity(0.36), chrome])
                 box(65, 30, 49, 29, 4, [ice, .white, chrome])
@@ -42,17 +43,38 @@ struct MachineArt: View {
                 face.addQuadCurve(to: CGPoint(x: 5, y: 56), control: CGPoint(x: 5, y: 63))
                 face.addLine(to: CGPoint(x: 8, y: 19))
                 face.addQuadCurve(to: CGPoint(x: 12, y: 13), control: CGPoint(x: 8, y: 13))
-                context.fill(face, with: .linearGradient(Gradient(colors: [.init(white: 0.22), .black]),
+                let finish: [Color] = bilevel ? [.white, Color(bedside: 0xDFE5EC)] : [.init(white: 0.22), .black]
+                context.fill(face, with: .linearGradient(Gradient(colors: finish),
                     startPoint: .zero, endPoint: CGPoint(x: 54, y: 34)))
-                box(13, 19, 32, 23, 2, [.init(white: 0.23), Color(bedside: 0x112535)])
-                for x in [CGFloat(21), 26, 32, 37] {
-                    box(x, 25, 2.7, 7, 1, [ice, .cyan])
-                }
-                box(21, 36, 18, 1.3, 0.6, [.cyan, ice])
                 box(49, 23, 15, 15, 7.5, [.white, chrome, .white])
-                box(50.5, 24.5, 12, 12, 6, [.init(white: 0.25), .black])
-                box(33, 48, 12, 8, 2, [.init(white: 0.24), .black])
-                box(37, 51, 4, 2, 1, [chrome, .gray])
+                if bilevel {
+                    // White fascia, blue-ringed dial, backlit menu and dedicated Home key.
+                    let blue = Color(bedside: 0x087ABE)
+                    context.stroke(face, with: .color(chrome.opacity(0.6)), lineWidth: 0.7)
+                    box(13, 19, 32, 22, 1, [ice, .white, ice])
+                    box(13, 19, 32, 3, 0.5, [blue, .indigo])
+                    box(14, 23, 6, 11, 0.5, [ice, .cyan])
+                    for x in [CGFloat(22), 28, 34, 40] {
+                        box(x, 26, 3, 3, 1, [ice, blue])
+                        box(x, 31, 3, 0.7, 0.3, [ice, blue])
+                    }
+                    box(50, 24, 13, 13, 6.5, [blue, .cyan, blue])
+                    box(51.5, 25.5, 10, 10, 5, [.white, .init(white: 0.86)])
+                    box(33, 45, 12, 8, 1.5, [.white, .init(white: 0.9)])
+                    var home = Path()
+                    home.addLines([CGPoint(x: 36, y: 49), CGPoint(x: 39, y: 46.8), CGPoint(x: 42, y: 49)])
+                    context.stroke(home, with: .color(blue), lineWidth: 0.8)
+                    box(37.5, 49, 3, 2, 0.3, [ice, blue])
+                } else {
+                    box(13, 19, 32, 23, 2, [.init(white: 0.23), Color(bedside: 0x112535)])
+                    for x in [CGFloat(21), 26, 32, 37] {
+                        box(x, 25, 2.7, 7, 1, [ice, .cyan])
+                    }
+                    box(21, 36, 18, 1.3, 0.6, [.cyan, ice])
+                    box(50.5, 24.5, 12, 12, 6, [.init(white: 0.25), .black])
+                    box(33, 48, 12, 8, 2, [.init(white: 0.24), .black])
+                    box(37, 51, 4, 2, 1, [chrome, .gray])
+                }
             case "airsense_10":
                 // Dark sloping face, square screen, silver control dial and clear water tub.
                 let rim = Color(red: 0.44, green: 0.52, blue: 0.62)

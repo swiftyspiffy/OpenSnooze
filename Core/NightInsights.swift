@@ -54,6 +54,8 @@ extension Trend {
 
     var explanation: String {
         switch self {
+        case .lunaRespiratoryRate:
+            String(localized: "Average breaths per minute during therapy.")
         case .lunaPressure:
             String(localized: "Pressure was at or below this level for 95% of therapy time.")
         case .lunaMeanLeak:

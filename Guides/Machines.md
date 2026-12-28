@@ -1,6 +1,6 @@
 # Machines and imports
 
-[All guides](README.md) · [Import a report](#getting-data-in) · [AirSense SD cards](#airsense-10-and-11-sd-cards) · [AirSense 11](#airsense-11-pairing) · [AirMini](#airmini) · [DreamStation 2](#dreamstation-2) · [Luna G3X](#luna-g3x) · [Multiple machines](#multiple-machines) · [Machine manuals](Hardware.md)
+[All guides](README.md) · [Import a report](#getting-data-in) · [AirSense SD cards](#airsense-10-and-11-sd-cards) · [AirSense 11](#airsense-11-pairing) · [AirMini](#airmini) · [DreamStation 2](#dreamstation-2) · [Luna G3X](#luna-g3x) · [Luna G3 BPAP](#luna-g3-bpap) · [Multiple machines](#multiple-machines) · [Machine manuals](Hardware.md)
 
 ## Getting data in
 
@@ -25,21 +25,30 @@ If you don’t see your machine, app or file type, choose **Request a machine** 
   - OpenSnooze checks chart positions and totals before importing. It keeps the readings and summaries without copying your PDF, name or serial number. In **All machines**, a recorded night takes priority over PDF estimates for that date. PDF estimates do not trigger smart home sends.
 - **[HMS-CPAP / CpapDash](https://github.com/hms-homelab/hms-cpap)**. Choose **Use another source → CpapDash** or **HMS-CPAP**. Both connect to the same self-hosted dashboard API. Copy the direct HTTPS address, select the time zone used by the server and tap **Fetch & review**. Pick up to 365 recent daily summaries and up to 90 detailed nights. The client reads sessions, events, signals, vitals and optional myAir comparisons. It does not edit the server. A live or partial night can change on the next fetch. Oximetry-only rows are excluded.
 - **Philips DreamStation 2**. [Read completed sessions over Bluetooth](#dreamstation-2) on iPhone, iPad or Mac. Pairing may disconnect DreamMapper.
-- **React Health Luna G3X**. [Scan iCode QR+](#luna-g3x) on the machine or choose a photo. No account or pairing is needed.
+- **React Health Luna**. Scan iCode QR+ on a [G3X](#luna-g3x) or [G3 BPAP](#luna-g3-bpap), or choose a photo. No account or pairing is needed.
 - **Transcend Micro**. Import a Transcend Bluetooth capture or choose **Transcend Micro** from **Connect my CPAP**, **Settings → Machines** or Equipment. After your session, close MySleepDash and follow the illustrated steps. With the Micro plugged in, check the light over the Bluetooth button. If white, press the button briefly. Green means a device is already connected. When blue, tap **Find my Micro** and choose your machine. See the [Micro manual, pages 12–14](https://cdn.shopify.com/s/files/1/0670/0272/8513/files/104149-Rev-F.pdf#page=12). Stay on the screen while it reads the log. Confirm compatibility on your model and firmware before relying on Bluetooth. It requests R01 and R02 only. The Micro records events to the minute. Matching entries show a count, such as Hypopnea × 2. Completed sessions are grouped by start time from local noon to noon. Total leak includes the mask vent. The nightly leak statistic uses the 95th percentile of positive five-minute averages. The separate MySleepDash cloud summary contains period totals and cannot restore nightly events.
 - **OpenSnooze files**. Import a full JSON backup or an OpenSnooze nightly CSV. Review the source, date range and destination machine before saving.
 
 An HMS server needs to be reachable directly. Use a direct HTTPS origin with a certificate trusted by iOS. HTTP is blocked, including on local networks. The app declines credentials in URLs, redirects, paths and Home Assistant ingress tokens. It does not install or configure a Home Assistant integration.
 
+## Luna G3 BPAP
+
+For a 25A or 30VT, choose **Connect my CPAP → Luna G3 BPAP** or **Settings → Machines → Luna G3 BPAP · QR+**. Press Home to reach standby. Use the dial to open **Report**. If you see **iCode QR/QR+**, open it and choose **iCode QR+**. Follow the [scan steps below](#scan-icode-qr) from step 2. The [manufacturer’s guide](Hardware.md#react-health-luna-g3-bpap) covers both models.
+
+Open **View details** before saving. IPAP is the pressure when you breathe in and EPAP is the pressure when you breathe out. On extended reports, each has its own average and P95. Check the [30VT pressure reporting notice](https://www.reacthealth.com/blog/post/medical-device-correction-update) if you use that model. The BPAP and G3X have separate histories, even when dates overlap.
+
 ## Luna G3X
 
-**Experimental.** Check the readings against your machine before saving. The reader has been tested with generated codes. Verification on a physical G3X is still needed.
+Choose **Connect my CPAP → Luna G3X** or **Settings → Machines → Luna G3X · QR+**.
 
-1. After therapy, leave the machine in standby. Turn the dial to **Report**, press it and select **iCode QR+**. See the [illustrated instructions](Hardware.md#react-health-luna-g3x).
-2. In OpenSnooze, choose **Connect my CPAP → Luna G3X** or **Settings → Machines → Luna G3X · QR+**.
-3. Tap **Scan iCode QR+** on a supported iPhone or iPad. Keep the entire square in view. On Mac, or if the camera is unavailable, use **Choose QR+ photo**. Use one clear image per code.
-4. If the display cycles through several codes, capture each one from the same report. They can arrive in any order. Wait for **Review import**, then open **View details** to compare dates, usage and readings.
-5. Check the destination and counts before saving. A rescan merges overlapping dates into the chosen history. For a second Luna, choose **Save as a different machine**.
+## Scan iCode QR+
+
+**Experimental.** Check the readings against your machine before saving. The reader has been tested with generated codes. Verification on physical G3X and G3 BPAP machines is still needed.
+
+1. After therapy, leave the machine in standby. Turn the dial to **Report**, press it and select **iCode QR+**. See the [G3X](Hardware.md#react-health-luna-g3x) or [G3 BPAP](Hardware.md#react-health-luna-g3-bpap) instructions.
+2. Tap **Scan iCode QR+** on a supported iPhone or iPad. Keep the entire square in view. On Mac, or if the camera is unavailable, use **Choose QR+ photo**. Use one clear image per code.
+3. If the display cycles through several codes, capture each one from the same report. They can arrive in any order. Wait for **Review import**, then open **View details** to compare dates, usage and readings.
+4. Check the destination and counts before saving. A rescan merges overlapping dates into the chosen history. For a second Luna, choose **Save as a different machine**.
 
 React Health’s [Luna patient FAQ, page 3](https://www.reacthealth.com/uploads/userfiles/files/documents/Luna%20%20PAP%20Devices%20Frequently%20Asked%20Patient%20Questions%20v_2%281%29.pdf#page=3) estimates about 40 days per code. The number varies. A report can span multiple codes. OpenSnooze reads them locally and does not send a compliance report to your provider.
 

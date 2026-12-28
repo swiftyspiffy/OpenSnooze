@@ -93,6 +93,7 @@ private extension Trend {
         case .summary(.usage): "clock.fill"
         case .summary(.events): "waveform.path.ecg"
         case .summary(.leak), .totalLeak, .lunaMeanLeak, .lunaHighLeak: "wind"
+        case .lunaRespiratoryRate: "lungs.fill"
         case .lunaPressure: "gauge.with.dots.needle.50percent"
         case .summary(.mask): "facemask.fill"
         default: "moon.zzz.fill"

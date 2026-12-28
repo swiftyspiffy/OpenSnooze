@@ -236,9 +236,12 @@ private struct SourcePicker: View {
                 Button { library.connection = .micro } label: {
                     WelcomeTile(title: "Transcend Micro", detail: "Connect with Bluetooth", model: TranscendLog.device)
                 }.disabled(preview)
-                Button { library.connection = .luna } label: {
-                    WelcomeTile(title: "Luna G3X", detail: "Scan iCode QR+", model: LunaQR.model, tint: .periwinkle)
-                }.disabled(preview)
+                ForEach(LunaModel.allCases, id: \.self) { model in
+                    Button { library.connection = model.connection } label: {
+                        WelcomeTile(title: LocalizedStringKey(model.rawValue), detail: "Scan iCode QR+",
+                                    model: model.modelType, tint: .periwinkle)
+                    }.disabled(preview)
+                }
                 NavigationLink {
                     SourceGuide(library: library, source: .card, preview: preview, cardModel: .ten)
                 } label: {

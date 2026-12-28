@@ -1,11 +1,22 @@
 import Foundation
 
+/// QR+ is shared by several machines. Keep each chosen model's history
+/// separate even when the dates, readings and time zone match.
+enum LunaModel: String, CaseIterable, Sendable {
+    case g3x = "Luna G3X"
+    case bpap = "Luna G3 BPAP"
+
+    var source: String { rawValue + " · QR+" }
+    var modelType: String { self == .g3x ? "luna_g3x" : "luna_g3_bpap" }
+}
+
+extension Archive {
+    var lunaModel: LunaModel? { LunaModel.allCases.first { $0.source == source } }
+}
+
 /// One local iCode QR+ scan. Only daily readings cross the archive boundary.
 /// Header identifiers are used in memory to keep multipart scans together.
 struct LunaQR {
-    static let source = "Luna G3X · QR+"
-    static let model = "luna_g3x"
-
     enum Problem: Error, Equatable { case invalid, unsupported, mixed, empty }
 
     private var identity: Data?
@@ -41,14 +52,14 @@ struct LunaQR {
         return true
     }
 
-    func archive(zone: TimeZone = .current, now: Date = .now) throws -> Archive {
+    func archive(model: LunaModel = .g3x, zone: TimeZone = .current, now: Date = .now) throws -> Archive {
         guard complete else { throw Problem.invalid }
         let today = Day(local: now, zone: zone)
         var sorted = nights.values.sorted { $0.day < $1.day }
         for index in sorted.indices where sorted[index].day >= today { sorted[index].provisional = true }
         guard sorted.contains(where: { $0.minutes > 0 }) else { throw Problem.empty }
-        return try Transfer.validated(Archive(source: Self.source, created: now, zone: zone.identifier,
-                                               nights: sorted, device: "React Health Luna G3X"))
+        return try Transfer.validated(Archive(source: model.source, created: now, zone: zone.identifier,
+                                               nights: sorted, device: "React Health " + model.rawValue))
     }
 
     private static func payload(_ raw: String) throws -> [UInt8] {
@@ -130,10 +141,21 @@ struct LunaQR {
             readings.append(Reading(name: name, value: value, unit: unit))
         }
         add("Central apnea index", Double(row[events + 2]) / 5, "/h")
-        let mean = v4 ? 4 : 3
-        let p95 = v4 ? 5 : 2
-        if row[mean] > 0 { add("Mean pressure", Double(row[mean]) / 2, "cmH₂O") }
-        if row[p95] > 0 { add("Pressure P95", Double(row[p95]) / 2, "cmH₂O") }
+        // V4 type 29 separates exhalation and inhalation. The record
+        // layout, not the model selected on the welcome screen, decides.
+        func pressure(_ name: String, at index: Int) {
+            let raw = row[index]
+            if raw > 0 && raw != 0xff { add(name, Double(raw) / 2, "cmH₂O") }
+        }
+        if extended {
+            pressure("Mean IPAP", at: 6)
+            pressure("IPAP P95", at: 7)
+            pressure("Mean EPAP", at: 4)
+            pressure("EPAP P95", at: 5)
+        } else {
+            pressure("Mean pressure", at: v4 ? 4 : 3)
+            pressure("Pressure P95", at: v4 ? 5 : 2)
+        }
         if v4 {
             night.hypopnea = Double(row[events + 3]) / 5
             add("Central hypopnea index", Double(row[events + 4]) / 5, "/h")
@@ -169,12 +191,14 @@ struct LunaReminder: Equatable, Sendable {
     static let key = "luna.weeklyScan"
     static let interval: TimeInterval = 7 * 86400
     let machine: UUID
+    let model: LunaModel
     let latest: Day
 
     init?(_ profile: MachineProfile?) {
-        guard let profile, profile.archive.source == LunaQR.source, !profile.archive.isSample,
+        guard let profile, let model = profile.archive.lunaModel, !profile.archive.isSample,
               let latest = profile.archive.nights.last(where: { $0.minutes > 0 }) else { return nil }
         machine = profile.id
+        self.model = model
         self.latest = latest.day
     }
 
@@ -182,6 +206,7 @@ struct LunaReminder: Equatable, Sendable {
 }
 
 extension Trend {
+    static let lunaRespiratoryRate = Trend.reading("Respiratory rate average", "breaths/min")
     static let lunaPressure = Trend.reading("Pressure P95", "cmH₂O")
     static let lunaMeanLeak = Trend.reading("Average leak", "L/min")
     static let lunaHighLeak = Trend.reading("High leak time", "min")

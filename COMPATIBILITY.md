@@ -31,6 +31,12 @@ The experimental [iCode QR+ reader](Guides/Machines.md#luna-g3x) targets the G3 
 
 This reader works with daily summaries only. It doesn’t import plain iCode text, SD files, live Bluetooth or cloud data. [Format notes and validation limits](Guides/LunaQR.md) describe the generated test cases. Physical machine testing is pending.
 
+### React Health Luna G3 BPAP
+
+Choose **Luna G3 BPAP** for the [25A or 30VT QR+ setup](Guides/Machines.md#luna-g3-bpap). The experimental reader supports camera and photo import, separate machine histories and weekly reminders. Extended records can include both mean and 95th-percentile pressures for inhalation (IPAP) and exhalation (EPAP), tidal volume, breathing rate and minute ventilation. Testing has used generated codes. Physical BPAP verification is pending.
+
+React Health published a [pressure reporting notice for certain LG3800-30VT units](https://www.reacthealth.com/blog/post/medical-device-correction-update) with Targeted VT enabled. OpenSnooze cannot determine whether your device is affected.
+
 ### Philips DreamStation 2
 
 The experimental [Bluetooth reader](Guides/Machines.md#dreamstation-2) for iPhone, iPad and Mac imports completed nights for review. It requires session summaries and can import them without a detail log. When available, details add timed events, delivered pressure, interval averages and total leak. A nonempty compliance log has an unsupported format and stops the read. No live monitoring, flow waveform or automatic sync. Pairing may replace a DreamMapper connection. Hardware verification is pending.

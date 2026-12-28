@@ -43,7 +43,7 @@ struct Dashboard: View {
 
     var body: some View {
         let groups = DashboardLayout.load(stored).groups(for: selected, sample: archive.isSample)
-            .filter { archive.source != LunaQR.source || $0 != [.timeline] }
+            .filter { archive.lunaModel == nil || $0 != [.timeline] }
             .filter { $0 != [.sleep] || SleepLink.available }
         GeometryReader { proxy in
             let fold = proxy.foldLayout
@@ -173,7 +173,7 @@ struct Dashboard: View {
                         Text("Scan iCode QR+ to update your Luna nights.").font(.subheadline)
                     }
                     Button("Scan iCode QR+", systemImage: "qrcode.viewfinder") {
-                        library.connection = .luna
+                        library.connection = reminder.model.connection
                     }.primaryAction()
                 } else if reportBook == nil, archive.latestUsable?.day == selected.day, let machine = missingMachine(at: now) {
                     MissingNightCard(library: library, machine: machine)
@@ -282,7 +282,7 @@ struct Dashboard: View {
                 }
                 TimelinePanel(night: selected, zone: zone, stage: focusedStage, showSignals: linked == nil, cursor: $cursor, showingEvents: $showingEvents)
             case .details:
-                NightDetailsLink(night: selected, reportZone: reportZone, isAirSense: archive.source == AirSenseSummary.source)
+                NightDetailsLink(night: selected, reportZone: reportZone, source: archive.source)
             case .sleep:
                 if let window = SleepWindow(day: selected.day, timeZone: reportZone, adjustment: selected.noonAdjustment) {
                     SleepLink(night: selected, zone: zone, window: window, crosshair: $cursor, focusedStage: $focusedStage).id(selected.day)
@@ -528,6 +528,8 @@ private struct Breakdown: View {
                 case .mask:
                     if night.pairs == nil, Trend.lunaPressure.value(night) != nil {
                         tile(.lunaPressure, Trend.lunaPressure.title, "gauge.with.dots.needle.50percent", .chartAmber, nil, 5)
+                    } else if night.pairs == nil, Trend.lunaRespiratoryRate.value(night) != nil {
+                        tile(.lunaRespiratoryRate, String(localized: "Breathing rate"), "lungs.fill", .chartAmber, nil, 5)
                     } else if night.pairs == nil, Trend.sessions.value(night) != nil {
                         let points = night.scoreSource == .micro ? TranscendLog.Score(night)?.sessions : nil
                         tile(.sessions, String(localized: "Sessions"), "moon.zzz.fill", .chartAmber, points, 5)

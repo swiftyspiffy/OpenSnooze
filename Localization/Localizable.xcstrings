@@ -30556,6 +30556,88 @@
         }
       }
     },
+    "Average breaths per minute during therapy.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Среден брой вдишвания в минута по време на терапията."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durchschnittliche Atemzüge pro Minute während der Therapie."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average breaths per minute during therapy."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promedio de respiraciones por minuto durante la terapia."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keskimääräinen hengitysten määrä minuutissa hoidon aikana."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre moyen de respirations par minute pendant le traitement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numero medio di respiri al minuto durante la terapia."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療中の1分あたりの平均呼吸回数です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 중 분당 평균 호흡 횟수입니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Média de respirações por minuto durante a terapia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Среднее число дыхательных циклов в минуту во время терапии."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Середня кількість вдихів за хвилину під час терапії."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治疗期间每分钟的平均呼吸次数。"
+          }
+        }
+      }
+    },
     "Average events per hour (AHI)": {
       "localizations": {
         "bg": {
@@ -67181,6 +67263,89 @@
         }
       }
     },
+    "EPAP P95": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPAP P95"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPAP P95"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPAP P95"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPAP P95"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPAP P95"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPAP P95"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPAP P95"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPAP P95"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPAP P95"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPAP P95"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPAP P95"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPAP P95"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPAP P95"
+          }
+        }
+      }
+    },
     "Each automatic save sends the readings you chose to your selected destinations. Change this in Smart home.": {
       "localizations": {
         "bg": {
@@ -85749,6 +85914,89 @@
         }
       }
     },
+    "IPAP P95": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPAP P95"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPAP P95"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPAP P95"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPAP P95"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPAP P95"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPAP P95"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPAP P95"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPAP P95"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPAP P95"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPAP P95"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPAP P95"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPAP P95"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPAP P95"
+          }
+        }
+      }
+    },
     "Ice": {
       "localizations": {
         "bg": {
@@ -98971,6 +99219,171 @@
         }
       }
     },
+    "Luna G3 BPAP": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP"
+          }
+        }
+      }
+    },
+    "Luna G3 BPAP · QR+": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP · QR+"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP · QR+"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP · QR+"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP · QR+"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP · QR+"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP · QR+"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP · QR+"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP · QR+"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP · QR+"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP · QR+"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP · QR+"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP · QR+"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3 BPAP · QR+"
+          }
+        }
+      }
+    },
     "Luna G3X": {
       "localizations": {
         "bg": {
@@ -99053,7 +99466,90 @@
         }
       }
     },
+    "Luna G3X & G3 BPAP": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X & G3 BPAP"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X & G3 BPAP"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X & G3 BPAP"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X & G3 BPAP"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X & G3 BPAP"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X & G3 BPAP"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X & G3 BPAP"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X & G3 BPAP"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X & G3 BPAP"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X & G3 BPAP"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X & G3 BPAP"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X & G3 BPAP"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna G3X & G3 BPAP"
+          }
+        }
+      }
+    },
     "Luna G3X · QR+": {
+      "extractionState": "manual",
       "localizations": {
         "bg": {
           "stringUnit": {
@@ -103084,6 +103580,172 @@
           "stringUnit": {
             "state": "translated",
             "value": "最大脉冲"
+          }
+        }
+      }
+    },
+    "Mean EPAP": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средно EPAP"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittlerer EPAP"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mean EPAP"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPAP media"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keskimääräinen EPAP"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPAP moyenne"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPAP media"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均EPAP"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "평균 EPAP"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPAP média"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Среднее EPAP"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Середній EPAP"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均EPAP"
+          }
+        }
+      }
+    },
+    "Mean IPAP": {
+      "extractionState": "manual",
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средно IPAP"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittlerer IPAP"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mean IPAP"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPAP media"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keskimääräinen IPAP"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPAP moyenne"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPAP media"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均IPAP"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "평균 IPAP"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPAP média"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Среднее IPAP"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Середній IPAP"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均IPAP"
           }
         }
       }
@@ -122972,6 +123634,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "开放连接状态"
+          }
+        }
+      }
+    },
+    "Open iCode QR/QR+ if shown, then select iCode QR+.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ако виждате iCode QR/QR+, отворете го и изберете iCode QR+."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne iCode QR/QR+, falls angezeigt, und wähle dann iCode QR+."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open iCode QR/QR+ if shown, then select iCode QR+."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si aparece iCode QR/QR+, ábrelo y elige iCode QR+."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jos näet kohdan iCode QR/QR+, avaa se ja valitse iCode QR+."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si le menu iCode QR/QR+ s’affiche, ouvrez-le, puis sélectionnez iCode QR+."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se compare iCode QR/QR+, aprilo e seleziona iCode QR+."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCode QR/QR+が表示された場合は開き、iCode QR+を選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCode QR/QR+가 표시되면 열고 iCode QR+를 선택하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se aparecer iCode QR/QR+, abra essa opção e selecione iCode QR+."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если видите пункт iCode QR/QR+, откройте его и выберите iCode QR+."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Якщо бачите пункт iCode QR/QR+, відкрийте його й виберіть iCode QR+."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果显示 iCode QR/QR+，请将其打开，然后选择 iCode QR+。"
           }
         }
       }
@@ -168393,6 +169137,88 @@
         }
       }
     },
+    "Some 30VT units can report incorrect pressures with Targeted VT enabled. Read the React Health notice.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Някои устройства 30VT може да отчитат неправилно налягането при включен Targeted VT. Прочетете съобщението на React Health."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einige 30VT-Geräte können bei aktiviertem Targeted VT falsche Druckwerte melden. Lies den Hinweis von React Health."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some 30VT units can report incorrect pressures with Targeted VT enabled. Read the React Health notice."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algunas unidades 30VT pueden indicar presiones incorrectas con Targeted VT activado. Lee el aviso de React Health."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jotkin 30VT-laitteet voivat ilmoittaa virheellisiä painearvoja, kun Targeted VT on käytössä. Lue React Healthin tiedote."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certains appareils 30VT peuvent indiquer des pressions incorrectes lorsque Targeted VT est activé. Consultez l’avis de React Health."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcuni dispositivi 30VT possono riportare pressioni errate con Targeted VT attivo. Leggi l’avviso di React Health."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一部の30VTでは、Targeted VTが有効な場合に誤った圧力値が報告されることがあります。React Healthのお知らせをご確認ください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일부 30VT 기기는 Targeted VT가 켜져 있을 때 잘못된 압력을 보고할 수 있습니다. React Health 공지를 확인하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alguns aparelhos 30VT podem informar pressões incorretas com o Targeted VT ativado. Leia o aviso da React Health."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Некоторые устройства 30VT могут сообщать неверные значения давления при включённой функции Targeted VT. Прочитайте уведомление React Health."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Деякі пристрої 30VT можуть повідомляти неправильні значення тиску, коли ввімкнено Targeted VT. Прочитайте повідомлення React Health."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用 Targeted VT 时，部分 30VT 设备可能会报告错误的压力值。请阅读 React Health 的通知。"
+          }
+        }
+      }
+    },
     "Some AirMini data couldn’t be read. Try a fresh sync or choose a Dashboard screenshot.": {
       "localizations": {
         "bg": {
@@ -198606,84 +199432,84 @@
         }
       }
     },
-    "Unsupported code. Choose iCode QR+ on the Luna G3X.": {
+    "Unsupported code. Choose iCode QR+ on your Luna.": {
       "localizations": {
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Неподдържан код. Изберете iCode QR+ на Luna G3X."
+            "value": "Неподдържан код. Изберете iCode QR+ на вашия Luna."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Code nicht unterstützt. Wähle iCode QR+ auf dem Luna G3X."
+            "value": "Code nicht unterstützt. Wähle iCode QR+ an deinem Luna."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unsupported code. Choose iCode QR+ on the Luna G3X."
+            "value": "Unsupported code. Choose iCode QR+ on your Luna."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Código no compatible. Elige iCode QR+ en el Luna G3X."
+            "value": "Código no compatible. Elige iCode QR+ en tu Luna."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Koodia ei tueta. Valitse Luna G3X:stä iCode QR+."
+            "value": "Koodia ei tueta. Valitse Luna-laitteestasi iCode QR+."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Code non pris en charge. Choisissez iCode QR+ sur le Luna G3X."
+            "value": "Code non pris en charge. Choisissez iCode QR+ sur votre Luna."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Codice non supportato. Scegli iCode QR+ su Luna G3X."
+            "value": "Codice non supportato. Scegli iCode QR+ sul tuo Luna."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "非対応のコードです。Luna G3XでiCode QR+を選んでください。"
+            "value": "非対応のコードです。LunaでiCode QR+を選んでください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "지원하지 않는 코드입니다. Luna G3X에서 iCode QR+를 선택하세요."
+            "value": "지원하지 않는 코드입니다. Luna에서 iCode QR+를 선택하세요."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Código incompatível. Escolha iCode QR+ no Luna G3X."
+            "value": "Código incompatível. Escolha iCode QR+ no seu Luna."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Код не поддерживается. Выберите iCode QR+ на Luna G3X."
+            "value": "Код не поддерживается. Выберите iCode QR+ на устройстве Luna."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Код не підтримується. Виберіть iCode QR+ на Luna G3X."
+            "value": "Код не підтримується. Виберіть iCode QR+ на пристрої Luna."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "不支持此码。请在 Luna G3X 上选择 iCode QR+。"
+            "value": "不支持此码。请在 Luna 上选择 iCode QR+。"
           }
         }
       }

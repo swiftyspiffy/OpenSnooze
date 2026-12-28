@@ -2,11 +2,11 @@
 
 [All guides](README.md)
 
-**OpenSnooze is an independent community project building an open-source interface for reading reports.** We do not own, design, develop, manufacture or sell any of these machines. We have no affiliation with or endorsement from Philips, ResMed or Transcend. All product names and trademarks belong to their owners.
+**OpenSnooze is an independent community project building an open-source interface for reading reports.** We do not own, design, develop, manufacture or sell any of these machines. We have no affiliation with or endorsement from Philips, React Health, ResMed or Transcend. All product names and trademarks belong to their owners.
 
 For questions about the machine itself, use the manufacturer’s guide for your model and country. For help reading your report in OpenSnooze, use **? → Send feedback**.
 
-OpenSnooze has its own Swift readers for AirSense 10 and 11, DreamStation 2, Luna G3X and Transcend Micro. For the projects behind each reader, open **? → About OpenSnooze → Licenses & credits → Machine connections**.
+OpenSnooze has its own Swift readers for AirSense 10 and 11, DreamStation 2, Luna G3X, Luna G3 BPAP and Transcend Micro. For the projects behind each reader, open **? → About OpenSnooze → Licenses & credits → Machine connections**.
 
 ## ResMed AirSense 10
 
@@ -29,6 +29,11 @@ OpenSnooze has its own Swift readers for AirSense 10 and 11, DreamStation 2, Lun
 
 - The [G3 X APAP manual](https://www.reacthealth.com/uploads/userfiles/files/documents/G3%20X%20APAP%20manual%20V1_0.pdf) describes pressure and flow sensing, SD card storage of treatment and error data, and cellular reporting to React Health Connect.
 - See the [Report menu and iCode QR+ instructions, page 29](https://www.reacthealth.com/uploads/userfiles/files/documents/G3%20X%20APAP%20manual%20V1_0.pdf#page=29). OpenSnooze uses the [code displayed in standby](Machines.md#luna-g3x). The machine’s cellular reporting works separately.
+
+## React Health Luna G3 BPAP
+
+- [25A user manual](https://www.reacthealth.com/uploads/userfiles/files/documents/products/3700_User%20Manual_BPAP_G3%20B25A_ENG_V2_8.pdf) and [30VT system manual](https://www.reacthealth.com/uploads/userfiles/files/documents/3BM_User%20Manual_BPAP_LG3800%2C%20LG3900_4G_BMC_ENG_V1_2.pdf). See the Report menu in standby.
+- React Health’s [G3 scanning instructions](https://www.reacthealth.com/uploads/userfiles/files/documents/MI_MK_0234-%203B%20Luna%20QR%20App%20Instructions%20REV_E.pdf) show how to select iCode QR+. Use the [BPAP reader](Machines.md#luna-g3-bpap) to review your summaries locally.
 
 ## Philips DreamStation 2
 

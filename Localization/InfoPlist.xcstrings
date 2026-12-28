@@ -90,79 +90,79 @@
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сканирайте обобщенията от Luna G3X или код за свързване с Home Assistant. Не се записват снимки или видеоклипове."
+            "value": "Сканирайте обобщенията от Luna или код за свързване с Home Assistant. Не се записват снимки или видеоклипове."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scanne Therapieberichte des Luna G3X oder einen Verbindungscode für Home Assistant. Fotos und Videos werden nicht gespeichert."
+            "value": "Scanne Therapieberichte des Luna oder einen Verbindungscode für Home Assistant. Fotos und Videos werden nicht gespeichert."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scan Luna G3X therapy summaries or a Home Assistant connection code. No photos or videos are saved."
+            "value": "Scan Luna therapy summaries or a Home Assistant connection code. No photos or videos are saved."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escanea resúmenes de terapia de Luna G3X o un código de conexión de Home Assistant. No se guardan fotos ni vídeos."
+            "value": "Escanea resúmenes de terapia de Luna o un código de conexión de Home Assistant. No se guardan fotos ni vídeos."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skannaa Luna G3X:n hoitoyhteenvetoja tai Home Assistantin yhteyskoodi. Kuvia tai videoita ei tallenneta."
+            "value": "Skannaa Lunan hoitoyhteenvetoja tai Home Assistantin yhteyskoodi. Kuvia tai videoita ei tallenneta."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scannez les résumés de traitement du Luna G3X ou un code de connexion Home Assistant. Aucune photo ni vidéo n’est enregistrée."
+            "value": "Scannez les résumés de traitement du Luna ou un code de connexion Home Assistant. Aucune photo ni vidéo n’est enregistrée."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scansiona i riepiloghi della terapia di Luna G3X o un codice di connessione di Home Assistant. Foto e video non vengono salvati."
+            "value": "Scansiona i riepiloghi della terapia di Luna o un codice di connessione di Home Assistant. Foto e video non vengono salvati."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Luna G3Xの治療概要またはHome Assistantの接続コードをスキャンします。写真や動画は保存されません。"
+            "value": "Lunaの治療概要またはHome Assistantの接続コードをスキャンします。写真や動画は保存されません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Luna G3X 치료 요약 또는 Home Assistant 연결 코드를 스캔합니다. 사진이나 동영상은 저장되지 않습니다."
+            "value": "Luna 치료 요약 또는 Home Assistant 연결 코드를 스캔합니다. 사진이나 동영상은 저장되지 않습니다."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escaneie resumos de terapia do Luna G3X ou um código de conexão do Home Assistant. Nenhuma foto ou vídeo é salvo."
+            "value": "Escaneie resumos de terapia do Luna ou um código de conexão do Home Assistant. Nenhuma foto ou vídeo é salvo."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сканируйте сводки терапии Luna G3X или код подключения к Home Assistant. Фото и видео не сохраняются."
+            "value": "Сканируйте сводки терапии Luna или код подключения к Home Assistant. Фото и видео не сохраняются."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Скануйте зведення терапії Luna G3X або код підключення Home Assistant. Фото й відео не зберігаються."
+            "value": "Скануйте зведення терапії Luna або код підключення Home Assistant. Фото й відео не зберігаються."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "扫描 Luna G3X 治疗摘要或 Home Assistant 连接码。不会保存照片或视频。"
+            "value": "扫描 Luna 治疗摘要或 Home Assistant 连接码。不会保存照片或视频。"
           }
         }
       }
