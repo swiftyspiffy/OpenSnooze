@@ -13,6 +13,19 @@ import Testing
     }
 }
 
+@Test func whatsNewIncludesAllTopicsAndListsEachChangeOnce() throws {
+    let release = try #require(WhatsNew(version: "1.1"))
+    let patch = try #require(release.patches.first)
+    #expect(patch.topics.map(\.id) == [.machines, .night, .history, .bedside, .devices, .support])
+    #expect(patch.topics.allSatisfy { !$0.features.isEmpty })
+    let changes = patch.features + patch.topics.flatMap(\.features)
+    #expect(changes.count == Set(changes).count)
+    #expect(changes.contains(.dreamStation))
+    #expect(changes.contains(.watch))
+    let published = WhatsNew.announcements.flatMap { $0.features + $0.topics.flatMap(\.features) }
+    #expect(Set(published) == Set(WhatsNew.Feature.allCases))
+}
+
 @Test @MainActor func whatsNewSkipsFreshInstallsAndShowsOnceOnUpgrade() throws {
     let release = try #require(WhatsNew(version: "1.1"))
     for marker in [nil, "metricsChoice", "installed.v1.monitor"] as [String?] {

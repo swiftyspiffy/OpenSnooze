@@ -29,9 +29,9 @@ The data layer has been exercised against a local HMS-CPAP 9.1.1 instance seeded
 
 ## What’s New
 
-The first announcement is for 1.1. The installed marketing version selects the card. Builds of 1.0 have no public entry. To preview the newest card without changing the version or seen state, open **Help & feedback → About OpenSnooze → Troubleshooting → What’s New** in Debug.
+The first announcement covers user-facing changes since the 1.0 App Store submission (build 33). Its four highlights appear above the full list, grouped by topic. The installed marketing version selects the card. Builds of 1.0 have no public entry. To preview the newest card without changing the version or seen state, open **Help & feedback → About OpenSnooze → Troubleshooting → What’s New** in Debug.
 
-For a feature update, prepend a patch to [WhatsNew.announcements](../Core/WhatsNew.swift) and add its localized rows to [WhatsNewView](../App/WhatsNewView.swift). Use a short version such as `1.1` for the first entry, then a full version such as `1.1.2` for a later announcement. The latest entry opens with earlier patches in the same series collapsed. Leave the list alone for fixes and rebuilds.
+For a feature update, compare with the submitted App Store build, then prepend a patch to [WhatsNew.announcements](../Core/WhatsNew.swift) and add its localized rows to [WhatsNewView](../App/WhatsNewView.swift). Use a short version such as `1.1` for the first entry, then a full version such as `1.1.2` for a later announcement. The latest entry opens with earlier patches in the same series collapsed. Leave the list alone for fixes and rebuilds.
 
 Verify a fresh install skips the announcement and an upgrade shows it once after unlock. Check **About OpenSnooze → What’s New** to reopen it. Launching into an import, notification or Bedside session should take priority. Check the layout with large text and Reduce Motion, and keep platform-specific features on the platforms that support them.
 

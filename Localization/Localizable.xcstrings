@@ -16158,6 +16158,88 @@
         }
       }
     },
+    "Add notes, tags and a morning rating from History. Drafts survive app lock and sync. Compare rest and therapy over 90 days.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавете бележки, етикети и сутрешна оценка от „История“. Черновите се запазват при заключване и синхронизация. Сравнете почивката и терапията за 90 дни."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ergänze im Verlauf Notizen, Tags und eine Morgenbewertung. Entwürfe bleiben bei App-Sperre und Sync erhalten. Vergleiche Erholung und Therapie über 90 Tage."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add notes, tags and a morning rating from History. Drafts survive app lock and sync. Compare rest and therapy over 90 days."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade notas, etiquetas y una valoración matutina en Historial. Los borradores se conservan al bloquear o sincronizar la app. Compara descanso y terapia durante 90 días."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisää muistiinpanoja, tunnisteita ja aamuarvioita Historia-näkymässä. Luonnokset säilyvät lukituksen ja synkronoinnin aikana. Vertaa lepoa ja hoitoa 90 päivän ajalta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez notes, étiquettes et ressenti du matin dans Historique. Le verrouillage et la synchronisation préservent les brouillons. Comparez repos et traitement sur 90 jours."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi note, tag e una valutazione mattutina in Cronologia. Le bozze restano disponibili durante il blocco e la sincronizzazione. Confronta riposo e terapia su 90 giorni."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「履歴」でメモ、タグ、朝の評価を追加できます。アプリをロックしたり同期したりしても下書きは残ります。90日分の休息と治療の記録を比較できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘기록’에서 메모, 태그, 아침 평가를 추가하세요. 앱을 잠그거나 동기화해도 초안이 유지됩니다. 90일 동안의 휴식과 치료 기록을 비교할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicione notas, etiquetas e uma avaliação matinal no Histórico. Os rascunhos são mantidos ao bloquear ou sincronizar o app. Compare descanso e terapia ao longo de 90 dias."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В разделе «История» добавляйте заметки, метки и утреннюю оценку. Черновики сохраняются при блокировке приложения и синхронизации. Сравните качество отдыха и данные терапии за 90 дней."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У розділі «Історія» додавайте нотатки, позначки та ранкову оцінку. Чернетки зберігаються під час блокування програми й синхронізації. Порівняйте якість відпочинку й дані терапії за 90 днів."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“历史记录”中添加备注、标签和晨间评分。锁定应用或同步时会保留草稿。可对比 90 天内的休息情况和治疗数据。"
+          }
+        }
+      }
+    },
     "Add or refresh sensors": {
       "localizations": {
         "bg": {
@@ -29405,6 +29487,88 @@
         }
       }
     },
+    "Attach up to 10 items, including 2 videos of up to 15 seconds each. Asking for an email reply keeps attachments and technical details available.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прикачете до 10 файла, включително до 2 видеоклипа по максимум 15 секунди. Приложенията и техническите данни остават достъпни и при заявка за отговор по имейл."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge bis zu 10 Anhänge hinzu, darunter bis zu 2 Videos von je 15 Sekunden. Auch bei einer Antwort per E-Mail bleiben Anhänge und technische Details verfügbar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attach up to 10 items, including 2 videos of up to 15 seconds each. Asking for an email reply keeps attachments and technical details available."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjunta hasta 10 elementos, incluidos 2 vídeos de hasta 15 segundos cada uno. Pedir respuesta por correo no oculta los adjuntos ni los detalles técnicos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisää enintään 10 liitettä, joista 2 voi olla enintään 15 sekunnin videoita. Liitteet ja tekniset tiedot pysyvät näkyvissä, kun pyydät sähköpostivastausta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joignez jusqu’à 10 éléments, dont 2 vidéos de 15 secondes maximum chacune. Demander une réponse par e-mail laisse les pièces jointes et les détails techniques accessibles."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allega fino a 10 elementi, inclusi 2 video di massimo 15 secondi ciascuno. Se chiedi una risposta via email, allegati e dettagli tecnici restano disponibili."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最長15秒の動画2本を含め、最大10件まで添付できます。メールでの返信を希望する場合も、添付ファイルと技術情報を利用できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "각각 최대 15초인 동영상 2개를 포함해 최대 10개까지 첨부하세요. 이메일 답변을 요청해도 첨부 파일과 기술 정보를 계속 이용할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anexe até 10 itens, incluindo 2 vídeos de até 15 segundos cada. Pedir resposta por e-mail mantém os anexos e detalhes técnicos disponíveis."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прикрепите до 10 файлов, включая до 2 видео длительностью до 15 секунд каждое. Вложения и технические сведения доступны и при запросе ответа по электронной почте."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Долучіть до 10 файлів, зокрема до 2 відео тривалістю до 15 секунд кожне. Вкладення й технічні дані доступні й тоді, коли ви просите відповісти електронною поштою."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最多可添加 10 个附件，其中视频不超过 2 个，每个最长 15 秒。请求通过电子邮件回复时，仍可添加附件和技术信息。"
+          }
+        }
+      }
+    },
     "Aurora": {
       "extractionState": "manual",
       "localizations": {
@@ -37624,6 +37788,88 @@
         }
       }
     },
+    "Change either date to see differences between nights. On iPad and Mac, align graphs by clock time or elapsed time.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сменете едната или другата дата, за да видите разликите между нощите. На iPad и Mac подравнете графиките по час или по изминало време."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ändere eines der beiden Daten, um Nächte zu vergleichen. Richte Diagramme auf iPad und Mac nach Uhrzeit oder verstrichener Zeit aus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change either date to see differences between nights. On iPad and Mac, align graphs by clock time or elapsed time."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambia cualquiera de las fechas para comparar noches. En iPad y Mac, alinea los gráficos por hora del día o tiempo transcurrido."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaihda kumpaa tahansa päivää ja vertaa öitä. Kohdista kaaviot kellonajan tai kuluneen ajan mukaan iPadilla ja Macilla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifiez l’une des dates pour comparer les nuits. Sur iPad et Mac, alignez les courbes selon l’heure ou le temps écoulé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambia una delle date per confrontare le notti. Su iPad e Mac allinea i grafici per ora del giorno o tempo trascorso."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "どちらの日付も変更でき、夜ごとの違いがわかります。iPadとMacでは時刻または経過時間でグラフを揃えられます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "두 날짜 중 하나를 바꿔 밤별 차이를 살펴보세요. iPad와 Mac에서는 시각이나 경과 시간을 기준으로 그래프를 맞출 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altere uma das datas para comparar noites. No iPad e no Mac, alinhe os gráficos pelo horário ou tempo decorrido."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Измените любую из двух дат, чтобы увидеть разницу между ночами. На iPad и Mac совместите графики по времени суток или по времени от начала сеанса."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Змініть будь-яку з двох дат, щоб побачити різницю між ночами. На iPad та Mac вирівняйте графіки за часом доби або часом від початку сеансу."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改任一日期，查看两个夜晚的差异。在 iPad 和 Mac 上，可按时刻或已过时长对齐图表。"
+          }
+        }
+      }
+    },
     "Change since %@, %@": {
       "localizations": {
         "bg": {
@@ -41970,6 +42216,88 @@
         }
       }
     },
+    "Check totals by machine, review missing or overlapping dates and tag recorded nights as travel.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверете общите стойности по апарати, прегледайте липсващите или застъпващите се дати и отбележете записаните нощи на път."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe Summen je Gerät, fehlende oder überlappende Daten und markiere Reisenächte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check totals by machine, review missing or overlapping dates and tag recorded nights as travel."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba los totales por equipo, revisa fechas ausentes o solapadas y marca las noches de viaje."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katso laitekohtaiset summat, tarkista puuttuvat tai päällekkäiset päivät ja merkitse matkayöt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez les totaux par appareil, repérez les dates manquantes ou qui se chevauchent et marquez les nuits en voyage."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla i totali per dispositivo, verifica le date mancanti o sovrapposte e contrassegna le notti in viaggio."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "機器ごとの合計と、記録がない日付や重複する日付を確認し、記録済みの夜に旅行のタグを付けられます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기별 합계를 확인하고 누락되거나 겹치는 날짜를 검토하세요. 기록된 밤에 여행 태그를 붙일 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confira os totais por aparelho, verifique datas ausentes ou sobrepostas e marque as noites de viagem."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте итоги по каждому аппарату, найдите пропуски и совпадения дат, отметьте записанные ночи в поездках."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірте підсумки за апаратами, перегляньте пропуски й збіги дат і позначте записані ночі в подорожах."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按设备查看合计数据，核对缺失或重叠的日期，并为已记录的夜晚添加旅行标签。"
+          }
+        }
+      }
+    },
     "Check your AirMini": {
       "localizations": {
         "bg": {
@@ -44757,6 +45085,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "选择设备"
+          }
+        }
+      }
+    },
+    "Choose a machine and preview new, updated and unchanged nights. Retry, open the imported dates or undo the import without losing your selection.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете апарат и прегледайте новите, обновените и непроменените нощи. Опитайте отново, отворете импортираните дати или отменете импортирането, без да губите избора си."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle ein Gerät und prüfe neue, aktualisierte und unveränderte Nächte. Wiederhole den Import, öffne die Daten oder mache den Import rückgängig. Deine Auswahl bleibt erhalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a machine and preview new, updated and unchanged nights. Retry, open the imported dates or undo the import without losing your selection."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige el equipo y revisa las noches nuevas, actualizadas y sin cambios. Reintenta, abre las fechas importadas o deshaz la importación sin perder tu selección."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse laite ja tarkista uudet, päivitetyt ja ennallaan olevat yöt. Yritä uudelleen, avaa tuodut päivät tai kumoa tuonti menettämättä valintaa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez l’appareil et vérifiez les nuits nouvelles, actualisées ou inchangées. Réessayez, ouvrez les dates importées ou annulez l’importation sans perdre votre sélection."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli il dispositivo e verifica le notti nuove, aggiornate e invariate. Riprova, apri le date importate o annulla l’importazione senza perdere la selezione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "機器を選び、新規、更新、変更なしの夜を事前に確認できます。選択を保ったまま、再試行、読み込んだ日付の表示、読み込みの取り消しができます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기를 선택하고 새로 추가되거나 업데이트되거나 변경되지 않은 밤을 미리 보세요. 선택을 유지한 채 다시 시도하거나 가져온 날짜를 열거나 가져오기를 취소할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha o aparelho e confira as noites novas, atualizadas e inalteradas. Tente de novo, abra as datas importadas ou desfaça a importação sem perder a seleção."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите аппарат и просмотрите новые, обновлённые и неизменённые ночи. Повторите попытку, откройте импортированные даты или отмените импорт, сохранив свой выбор."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть апарат і перегляньте нові, оновлені та незмінені ночі. Повторіть спробу, відкрийте імпортовані дати або скасуйте імпорт, зберігши свій вибір."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择设备，预览新增、已更新和未变化的夜间记录。可以保留当前选择并重试、打开已导入的日期或撤销导入。"
           }
         }
       }
@@ -71609,6 +72019,88 @@
         }
       }
     },
+    "Explore 16 awards for one machine or all machines without changing the report you’re viewing.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разгледайте 16 награди за един или всички апарати, без да сменяте отворения отчет."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entdecke 16 Auszeichnungen für ein oder alle Geräte. Der geöffnete Bericht bleibt unverändert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explore 16 awards for one machine or all machines without changing the report you’re viewing."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explora 16 logros de uno o todos los equipos sin cambiar el informe que estás viendo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutustu 16 palkintoon yhdellä tai kaikilla laitteilla vaihtamatta avointa raporttia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Découvrez 16 récompenses pour un appareil ou tous les appareils sans changer de rapport."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scopri 16 traguardi per un dispositivo o per tutti senza cambiare il rapporto aperto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示中のレポートを変えずに、機器別または全機器を対象に16種類のバッジを確認できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보고 있는 보고서를 바꾸지 않고 기기 한 대 또는 전체 기기를 대상으로 16가지 배지를 살펴보세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explore 16 conquistas de um ou de todos os aparelhos sem mudar o relatório aberto."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изучите 16 наград для одного или всех аппаратов, не меняя открытый отчёт."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перегляньте 16 відзнак для одного або всіх апаратів, не змінюючи відкритий звіт."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无需切换当前报告，即可查看单台或所有设备的 16 项成就。"
+          }
+        }
+      }
+    },
     "Explore graphs": {
       "localizations": {
         "bg": {
@@ -73171,6 +73663,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "筛选"
+          }
+        }
+      }
+    },
+    "Filter activity by errors, Bluetooth, sync or smart home. Review recent steps or a timed diagnostic recording before attaching it to feedback.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Филтрирайте активността по грешки, Bluetooth, синхронизация или умен дом. Прегледайте последните действия или диагностичен запис с ограничена продължителност, преди да го приложите към отзива си."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtere nach Fehlern, Bluetooth, Sync oder Smart Home. Prüfe die letzten Schritte oder eine zeitlich begrenzte Diagnoseaufzeichnung, bevor du sie ans Feedback anhängst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter activity by errors, Bluetooth, sync or smart home. Review recent steps or a timed diagnostic recording before attaching it to feedback."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtra por errores, Bluetooth, sincronización u hogar inteligente. Revisa los pasos recientes o una grabación de diagnóstico con límite de tiempo antes de adjuntarlos a tus comentarios."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suodata tapahtumia virheiden, Bluetoothin, synkronoinnin tai älykodin mukaan. Tarkista viime vaiheet tai ajastettu diagnostiikkatallenne ennen palautteeseen liittämistä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtrez l’activité par erreur, Bluetooth, synchronisation ou domotique. Vérifiez les étapes récentes ou un enregistrement de diagnostic à durée limitée avant de les joindre à vos commentaires."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtra per errori, Bluetooth, sincronizzazione o domotica. Controlla i passaggi recenti o una registrazione diagnostica a tempo prima di allegarli al feedback."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エラー、Bluetooth、同期、スマートホームで履歴を絞り込めます。直近の操作や一定時間の診断記録を確認してからフィードバックに添付できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오류, Bluetooth, 동기화, 스마트 홈별로 활동을 필터링하세요. 최근 작업이나 일정 시간 동안 기록된 진단 내용을 검토한 후 피드백에 첨부할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtre a atividade por erros, Bluetooth, sincronização ou casa inteligente. Confira os passos recentes ou uma gravação de diagnóstico com tempo limitado antes de anexá-los ao feedback."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отфильтруйте журнал по ошибкам, Bluetooth, синхронизации или умному дому. Проверьте последние действия или диагностическую запись заданной длительности, прежде чем прикрепить их к отзыву."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відфільтруйте журнал за помилками, Bluetooth, синхронізацією або розумним домом. Перегляньте останні дії або діагностичний запис заданої тривалості, перш ніж долучити їх до відгуку."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按错误、Bluetooth、同步或智能家居筛选活动。先查看最近的操作或限时录制的诊断记录，再将其附加到反馈中。"
           }
         }
       }
@@ -75144,6 +75718,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "流量限制"
+          }
+        }
+      }
+    },
+    "Follow illustrated pairing steps, review mask time and events, or reread all sessions. Saved details survive a summary-only update.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Следвайте илюстрираните стъпки за сдвояване, прегледайте времето с маска и събитията или прочетете всички сесии отново. Запазените подробности се пазят и при обновяване само на обобщението."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folge der bebilderten Kopplungsanleitung, prüfe Maskenzeit und Ereignisse oder lies alle Sitzungen erneut aus. Bei reinen Zusammenfassungen bleiben gespeicherte Details erhalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow illustrated pairing steps, review mask time and events, or reread all sessions. Saved details survive a summary-only update."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigue la guía ilustrada de enlace, revisa el tiempo con mascarilla y los eventos o vuelve a leer todas las sesiones. Los detalles guardados se conservan aunque solo llegue el resumen."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuraa kuvitettuja pariliitosohjeita, tarkista maskin käyttöaika ja tapahtumat tai lue kaikki jaksot uudelleen. Tiedot säilyvät, vaikka saat vain yhteenvedon."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivez le guide illustré de jumelage, vérifiez le temps de port du masque et les événements ou relisez toutes les séances. Les détails sont conservés même si seul un résumé arrive."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segui la guida illustrata all’abbinamento, controlla il tempo con la maschera e gli eventi o rileggi tutte le sessioni. I dettagli salvati restano disponibili anche se arriva solo un riepilogo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "図解に沿ってペアリングし、マスクの装着時間やイベントを確認できます。全セッションの再読み込みも可能です。概要だけが更新された場合も保存済みの詳細は残ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그림을 따라 페어링하고 마스크 착용 시간과 이벤트를 확인하거나 모든 세션을 다시 불러오세요. 요약만 업데이트돼도 저장된 세부 정보는 유지됩니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siga o guia ilustrado de emparelhamento, confira o tempo com a máscara e os eventos ou releia todas as sessões. Os detalhes são preservados mesmo quando chega só um resumo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Следуйте иллюстрированной инструкции по сопряжению, проверьте время в маске и события или заново считайте все сеансы. Сохранённые подробности останутся на месте, даже если обновилась только сводка."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дотримуйтеся ілюстрованих вказівок зі сполучення, перегляньте час у масці та події або зчитайте всі сеанси ще раз. Якщо оновиться лише зведення, збережені подробиці залишаться."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按照图示完成配对，查看面罩佩戴时长和事件，或重新读取所有疗程。即使只更新摘要，已保存的详细记录也会保留。"
           }
         }
       }
@@ -83774,6 +84430,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "立即"
+          }
+        }
+      }
+    },
+    "Import a folder or ZIP to inspect airflow breath by breath alongside pressure, leak and events. Matching summaries can show the same waveform.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортирайте папка или ZIP файл, за да видите въздушния поток при всяко вдишване и издишване заедно с налягането, утечката и събитията. Съответните обобщения могат да показват същата крива."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importiere einen Ordner oder eine ZIP-Datei und prüfe Atemzug für Atemzug Luftstrom, Druck, Leckage und Ereignisse. Passende Zusammenfassungen können dieselbe Kurve zeigen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import a folder or ZIP to inspect airflow breath by breath alongside pressure, leak and events. Matching summaries can show the same waveform."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa una carpeta o ZIP para ver el flujo respiración a respiración junto con presión, fugas y eventos. Los resúmenes coincidentes pueden mostrar la misma curva."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuo kansio tai ZIP-tiedosto. Tarkastele ilmavirtaa hengitys kerrallaan paineen, vuodon ja tapahtumien rinnalla. Sama käyrä voi näkyä vastaavissa yhteenvedoissa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importez un dossier ou un ZIP pour examiner le débit respiration par respiration avec la pression, les fuites et les événements. Les résumés correspondants peuvent afficher la même courbe."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa una cartella o uno ZIP per esaminare il flusso respiro per respiro insieme a pressione, perdite ed eventi. I riepiloghi corrispondenti possono mostrare la stessa curva."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダやZIPを読み込むと、呼吸ごとの気流を圧力、リーク、イベントと一緒に確認できます。対応する概要にも同じ波形を表示できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폴더나 ZIP 파일을 가져와 호흡마다 달라지는 공기 흐름을 압력, 누출, 이벤트와 함께 살펴보세요. 해당 요약에도 같은 파형을 표시할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importe uma pasta ou um ZIP para ver o fluxo de ar respiração por respiração, a pressão, as fugas e os eventos. Resumos correspondentes podem mostrar a mesma curva."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортируйте папку или ZIP-архив, чтобы изучить поток воздуха при каждом вдохе и выдохе вместе с давлением, утечкой и событиями. В соответствующих сводках можно увидеть ту же кривую."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Імпортуйте папку або ZIP-архів, щоб переглянути потік повітря під час кожного вдиху й видиху разом із тиском, витоком і подіями. У відповідних зведеннях можна побачити той самий графік потоку."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入文件夹或 ZIP 压缩包，结合压力、漏气和事件逐次查看呼吸气流。对应的摘要也可以显示同一条波形。"
           }
         }
       }
@@ -94704,6 +95442,88 @@
         }
       }
     },
+    "Log your mask to compare usage, events, leak and morning ratings. Compare nights before and after replacing a part, or undo a replacement.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запишете маската си и сравнете употребата, събитията, утечката и сутрешните оценки. Сравнете нощите преди и след смяна на част или отменете записа за смяната."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erfasse deine Maske und vergleiche Nutzung, Ereignisse, Leckage und Morgenbewertungen. Vergleiche Nächte vor und nach einem Teilewechsel oder mache den Eintrag rückgängig."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log your mask to compare usage, events, leak and morning ratings. Compare nights before and after replacing a part, or undo a replacement."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registra tu mascarilla para comparar uso, eventos, fugas y valoraciones matutinas. Compara noches antes y después de cambiar una pieza o deshaz el registro del cambio."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirjaa maski ja vertaa käyttöä, tapahtumia, vuotoa ja aamuarvioita. Vertaa öitä ennen osan vaihtoa ja sen jälkeen tai kumoa vaihtomerkintä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notez votre masque pour comparer utilisation, événements, fuites et ressenti du matin. Comparez les nuits avant et après le remplacement d’une pièce ou annulez sa saisie."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registra la maschera per confrontare utilizzo, eventi, perdite e valutazioni mattutine. Confronta le notti prima e dopo la sostituzione di un componente o annulla la registrazione della sostituzione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用したマスクを記録し、使用状況、イベント、リーク、朝の評価を比較できます。部品交換の前後の夜を比較したり、交換の記録を取り消したりできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마스크를 기록하고 사용량, 이벤트, 누출, 아침 평가를 비교하세요. 부품 교체 전후의 밤을 비교하거나 교체 기록을 취소할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registre a máscara para comparar uso, eventos, fuga e avaliações matinais. Compare noites antes e depois da troca de uma peça ou desfaça o registro da troca."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Укажите маску и сравните время использования, события, утечку и утренние оценки. Сравните ночи до и после замены детали или отмените запись о замене."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Укажіть маску, щоб порівняти час використання, події, витік і ранкові оцінки. Порівняйте ночі до й після заміни деталі або скасуйте запис про заміну."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记录所用面罩，对比使用情况、事件、漏气和晨间评分。可比较更换部件前后的夜间记录，或撤销更换记录。"
+          }
+        }
+      }
+    },
     "Longest": {
       "localizations": {
         "bg": {
@@ -96177,6 +96997,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "MQTT 详细信息"
+          }
+        }
+      }
+    },
+    "Mac": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac"
           }
         }
       }
@@ -115180,6 +116082,88 @@
         }
       }
     },
+    "On a watch paired with iPhone, show usage on the watch face and send a morning rating to your sleep journal.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На часовник, сдвоен с iPhone, вижте употребата на циферблата и изпратете сутрешна оценка в дневника на съня."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeige die Nutzung auf dem Zifferblatt der mit dem iPhone gekoppelten Uhr und sende deine Morgenbewertung ans Schlaftagebuch."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On a watch paired with iPhone, show usage on the watch face and send a morning rating to your sleep journal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En un reloj enlazado al iPhone, muestra el uso en la esfera y envía tu valoración matutina al diario de sueño."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytä käyttö iPhoneen liitetyn kellon kellotaulussa ja lähetä aamuarvio unipäiväkirjaan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur une montre jumelée à l’iPhone, affichez la durée d’utilisation sur le cadran et envoyez votre évaluation du matin au journal de sommeil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su un orologio abbinato a iPhone mostra l’utilizzo sul quadrante e invia una valutazione mattutina al diario del sonno."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhoneとペアリングした時計の文字盤に使用状況を表示し、朝の評価を睡眠日誌に送信できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone과 페어링한 시계의 페이스에 사용량을 표시하고 수면 일지에 아침 평가를 보내세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em um relógio emparelhado com o iPhone, veja o uso no mostrador e envie a avaliação matinal ao diário do sono."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На часах, сопряжённых с iPhone, выведите время использования на циферблат и отправьте утреннюю оценку в дневник сна."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На годиннику, сполученому з iPhone, виведіть час використання на циферблат і надішліть ранкову оцінку до щоденника сну."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在与 iPhone 配对的手表表盘上显示使用情况，并将晨间评分发送到睡眠日记。"
+          }
+        }
+      }
+    },
     "On both devices, use the same Apple Account with iCloud Keychain enabled.": {
       "localizations": {
         "bg": {
@@ -115340,6 +116324,416 @@
           "stringUnit": {
             "state": "translated",
             "value": "在每个设备上，启动近处报告同步。如果有人问你的本地网络，请点击允许。"
+          }
+        }
+      }
+    },
+    "On iPad and Mac, search and sort History, resize or hide columns, and copy a summary from a night’s menu.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iPad и Mac търсете и сортирайте в „История“, преоразмерете или скрийте колони и копирайте обобщение от менюто на нощта."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durchsuche und sortiere den Verlauf auf iPad und Mac. Ändere Spaltenbreiten, blende Spalten aus und kopiere im Menü einer Nacht die Zusammenfassung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On iPad and Mac, search and sort History, resize or hide columns, and copy a summary from a night’s menu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En iPad y Mac, busca y ordena el historial, cambia el ancho de las columnas u ocúltalas y copia un resumen desde el menú de una noche."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etsi ja lajittele öitä iPadin ja Macin historiassa, muuta sarakkeiden leveyttä tai piilota niitä ja kopioi yhteenveto yön valikosta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur iPad et Mac, recherchez et triez les nuits, redimensionnez ou masquez les colonnes et copiez un résumé depuis le menu d’une nuit."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su iPad e Mac cerca e ordina le notti in Cronologia, ridimensiona o nascondi colonne e copia un riepilogo dal menu di una notte."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPadとMacで履歴の検索や並べ替え、列幅の変更や列の非表示ができます。各夜のメニューから概要をコピーできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad와 Mac에서 기록을 검색하고 정렬하거나 열 너비를 조절하고 열을 숨길 수 있습니다. 각 밤의 메뉴에서 요약을 복사하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No iPad e no Mac, pesquise e ordene o Histórico, redimensione ou oculte colunas e copie um resumo pelo menu da noite."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iPad и Mac доступны поиск и сортировка в истории. Меняйте ширину столбцов, скрывайте их и копируйте сводку из меню ночи."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iPad та Mac шукайте й сортуйте записи в історії, змінюйте ширину стовпців або приховуйте їх і копіюйте зведення з меню ночі."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 iPad 和 Mac 上搜索历史记录并排序，调整列宽或隐藏列，还能从各晚的菜单中拷贝摘要。"
+          }
+        }
+      }
+    },
+    "On iPad and Mac, zoom in, inspect events, measure a range or bookmark a moment. On iPad, double-tap Apple Pencil to add a question.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iPad и Mac увеличете графиката, разгледайте събития, измерете интервал или добавете отметка. На iPad докоснете двукратно Apple Pencil, за да добавите въпрос."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoome auf iPad und Mac, prüfe Ereignisse, vermesse Bereiche und setze Lesezeichen. Tippe auf dem iPad zweimal auf den Apple Pencil, um eine Frage zu ergänzen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On iPad and Mac, zoom in, inspect events, measure a range or bookmark a moment. On iPad, double-tap Apple Pencil to add a question."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En iPad y Mac, amplía gráficos, examina eventos, mide intervalos o marca un instante. En iPad, toca dos veces el Apple Pencil para añadir una pregunta."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lähennä kaavioita, tutki tapahtumia, mittaa aikaväliä tai lisää kirjanmerkki iPadilla ja Macilla. Lisää kysymys kaksoisnapauttamalla Apple Penciliä iPadilla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur iPad et Mac, zoomez, examinez les événements, mesurez une plage ou marquez un instant. Sur iPad, touchez deux fois l’Apple Pencil pour ajouter une question."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su iPad e Mac ingrandisci, esamina eventi, misura un intervallo o salva un istante. Su iPad tocca due volte Apple Pencil per aggiungere una domanda."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPadとMacでグラフを拡大し、イベントの確認、区間の測定、ブックマークの追加ができます。iPadではApple Pencilをダブルタップして質問を追加できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad와 Mac에서 그래프를 확대해 이벤트를 살펴보고 구간을 측정하거나 특정 시점에 책갈피를 추가하세요. iPad에서는 Apple Pencil을 이중 탭해 질문을 추가할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No iPad e no Mac, amplie gráficos, examine eventos, meça intervalos ou marque um instante. No iPad, toque duas vezes no Apple Pencil para adicionar uma pergunta."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iPad и Mac увеличивайте график, изучайте события, измеряйте интервалы и добавляйте закладки. На iPad дважды коснитесь Apple Pencil, чтобы добавить вопрос."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iPad та Mac збільшуйте графік, вивчайте події, вимірюйте інтервали й додавайте закладки. На iPad двічі торкніться Apple Pencil, щоб додати запитання."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 iPad 和 Mac 上放大图表、查看事件、测量区间或为某个时刻添加书签。在 iPad 上轻点两下 Apple Pencil 即可添加问题。"
+          }
+        }
+      }
+    },
+    "On iPad, move controls to the left and try the wide Bedside dashboard with a live pressure graph.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iPad преместете контролите вляво и опитайте широкия изглед на нощния режим с графика на налягането в реално време."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschiebe die Bedienelemente auf dem iPad nach links und teste die breite Nachtansicht mit Live-Druckkurve."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On iPad, move controls to the left and try the wide Bedside dashboard with a live pressure graph."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En iPad, mueve los controles a la izquierda y prueba el panel nocturno horizontal con un gráfico de presión en directo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siirrä iPadin säätimet vasemmalle ja kokeile yöpöytätilan leveää näkymää ja reaaliaikaista painekäyrää."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur iPad, placez les commandes à gauche et essayez le tableau de bord de chevet en paysage avec la courbe de pression en direct."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su iPad sposta i comandi a sinistra e prova il pannello orizzontale della modalità comodino con il grafico della pressione in diretta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPadでは操作ボタンを左に移動できます。横長のベッドサイド画面で圧力の変化をリアルタイムのグラフで確認できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad에서 제어 항목을 왼쪽으로 옮기고 실시간 압력 그래프가 있는 넓은 취침 모드 대시보드를 사용해 보세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No iPad, mova os controles para a esquerda e experimente o painel horizontal de cabeceira com gráfico de pressão ao vivo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iPad перенесите элементы управления влево и попробуйте широкую прикроватную панель с графиком давления в реальном времени."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iPad пересуньте елементи керування ліворуч і спробуйте широку панель нічного режиму з графіком тиску в реальному часі."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 iPad 上将控件移至左侧，试用带实时压力图的宽屏床头仪表板。"
+          }
+        }
+      }
+    },
+    "On iPhone and iPad, check a paired AirMini’s status or read up to 30 days. Leak uses L/min. Interrupted reads leave saved nights intact.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iPhone и iPad проверете състоянието на сдвоения AirMini или прочетете данни за до 30 дни. Утечката е в л/мин. Прекъсването не засяга запазените нощи."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe auf iPhone und iPad den Status deiner gekoppelten AirMini oder lies bis zu 30 Tage aus. Die Leckage erscheint in L/min. Bei Abbruch bleiben gespeicherte Nächte erhalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On iPhone and iPad, check a paired AirMini’s status or read up to 30 days. Leak uses L/min. Interrupted reads leave saved nights intact."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En iPhone y iPad, consulta el estado de tu AirMini enlazado o lee hasta 30 días. La fuga se muestra en L/min. Una interrupción no borra las noches guardadas."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista pariksi liitetyn AirMini-laitteen tila iPhonella tai iPadilla tai lue enintään 30 päivän tiedot. Vuoto näkyy yksikössä L/min. Keskeytys ei muuta tallennettuja öitä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur iPhone et iPad, vérifiez l’état de votre AirMini jumelé ou consultez jusqu’à 30 jours de données. Les fuites sont en L/min. Une interruption préserve les nuits enregistrées."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su iPhone e iPad controlla lo stato di AirMini abbinato o leggi fino a 30 giorni di dati. Le perdite sono espresse in L/min. Una lettura interrotta non modifica le notti salvate."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhoneとiPadでペアリング済みのAirMiniの状態を確認し、最大30日分のデータを読み込めます。リークはL/分で表示します。読み込みが中断しても保存済みの記録は残ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone과 iPad에서 페어링한 AirMini의 상태를 확인하거나 최대 30일치 데이터를 읽어 올 수 있습니다. 누출량은 L/분으로 표시하며 읽기가 중단돼도 저장된 밤의 기록은 유지됩니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No iPhone e no iPad, consulte o estado do AirMini emparelhado ou leia até 30 dias. A fuga aparece em L/min. Uma interrupção não altera as noites salvas."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iPhone и iPad можно проверить состояние сопряжённого AirMini или считать данные за период до 30 дней. Утечка указана в л/мин. Если чтение прервётся, сохранённые ночи не пострадают."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iPhone та iPad перевірте стан сполученого AirMini або зчитайте дані за період до 30 днів. Витік указано в л/хв. Перерване зчитування не вплине на збережені ночі."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 iPhone 和 iPad 上查看已配对的 AirMini 的状态，或读取最多 30 天的数据。漏气量以升/分钟显示。读取中断不会影响已保存的夜间记录。"
+          }
+        }
+      }
+    },
+    "On iPhone and iPad, compare heart rate, blood oxygen and sleep stages with therapy. See time asleep before, during, between and after sessions.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iPhone и iPad сравнете пулса, кислорода в кръвта и фазите на съня с терапията. Вижте колко сте спали преди, по време на, между и след сесиите."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergleiche auf iPhone und iPad Herzfrequenz, Blutsauerstoff und Schlafphasen mit der Therapie. Sieh die Schlafzeit vor, während, zwischen und nach Sitzungen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On iPhone and iPad, compare heart rate, blood oxygen and sleep stages with therapy. See time asleep before, during, between and after sessions."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En iPhone y iPad, compara frecuencia cardíaca, oxígeno en sangre y fases del sueño con la terapia. Consulta cuánto dormiste antes, durante, entre y después de las sesiones."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertaa sykettä, veren happipitoisuutta ja univaiheita hoitoon iPhonella ja iPadilla. Katso uniaika ennen hoitojaksoja, niiden aikana, välissä ja jälkeen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur iPhone et iPad, comparez la fréquence cardiaque, l’oxygène sanguin et les phases de sommeil au traitement. Consultez le temps de sommeil avant, pendant, entre et après les séances."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su iPhone e iPad confronta frequenza cardiaca, ossigeno nel sangue e fasi del sonno con la terapia. Vedi quanto hai dormito prima, durante, tra e dopo le sessioni."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhoneとiPadで心拍数、血中酸素、睡眠ステージと治療データを比較できます。セッションの前、途中、合間、終了後に眠っていた時間もわかります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone과 iPad에서 심박수, 혈중 산소, 수면 단계를 치료 데이터와 비교하세요. 세션 전후와 진행 중, 세션 사이에 잠든 시간을 확인할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No iPhone e no iPad, compare frequência cardíaca, oxigênio no sangue e estágios do sono com a terapia. Veja quanto dormiu antes, durante, entre e após as sessões."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iPhone и iPad сравните пульс, уровень кислорода в крови и фазы сна с данными терапии. Узнайте, сколько вы спали до, во время, между сеансами и после них."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iPhone та iPad порівняйте пульс, рівень кисню в крові й фази сну з даними терапії. Дізнайтеся, скільки ви спали до, під час і після сеансів, а також між ними."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 iPhone 和 iPad 上，将心率、血氧和睡眠阶段与治疗数据对照查看。了解疗程开始前、进行中、间隔期间和结束后的睡眠时长。"
           }
         }
       }
@@ -117724,6 +119118,88 @@
         }
       }
     },
+    "Open Bedside when AirSense therapy starts or from the alert. Swipe to dim, tap to cycle colors and see live readings in landscape. Edit each palette with RGB or hex codes.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отворете нощния режим в началото на терапията с AirSense или от известието. Плъзнете за затъмняване, докоснете за смяна на цветовете и вижте данни на живо в хоризонтален изглед. Редактирайте палитрите с RGB или шестнадесетични кодове."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne den Nachtmodus beim AirSense-Therapiestart oder über die Mitteilung. Wische zum Dimmen, tippe zum Farbwechsel und sieh Live-Werte im Querformat. Passe Farben per RGB oder Hex-Code an."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Bedside when AirSense therapy starts or from the alert. Swipe to dim, tap to cycle colors and see live readings in landscape. Edit each palette with RGB or hex codes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre el modo de mesita al iniciar la terapia con AirSense o desde el aviso. Desliza para atenuar la pantalla, toca para cambiar de color y consulta datos en directo en horizontal. Edita la paleta con RGB o códigos hexadecimales."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaa yöpöytätila AirSense-hoidon alkaessa tai ilmoituksesta. Himmennä pyyhkäisemällä, vaihda väriä napauttamalla ja katso reaaliaikaiset arvot vaakatilassa. Muokkaa värejä RGB- tai heksakoodeilla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez le mode chevet au début du traitement AirSense ou depuis l’alerte. Balayez pour réduire la luminosité, touchez pour changer de couleur et consultez les mesures en direct en paysage. Personnalisez les palettes en RVB ou en hexadécimal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri la modalità comodino all’avvio della terapia AirSense o dall’avviso. Scorri per ridurre la luminosità, tocca per cambiare colore e vedi i dati in diretta in orizzontale. Personalizza i colori con codici RGB o esadecimali."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSenseでの治療開始時や通知からベッドサイドモードを開けます。スワイプで画面を暗くし、タップで色を切り替え、横向きでリアルタイムの測定値を確認できます。各パレットはRGBや16進カラーコードで編集できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 치료 시작 시 또는 알림에서 취침 모드를 여세요. 쓸어 화면을 어둡게 하고 탭해 색상을 바꾸세요. 가로 화면에서는 실시간 측정값을 볼 수 있습니다. 각 팔레트를 RGB나 16진수 코드로 편집할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra o modo cabeceira ao iniciar a terapia AirSense ou pelo alerta. Deslize para reduzir o brilho, toque para trocar de cor e veja leituras ao vivo na horizontal. Edite as paletas com códigos RGB ou hexadecimais."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открывайте прикроватный режим в начале терапии с AirSense или из уведомления. Смахните для затемнения, коснитесь для смены цвета и следите за показаниями в альбомной ориентации. Настройте палитры по кодам RGB или HEX."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкривайте нічний режим на початку терапії з AirSense або зі сповіщення. Проведіть пальцем, щоб затемнити екран, торкніться для зміни кольору й стежте за показниками в альбомній орієнтації. Налаштуйте палітри за кодами RGB або HEX."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 AirSense 治疗开始时或通过通知打开床头模式。轻扫调暗屏幕，轻点切换颜色，横屏查看实时读数。可用 RGB 或十六进制色值编辑各个调色板。"
+          }
+        }
+      }
+    },
     "Open Bedside when therapy starts": {
       "localizations": {
         "bg": {
@@ -119442,6 +120918,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "打开连接，选择你的活动。"
+          }
+        }
+      }
+    },
+    "Open the matching night, week or equipment item from an alert. New alerts hide dates and readings until you choose to show them.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отворете съответната нощ, седмица или част от оборудването от известие. Новите известия крият датите и показанията, докато не изберете да ги покажете."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne über eine Mitteilung die passende Nacht, Woche oder das Zubehörteil. Neue Mitteilungen verbergen Datum und Messwerte, bis du sie einblendest."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the matching night, week or equipment item from an alert. New alerts hide dates and readings until you choose to show them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre la noche, semana o pieza correspondiente desde un aviso. Los avisos nuevos ocultan fechas y lecturas hasta que elijas mostrarlas."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaa oikea yö, viikko tai osa ilmoituksesta. Uudet ilmoitukset piilottavat päivät ja lukemat, kunnes päätät näyttää ne."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez la nuit, la semaine ou la pièce concernée depuis une alerte. Les nouvelles alertes masquent les dates et les mesures jusqu’à ce que vous choisissiez de les afficher."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri la notte, la settimana o il componente corrispondente da un avviso. I nuovi avvisi nascondono date e valori finché non decidi di mostrarli."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知から該当する夜、週、または機器の部品を開けます。新しい通知では、表示を許可するまで日付と測定値を隠します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알림에서 해당 밤, 주 또는 장비 항목을 여세요. 새 알림은 표시하도록 선택할 때까지 날짜와 측정값을 숨깁니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra a noite, semana ou peça correspondente pelo alerta. Novos alertas ocultam datas e leituras até você optar por mostrá-las."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Из уведомления откройте нужную ночь, неделю или элемент оборудования. В новых уведомлениях даты и показания скрыты, пока вы не разрешите их показывать."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зі сповіщення відкрийте відповідну ніч, тиждень або елемент обладнання. У нових сповіщеннях дати й показники приховано, доки ви не дозволите їх показувати."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过通知打开对应的夜晚、周或设备部件。新通知默认隐藏日期和读数，直到你选择显示它们。"
           }
         }
       }
@@ -126262,6 +127820,88 @@
         }
       }
     },
+    "Pin the calendar, compare nights side by side and keep your place as you fold. Use tabletop controls for graphs or tent mode for the clock.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрепете календара, сравнете нощи една до друга и запазете мястото си при сгъване. Управлявайте графиките в настолен режим или използвайте часовника в режим „Палатка“."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hefte den Kalender an, vergleiche Nächte nebeneinander und behalte beim Falten deine Position. Nutze den Tischmodus für Diagramme und den Zeltmodus für die Uhr."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pin the calendar, compare nights side by side and keep your place as you fold. Use tabletop controls for graphs or tent mode for the clock."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fija el calendario, compara noches en paralelo y conserva tu posición al plegar el dispositivo. Usa los controles de sobremesa para los gráficos o el modo tienda para el reloj."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiinnitä kalenteri, vertaa öitä rinnakkain ja säilytä lukukohta taittaessasi puhelinta. Käytä kaavioita pöytätilassa tai kelloa telttatilassa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Épinglez le calendrier, comparez les nuits côte à côte et gardez votre position en pliant le téléphone. Utilisez le mode table pour les graphiques ou le mode tente pour l’horloge."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fissa il calendario, affianca due notti e mantieni la posizione quando pieghi il telefono. Usa la modalità da tavolo per i grafici e quella a tenda per l’orologio."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カレンダーを固定して夜の記録を並べて比較し、折りたたんでも表示位置を保てます。卓上モードではグラフを操作でき、テントモードでは時計を表示できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "캘린더를 고정하고 두 밤을 나란히 비교하세요. 기기를 접어도 보던 위치가 유지됩니다. 테이블 모드에서 그래프를 조작하거나 텐트 모드에서 시계를 사용하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixe o calendário, compare noites lado a lado e mantenha sua posição ao dobrar o telefone. Use o modo de mesa para os gráficos e o modo tenda para o relógio."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрепите календарь, сравните две ночи рядом и сохраните позицию при складывании. В настольном режиме управляйте графиками, а в режиме «Палатка» используйте часы."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закріпіть календар, порівнюйте ночі поруч і зберігайте позицію під час складання. Керуйте графіками в настільному режимі або користуйтеся годинником у режимі «Намет»."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "固定日历，并排比较不同夜晚。折叠设备时会保留阅读位置。可用桌面模式的控件操作图表，或用帐篷模式显示时钟。"
+          }
+        }
+      }
+    },
     "Pin to top": {
       "localizations": {
         "bg": {
@@ -132584,6 +134224,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "准备就绪"
+          }
+        }
+      }
+    },
+    "Ready for tonight and Customize Night moved to Settings. Show only usage, events and leak, then restore your layout. Enjoy clearer charts and white button text.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Готови за тази нощ“ и „Персонализиране на нощта“ са в „Настройки“. Покажете само употребата, събитията и утечката и после възстановете изгледа си. Графиките са по-ясни, а текстът на бутоните е бял."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Vorbereitung für heute Abend und das Nachtlayout findest du in den Einstellungen. Zeige nur Nutzung, Ereignisse und Leckage und stelle dein Layout wieder her. Diagramme sind klarer, Schaltflächen weiß beschriftet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready for tonight and Customize Night moved to Settings. Show only usage, events and leak, then restore your layout. Enjoy clearer charts and white button text."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La preparación para esta noche y la personalización de Noche están en Ajustes. Muestra solo uso, eventos y fuga y restaura tu diseño. Los gráficos son más claros y los botones tienen texto blanco."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yöhön valmistautuminen ja Yö-näkymän muokkaus löytyvät asetuksista. Näytä vain käyttö, tapahtumat ja vuoto ja palauta sitten asettelu. Kaaviot ovat selkeämpiä ja painiketekstit valkoisia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La préparation du soir et la personnalisation de Nuit sont dans Réglages. Affichez seulement l’utilisation, les événements et les fuites, puis restaurez la disposition. Graphiques plus clairs et texte blanc sur les boutons."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La preparazione serale e la personalizzazione di Notte sono in Impostazioni. Mostra solo utilizzo, eventi e perdite e ripristina la disposizione. Grafici più chiari e testo bianco sui pulsanti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「今夜の準備」と「ナイト設定」が「設定」に移動しました。使用状況、イベント、リークだけを表示し、元の配置に戻せます。グラフを見やすくし、ボタンの文字を白に統一しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘오늘 준비됨’과 ‘밤 설정’이 설정으로 이동했습니다. 사용량, 이벤트, 누출만 표시한 다음 원래 배치로 되돌릴 수 있습니다. 차트가 더 선명해지고 버튼 글자가 흰색으로 바뀌었습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A preparação para a noite e a personalização da tela Noite estão em Ajustes. Mostre apenas uso, eventos e fuga e restaure a disposição. Os gráficos estão mais claros e os botões têm texto branco."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Готово к сегодняшней ночи» и «Настройка ночи» теперь в настройках. Оставьте только время использования, события и утечку, а затем верните прежний вид. Графики стали нагляднее, текст на кнопках — белым."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Готово до сьогоднішньої ночі» та «Налаштувати ніч» тепер у параметрах. Залиште лише час використання, події й витік, а потім відновіть свій вигляд. Графіки стали наочнішими, а текст на кнопках — білим."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“准备就绪”和“自定义夜间设置”已移至“设置”。可以只显示使用情况、事件和漏气，再恢复原有布局。图表更清晰，按钮文字统一为白色。"
           }
         }
       }
@@ -142440,6 +144162,88 @@
         }
       }
     },
+    "Resize panels, pin the calendar, customize the toolbar and try compact mode or keyboard shortcuts. Open nights in separate windows or drop files, folders and screenshots into the app.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Променете размера на панелите, закрепете календара, настройте лентата с инструменти и опитайте компактен режим или клавишни комбинации. Отворете нощи в отделни прозорци или плъзнете файлове, папки и екранни снимки в приложението."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passe Bereiche und Symbolleiste an, hefte den Kalender an und nutze Kompaktmodus oder Tastenkürzel. Öffne Nächte in eigenen Fenstern oder ziehe Dateien, Ordner und Screenshots in die App."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resize panels, pin the calendar, customize the toolbar and try compact mode or keyboard shortcuts. Open nights in separate windows or drop files, folders and screenshots into the app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajusta paneles, fija el calendario, personaliza la barra y prueba la vista compacta o los atajos de teclado. Abre noches en ventanas separadas o arrastra archivos, carpetas y capturas a la app."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muuta paneelien kokoa, kiinnitä kalenteri, muokkaa työkalupalkkia ja kokeile tiivistä näkymää tai näppäinoikoteitä. Avaa öitä eri ikkunoihin tai vedä tiedostoja, kansioita ja näyttökuvia sovellukseen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redimensionnez les volets, épinglez le calendrier, personnalisez la barre d’outils et essayez le mode compact ou les raccourcis clavier. Ouvrez des fenêtres distinctes ou déposez des fichiers, dossiers et captures dans l’app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ridimensiona i pannelli, fissa il calendario, personalizza la barra degli strumenti e prova la vista compatta o le scorciatoie da tastiera. Apri le notti in finestre separate o trascina file, cartelle e screenshot nell’app."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パネルのサイズ変更、カレンダーの固定、ツールバーのカスタマイズ、コンパクト表示、キーボードショートカットを利用できます。夜ごとに別ウインドウを開いたり、ファイル、フォルダ、スクリーンショットをアプリにドロップしたりできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "패널 크기를 조절하고 캘린더를 고정하고 도구 막대를 꾸며 보세요. 간결한 모드와 키보드 단축키도 지원합니다. 밤별 기록을 별도 윈도우에서 열거나 파일, 폴더, 스크린샷을 앱으로 끌어 놓으세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redimensione painéis, fixe o calendário, personalize a barra de ferramentas e experimente o modo compacto ou atalhos de teclado. Abra noites em janelas separadas ou arraste arquivos, pastas e capturas para o app."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Меняйте размеры панелей, закрепите календарь, настройте панель инструментов и попробуйте компактный режим или сочетания клавиш. Открывайте ночи в отдельных окнах или перетаскивайте файлы, папки и снимки экрана в приложение."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Змінюйте розміри панелей, закріпіть календар, налаштуйте панель інструментів і спробуйте компактний режим або клавіатурні скорочення. Відкривайте ночі в окремих вікнах або перетягуйте файли, папки й знімки екрана в програму."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "调整面板大小、固定日历、自定义工具栏，试试紧凑模式和键盘快捷键。在单独的窗口中打开各晚记录，或将文件、文件夹和截屏拖入应用。"
+          }
+        }
+      }
+    },
     "Respiratory rate": {
       "extractionState": "manual",
       "localizations": {
@@ -144577,6 +146381,88 @@
         }
       }
     },
+    "Review event counts, pressure ranges and peak samples. Charts, events and bookmarks use local time without changing report dates.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прегледайте броя събития, диапазоните на налягането и пиковите стойности. Графиките, събитията и отметките използват местно време, без да променят датите на отчетите."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe Ereigniszahlen, Druckbereiche und Spitzenwerte. Diagramme, Ereignisse und Lesezeichen nutzen die Ortszeit. Berichtsdaten bleiben unverändert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review event counts, pressure ranges and peak samples. Charts, events and bookmarks use local time without changing report dates."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consulta recuentos de eventos, rangos de presión y valores máximos. Los gráficos, eventos y marcadores usan la hora local sin cambiar las fechas de los informes."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katso tapahtumamäärät, paineen vaihteluväli ja huippuarvot. Kaaviot, tapahtumat ja kirjanmerkit käyttävät paikallisaikaa. Raporttien päivät eivät muutu."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez le nombre d’événements, les plages de pression et les pics. Les graphiques, événements et signets utilisent l’heure locale sans changer les dates des rapports."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla il numero di eventi, gli intervalli di pressione e i picchi. Grafici, eventi e segnalibri usano l’ora locale senza cambiare le date dei rapporti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "イベントの件数、圧力の範囲、ピーク値を確認できます。レポートの日付はそのままに、グラフ、イベント、ブックマークには現地時刻を使います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이벤트 횟수, 압력 범위, 최고 측정값을 확인하세요. 보고서 날짜는 유지하고 차트, 이벤트, 책갈피에는 현지 시간을 사용합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confira a contagem de eventos, as faixas de pressão e os picos. Gráficos, eventos e marcadores usam a hora local sem alterar as datas dos relatórios."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Просматривайте количество событий, диапазоны давления и пиковые значения. На графиках, в событиях и закладках используется местное время. Даты отчётов сохраняются."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переглядайте кількість подій, діапазони тиску та пікові значення. Для графіків, подій і закладок використовується місцевий час. Дати звітів не змінюються."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看事件次数、压力范围和峰值采样。图表、事件和书签使用当地时间，报告日期保持不变。"
+          }
+        }
+      }
+    },
     "Review import": {
       "localizations": {
         "bg": {
@@ -144901,6 +146787,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "查看旅行期间的夜晚"
+          }
+        }
+      }
+    },
+    "Review up to 30 screenshots or try importing a usage log. Skip duplicates, correct a saved night and sync the correction.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прегледайте до 30 екранни снимки или опитайте да импортирате дневник на употребата. Пропуснете дубликати, поправете записана нощ и синхронизирайте промяната."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe bis zu 30 Screenshots oder importiere ein Nutzungsprotokoll. Überspringe Duplikate, korrigiere gespeicherte Nächte und synchronisiere die Änderungen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review up to 30 screenshots or try importing a usage log. Skip duplicates, correct a saved night and sync the correction."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa hasta 30 capturas o prueba a importar un registro de uso. Omite duplicados, corrige una noche guardada y sincroniza el cambio."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista enintään 30 näyttökuvaa tai kokeile käyttölokin tuontia. Ohita kaksoiskappaleet, korjaa tallennettu yö ja synkronoi muutos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez jusqu’à 30 captures d’écran ou essayez d’importer un journal d’utilisation. Ignorez les doublons, corrigez une nuit et synchronisez la correction."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla fino a 30 screenshot o prova a importare un registro di utilizzo. Salta i duplicati, correggi una notte salvata e sincronizza la modifica."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最大30枚のスクリーンショットを確認したり、使用ログの読み込みを試したりできます。重複をスキップし、保存済みの夜の記録を修正して同期できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스크린샷을 최대 30장까지 검토하거나 사용 로그를 가져와 보세요. 중복 항목을 건너뛰고 저장된 밤의 기록을 수정한 후 변경 사항을 동기화할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confira até 30 capturas de tela ou tente importar um registro de uso. Pule duplicatas, corrija uma noite salva e sincronize a correção."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Просмотрите до 30 снимков экрана или попробуйте импортировать журнал использования. Пропускайте дубликаты, исправляйте сохранённые данные за ночь и синхронизируйте исправления."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перегляньте до 30 знімків екрана або спробуйте імпортувати журнал використання. Пропускайте дублікати, виправляйте дані за збережену ніч і синхронізуйте зміни."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看最多 30 张截屏，或尝试导入使用日志。可以跳过重复项、修正已保存的夜间记录并同步修改。"
           }
         }
       }
@@ -148433,6 +150401,88 @@
         }
       }
     },
+    "Save questions in History. Pick dates, a personal goal and bookmarks for a PDF. Combine machines, check daily totals and find manufacturer reports.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запазете въпроси в „История“. Изберете дати, лична цел и отметки за PDF. Обединете данни от няколко апарата, проверете дневните сборове и намерете отчети от производителя."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichere Fragen im Verlauf. Wähle Zeitraum, Ziel und Lesezeichen für das PDF. Kombiniere Geräte, prüfe Tagessummen und finde Herstellerberichte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save questions in History. Pick dates, a personal goal and bookmarks for a PDF. Combine machines, check daily totals and find manufacturer reports."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda preguntas en Historial. Elige fechas, un objetivo personal y marcadores para el PDF. Combina equipos, revisa totales diarios y encuentra informes del fabricante."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tallenna kysymykset Historia-näkymään. Valitse PDF-raportin päivät, tavoite ja kirjanmerkit. Yhdistä laitteita, tarkista päiväsummat ja etsi valmistajien raportit."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrez vos questions dans Historique. Choisissez les dates, un objectif et les signets du PDF. Regroupez les appareils, vérifiez les totaux quotidiens et retrouvez les rapports des fabricants."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva le domande in Cronologia. Scegli date, obiettivo personale e segnalibri per il PDF. Riunisci i dispositivi, verifica i totali giornalieri e trova i rapporti dei produttori."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「履歴」に質問を保存し、PDFに含める日付、個人目標、ブックマークを選べます。複数の機器のデータをまとめ、日別の合計やメーカーのレポートも確認できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘기록’에 질문을 저장하세요. PDF에 넣을 날짜, 개인 목표, 책갈피를 선택하세요. 여러 기기의 데이터를 합치고 일별 합계를 확인하거나 제조사 보고서를 찾을 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salve perguntas no Histórico. Escolha datas, uma meta pessoal e marcadores para o PDF. Combine aparelhos, confira totais diários e encontre relatórios dos fabricantes."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохраняйте вопросы в разделе «История». Выберите даты, личную цель и закладки для PDF. Объединяйте данные аппаратов, сверяйте итоги по дням и находите отчёты производителя."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберігайте запитання в розділі «Історія». Виберіть дати, особисту ціль і закладки для PDF. Об’єднуйте дані апаратів, перевіряйте денні підсумки й знаходьте звіти виробника."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“历史记录”中保存问题。选择 PDF 中要包含的日期、个人目标和书签。可合并多台设备的数据、核对每日总计并查找厂商报告。"
+          }
+        }
+      }
+    },
     "Save the address in Smart home → Other webhook. Send a test and look for session_started in Debug.": {
       "localizations": {
         "bg": {
@@ -150981,6 +153031,88 @@
         }
       }
     },
+    "See how usage, events and sessions contribute to your Micro score. Total leak stays separate. Matching events in the same minute show a count.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вижте как употребата, събитията и сесиите влияят на оценката за Micro. Общата утечка се показва отделно. Еднаквите събития в една и съща минута се показват с броя им."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieh, wie Nutzung, Ereignisse und Sitzungen deine Micro-Punktzahl ergeben. Die Gesamtleckage bleibt separat. Gleiche Ereignisse pro Minute werden gezählt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See how usage, events and sessions contribute to your Micro score. Total leak stays separate. Matching events in the same minute show a count."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consulta cómo influyen el uso, los eventos y las sesiones en tu puntuación Micro. La fuga total se muestra aparte. Los eventos iguales del mismo minuto se agrupan con un contador."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katso, miten käyttö, tapahtumat ja jaksot vaikuttavat Micro-pisteisiin. Kokonaisvuoto näkyy erikseen. Saman minuutin samanlaisista tapahtumista näytetään lukumäärä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Découvrez comment l’utilisation, les événements et les séances déterminent le score Micro. Les fuites totales restent séparées. Les événements identiques d’une même minute sont comptés ensemble."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scopri come utilizzo, eventi e sessioni determinano il punteggio Micro. La perdita totale resta separata. Gli eventi uguali nello stesso minuto sono raggruppati e contati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用状況、イベント、セッションがMicroのスコアにどう影響するかを確認できます。総リークは別に表示し、同じ分に発生した同種のイベントは件数をまとめて表示します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용량, 이벤트, 세션이 Micro 점수에 어떻게 반영되는지 확인하세요. 총 누출량은 별도로 표시하고 같은 분에 발생한 동일한 이벤트는 횟수로 표시합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veja como o uso, os eventos e as sessões compõem a pontuação do Micro. A fuga total fica à parte. Eventos iguais no mesmo minuto aparecem com uma contagem."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Узнайте, как время использования, события и сеансы влияют на оценку Micro. Общая утечка показана отдельно. Для одинаковых событий за одну минуту указан их счётчик."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дізнайтеся, як час використання, події й сеанси впливають на оцінку Micro. Загальний витік показано окремо. Для однакових подій за одну хвилину вказано їхню кількість."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "了解使用情况、事件和疗程对 Micro 评分的影响。总漏气量单独显示，同一分钟内的同类事件会合并显示次数。"
+          }
+        }
+      }
+    },
     "See sleep stages alongside therapy": {
       "localizations": {
         "bg": {
@@ -151059,6 +153191,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "看睡眠阶段以及治疗"
+          }
+        }
+      }
+    },
+    "See the last check and saved night, tell when a report is still pending and retry the right machine from Night or a reminder.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вижте последната проверка и запазена нощ, разберете дали още чакате отчет и опитайте отново с правилния апарат от „Нощ“ или от напомняне."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieh die letzte Prüfung, die zuletzt gespeicherte Nacht und ausstehende Berichte. Starte die Prüfung über „Nacht“ oder eine Erinnerung erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the last check and saved night, tell when a report is still pending and retry the right machine from Night or a reminder."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consulta la última comprobación, la última noche guardada y los informes pendientes. Reintenta la lectura del equipo correspondiente desde Noche o desde un recordatorio."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näet viime tarkistuksen, viimeksi tallennetun yön ja keskeneräiset raportit. Yritä lukea oikea laite uudelleen Yö-näkymästä tai muistutuksesta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultez la dernière vérification, la dernière nuit enregistrée et les rapports en attente. Relancez la lecture du bon appareil depuis Nuit ou un rappel."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vedi l’ultimo controllo, l’ultima notte salvata e i rapporti in attesa. Riprova la lettura del dispositivo corretto da Notte o da un promemoria."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前回の確認日時と最後に保存した夜を表示します。レポートがまだ届いていない場合は、「夜」やリマインダーから該当する機器で再試行できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마지막 확인 시점과 마지막으로 저장된 밤을 확인하세요. 보고서가 아직 준비되지 않았다면 ‘밤’이나 미리 알림에서 해당 기기로 다시 시도할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veja a última verificação, a última noite salva e os relatórios pendentes. Tente ler o aparelho correspondente pela tela Noite ou pelo lembrete."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте время последней проверки и последнюю сохранённую ночь. Если отчёт ещё не готов, повторите попытку с нужным аппаратом из раздела «Ночь» или напоминания."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перегляньте останню перевірку та збережену ніч. Якщо звіт іще не готовий, повторіть спробу з потрібним апаратом із розділу «Ніч» або нагадування."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看上次检查时间和最近保存的夜间记录。如果报告仍在等待中，可以从“夜间”或提醒中选择对应设备重试。"
           }
         }
       }
@@ -155661,6 +157875,88 @@
         }
       }
     },
+    "Set a home radius to choose the machine for connection shortcuts, missing reports and Micro sync. Otherwise the last machine used takes priority.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Задайте радиус около дома за избор на апарат при бързо свързване, липсващи отчети и синхронизация с Micro. Иначе с предимство е последният използван апарат."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lege einen Umkreis für zu Hause fest. Er bestimmt das Gerät für Schnellzugriff, fehlende Berichte und Micro-Sync. Sonst zählt das zuletzt genutzte Gerät."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a home radius to choose the machine for connection shortcuts, missing reports and Micro sync. Otherwise the last machine used takes priority."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Define un radio alrededor de casa para elegir el equipo de los accesos de conexión, informes pendientes y sincronización de Micro. En otro caso se usa el último equipo utilizado."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse kodin ympärille säde, jonka perusteella laite valitaan yhteyden pikavalintoihin, puuttuviin raportteihin ja Micro-synkronointiin. Muuten käytetään viimeisintä laitetta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixez un rayon autour du domicile pour choisir l’appareil des raccourcis, des rapports manquants et de la synchronisation Micro. Sinon, le dernier appareil utilisé est prioritaire."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imposta un raggio intorno a casa per scegliere il dispositivo per le connessioni rapide, i rapporti mancanti e la sincronizzazione Micro. Altrimenti ha priorità l’ultimo dispositivo usato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自宅を中心とした半径を設定すると、接続ショートカット、未取得のレポートの確認、Microの同期に使う機器が位置に応じて選ばれます。未設定時は最後に使った機器が優先されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "집을 중심으로 반경을 설정하면 위치에 따라 연결 바로가기, 누락된 보고서 확인, Micro 동기화에 사용할 기기가 선택됩니다. 설정하지 않으면 마지막으로 사용한 기기가 우선입니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Defina um raio ao redor de casa para selecionar o aparelho dos atalhos, relatórios ausentes e sincronização do Micro. Caso contrário, vale o último aparelho usado."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Задайте радиус вокруг дома для выбора аппарата при быстром подключении, поиске отчётов и синхронизации с Micro. Иначе приоритет у последнего использованного аппарата."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Укажіть радіус навколо дому для вибору апарата під час швидкого підключення, пошуку звітів і синхронізації з Micro. Інакше перевага надається останньому використаному апарату."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置以家为中心的半径，按位置选择快捷连接、查找缺失报告和同步 Micro 时使用的设备。未设置时优先使用上次用过的设备。"
+          }
+        }
+      }
+    },
     "Set a nightly target in History and see how often you meet it.": {
       "localizations": {
         "bg": {
@@ -157710,6 +160006,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "短暂的休息跳过"
+          }
+        }
+      }
+    },
+    "Short breaks pause the timer and Live Activity without restarting alerts or smart home routines. The default allowance is now 5 minutes.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кратките прекъсвания спират временно таймера и активността на живо, без да задействат отново известия или автоматизации за дома. Времето по подразбиране вече е 5 минути."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurze Pausen halten Timer und Live-Aktivität an, ohne Mitteilungen oder Smart-Home-Abläufe neu zu starten. Die Voreinstellung beträgt jetzt 5 Minuten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short breaks pause the timer and Live Activity without restarting alerts or smart home routines. The default allowance is now 5 minutes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las pausas breves detienen el temporizador y la actividad en directo sin reiniciar avisos ni rutinas del hogar inteligente. El margen predeterminado es de 5 minutos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyhyet tauot pysäyttävät ajastimen ja live-aktiviteetin käynnistämättä ilmoituksia tai kodin rutiineja uudelleen. Oletustauko on nyt 5 minuuttia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les courtes pauses suspendent le chronomètre et l’activité en direct sans relancer les alertes ni les routines domotiques. Le délai par défaut est de 5 minutes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le brevi pause sospendono timer e attività in tempo reale senza riavviare avvisi o routine domotiche. La durata predefinita ora è di 5 minuti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "短い休憩中はタイマーとライブアクティビティが一時停止し、通知やスマートホームのルーチンが再実行されることはありません。標準の休憩時間は5分になりました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠깐 쉬는 동안 타이머와 실시간 현황이 일시 정지됩니다. 알림이나 스마트 홈 루틴은 다시 실행되지 않습니다. 기본 허용 시간은 이제 5분입니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausas curtas suspendem o cronômetro e a Atividade ao Vivo sem reiniciar alertas ou rotinas da casa inteligente. A tolerância padrão agora é de 5 minutos."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "При коротких перерывах таймер и эфир активности приостанавливаются. Уведомления и сценарии умного дома не запускаются повторно. По умолчанию на перерыв отводится 5 минут."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Короткі перерви призупиняють таймер і Дії наживо без повторного запуску сповіщень або сценаріїв розумного дому. Стандартна тривалість перерви тепер становить 5 хвилин."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "短暂休息时，计时器和实时活动会暂停，不会重复触发提醒或智能家居自动化。默认允许暂停 5 分钟。"
           }
         }
       }
@@ -166507,6 +168885,88 @@
         }
       }
     },
+    "Swipe between nights or jump to the latest. Spot partial and travel nights. Switch between scores and hours, plus AHI, leak, pressure and machine on iPad and Mac.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Плъзнете между нощите или отидете на последната. Разпознавайте непълните нощи и нощите на път. Превключвайте между оценки и часове, а на iPad и Mac и между AHI, утечка, налягане и апарат."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wische zwischen Nächten oder springe zur neuesten. Erkenne Reise- und Teilnächte. Wähle Punkte oder Stunden, auf iPad und Mac auch AHI, Leckage, Druck und Gerät."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe between nights or jump to the latest. Spot partial and travel nights. Switch between scores and hours, plus AHI, leak, pressure and machine on iPad and Mac."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desliza entre noches o ve a la última. Identifica noches parciales y de viaje. Alterna entre puntuación y horas, y en iPad y Mac también IAH, fuga, presión y equipo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selaa öitä pyyhkäisemällä tai siirry uusimpaan. Tunnista vajaat yöt ja matkayöt. Vaihda pisteiden ja tuntien välillä. iPadilla ja Macilla voit valita myös AHI:n, vuodon, paineen tai laitteen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balayez les nuits ou passez à la dernière. Repérez les nuits partielles et en voyage. Affichez les scores ou les heures et, sur iPad et Mac, l’IAH, les fuites, la pression ou l’appareil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scorri le notti o vai all’ultima. Riconosci le notti parziali e in viaggio. Passa da punteggi a ore e, su iPad e Mac, anche ad AHI, perdite, pressione e dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スワイプで夜を切り替えたり、最新の夜に移動したりできます。記録が一部だけの夜や旅行中の夜がわかります。スコアと時間を切り替えられ、iPadとMacではAHI、リーク、圧力、機器も選べます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "쓸어넘겨 다른 밤으로 이동하거나 최신 기록으로 건너뛰세요. 일부만 기록된 밤과 여행 중인 밤을 구분할 수 있습니다. 점수와 시간 사이를 전환하고 iPad와 Mac에서는 AHI, 누출, 압력, 기기도 선택할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deslize entre noites ou vá à última. Identifique noites parciais e de viagem. Alterne entre pontuação e horas e, no iPad e Mac, IAH, fuga, pressão e aparelho."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Листайте ночи смахиванием или перейдите к последней. Неполные ночи и ночи в поездках отмечены отдельно. Переключайтесь между баллами и часами, а на iPad и Mac также доступны AHI, утечка, давление и аппарат."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Гортайте ночі або перейдіть до останньої. Неповні ночі й ночі в подорожах позначено окремо. Перемикайтеся між балами й годинами, а на iPad та Mac також доступні AHI, витік, тиск і апарат."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻扫切换不同夜晚，或跳到最近一晚。可识别记录不完整和旅行中的夜晚。在评分和时长之间切换，iPad 和 Mac 还可选择 AHI、漏气、压力和设备。"
+          }
+        }
+      }
+    },
     "Swipe up or down for brightness. Tap to change color.": {
       "localizations": {
         "bg": {
@@ -167733,6 +170193,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "您可以与 MySleepDash 应用同步，或者使用 Transcend 的桌面软件，选择一个日期范围，然后导出报告。"
+          }
+        }
+      }
+    },
+    "Sync with a nearby iPhone. On Mac, use the menu bar, open files from Finder, save dated exports and print reports. Paste a Home Assistant address to connect.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронизирайте с iPhone наблизо. На Mac използвайте лентата с менюта, отваряйте файлове от Finder, запазвайте експорти с дата и отпечатвайте отчети. Поставете адрес на Home Assistant за свързване."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisiere mit einem iPhone in der Nähe. Nutze auf dem Mac die Menüleiste, öffne Dateien im Finder, speichere Exporte mit Datum und drucke Berichte. Füge die Home Assistant-Adresse zum Verbinden ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync with a nearby iPhone. On Mac, use the menu bar, open files from Finder, save dated exports and print reports. Paste a Home Assistant address to connect."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincroniza con un iPhone cercano. En Mac, usa la barra de menús, abre archivos desde Finder, guarda exportaciones con fecha e imprime informes. Pega una dirección de Home Assistant para conectarte."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synkronoi lähellä olevan iPhonen kanssa. Käytä Macin valikkoriviä, avaa tiedostoja Finderista, tallenna päivätyt viennit ja tulosta raportteja. Yhdistä liittämällä Home Assistantin osoite."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisez avec un iPhone à proximité. Sur Mac, utilisez la barre des menus, ouvrez des fichiers depuis le Finder, enregistrez des exports datés et imprimez les rapports. Collez l’adresse de Home Assistant pour vous connecter."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizza con un iPhone vicino. Su Mac usa la barra dei menu, apri file dal Finder, salva esportazioni con data e stampa rapporti. Incolla l’indirizzo di Home Assistant per connetterti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近くのiPhoneと同期できます。Macではメニューバーの操作、Finderからファイルを開く操作、日付付きの書き出し、レポートの印刷に対応しました。Home Assistantのアドレスを貼り付けて接続できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "근처의 iPhone과 동기화하세요. Mac에서 메뉴 막대를 사용하고 Finder에서 파일을 열고 날짜가 포함된 파일을 내보내고 보고서를 인쇄할 수 있습니다. Home Assistant 주소를 붙여넣어 연결하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronize com um iPhone próximo. No Mac, use a barra de menus, abra arquivos pelo Finder, salve exportações com data e imprima relatórios. Cole o endereço do Home Assistant para conectar."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронизируйте данные с iPhone поблизости. На Mac используйте строку меню, открывайте файлы из Finder, сохраняйте экспортированные файлы с датой и печатайте отчёты. Для подключения вставьте адрес Home Assistant."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронізуйте дані з iPhone поблизу. На Mac використовуйте смугу меню, відкривайте файли з Finder, зберігайте експортовані файли з датою й друкуйте звіти. Для підключення вставте адресу Home Assistant."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "与附近的 iPhone 同步。在 Mac 上可以使用菜单栏、从 Finder 打开文件、保存带日期的导出文件和打印报告。粘贴 Home Assistant 地址即可连接。"
           }
         }
       }
@@ -209525,6 +212067,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "iPad 或 Mac"
+          }
+        }
+      }
+    },
+    "iPhone Duo": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Duo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Duo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Duo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Duo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Duo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Duo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Duo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Duo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Duo"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Duo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Duo"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Duo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Duo"
           }
         }
       }

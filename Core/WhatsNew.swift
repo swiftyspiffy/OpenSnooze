@@ -2,18 +2,39 @@ import Foundation
 
 /// Only feature releases get an entry. Build numbers and fixes don't trigger another announcement.
 struct WhatsNew: Identifiable, Sendable {
-    enum Feature: Sendable {
+    enum Feature: CaseIterable, Sendable {
         case bluetooth, microSync, weeklyGoal, shareGraph
+        case dreamStation, airMiniStatus, airMini, card, micro, home, missing, imports
+        case navigation, layout, details, compare, health
+        case milestones, journal, masks, travel, pdf
+        case bedside, pause
+        case workspace, table, explore, mac, ipad, duo, watch
+        case alerts, logs, feedback
+    }
+
+    struct Topic: Identifiable, Sendable {
+        enum Kind: Sendable { case machines, night, history, bedside, devices, support }
+        let id: Kind
+        let features: [Feature]
     }
 
     struct Patch: Identifiable, Sendable {
         let id: String
         let features: [Feature]
+        var topics: [Topic] = []
     }
 
     // Newest first. Use the short version for the first release in each series.
     static let announcements = [
-        Patch(id: "1.1", features: [.bluetooth, .microSync, .weeklyGoal, .shareGraph])
+        // Include the full change list since the 1.0 App Store submission (build 33).
+        Patch(id: "1.1", features: [.bluetooth, .microSync, .weeklyGoal, .shareGraph], topics: [
+            Topic(id: .machines, features: [.dreamStation, .airMiniStatus, .airMini, .card, .micro, .home, .missing, .imports]),
+            Topic(id: .night, features: [.navigation, .layout, .details, .compare, .health]),
+            Topic(id: .history, features: [.milestones, .journal, .masks, .travel, .pdf]),
+            Topic(id: .bedside, features: [.bedside, .pause]),
+            Topic(id: .devices, features: [.workspace, .table, .explore, .mac, .ipad, .duo, .watch]),
+            Topic(id: .support, features: [.alerts, .logs, .feedback])
+        ])
     ]
 
     let patches: [Patch]
