@@ -38,7 +38,7 @@ On Mac, keep OpenSnooze open and active while syncing. Background and locked syn
 
 1. Use the same Apple Account on both devices. Enable Passwords & Keychain in iCloud and turn on Wi-Fi.
 2. On iPhone, open **Settings → Nearby sync** and turn on **Sync nearby reports**. Allow local network access.
-3. Open OpenSnooze on iPad or Mac and choose **Nearby sync** from the welcome screen or Settings. Enable the same switch. Keep both apps open and unlocked nearby until both show **Connected**. The first pairing may take a few minutes.
+3. Open OpenSnooze on iPad or Mac and choose **Use another source → Nearby sync** on the welcome screen or **Nearby sync** in Settings. Enable the same switch. Keep both apps open and unlocked nearby until both show **Connected**. The first pairing may take a few minutes.
 4. For iPhone and iPad, after the first successful sync, you can enable **Try in the background** on both devices. Keep Wi-Fi, Bluetooth and Background App Refresh on. OpenSnooze can then try to sync while you use other apps, even with App Lock enabled. By default the devices must also be unlocked.
 5. To open OpenSnooze on the iPad and leave the iPhone locked, enable **Sync while this iPhone is locked** on the phone. This is optional and separate on each device. After restarting, unlock that device once before trying background sync.
 6. For an immediate update, open both apps nearby. **Sync now** restarts discovery. If connection fails, check Local Network permission and try the same Wi-Fi network on both devices. Each device keeps working offline.

@@ -26,7 +26,7 @@ import Testing
     let mode = ReportLayout(size: short.size, compactColumns: true).mode
     #expect(mode == .columns)
     #expect(short.splitActions(mode))
-    #expect(short.rowHeight(mode) >= 44)
+    #expect(short.artHeight(mode) < short.size.height / 2)
     #expect(ReportLayout(size: short.size, largeText: true, compactColumns: true).mode == .continuous)
 
     let pad = WelcomeLayout(size: CGSize(width: 1032, height: 1320), largeText: false)
@@ -36,7 +36,7 @@ import Testing
     let wide = WelcomeLayout(size: CGSize(width: 1376, height: 980), largeText: false)
     #expect(!wide.stacked)
     #expect(!wide.splitActions(.columns))
-    #expect(wide.rowHeight(.columns) > phone.rowHeight(.continuous))
+    #expect(wide.artHeight(.columns) > phone.artHeight(.continuous))
 }
 
 @Test func welcomeKeepsActionsAndGroupsClearOfTheFold() {
@@ -48,11 +48,10 @@ import Testing
     #expect(inside.pairedGroups(pages.mode))
     #expect(inside.splitActions(pages.mode))
     #expect(inside.artHeight(pages.mode) < pages.first.height / 2)
-    #expect(inside.rowHeight(pages.mode) * 3 < (pages.second?.height ?? 0))
     let book = WelcomeLayout(size: CGSize(width: 858, height: 680), largeText: false)
     #expect(!book.pairedGroups(.columns))
     #expect(book.splitActions(.columns))
-    #expect(!book.compactSources(.columns))
+    #expect(book.artHeight(.columns) > 0)
 }
 
 @Test func bookLayoutHonorsOffCenterHingeAndMargins() throws {

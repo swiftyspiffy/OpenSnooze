@@ -23,6 +23,22 @@ struct MachineArt: View {
             }
             box(15, 67, 91, 6, 3, [.black.opacity(0.15), .clear])
             switch model {
+            case "airsense_10":
+                // Dark sloping face, square screen, silver control dial and clear water tub.
+                let rim = Color(red: 0.44, green: 0.52, blue: 0.62)
+                box(67, 19, 50, 48, 11, [rim, .init(white: 0.26), .black])
+                box(77, 24, 38, 38, 7, [.white.opacity(0.84), .cyan.opacity(0.26), rim])
+                box(79, 47, 34, 11, 3, [.cyan.opacity(0.38), .init(white: 0.78)])
+                box(4, 10, 80, 58, 11, [rim, .init(white: 0.16), .black])
+                box(4, 16, 78, 48, 9, [.init(white: 0.27), .black])
+                box(15, 21, 32, 35, 3, [.black, rim])
+                box(17, 23, 28, 31, 2, [.init(white: 0.04), .init(white: 0.13)])
+                box(19, 26, 24, 6, 1, [.cyan, .blue])
+                for i in 0..<3 { box(20, 35 + CGFloat(i)*5, 17, 2, 1, [.white, rim]) }
+                box(53, 27, 24, 24, 12, shell)
+                box(56, 30, 18, 18, 9, [rim, .black, .init(white: 0.18)])
+                box(27, 58, 8, 3, 1.5, [.white, rim])
+                button(28, 5)
             case "transcend_micro":
                 box(72, 26, 30, 28, 8, panel)
                 box(16, 7, 74, 62, 31, shell)

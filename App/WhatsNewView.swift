@@ -161,6 +161,9 @@ struct WhatsNewView: View {
         case .shareGraph:
             card("square.and.arrow.up", Color(bedside: 0xFFA6C4), "Share graph",
                  "Share a single graph without dates, machine names or journal notes.")
+        case .setup:
+            card("sparkles", .periwinkle, "Guided setup",
+                 "Start with your CPAP or another source. Illustrated steps guide you through pairing, file imports and server setup.")
         case .dreamStation:
             card("antenna.radiowaves.left.and.right", .seafoam, "DreamStation 2",
                  "Follow illustrated pairing steps, review mask time and events, or reread all sessions. Saved details survive a summary-only update.")
@@ -171,7 +174,7 @@ struct WhatsNewView: View {
             card("photo.stack", Color(bedside: 0xFFCC83), "AirMini · Dashboard",
                  "Review up to 30 screenshots or try importing a usage log. Skip duplicates, correct a saved night and sync the correction.")
         case .card:
-            card("sdcard", Color(bedside: 0xFFA6C4), "AirSense 11 SD card",
+            card("sdcard", Color(bedside: 0xFFA6C4), "AirSense 10 & 11 · SD card",
                  "Import a folder or ZIP to inspect airflow breath by breath alongside pressure, leak and events. Matching summaries can show the same waveform.")
         case .micro:
             card("moon.stars", .seafoam, "Micro estimate",

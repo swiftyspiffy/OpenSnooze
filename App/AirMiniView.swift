@@ -5,10 +5,8 @@ import UniformTypeIdentifiers
 struct AirMiniButton: View {
     #if targetEnvironment(macCatalyst)
     static let icon = "text.viewfinder"
-    static var detail: String { String(localized: "Add a night from your dashboard") }
     #else
     static let icon = "antenna.radiowaves.left.and.right"
-    static var detail: String { String(localized: "Bluetooth or screenshots") }
     #endif
 
     let library: Library

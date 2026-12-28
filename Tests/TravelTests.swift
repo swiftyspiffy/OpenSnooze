@@ -179,7 +179,7 @@ private func travelReport(_ night: Night) -> Archive {
     var book = MachineLibrary()
     try book.add(travelReport(microNight()))
     try book.add(travelReport(microNight()), newProfile: true)
-    try book.add(Archive(source: AirSenseCard.source, created: date.value, zone: "GMT",
+    try book.add(Archive(source: AirSenseCard.Model.eleven.source, created: date.value, zone: "GMT",
                          nights: [Night(day: date.advanced(-1), minutes: 100)]))
     book.selected = book.machines[0].id
     let area = MachineArea(home: book.machines[1].id, travel: book.machines[2].id, latitude: 0, longitude: 0, meters: 1000)

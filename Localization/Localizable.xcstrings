@@ -18292,6 +18292,88 @@
         }
       }
     },
+    "After therapy, wait for the SD light to stop flashing. Use a card reader or a ZIP copy of DATALOG.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "След терапията изчакайте индикаторът на SD картата да спре да мига. Използвайте четец за карти или ZIP копие на папката DATALOG."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warte nach der Therapie, bis die SD-Leuchte nicht mehr blinkt. Verwende einen Kartenleser oder eine ZIP-Kopie von DATALOG."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After therapy, wait for the SD light to stop flashing. Use a card reader or a ZIP copy of DATALOG."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Después de la terapia, espera a que la luz de la SD deje de parpadear. Usa un lector de tarjetas o una copia ZIP de DATALOG."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odota hoidon jälkeen, että SD-kortin merkkivalo lakkaa vilkkumasta. Käytä kortinlukijaa tai DATALOG-kansion ZIP-kopiota."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après le traitement, attendez que le voyant SD cesse de clignoter. Utilisez un lecteur de carte ou une copie ZIP de DATALOG."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopo la terapia, attendi che la spia della scheda SD smetta di lampeggiare. Usa un lettore di schede o una copia ZIP di DATALOG."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治療後、SDカードのランプが点滅しなくなるまで待ちます。カードリーダーまたはDATALOGフォルダのZIPコピーを使います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "치료 후 SD 카드 표시등이 깜박임을 멈출 때까지 기다리세요. 카드 리더기나 DATALOG 폴더의 ZIP 사본을 사용하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Após a terapia, espere a luz do cartão SD parar de piscar. Use um leitor de cartões ou uma cópia ZIP da pasta DATALOG."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После терапии дождитесь, пока индикатор SD-карты перестанет мигать. Используйте устройство для чтения карт или ZIP-архив папки DATALOG."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Після терапії зачекайте, доки індикатор SD-карти перестане блимати. Скористайтеся пристроєм для читання карт або ZIP-архівом папки DATALOG."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "治疗结束后，请等 SD 卡指示灯停止闪烁，再使用读卡器或 DATALOG 文件夹的 ZIP 压缩包。"
+          }
+        }
+      }
+    },
     "After you save a Bluetooth read, OpenSnooze remembers this Micro on this device. When your latest night is from this Micro, the app checks for completed nights while open.": {
       "localizations": {
         "bg": {
@@ -19609,6 +19691,252 @@
         }
       }
     },
+    "AirSense 10": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10"
+          }
+        }
+      }
+    },
+    "AirSense 10 & 11": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11"
+          }
+        }
+      }
+    },
+    "AirSense 10 & 11 · SD card": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11 · SD карта"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11 · SD-Karte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11 · SD card"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11 · Tarjeta SD"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11 · SD-kortti"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11 · Carte SD"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11 · Scheda SD"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11 · SDカード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11 · SD 카드"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11 · Cartão SD"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11 · SD-карта"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11 · SD-карта"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirSense 10 & 11 · SD 卡"
+          }
+        }
+      }
+    },
     "AirSense 11": {
       "localizations": {
         "bg": {
@@ -19687,88 +20015,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "AirSense 11"
-          }
-        }
-      }
-    },
-    "AirSense 11 SD card": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AirSense 11 SD card"
-          }
-        },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SD карта на AirSense 11"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AirSense 11 SD-Karte"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tarjeta SD de AirSense 11"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AirSense 11 ‑SD-kortti"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carte SD AirSense 11"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scheda SD AirSense 11"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AirSense 11 SDカード"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AirSense 11 SD 카드"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cartão SD do AirSense 11"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SD-карта AirSense 11"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SD-карта AirSense 11"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AirSense 11 SD 卡"
           }
         }
       }
@@ -40330,6 +40576,88 @@
         }
       }
     },
+    "Check that your HMS-CPAP server has nights to import. Copy its direct HTTPS address.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уверете се, че на сървъра на HMS-CPAP има нощи за импортиране. Копирайте прекия му HTTPS адрес."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe, ob auf deinem HMS-CPAP-Server Nächte zum Importieren vorliegen. Kopiere seine direkte HTTPS-Adresse."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check that your HMS-CPAP server has nights to import. Copy its direct HTTPS address."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprueba que haya noches para importar en tu servidor HMS-CPAP. Copia su dirección HTTPS directa."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista, että HMS-CPAP-palvelimellasi on tuotavia öitä. Kopioi palvelimen suora HTTPS-osoite."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez que votre serveur HMS-CPAP contient des nuits à importer. Copiez son adresse HTTPS directe."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica che sul server HMS-CPAP ci siano notti da importare. Copia il suo indirizzo HTTPS diretto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HMS-CPAPサーバに読み込める夜の記録があることを確認し、サーバの直接のHTTPSアドレスをコピーします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HMS-CPAP 서버에 가져올 밤의 기록이 있는지 확인하고 서버의 직접 연결용 HTTPS 주소를 복사하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confira se há noites para importar no servidor HMS-CPAP. Copie o endereço HTTPS direto do servidor."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Убедитесь, что на сервере HMS-CPAP есть записи ночей для импорта. Скопируйте прямой HTTPS-адрес сервера."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірте, чи є на сервері HMS-CPAP ночі для імпорту. Скопіюйте пряму HTTPS-адресу сервера."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确认 HMS-CPAP 服务器上有可导入的夜间记录，然后拷贝可直接访问该服务器的 HTTPS 地址。"
+          }
+        }
+      }
+    },
     "Check that your device is unlocked and has free space. Your saved reports are safe.": {
       "localizations": {
         "bg": {
@@ -45335,6 +45663,88 @@
         }
       }
     },
+    "Choose a myAir PDF, ZIP or JSON, AirMini JSON, a Micro capture or an OpenSnooze JSON or CSV.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете PDF, ZIP или JSON от myAir, JSON от AirMini, запис от Micro или JSON или CSV от OpenSnooze."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle eine PDF-, ZIP- oder JSON-Datei von myAir, eine AirMini-JSON-Datei, eine Micro-Aufzeichnung oder eine JSON- oder CSV-Datei von OpenSnooze."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a myAir PDF, ZIP or JSON, AirMini JSON, a Micro capture or an OpenSnooze JSON or CSV."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un PDF, ZIP o JSON de myAir, un JSON de AirMini, una captura de Micro o un JSON o CSV de OpenSnooze."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse myAirin PDF-, ZIP- tai JSON-tiedosto, AirMinin JSON-tiedosto, Micron tallenne tai OpenSnooze-sovelluksen JSON- tai CSV-tiedosto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un fichier PDF, ZIP ou JSON de myAir, un JSON AirMini, une capture Micro ou un fichier JSON ou CSV d’OpenSnooze."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli un PDF, ZIP o JSON di myAir, un JSON di AirMini, un’acquisizione di Micro o un JSON o CSV di OpenSnooze."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAirのPDF、ZIP、JSON、AirMiniのJSON、Microの記録、またはOpenSnoozeのJSON、CSVから選びます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "myAir PDF, ZIP 또는 JSON, AirMini JSON, Micro 캡처 파일, OpenSnooze JSON 또는 CSV 중에서 선택하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha um PDF, ZIP ou JSON do myAir, um JSON do AirMini, uma captura do Micro ou um JSON ou CSV do OpenSnooze."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите PDF, ZIP или JSON из myAir, JSON из AirMini, запись Micro или файл JSON или CSV из OpenSnooze."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть PDF, ZIP чи JSON із myAir, JSON із AirMini, запис Micro або файл JSON чи CSV з OpenSnooze."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择 myAir 的 PDF、ZIP 或 JSON 文件、AirMini 的 JSON 文件、Micro 的采集记录，或 OpenSnooze 的 JSON 或 CSV 文件。"
+          }
+        }
+      }
+    },
     "Choose a myAir report smaller than 32 MB.": {
       "localizations": {
         "bg": {
@@ -45987,6 +46397,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "选择一个较小的文件夹或压缩文件。"
+          }
+        }
+      }
+    },
+    "Choose a source": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете източник"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quelle auswählen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a source"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una fuente"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse lähde"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez une source"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli una fonte"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "データソースを選択"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "소스 선택"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha uma fonte"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите источник"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть джерело"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择来源"
           }
         }
       }
@@ -47139,6 +47631,88 @@
         }
       }
     },
+    "Choose the model, machine time zone and end date for a seven-day import.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете модела, часовата зона на апарата и последната дата на седемдневния период за импортиране."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle Modell, Gerätezeitzone und Enddatum für den Import von sieben Tagen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the model, machine time zone and end date for a seven-day import."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige el modelo, la zona horaria del equipo y la fecha final del periodo de siete días que quieres importar."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse laitteen malli, laitteen aikavyöhyke ja tuotavan seitsemän päivän jakson viimeinen päivä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez le modèle, le fuseau horaire de l’appareil et la date de fin des sept jours à importer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli il modello, il fuso orario della macchina e la data finale dei sette giorni da importare."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "機種、機器の時間帯、読み込む7日間の最終日を選びます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모델과 기기 시간대를 선택하고 가져올 7일간의 마지막 날짜를 지정하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha o modelo, o fuso horário do aparelho e a data final dos sete dias que deseja importar."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите модель, часовой пояс аппарата и последний день семидневного периода для импорта."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть модель, часовий пояс апарата й останній день семиденного періоду для імпорту."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择设备型号、设备时区和要导入的七天记录的截止日期。"
+          }
+        }
+      }
+    },
     "Choose the one that stays home. Check the events below, then tap Save.": {
       "localizations": {
         "bg": {
@@ -47381,6 +47955,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "在 myAir中选择原始帐户ZIP。它必须包含SLEEP_RECORD.csv，并没有密码打开。"
+          }
+        }
+      }
+    },
+    "Choose the server time zone and date range, then tap Fetch & review.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете часовата зона на сървъра и периода и докоснете „Изтегляне и преглед“."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle die Serverzeitzone und den Zeitraum und tippe auf „Abrufen & überprüfen“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the server time zone and date range, then tap Fetch & review."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige la zona horaria del servidor y el intervalo de fechas y toca «Obtener y revisar»."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse palvelimen aikavyöhyke ja ajanjakso ja napauta Hae ja tarkista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez le fuseau horaire du serveur et la période, puis touchez « Récupérer et consulter »."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli il fuso orario del server e l’intervallo di date, poi tocca “Scarica e visualizza”."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サーバの時間帯と期間を選び、「データ取得と確認」をタップします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서버 시간대와 날짜 범위를 선택한 다음 ‘데이터 가져오기 및 확인’을 탭하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha o fuso horário do servidor e o período e toque em “Buscar e revisar”."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите часовой пояс сервера и диапазон дат, затем нажмите «Получить и просмотреть»."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть часовий пояс сервера й діапазон дат, а потім торкніть «Отримати та переглянути»."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择服务器时区和日期范围，然后轻点“获取并查看”。"
           }
         }
       }
@@ -52556,6 +53212,88 @@
         }
       }
     },
+    "Connect my CPAP": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Свързване на моя CPAP"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mein CPAP-Gerät verbinden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect my CPAP"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectar mi CPAP"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhdistä CPAP-laitteeni"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecter ma PPC"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collega la mia CPAP"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPAPを接続"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 CPAP 연결"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectar meu CPAP"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключить СИПАП-аппарат"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підключити CPAP-апарат"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接我的 CPAP"
+          }
+        }
+      }
+    },
     "Connect or import": {
       "localizations": {
         "bg": {
@@ -52798,6 +53536,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "连接到 CpapDash"
+          }
+        }
+      }
+    },
+    "Connect to your dashboard": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Свържете се с таблото си"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit deinem Dashboard verbinden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect to your dashboard"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecta tu panel"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhdistä hallintapaneeliisi"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecter votre tableau de bord"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connetti la dashboard"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダッシュボードに接続"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대시보드에 연결"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecte seu painel"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключиться к панели управления"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підключення до панелі керування"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接到仪表板"
           }
         }
       }
@@ -57326,84 +58146,84 @@
         }
       }
     },
-    "Couldn’t read the AirSense 11 EDF records. Check the card and try again.": {
+    "Couldn’t read the AirSense EDF records. Check the card and try again.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn’t read the AirSense 11 EDF records. Check the card and try again."
+            "value": "Couldn’t read the AirSense EDF records. Check the card and try again."
           }
         },
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не успях да прочета данните от устройството AirSense 11 EDF. Проверете картата и опитайте отново."
+            "value": "Не успях да прочета данните от устройството AirSense EDF. Проверете картата и опитайте отново."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Aufzeichnungen des AirSense 11 EDF-Geräts konnten nicht gelesen werden. Bitte überprüfen Sie die Speicherkarte und versuchen Sie es erneut."
+            "value": "Die Aufzeichnungen des AirSense EDF-Geräts konnten nicht gelesen werden. Bitte überprüfen Sie die Speicherkarte und versuchen Sie es erneut."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudieron leer los registros del dispositivo AirSense 11. Verifique la tarjeta y vuelva a intentarlo."
+            "value": "No se pudieron leer los registros del dispositivo AirSense. Verifique la tarjeta y vuelva a intentarlo."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "En pystynyt lukemaan AirSense 11 EDF -laitteen tallennustietoja. Tarkista muistikortti ja yritä uudelleen."
+            "value": "En pystynyt lukemaan AirSense EDF -laitteen tallennustietoja. Tarkista muistikortti ja yritä uudelleen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il n'a pas été possible de lire les données de l'appareil AirSense 11. Vérifiez la carte et réessayez."
+            "value": "Il n'a pas été possible de lire les données de l'appareil AirSense. Vérifiez la carte et réessayez."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non è stato possibile leggere i dati registrati dal dispositivo AirSense 11 EDF. Verificare la scheda e riprovare."
+            "value": "Non è stato possibile leggere i dati registrati dal dispositivo AirSense EDF. Verificare la scheda e riprovare."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "AirSense 11 EDFの記録を読み取れませんでした。カードを確認し、再度お試しください。"
+            "value": "AirSense EDFの記録を読み取れませんでした。カードを確認し、再度お試しください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "AirSense 11 EDF 기록을 읽을 수 없습니다. 카드에 문제가 있을 수 있으니 확인 후 다시 시도해 주세요."
+            "value": "AirSense EDF 기록을 읽을 수 없습니다. 카드에 문제가 있을 수 있으니 확인 후 다시 시도해 주세요."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não foi possível ler os registros do AirSense 11 EDF. Verifique o cartão e tente novamente."
+            "value": "Não foi possível ler os registros do AirSense EDF. Verifique o cartão e tente novamente."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не удалось прочитать записи прибора AirSense 11 EDF. Проверьте карту памяти и попробуйте еще раз."
+            "value": "Не удалось прочитать записи прибора AirSense EDF. Проверьте карту памяти и попробуйте еще раз."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не вдалося прочитати записи приладу AirSense 11 EDF. Перевірте карту пам'яті та спробуйте ще раз."
+            "value": "Не вдалося прочитати записи приладу AirSense EDF. Перевірте карту пам'яті та спробуйте ще раз."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无法读取 AirSense 11 EDF 记录。请检查存储卡，然后重试。"
+            "value": "无法读取 AirSense EDF 记录。请检查存储卡，然后重试。"
           }
         }
       }
@@ -59454,6 +60274,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "计算我的储备"
+          }
+        }
+      }
+    },
+    "CpapDash": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CpapDash"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CpapDash"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CpapDash"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CpapDash"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CpapDash"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CpapDash"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CpapDash"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CpapDash"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CpapDash"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CpapDash"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CpapDash"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CpapDash"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CpapDash"
           }
         }
       }
@@ -71854,6 +72756,88 @@
         }
       }
     },
+    "Experimental. Read up to 30 days if iOS allows access to your AirMini.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Експериментално. Ако iOS разреши достъп до AirMini, можете да прочетете данни за до 30 дни."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimentell. Wenn iOS den Zugriff auf Ihr AirMini erlaubt, können Sie bis zu 30 Tage auslesen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimental. Read up to 30 days if iOS allows access to your AirMini."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimental. Si iOS permite el acceso a su AirMini, puede leer hasta 30 días de datos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kokeellinen toiminto. Jos iOS sallii AirMinin käytön, voit lukea tiedot jopa 30 päivältä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expérimental. Si iOS autorise l’accès à votre AirMini, vous pouvez lire jusqu’à 30 jours de données."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sperimentale. Se iOS consente l’accesso ad AirMini, puoi leggere fino a 30 giorni di dati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "試験機能です。iOSがAirMiniへのアクセスを許可すると、最大30日分のデータを読み込めます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실험 기능입니다. iOS에서 AirMini 접근을 허용하면 최대 30일간의 데이터를 읽을 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimental. Se o iOS permitir o acesso ao AirMini, você poderá ler até 30 dias de dados."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспериментальная функция. Если iOS разрешит доступ к AirMini, можно считать данные за период до 30 дней."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Експериментальна функція. Якщо iOS дозволить доступ до AirMini, можна зчитати дані за період до 30 днів."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实验功能。如果 iOS 允许访问您的 AirMini，您可以读取最多 30 天的数据。"
+          }
+        }
+      }
+    },
     "Experimental. Read up to 30 days if iOS allows access to your AirMini. You can still use screenshots below.": {
       "localizations": {
         "bg": {
@@ -73580,6 +74564,170 @@
           "stringUnit": {
             "state": "translated",
             "value": "文件太大"
+          }
+        }
+      }
+    },
+    "Files": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файлове"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiedostot"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arquivos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файлы"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файли"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件"
+          }
+        }
+      }
+    },
+    "Files, SD card or server": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файлове, SD карта или сървър"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien, SD-Karte oder Server"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files, SD card or server"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos, tarjeta SD o servidor"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiedostot, SD-kortti tai palvelin"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers, carte SD ou serveur"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File, scheda SD o server"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイル、SDカード、サーバ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일, SD 카드 또는 서버"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arquivos, cartão SD ou servidor"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файлы, SD-карта или сервер"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файли, SD-карта або сервер"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件、SD 卡或服务器"
           }
         }
       }
@@ -79003,6 +80151,88 @@
         }
       }
     },
+    "Guided setup": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настройка стъпка по стъпка"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geführte Einrichtung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guided setup"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuración guiada"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohjattu käyttöönotto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuration guidée"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configurazione guidata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定ガイド"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "단계별 설정"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuração guiada"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пошаговая настройка"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Покрокове налаштування"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置向导"
+          }
+        }
+      }
+    },
     "Guides": {
       "localizations": {
         "bg": {
@@ -82783,6 +84013,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "如何连接"
+          }
+        }
+      }
+    },
+    "How would you like to get started?": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как искате да започнете?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie möchtest du beginnen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How would you like to get started?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cómo quieres empezar?"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miten haluat aloittaa?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment souhaitez-vous commencer ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Come vuoi iniziare?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "どの方法で始めますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "어떤 방법으로 시작할까요?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como você quer começar?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "С чего вы хотите начать?"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Із чого ви хочете почати?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你想如何开始？"
           }
         }
       }
@@ -121168,6 +122480,88 @@
         }
       }
     },
+    "Open your CpapDash web dashboard and copy its HTTPS address.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отворете таблото на CpapDash в браузър и копирайте HTTPS адреса му."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne dein CpapDash-Dashboard im Browser und kopiere die HTTPS-Adresse."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open your CpapDash web dashboard and copy its HTTPS address."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre tu panel web de CpapDash y copia su dirección HTTPS."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaa CpapDash selaimessa ja kopioi hallintapaneelin HTTPS-osoite."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez votre tableau de bord CpapDash dans un navigateur et copiez son adresse HTTPS."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri la dashboard web di CpapDash e copia il suo indirizzo HTTPS."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ブラウザでCpapDashのダッシュボードを開き、HTTPSアドレスをコピーします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "브라우저에서 CpapDash 대시보드를 열고 HTTPS 주소를 복사하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra o painel do CpapDash no navegador e copie o endereço HTTPS."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откройте панель CpapDash в браузере и скопируйте её HTTPS-адрес."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрийте панель CpapDash у браузері та скопіюйте її HTTPS-адресу."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在浏览器中打开 CpapDash 仪表板并拷贝其 HTTPS 地址。"
+          }
+        }
+      }
+    },
     "OpenSnooze": {
       "localizations": {
         "bg": {
@@ -125191,6 +126585,88 @@
         }
       }
     },
+    "PDF, ZIP, JSON, CSV": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, ZIP, JSON, CSV"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, ZIP, JSON, CSV"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, ZIP, JSON, CSV"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, ZIP, JSON, CSV"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, ZIP, JSON, CSV"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, ZIP, JSON, CSV"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, ZIP, JSON, CSV"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, ZIP, JSON, CSV"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, ZIP, JSON, CSV"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, ZIP, JSON, CSV"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, ZIP, JSON, CSV"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, ZIP, JSON, CSV"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, ZIP, JSON, CSV"
+          }
+        }
+      }
+    },
     "Pair and read": {
       "localizations": {
         "bg": {
@@ -126418,6 +127894,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "密码，如果需要"
+          }
+        }
+      }
+    },
+    "Paste just the address, without a login, path or Home Assistant ingress token.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поставете само адреса без данни за вход, път или токен за Ingress на Home Assistant."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge nur die Adresse ein, ohne Anmeldedaten, Pfad oder Ingress-Token von Home Assistant."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste just the address, without a login, path or Home Assistant ingress token."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pega solo la dirección, sin credenciales, rutas ni tokens de Ingress de Home Assistant."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liitä pelkkä osoite ilman kirjautumistietoja, polkua tai Home Assistantin Ingress-tunnusta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collez uniquement l’adresse, sans identifiants, chemin ni jeton Ingress de Home Assistant."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incolla solo l’indirizzo, senza credenziali, percorso o token Ingress di Home Assistant."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログイン情報、パス、Home AssistantのIngressトークンを含めず、アドレスだけをペーストします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로그인 정보, 경로, Home Assistant Ingress 토큰을 제외한 주소만 붙여넣으세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cole apenas o endereço, sem dados de login, caminho ou token do Ingress do Home Assistant."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставьте только адрес без данных для входа, пути и токена Ingress Home Assistant."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставте лише адресу без даних для входу, шляху й токена Ingress Home Assistant."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅粘贴地址，不要包含登录信息、路径或 Home Assistant 的 Ingress 令牌。"
           }
         }
       }
@@ -132827,6 +134385,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "从 DreamStation 2 读取已完成的治疗记录。"
+          }
+        }
+      }
+    },
+    "Read from your server": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочетете данни от сървъра си"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von deinem Server abrufen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read from your server"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee los datos de tu servidor"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue tiedot palvelimeltasi"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire les données de votre serveur"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leggi i dati dal server"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サーバから読み込む"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서버에서 데이터 읽기"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leia os dados do seu servidor"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Получить данные с сервера"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отримання даних із сервера"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从服务器读取"
           }
         }
       }
@@ -143670,6 +145310,88 @@
         }
       }
     },
+    "ResMed AirSense 10": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ResMed AirSense 10"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ResMed AirSense 10"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ResMed AirSense 10"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ResMed AirSense 10"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ResMed AirSense 10"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ResMed AirSense 10"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ResMed AirSense 10"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ResMed AirSense 10"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ResMed AirSense 10"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ResMed AirSense 10"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ResMed AirSense 10"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ResMed AirSense 10"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ResMed AirSense 10"
+          }
+        }
+      }
+    },
     "ResMed AirSense 11": {
       "localizations": {
         "bg": {
@@ -147941,6 +149663,88 @@
         }
       }
     },
+    "SD card": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SD карта"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SD-Karte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SD card"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarjeta SD"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SD-kortti"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carte SD"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scheda SD"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SDカード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SD 카드"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartão SD"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SD-карта"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SD-карта"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SD 卡"
+          }
+        }
+      }
+    },
     "SF Symbols": {
       "localizations": {
         "bg": {
@@ -149085,6 +150889,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "先保存一次通过蓝牙读取的数据，然后关闭此屏幕。如果上次夜间使用的是这台 Micro，OpenSnooze 可以在后台重新连接，无需确认即可保存新的治疗记录。要使用 MySleepDash，请关闭自动重新连接。"
+          }
+        }
+      }
+    },
+    "Save a copy of your report or backup. Keep myAir ZIPs compressed.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запазете копие на отчета или на резервното копие. Не разархивирайте ZIP файловете от myAir."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichere eine Kopie deines Berichts oder Backups. Entpacke die ZIP-Dateien von myAir nicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save a copy of your report or backup. Keep myAir ZIPs compressed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda una copia del informe o de la copia de seguridad. No descomprimas los ZIP de myAir."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tallenna kopio raportista tai varmuuskopiosta. Älä pura myAirin ZIP-tiedostoja."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrez une copie du rapport ou de la sauvegarde. Ne décompressez pas les fichiers ZIP de myAir."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva una copia del rapporto o del backup. Non decomprimere i file ZIP di myAir."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レポートのコピーまたはバックアップを保存します。myAirのZIPファイルは解凍しないでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보고서 사본이나 백업을 저장하세요. myAir ZIP 파일은 압축을 풀지 마세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salve uma cópia do relatório ou do backup. Não descompacte os arquivos ZIP do myAir."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохраните отчёт или резервную копию. Не распаковывайте ZIP-архивы из myAir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Збережіть звіт або резервну копію. Не розпаковуйте ZIP-архіви з myAir."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存报告副本或备份。请勿解压 myAir 的 ZIP 文件。"
           }
         }
       }
@@ -153687,166 +155573,166 @@
         }
       }
     },
-    "Select the AirSense 11 DATALOG folder or a ZIP containing it.": {
+    "Select the AirSense DATALOG folder or a ZIP containing it.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Select the AirSense 11 DATALOG folder or a ZIP containing it."
+            "value": "Select the AirSense DATALOG folder or a ZIP containing it."
           }
         },
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Изберете папката \"AirSense 11 DATALOG\" или ZIP архив, който я съдържа."
+            "value": "Изберете папката \"AirSense DATALOG\" или ZIP архив, който я съдържа."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wählen Sie den Ordner \"AirSense 11 DATALOG\" oder eine ZIP-Datei, die diesen Ordner enthält."
+            "value": "Wählen Sie den Ordner \"AirSense DATALOG\" oder eine ZIP-Datei, die diesen Ordner enthält."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seleccione la carpeta \"AirSense 11 DATALOG\" o un archivo ZIP que la contenga."
+            "value": "Seleccione la carpeta \"AirSense DATALOG\" o un archivo ZIP que la contenga."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Valitse AirSense 11 DATALOG -kansio tai ZIP-tiedosto, joka sisältää sen."
+            "value": "Valitse AirSense DATALOG -kansio tai ZIP-tiedosto, joka sisältää sen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sélectionnez le dossier AirSense 11 DATALOG ou un fichier ZIP qui le contient."
+            "value": "Sélectionnez le dossier AirSense DATALOG ou un fichier ZIP qui le contient."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Selezionare la cartella AirSense 11 DATALOG oppure un file ZIP che la contiene."
+            "value": "Selezionare la cartella AirSense DATALOG oppure un file ZIP che la contiene."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "AirSense 11のデータログフォルダ、またはそのフォルダを含むZIPファイルを、選択してください。"
+            "value": "AirSenseのデータログフォルダ、またはそのフォルダを含むZIPファイルを、選択してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "AirSense 11 DATALOG 폴더 또는 해당 폴더를 포함하는 ZIP 파일을 선택하십시오."
+            "value": "AirSense DATALOG 폴더 또는 해당 폴더를 포함하는 ZIP 파일을 선택하십시오."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Selecione a pasta \"AirSense 11 DATALOG\" ou um arquivo ZIP que a contenha."
+            "value": "Selecione a pasta \"AirSense DATALOG\" ou um arquivo ZIP que a contenha."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Выберите папку AirSense 11 DATALOG или ZIP-архив, содержащий эту папку."
+            "value": "Выберите папку AirSense DATALOG или ZIP-архив, содержащий эту папку."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Виберіть папку AirSense 11 DATALOG або ZIP-архів, що її містить."
+            "value": "Виберіть папку AirSense DATALOG або ZIP-архів, що її містить."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "选择“AirSense 11 DATALOG”文件夹，或者包含该文件夹的 ZIP 文件。"
+            "value": "选择“AirSense DATALOG”文件夹，或者包含该文件夹的 ZIP 文件。"
           }
         }
       }
     },
-    "Select the AirSense 11 DATALOG folder or a ZIP containing it. Usage and event rates are calculated from recorded airflow and event files. They may differ from the machine summary.": {
+    "Select the AirSense DATALOG folder or a ZIP containing it. Usage and event rates are calculated from recorded airflow and event files. They may differ from the machine summary.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Select the AirSense 11 DATALOG folder or a ZIP containing it. Usage and event rates are calculated from recorded airflow and event files. They may differ from the machine summary."
+            "value": "Select the AirSense DATALOG folder or a ZIP containing it. Usage and event rates are calculated from recorded airflow and event files. They may differ from the machine summary."
           }
         },
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Изберете папката \"AirSense 11 DATALOG\" или ZIP архив, съдържащ я. Данните за употребата и честотата на събитията се изчисляват въз основа на записаните файлове за въздушния поток и събитията. Те могат да се различават от обобщената информация, предоставена от устройството."
+            "value": "Изберете папката \"AirSense DATALOG\" или ZIP архив, съдържащ я. Данните за употребата и честотата на събитията се изчисляват въз основа на записаните файлове за въздушния поток и събитията. Те могат да се различават от обобщената информация, предоставена от устройството."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wählen Sie den Ordner \"AirSense 11 DATALOG\" oder eine ZIP-Datei, die diesen Ordner enthält. Die Nutzungs- und Ereignisraten werden anhand der aufgezeichneten Luftstrom- und Ereignisdateien berechnet. Diese Werte können von den Angaben in der Maschinenübersicht abweichen."
+            "value": "Wählen Sie den Ordner \"AirSense DATALOG\" oder eine ZIP-Datei, die diesen Ordner enthält. Die Nutzungs- und Ereignisraten werden anhand der aufgezeichneten Luftstrom- und Ereignisdateien berechnet. Diese Werte können von den Angaben in der Maschinenübersicht abweichen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seleccione la carpeta \"AirSense 11 DATALOG\" o un archivo ZIP que la contenga. Las tasas de uso y de eventos se calculan a partir de los archivos de flujo de aire y de eventos registrados. Estas tasas pueden ser diferentes a las que se muestran en el resumen del dispositivo."
+            "value": "Seleccione la carpeta \"AirSense DATALOG\" o un archivo ZIP que la contenga. Las tasas de uso y de eventos se calculan a partir de los archivos de flujo de aire y de eventos registrados. Estas tasas pueden ser diferentes a las que se muestran en el resumen del dispositivo."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Valitse AirSense 11 DATALOG -kansio tai ZIP-tiedosto, joka sisältää sen. Käyttö- ja tapahtumatietojen määrät lasketaan tallennettujen ilmavirta- ja tapahtumatiedostojen perusteella. Nämä tiedot voivat poiketa laitteen yhteenvetoraporteista."
+            "value": "Valitse AirSense DATALOG -kansio tai ZIP-tiedosto, joka sisältää sen. Käyttö- ja tapahtumatietojen määrät lasketaan tallennettujen ilmavirta- ja tapahtumatiedostojen perusteella. Nämä tiedot voivat poiketa laitteen yhteenvetoraporteista."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sélectionnez le dossier AirSense 11 DATALOG ou un fichier ZIP qui le contient. Les taux d'utilisation et les événements sont calculés à partir des fichiers d'enregistrement du débit d'air et des événements. Ils peuvent différer des informations résumées affichées par l'appareil."
+            "value": "Sélectionnez le dossier AirSense DATALOG ou un fichier ZIP qui le contient. Les taux d'utilisation et les événements sont calculés à partir des fichiers d'enregistrement du débit d'air et des événements. Ils peuvent différer des informations résumées affichées par l'appareil."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Selezionare la cartella AirSense 11 DATALOG oppure un file ZIP che la contiene. Le statistiche sull'utilizzo e sugli eventi vengono calcolate a partire dai file registrati relativi al flusso d'aria e agli eventi. Potrebbero differire dai dati riepilogativi del dispositivo."
+            "value": "Selezionare la cartella AirSense DATALOG oppure un file ZIP che la contiene. Le statistiche sull'utilizzo e sugli eventi vengono calcolate a partire dai file registrati relativi al flusso d'aria e agli eventi. Potrebbero differire dai dati riepilogativi del dispositivo."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「AirSense 11 DATALOG」というフォルダ、またはそのフォルダを含むZIPファイルを指定してください。使用状況やイベント発生率は、記録された空気流量データとイベントファイルに基づいて計算されます。これらの数値は、機器の概要表示と異なる場合があります。"
+            "value": "「AirSense DATALOG」というフォルダ、またはそのフォルダを含むZIPファイルを指定してください。使用状況やイベント発生率は、記録された空気流量データとイベントファイルに基づいて計算されます。これらの数値は、機器の概要表示と異なる場合があります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "\"AirSense 11 DATALOG\" 폴더 또는 해당 폴더를 포함하는 ZIP 파일을 선택하십시오. 사용량 및 이벤트 발생률은 기록된 공기 흐름 데이터 및 이벤트 파일로부터 계산됩니다. 이러한 값은 기기 요약 정보와 다를 수 있습니다."
+            "value": "\"AirSense DATALOG\" 폴더 또는 해당 폴더를 포함하는 ZIP 파일을 선택하십시오. 사용량 및 이벤트 발생률은 기록된 공기 흐름 데이터 및 이벤트 파일로부터 계산됩니다. 이러한 값은 기기 요약 정보와 다를 수 있습니다."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Selecione a pasta \"AirSense 11 DATALOG\" ou um arquivo ZIP que a contenha. As taxas de uso e de eventos são calculadas a partir dos arquivos de fluxo de ar e de eventos registrados. Elas podem ser diferentes do resumo do equipamento."
+            "value": "Selecione a pasta \"AirSense DATALOG\" ou um arquivo ZIP que a contenha. As taxas de uso e de eventos são calculadas a partir dos arquivos de fluxo de ar e de eventos registrados. Elas podem ser diferentes do resumo do equipamento."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Выберите папку AirSense 11 DATALOG или ZIP-архив, содержащий ее. Показатели использования и частота событий рассчитываются на основе записанных файлов данных о воздушном потоке и событий. Они могут отличаться от сводной информации, отображаемой на устройстве."
+            "value": "Выберите папку AirSense DATALOG или ZIP-архив, содержащий ее. Показатели использования и частота событий рассчитываются на основе записанных файлов данных о воздушном потоке и событий. Они могут отличаться от сводной информации, отображаемой на устройстве."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Виберіть папку AirSense 11 DATALOG або ZIP-архів, що її містить. Дані про використання та частоту подій обчислюються на основі записаних файлів про потік повітря та події. Вони можуть відрізнятися від загальної інформації, що відображається на пристрої."
+            "value": "Виберіть папку AirSense DATALOG або ZIP-архів, що її містить. Дані про використання та частоту подій обчислюються на основі записаних файлів про потік повітря та події. Вони можуть відрізнятися від загальної інформації, що відображається на пристрої."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "选择“AirSense 11 DATALOG”文件夹，或者包含该文件夹的 ZIP 文件。 使用情况和事件发生率是根据记录的空气流量和事件文件计算得出的，它们可能与机器的总体统计数据有所不同。"
+            "value": "选择“AirSense DATALOG”文件夹，或者包含该文件夹的 ZIP 文件。 使用情况和事件发生率是根据记录的空气流量和事件文件计算得出的，它们可能与机器的总体统计数据有所不同。"
           }
         }
       }
@@ -166663,6 +168549,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "开始时间"
+          }
+        }
+      }
+    },
+    "Start with your CPAP or another source. Illustrated steps guide you through pairing, file imports and server setup.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Започнете с CPAP апарата си или друг източник. Следвайте илюстрираните стъпки за сдвояване, импортиране на файлове и настройка на сървъра."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beginne mit deinem CPAP-Gerät oder einer anderen Quelle. Bilder und Anleitungen helfen beim Koppeln, beim Dateiimport und bei der Einrichtung des Servers."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start with your CPAP or another source. Illustrated steps guide you through pairing, file imports and server setup."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empieza con tu CPAP u otra fuente. Las instrucciones ilustradas te guían para enlazar equipos, importar archivos y configurar el servidor."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aloita CPAP-laitteesta tai muusta lähteestä. Kuvalliset ohjeet auttavat parin muodostamisessa, tiedostojen tuonnissa ja palvelimen määrittämisessä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencez avec votre appareil de PPC ou une autre source. Des instructions illustrées vous guident pour le jumelage, l’importation de fichiers et la configuration du serveur."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inizia dalla CPAP o da un’altra fonte. Segui le istruzioni illustrate per abbinare la macchina, importare file e configurare il server."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPAPまたは別のデータソースを選びます。ペアリング、ファイルの読み込み、サーバの設定を図解で案内します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPAP 또는 다른 소스로 시작하세요. 페어링, 파일 가져오기, 서버 설정 방법을 그림과 함께 단계별로 안내합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comece com o CPAP ou outra fonte. Siga as instruções ilustradas para emparelhar o aparelho, importar arquivos e configurar o servidor."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Начните с СИПАП-аппарата или другого источника. Иллюстрации помогут выполнить сопряжение, импортировать файлы и настроить сервер."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Почніть із CPAP-апарата або іншого джерела. Ілюстровані вказівки допоможуть зі сполученням, імпортом файлів і налаштуванням сервера."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 CPAP 或其他来源开始，跟随图文指引完成配对、导入文件或设置服务器。"
           }
         }
       }
@@ -196546,6 +198514,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用现有 MQTT 经纪人 Home Assistant 传感器，连接 Home Assistant 给同一个经纪人， MQTT 发现。"
+          }
+        }
+      }
+    },
+    "Use another source": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Друг източник"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere Quelle verwenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use another source"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar otra fuente"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käytä muuta lähdettä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser une autre source"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa un’altra fonte"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別のデータソースを使う"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 소스 사용"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar outra fonte"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Другой источник"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Інше джерело"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用其他来源"
           }
         }
       }

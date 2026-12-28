@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 struct CardImportView: View {
     let library: Library
     let received: (Archive) -> Void
+    @State private var model: AirSenseCard.Model?
     @State private var dropped = false
     private var busy: Bool { dropped || file != nil }
     @AppStorage("card.zone") private var zone = TimeZone.current.identifier
@@ -16,6 +17,26 @@ struct CardImportView: View {
     var body: some View {
         let end = Day(local: through, zone: .gmt)
         Form {
+            Section("Choose a machine") {
+                ForEach(AirSenseCard.Model.allCases, id: \.self) { choice in
+                    Button {
+                        model = choice
+                        problem = nil
+                    } label: {
+                        HStack(spacing: 16) {
+                            MachineArt(model: choice.modelType).frame(width: 78, height: 54)
+                            Text(verbatim: choice.rawValue).font(.headline)
+                            Spacer()
+                            Image(systemName: model == choice ? "checkmark.circle.fill" : "circle")
+                                .foregroundStyle(model == choice ? Color.lagoon : .secondary)
+                                .accessibilityHidden(true)
+                        }
+                        .frame(minHeight: 62).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(model == choice ? .isSelected : [])
+                }
+            }
             Section {
                 Picker("Time zone", selection: $zone) {
                     ForEach(TimeZone.knownTimeZoneIdentifiers, id: \.self) { Text($0) }
@@ -36,10 +57,12 @@ struct CardImportView: View {
                 if busy { ProgressView() }
                 if let problem { Text(problem).foregroundStyle(.secondary) }
             } footer: {
-                Text("Select the AirSense 11 DATALOG folder or a ZIP containing it. Usage and event rates are calculated from recorded airflow and event files. They may differ from the machine summary.")
+                Text("Select the AirSense DATALOG folder or a ZIP containing it. Usage and event rates are calculated from recorded airflow and event files. They may differ from the machine summary.")
             }
+            .disabled(model == nil)
         }
         .disabled(busy)
+        .onAppear { if model == nil { model = library.cardModel } }
         .fileImporter(isPresented: $picking, allowedContentTypes: [.folder, .zip]) { result in
             do { file = try result.get() } catch {
                 DeveloperLog.shared.log(.sd, .failure(error))
@@ -47,14 +70,15 @@ struct CardImportView: View {
             }
         }
         .task(id: busy) {
-            guard busy, let zone = TimeZone(identifier: zone) else { return }
+            guard busy else { return }
             defer { file = nil; dropped = false }
+            guard let model, let zone = TimeZone(identifier: zone) else { return }
             problem = nil
             let operation = DeveloperLog.shared.begin(.sd)
             let result: Result<Archive, Error>
             if let file {
                 let job = Task.detached(priority: .userInitiated) {
-                    try AirSenseCard.read(file, zone: zone, through: end)
+                    try AirSenseCard.read(file, model: model, zone: zone, through: end)
                 }
                 result = await withTaskCancellationHandler { await job.result } onCancel: { job.cancel() }
             } else if let item = library.cardDrop {
@@ -63,7 +87,7 @@ struct CardImportView: View {
                     item.loadInPlaceFileRepresentation(forTypeIdentifier: UTType.folder.identifier) { url, _, error in
                         continuation.resume(returning: Result {
                             guard let url else { throw error ?? AirSenseCard.Problem.empty }
-                            return try AirSenseCard.read(url, zone: zone, through: end)
+                            return try AirSenseCard.read(url, model: model, zone: zone, through: end)
                         })
                     }
                 }

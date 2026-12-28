@@ -119,32 +119,13 @@ struct WelcomeLayout {
         (mode == .columns && size.height < 860) || mode == .rows
     }
 
-    func compactSources(_ mode: ReportLayout.Mode) -> Bool {
-        switch mode {
-        case .continuous: size.height < 744 && !largeText
-        case .columns: size.height < 500
-        case .rows: !pairedGroups(mode)
-        }
-    }
-
-    func rowHeight(_ mode: ReportLayout.Mode) -> CGFloat {
-        if compactSources(mode) { return 44 }
-        if mode == .rows { return min(90, size.height * 0.10) }
-        if pairedGroups(mode) { return min(106, max(78, size.height * 0.079)) }
-        if mode == .columns && size.width >= 960 && size.height >= 760 {
-            return min(92, max(68, (size.height - 414) / 6))
-        }
-        return 48
-    }
-
     func artHeight(_ mode: ReportLayout.Mode) -> CGFloat {
         // The upper panel loses space to both status controls and the hinge.
         if mode == .rows { return min(190, max(78, size.height * 0.5 - 296)) }
         if pairedGroups(mode) { return min(488, size.height * 0.345, max(150, size.height - 760)) }
-        if mode == .columns && compactSources(mode) { return min(140, max(76, size.height - 244)) }
+        if mode == .columns && size.height < 500 { return min(140, max(76, size.height - 244)) }
         if mode == .columns { return min(size.width * 0.27, size.height * 0.38) }
-        if compactSources(mode) { return min(108, max(76, size.height - 578)) }
-        return min(190, max(80, size.height - 681))
+        return min(282, max(110, size.height - 513))
     }
 }
 

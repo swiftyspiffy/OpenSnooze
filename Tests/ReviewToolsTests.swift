@@ -108,7 +108,7 @@ private func card() -> [String: Data] {
 }
 
 @Test func cardDecodesFlowEventsAndNoonLabelWithoutIdentifiers() throws {
-    let archive = try AirSenseCard.decode(card(), zone: .gmt, through: day, now: now)
+    let archive = try AirSenseCard.decode(card(), model: .eleven, zone: .gmt, through: day, now: now)
     let night = try #require(archive.nights.first)
     #expect(night.day == day && night.minutes == 1 && night.ahi == 60)
     #expect(night.traces?.first?.points.first?.value == 6)
@@ -129,19 +129,80 @@ private func card() -> [String: Data] {
     #expect(combined.ambiguousUsage != true && combined.timeline == night.timeline)
 }
 
+@Test func airSense10ReadsSessionSignalsAndFractionalAnnotationsFromZIP() throws {
+    // One minute of BRP at 25 Hz with separate flow, mask pressure and CRC channels.
+    func field(_ text: String, _ width: Int) -> String { text.padding(toLength: width, withPad: " ", startingAt: 0) }
+    var header = field("0",8) + field("PRIVATE PATIENT",80) + field("PRIVATE DEVICE",80)
+    header += "01.01.2501.00.00" + field("1024",8) + field("",44) + field("1",8) + field("60",8) + field("3",4)
+    header += field("Flow",16) + field("Mask Pres",16) + field("Crc16",16) + field("",240)
+    for row in [["L/s","cmH2O",""], ["-10","0","-32768"], ["10","30","32767"],
+                ["-1000","0","-32768"], ["1000","3000","32767"]] {
+        header += row.map { field($0,8) }.joined()
+    }
+    header += field("",240) + field("1500",8) + field("1500",8) + field("1",8) + field("",96)
+    var breath = Data(header.utf8)
+    breath += Data([50,0]) + Data(count: 2998)
+    breath += Data([232,3]) + Data(count: 3000)
+    let event = Data("+0\u{14}\u{14}\0+12.5\u{15}11.75\u{14}Central Apnea\u{14}\0".utf8)
+    let files = [(brp, breath), (pld, edf("Leak", "L/s", Data([20,0]) + Data(count: 58))),
+                 (eve, edf("EDF Annotations", "", event + Data(count: 128-event.count)))]
+    let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".zip")
+    defer { try? FileManager.default.removeItem(at: url) }
+    let data = storedZip(files + [("Identification.tgt", Data("PRIVATE SERIAL".utf8))])
+    try data.write(to: url)
+    let result = try AirSenseCard.read(url, model: .ten, zone: .gmt, through: day)
+    #expect(try Data(contentsOf: url) == data)
+    #expect(result.device == "ResMed AirSense 10" && result.source == "AirSense 10 · SD")
+    let night = try #require(result.nights.first)
+    let flow = try #require(night.airflow?.first)
+    #expect(night.minutes == 1 && night.ahi == 60 && night.day == day)
+    #expect(flow.count == 1500 && flow.value(0) == 30)
+    #expect(night.traces?.first { $0.name == "Mask pressure" }?.points.first?.value == 10)
+    #expect(night.traces?.first { $0.name == "Leak" }?.points.first?.value == 12)
+    let marker = try #require(night.timeline?.first { $0.kind == .centralApnea })
+    #expect(marker.seconds == 12 && marker.time == flow.start.addingTimeInterval(12.5))
+    let json = try Transfer.backup(result)
+    #expect(!String(decoding: json, as: UTF8.self).contains("PRIVATE"))
+    #expect(try Transfer.read(json) == result)
+}
+
+@Test func cardImportKeepsGenerationsSeparateAndOnlyEnrichesCompatibleSummaries() throws {
+    var files = card()
+    files[pld] = edf("Therapy Pres", "cmH2O", Data([32,3]) + Data(count: 58))
+    let ten = try AirSenseCard.decode(files, model: .ten, zone: .gmt, through: day, now: now)
+    let eleven = try AirSenseCard.decode(files, model: .eleven, zone: .gmt, through: day, now: now)
+    #expect(eleven.device == "ResMed AirSense 11" && eleven.source == "AirSense 11 · SD")
+    #expect(ten.nights.first?.traces?.first?.name == "Therapy pressure")
+    var book = MachineLibrary()
+    try book.add(ten)
+    #expect(book.machines.first?.modelType == "airsense_10")
+    #expect(book.matching(eleven, pairing: nil).isEmpty)
+    #expect(try book.preview(ten).unchanged == 1)
+    let summary = Night(day: day, minutes: 1, score: 87, timeline: ten.nights[0].timeline?.filter { !$0.kind.breathing })
+    var withServer = book
+    try withServer.add(Archive(source: HMS.source, created: now, zone: "GMT", nights: [summary]))
+    let combined = try #require(withServer.viewing(nil)?.current?.nights.first)
+    #expect(combined.score == 87 && combined.airflow == ten.nights[0].airflow && combined.minutes == 1)
+    try book.add(Archive(source: AirSenseSummary.source, created: now, zone: "GMT", nights: [summary]))
+    #expect(book.viewing(nil)?.current?.nights.first?.ambiguousUsage == true)
+    try book.add(eleven)
+    #expect(book.machines.count == 3)
+    #expect(book.viewing(nil)?.current?.nights.first?.ambiguousUsage == true)
+}
+
 @Test func cardRejectsTruncationOverlapAndInvalidBackup() throws {
     var files = card()
     files[eve] = nil
-    let archive = try AirSenseCard.decode(files, zone: .gmt, through: day, now: now)
+    let archive = try AirSenseCard.decode(files, model: .eleven, zone: .gmt, through: day, now: now)
     #expect(archive.nights.first?.ahi == nil)
     var broken = archive
     broken.nights[0].airflow = [FlowRecording(start: now, hz: 0, gain: 1, offset: 0, samples: Data([1]))]
     #expect(throws: Transfer.Problem.self) { try Transfer.validated(broken) }
     files["20250101_010001_BRP.edf"] = files[brp]
-    #expect(throws: AirSenseCard.Problem.overlap) { try AirSenseCard.decode(files, zone: .gmt, through: day) }
+    #expect(throws: AirSenseCard.Problem.overlap) { try AirSenseCard.decode(files, model: .eleven, zone: .gmt, through: day) }
     let bad = Data(files[brp]!.dropLast())
-    #expect(throws: AirSenseCard.Problem.format) { try AirSenseCard.decode([brp: bad], zone: .gmt, through: day) }
-    #expect(throws: AirSenseCard.Problem.empty) { try AirSenseCard.decode(card(), zone: .gmt, through: day.advanced(8)) }
+    #expect(throws: AirSenseCard.Problem.format) { try AirSenseCard.decode([brp: bad], model: .eleven, zone: .gmt, through: day) }
+    #expect(throws: AirSenseCard.Problem.empty) { try AirSenseCard.decode(card(), model: .eleven, zone: .gmt, through: day.advanced(8)) }
 }
 
 @Test func folderReadSelectsTheWeekAndSkipsUnrelatedAndLinkedFiles() throws {
@@ -157,8 +218,9 @@ private func card() -> [String: Data] {
     try Data([2]).write(to: folder.appendingPathComponent("unrelated.edf"))
     try FileManager.default.createSymbolicLink(at: folder.appendingPathComponent("20250101_030000_BRP.edf"),
                                               withDestinationURL: root.appendingPathComponent(brp))
-    let report = try AirSenseCard.read(root, zone: .gmt, through: day)
-    let nested = try AirSenseCard.read(folder, zone: .gmt, through: day)
+    let report = try AirSenseCard.read(root, model: .eleven, zone: .gmt, through: day)
+    let nested = try AirSenseCard.read(folder, model: .ten, zone: .gmt, through: day)
+    #expect(nested.airSenseCard == .ten && report.airSenseCard == .eleven)
     #expect(report.nights == nested.nights && report.nights.count == 1)
     #expect(report.nights.first?.pairs == nil)
     #expect(try Data(contentsOf: root.appendingPathComponent(brp)) == files[brp])
@@ -168,7 +230,7 @@ private func card() -> [String: Data] {
     var files = card()
     // Keep the EVE file on the same reporting date but change its start by one hour.
     files[eve]?.replaceSubrange(176..<184, with: "02.00.00".utf8)
-    let sd = try AirSenseCard.decode(files, zone: .gmt, through: day, now: now)
+    let sd = try AirSenseCard.decode(files, model: .eleven, zone: .gmt, through: day, now: now)
     let night = try #require(sd.nights.first)
     #expect(night.ahi == nil && night.timeline?.count == 2)
     var book = MachineLibrary()
@@ -181,7 +243,7 @@ private func card() -> [String: Data] {
 }
 
 @Test func malformedFlowOutsideTheRecordedSessionCannotAttachToABackup() throws {
-    var archive = try AirSenseCard.decode(card(), zone: .gmt, through: day, now: now)
+    var archive = try AirSenseCard.decode(card(), model: .eleven, zone: .gmt, through: day, now: now)
     let flow = try #require(archive.nights.first?.airflow?.first)
     archive.nights[0].airflow = [FlowRecording(start: now, hz: flow.hz, gain: flow.gain, offset: flow.offset, samples: flow.samples)]
     #expect(throws: Transfer.Problem.self) { try Transfer.read(Transfer.backup(archive)) }

@@ -324,7 +324,7 @@ struct ImportOptions: View {
                             }
                         }
                     } else {
-                        if item.source == AirSenseCard.source && !matches.isEmpty && !library.makeNew {
+                        if item.airSenseCard != nil && !matches.isEmpty && !library.makeNew {
                             Text("This card history could not be merged. Save as a different machine to keep each backup under 128 MB.")
                         } else { Text("We couldn’t prepare this report.") }
                     }
@@ -383,7 +383,7 @@ struct ImportOptions: View {
     }
 
     private var historical: Bool {
-        item.source == AirSenseCard.source || (library.dashboardEntry && item.nights.count > 1)
+        item.airSenseCard != nil || (library.dashboardEntry && item.nights.count > 1)
     }
 
     @ViewBuilder private var sharingOptions: some View {

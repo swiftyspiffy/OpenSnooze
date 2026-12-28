@@ -79,6 +79,7 @@ extension MachineProfile {
     var modelType: String {
         switch archive.source {
         case AirSenseSummary.source: "airsense_11"
+        case AirSenseCard.Model.ten.source: AirSenseCard.Model.ten.modelType
         case HMS.source: "hms_cpap"
         case TranscendLog.source: TranscendLog.device
         case DreamStationLog.source: DreamStationLog.model

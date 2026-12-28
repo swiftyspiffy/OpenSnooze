@@ -6,6 +6,7 @@ import WidgetKit
     var archive: Archive?
     var candidate: Archive?
     var fileQueue: [URL] = []
+    var cardModel: AirSenseCard.Model?
     var cardURL: URL?
     var cardDrop: NSItemProvider?
     var screenshotDrop: [NSItemProvider] = []
@@ -622,7 +623,7 @@ import WidgetKit
                 receipt?.imported = .night(day, machine: plan.machine.id)
             }
             if record.source != MyAirAccount.source, record.nights.last?.readingScope != .pdfChart,
-               record.source != AirSenseCard.source, !(dashboardEntry && record.nights.count > 1) {
+               record.airSenseCard == nil, !(dashboardEntry && record.nights.count > 1) {
                 NotificationSettings.shared.receivedNight(record, pairing: newPairing, machine: plan.machine.id)
             }
             let destinations = HomeHub.shared.destinations

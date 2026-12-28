@@ -6,7 +6,12 @@
 
 For questions about the machine itself, use the manufacturer’s guide for your model and country. For help reading your report in OpenSnooze, use **? → Send feedback**.
 
-OpenSnooze has its own Swift readers for AirSense 11, DreamStation 2 and Transcend Micro. For the projects behind each reader, open **? → About OpenSnooze → Licenses & credits → Machine connections**.
+OpenSnooze has its own Swift readers for AirSense 10 and 11, DreamStation 2 and Transcend Micro. For the projects behind each reader, open **? → About OpenSnooze → Licenses & credits → Machine connections**.
+
+## ResMed AirSense 10
+
+- [See the machine on ResMed’s website](https://www.resmed.com/en-us/products/cpap/machines/airsense-10/) or [open the SD card instructions (PDF)](https://document.resmed.com/en-us/documents/products/machine/airsense-series/user-guide/airsense-10-device-with-humidifier_user-guide_amer_eng.pdf#page=11).
+- In OpenSnooze, choose **Connect my CPAP → AirSense 10** for the [SD card guide](Machines.md#airsense-10-and-11-sd-cards).
 
 ## ResMed AirSense 11
 

@@ -1,9 +1,17 @@
 import Foundation
 
-/// AirSense 11 DATALOG. Only numeric signals and recognized event types
+/// AirSense 10 and 11 DATALOG. Only numeric signals and recognized event types
 /// survive the read. Never retain header identifiers, paths or free text.
 enum AirSenseCard {
-    static let source = "AirSense 11 · SD"
+    // Standalone DATALOG folders don't reliably identify the generation. Require
+    // the user's choice at import and keep the original 11 source key for backups.
+    enum Model: String, CaseIterable, Sendable {
+        case ten = "AirSense 10", eleven = "AirSense 11"
+
+        var source: String { rawValue + " · SD" }
+        var modelType: String { self == .ten ? "airsense_10" : "airsense_11" }
+    }
+
     static let byteLimit = 64 << 20
     static let fileLimit = 16 << 20
 
@@ -11,10 +19,10 @@ enum AirSenseCard {
         case format, size, overlap, empty
         var errorDescription: String? {
             switch self {
-            case .format: String(localized: "Couldn’t read the AirSense 11 EDF records. Check the card and try again.")
+            case .format: String(localized: "Couldn’t read the AirSense EDF records. Check the card and try again.")
             case .size: String(localized: "Choose a smaller folder or ZIP.")
             case .overlap: String(localized: "Overlapping sessions found. Choose one machine and check its time zone.")
-            case .empty: String(localized: "Select the AirSense 11 DATALOG folder or a ZIP containing it.")
+            case .empty: String(localized: "Select the AirSense DATALOG folder or a ZIP containing it.")
             }
         }
     }
@@ -25,7 +33,7 @@ enum AirSenseCard {
         return name.uppercased().wholeMatch(of: /[0-9]{8}_[0-9]{6}_(BRP|PLD|EVE)\.EDF/) != nil
     }
 
-    static func read(_ url: URL, zone: TimeZone, through end: Day) throws -> Archive {
+    static func read(_ url: URL, model: Model, zone: TimeZone, through end: Day) throws -> Archive {
         let scope = url.startAccessingSecurityScopedResource()
         defer { if scope { url.stopAccessingSecurityScopedResource() } }
         func readFile(_ url: URL, limit: Int) throws -> Data {
@@ -40,7 +48,7 @@ enum AirSenseCard {
             let data = try readFile(url, limit: Transfer.limit)
             do {
                 let files = try MyAirAccount.tables(data, cardDates: dates)
-                return try decode(files, zone: zone, through: end)
+                return try decode(files, model: model, zone: zone, through: end)
             } catch is MyAirAccount.Problem { throw Problem.format }
         }
         let fm = FileManager.default
@@ -71,10 +79,10 @@ enum AirSenseCard {
             remaining -= data.count
             guard files.updateValue(data, forKey: name) == nil else { throw Problem.overlap }
         }
-        return try decode(files, zone: zone, through: end)
+        return try decode(files, model: model, zone: zone, through: end)
     }
 
-    static func decode(_ files: [String: Data], zone: TimeZone, through end: Day, now: Date = .now) throws -> Archive {
+    static func decode(_ files: [String: Data], model: Model, zone: TimeZone, through end: Day, now: Date = .now) throws -> Archive {
         var byDay = [Day: [FlowRecording]]()
         var events = [Moment]()
         var eventStarts = Set<Date>()
@@ -129,7 +137,8 @@ enum AirSenseCard {
                                 traces: readings.isEmpty ? nil : readings, provisional: date >= day(now), airflow: spans))
         }
         guard !nights.isEmpty else { throw Problem.empty }
-        return try Transfer.validated(Archive(source: source, created: now, zone: zone.identifier, nights: nights, device: "ResMed AirSense 11"))
+        return try Transfer.validated(Archive(source: model.source, created: now, zone: zone.identifier,
+                                              nights: nights, device: "ResMed " + model.rawValue))
     }
 
     private struct EDF {
@@ -204,12 +213,12 @@ enum AirSenseCard {
             return signals.compactMap { signal in
                 let name: String, unit: String, scale: Double
                 switch signal.label {
-                case "press.40ms", "press.2s", "maskpress.2s":
+                case "press.40ms", "press.2s", "maskpress.2s", "mask pres", "therapy pres":
                     guard ["cmh2o","hpa"].contains(signal.unit) else { return nil }
-                    name = signal.label == "press.2s" ? "Therapy pressure" : "Mask pressure"
+                    name = ["press.2s", "therapy pres"].contains(signal.label) ? "Therapy pressure" : "Mask pressure"
                     unit = "cmH₂O"
                     scale = signal.unit == "hpa" ? 1.019716 : 1
-                case "leak.2s":
+                case "leak.2s", "leak":
                     guard ["l/s","l/min"].contains(signal.unit) else { return nil }
                     name = "Leak"; unit = "L/min"; scale = signal.unit == "l/s" ? 60 : 1
                 default: return nil
@@ -232,11 +241,17 @@ enum AirSenseCard {
                 for tal in block(annotation, record).split(separator: 0) where !tal.isEmpty {
                     let fields = tal.split(separator: 20, omittingEmptySubsequences: false)
                     guard fields.count >= 2, let first = fields.first else { throw Problem.format }
-                    let time = first.split(separator: 21)
+                    let time = first.split(separator: 21, omittingEmptySubsequences: false)
                     guard let offset = time.first.flatMap({ Double(String(decoding: $0, as: UTF8.self)) }),
                           abs(offset) <= 172800 else { throw Problem.format }
-                    let duration = time.count == 2 ? Int(String(decoding: time[1], as: UTF8.self)) : nil
-                    guard time.count == 1 || (time.count == 2 && (0...86400).contains(duration ?? -1)) else { throw Problem.format }
+                    // EDF+ permits fractional seconds. Keep onset precision and
+                    // round only the duration that Moment stores as whole seconds.
+                    var duration: Int?
+                    if time.count > 1 {
+                        guard time.count == 2, let value = Double(String(decoding: time[1], as: UTF8.self)),
+                              (0...86400).contains(value) else { throw Problem.format }
+                        duration = Int(value.rounded())
+                    }
                     for field in fields.dropFirst() where !field.isEmpty {
                         let kind: Moment.Kind
                         switch String(decoding: field, as: UTF8.self).lowercased() {
@@ -253,5 +268,11 @@ enum AirSenseCard {
             }
             return result
         }
+    }
+}
+
+extension Archive {
+    var airSenseCard: AirSenseCard.Model? {
+        AirSenseCard.Model.allCases.first { $0.source == source }
     }
 }

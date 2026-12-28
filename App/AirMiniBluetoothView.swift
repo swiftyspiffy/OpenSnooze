@@ -53,16 +53,20 @@ struct AirMiniBluetoothView: View {
                         LabeledContent("Version", value: details.version ?? String(localized: "Unavailable"))
                     }
                 }
-                Section {
-                    Text("After your session, close the AirMini app. Keep the machine plugged in and nearby.")
-                    Text("Press the Bluetooth button on your AirMini. When the light flashes blue, tap Find my AirMini.")
-                    if let problem = reader.problem {
-                        Text(problem)
-                        ReportButton(screen: .airMini, issue: reader.issue ?? .bluetooth)
+                if reader.problem == nil && reader.details == nil {
+                    ConnectionGuide(machine: .airMini, start: reader.find)
+                } else {
+                    Section {
+                        Text("After your session, close the AirMini app. Keep the machine plugged in and nearby.")
+                        Text("Press the Bluetooth button on your AirMini. When the light flashes blue, tap Find my AirMini.")
+                        if let problem = reader.problem {
+                            Text(problem)
+                            ReportButton(screen: .airMini, issue: reader.issue ?? .bluetooth)
+                        }
+                        SetupAction(title: String(localized: "Find my AirMini"), icon: "magnifyingglass", perform: reader.find)
+                    } footer: {
+                        Text("Pair only if you recognize your machine.")
                     }
-                    SetupAction(title: String(localized: "Find my AirMini"), icon: "magnifyingglass", perform: reader.find)
-                } footer: {
-                    Text("Pair only if you recognize your machine.")
                 }
                 if reader.problem != nil {
                     NavigationLink {

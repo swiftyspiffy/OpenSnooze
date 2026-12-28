@@ -245,7 +245,7 @@ struct MachineLibrary: Codable, Equatable, Sendable {
                 byDay[night.day] = night
             }
             merged.nights = byDay.values.sorted { $0.day < $1.day }
-            if archive.source == AirSenseCard.source { _ = try Transfer.backup(merged) }
+            if archive.airSenseCard != nil { _ = try Transfer.backup(merged) }
             machines[index].archive = try Transfer.validated(merged)
             return (.matched, match.id)
         } else {
@@ -410,15 +410,17 @@ struct MachineLibrary: Codable, Equatable, Sendable {
             if entries.contains(where: { $0.1.readingScope != .pdfChart && $0.1.minutes > 0 }) {
                 entries.removeAll { $0.1.readingScope == .pdfChart }
             }
-            // The same AirSense sessions can arrive over Bluetooth, HMS and SD.
-            // Require agreement on every interval before adding raw detail to a summary.
-            if let card = entries.first(where: { $0.0.archive.source == AirSenseCard.source && $0.1.airflow != nil }) {
+            // Add SD detail only when every interval matches one compatible
+            // summary. AirSense 11 Bluetooth cannot describe an AirSense 10 night.
+            let cards = entries.filter { $0.0.archive.airSenseCard != nil && $0.1.airflow != nil }
+            for card in cards {
+                let intervals = card.1.recordedIntervals
+                guard !intervals.isEmpty, cards.count(where: { $0.1.recordedIntervals == intervals }) == 1 else { continue }
                 let matches = entries.indices.filter { i in
                     let (machine, night) = entries[i]
-                    guard [AirSenseSummary.source, HMS.source].contains(machine.archive.source),
-                          night.minutes == card.1.minutes, !night.recordedIntervals.isEmpty,
-                          night.recordedIntervals == card.1.recordedIntervals else { return false }
-                    return true
+                    let compatible = machine.archive.source == HMS.source ||
+                        (card.0.archive.airSenseCard == .eleven && machine.archive.source == AirSenseSummary.source)
+                    return compatible && night.minutes == card.1.minutes && night.recordedIntervals == intervals
                 }
                 if matches.count == 1, let i = matches.first {
                     var detailed = entries[i].1

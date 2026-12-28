@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Draw the controls locally so setup help also works with no internet connection.
 struct ConnectionGuide: View {
-    enum Machine { case airSense, micro, dreamStation }
+    enum Machine { case airSense, airMini, micro, dreamStation }
     let machine: Machine
     let start: () -> Void
     @State private var second = false
@@ -12,9 +12,26 @@ struct ConnectionGuide: View {
 
     private var air: Bool { machine == .airSense }
     private var dream: Bool { machine == .dreamStation }
-    private var model: String { dream ? DreamStationLog.model : air ? "airsense_11" : "transcend_micro" }
+    private var model: String {
+        switch machine {
+        case .airSense: "airsense_11"
+        case .micro: TranscendLog.device
+        case .dreamStation: DreamStationLog.model
+        case .airMini: "airmini"
+        }
+    }
+    private var picture: SetupPicture.Kind {
+        guard second else { return .phone }
+        return switch machine {
+        case .airSense: .airSense
+        case .micro: .micro
+        case .dreamStation: .dreamStation
+        case .airMini: .airMini
+        }
+    }
     private var findTitle: String {
         if dream { return String(localized: "Find my DreamStation 2") }
+        if machine == .airMini { return String(localized: "Find my AirMini") }
         return air ? String(localized: "Find my AirSense") : String(localized: "Find my Micro")
     }
     private var title: String {
@@ -35,24 +52,32 @@ struct ConnectionGuide: View {
                             .frame(width: 34, height: 7)
                     }.accessibilityHidden(true)
                 }
-                SetupPicture(kind: !second ? .phone : dream ? .dreamStation : air ? .airSense : .micro, model: model)
+                SetupPicture(kind: picture, model: model)
                 Text(title).font(.system(.title2, design: .rounded, weight: .bold))
                     .accessibilityAddTraits(.isHeader).accessibilityFocused($readingStep, equals: second ? 2 : 1)
                 if !second {
                     #if targetEnvironment(macCatalyst)
                     Text("Keep your Mac near the machine and turn on Bluetooth in System Settings.")
                     #else
-                    Text("Plug in your machine and keep your iPhone or iPad next to it.")
+                    if machine != .airMini && !dream {
+                        Text("Plug in your machine and keep your iPhone or iPad next to it.")
+                    }
                     Text("On your iPhone or iPad, check **Settings → Bluetooth**. Turn it on, then come back here. Tap **Allow** if asked.")
                     #endif
                     if dream {
                         Text("After therapy, close DreamMapper and keep your DreamStation 2 plugged in. In Settings on the machine, make sure Airplane Mode is off.")
                         Label("Pairing may replace the connection to DreamMapper or another device. You can search without pairing.", systemImage: "exclamationmark.triangle")
+                    } else if machine == .airMini {
+                        Text("After your session, close the AirMini app. Keep the machine plugged in and nearby.")
+                        Text("Experimental. Read up to 30 days if iOS allows access to your AirMini.")
                     } else if air {
                         Label("Pairing can disconnect myAir or Home Assistant. You can search without pairing.", systemImage: "exclamationmark.triangle")
                     } else {
                         Text("Wait until your session is over. Close MySleepDash so your Micro is free to connect.")
                     }
+                } else if machine == .airMini {
+                    Text("Press the Bluetooth button on your AirMini. When the light flashes blue, tap Find my AirMini.")
+                    Text("Pair only if you recognize your machine.")
                 } else if dream {
                     Text("Choose your DreamStation 2. Look for a name starting with PR BT.")
                     Text("If prompted, confirm the matching six-digit code on both screens within 30 seconds. Use the code on your machine.")
@@ -136,7 +161,7 @@ struct ConnectionProblem: View {
 }
 
 struct SetupPicture: View {
-    enum Kind { case phone, airSense, micro, dreamStation, more }
+    enum Kind { case phone, airSense, airMini, micro, dreamStation, more }
     let kind: Kind
     var model = "airsense_11"
 
@@ -164,6 +189,17 @@ struct SetupPicture: View {
                         .background(Color.dusk, in: .rect(cornerRadius: 17))
                         .overlay(RoundedRectangle(cornerRadius: 17).stroke(.white, lineWidth: 3))
                         MachineArt(model: model).frame(width: 66)
+                    }
+                case .airMini:
+                    HStack(spacing: 18) {
+                        MachineArt(model: model).frame(width: 144)
+                        VStack(spacing: 8) {
+                            Circle().fill(.blue).frame(width: 13, height: 13)
+                                .shadow(color: .cyan, radius: 7)
+                            bluetoothMark.frame(width: 18, height: 32)
+                        }
+                        .frame(width: 52, height: 78)
+                        .background(.black.opacity(0.32), in: .capsule)
                     }
                 case .airSense, .more:
                     ZStack {

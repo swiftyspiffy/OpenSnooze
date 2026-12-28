@@ -113,7 +113,7 @@ struct NearbyReport: Codable, Sendable {
             days[night.day] = best
         }
         result.nights = days.values.sorted { $0.day < $1.day }
-        if result.source == AirSenseCard.source { _ = try Transfer.backup(result) }
+        if result.airSenseCard != nil { _ = try Transfer.backup(result) }
         return try Transfer.validated(result)
     }
 }

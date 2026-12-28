@@ -145,6 +145,9 @@ extension Library {
         case TranscendLog.source: connection = .micro
         case AirSenseSummary.source: connection = .airSense
         case HMS.source: connection = .hms
+        case _ where machine.archive.airSenseCard != nil:
+            cardModel = machine.archive.airSenseCard
+            connection = .card
         case let source where source.hasPrefix("AirMini"): connection = .airMini
         default: picking = true
         }

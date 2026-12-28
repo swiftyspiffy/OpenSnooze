@@ -27,11 +27,10 @@ struct WelcomeHeading: View {
                       : .system(.largeTitle, design: .rounded, weight: .bold))
                 .lineLimit(1).minimumScaleFactor(0.45)
                 .accessibilityAddTraits(.isHeader)
-            if wide {
-                Text("Explore your sessions, breathing events and trends together.")
-                    .font(.title3).foregroundStyle(.white.opacity(0.84))
-                    .frame(maxWidth: paired ? 600 : 398)
-            }
+            Text("How would you like to get started?")
+                .font(wide ? .title3 : .body).foregroundStyle(.white.opacity(0.84))
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 4)
         }
         .multilineTextAlignment(.center)
         .shadow(color: .black.opacity(0.40), radius: 4, y: 2)

@@ -11,6 +11,10 @@ OpenSnooze supports iOS 18, iPadOS 18 and macOS 15 or later. The Mac version use
 
 ## Which machines can I use?
 
+### ResMed AirSense 10
+
+Choose **Connect my CPAP → AirSense 10** to [read an SD card](Guides/Machines.md#airsense-10-and-11-sd-cards). The experimental reader imports completed 25 Hz airflow recordings and available pressure, leak and event data from the DATALOG folder or its ZIP. It has been tested with synthetic files. Validation against a physical AirSense 10 card is pending. Bluetooth pairing is unavailable for this model.
+
 ### ResMed AirSense 11
 
 [Connect by Bluetooth](Guides/Machines.md#airsense-11-pairing) to read up to 14 days at a time or save new nights automatically. Live session updates are available while connected.
@@ -19,7 +23,7 @@ OpenSnooze supports iOS 18, iPadOS 18 and macOS 15 or later. The Mac version use
 
 AirSense 11 summaries include usage, mask intervals, pressure, leak and events per hour when available. OpenSnooze can [estimate a score](Guides/Nights.md#opensnooze-estimate) from these readings. To collect graphs during future sessions, enable **Live readings** and **Save overnight graphs**.
 
-[Read an AirSense 11 SD card](Guides/Machines.md#airsense-11-sd-card) from a DATALOG folder or ZIP. This experimental reader covers completed, uncompressed BRP EDF records at 25 Hz, with optional EVE events and PLD signals. It still needs comparison with physical cards and matching manufacturer reports.
+[Read an AirSense 11 SD card](Guides/Machines.md#airsense-10-and-11-sd-cards) from a DATALOG folder or ZIP. This experimental reader covers completed, uncompressed BRP EDF records at 25 Hz, with optional EVE events and PLD signals. It still needs comparison with physical cards and matching manufacturer reports.
 
 ### Philips DreamStation 2
 
@@ -41,7 +45,7 @@ On all platforms you can import up to 30 English Dashboard screenshots, enter th
 
 ## Which files can I open?
 
-Choose **Import from Files** on the welcome screen or under **Settings → Reports & files**. Check the dates and the destination machine before saving.
+Choose **Use another source → Files → Import from Files** on the welcome screen or **Settings → Reports & files → Import from Files**. Check the dates and the destination machine before saving.
 
 - **[myAir account ZIP](SUPPORT.md#myair-account-zip)** includes nightly summaries, scores, mask counts, achievements and available leak and breathing event rates. It omits individual event times.
 - **[myAir sleep therapy PDF](SUPPORT.md#myair-sleep-therapy-pdf)** includes printed summaries. OpenSnooze estimates up to 365 days of usage and 30 days of events per hour from the charts. Use the original one-page English PDF.
@@ -56,4 +60,4 @@ Choose **Import from Files** on the welcome screen or under **Settings → Repor
 - Use Apple Health and Live Activities on supported mobile devices. On Mac, paste the secure address to connect Home Assistant.
 - [Home Assistant](Guides/HomeAssistant.md), [MQTT, Node-RED and n8n](Guides/Workflows.md) can receive selected readings or events. Live events require a live source. Delivery can be delayed or missed.
 
-For other models or file types, tap **Request** under **Supported Machines** or **Supported Software & Files** on the welcome screen. For machine-specific help, see the [manufacturer manuals](Guides/Hardware.md).
+For other models or file types, choose **Request a machine** under **Connect my CPAP** or **Request software or a file type** under **Use another source**. For machine-specific help, see the [manufacturer manuals](Guides/Hardware.md).

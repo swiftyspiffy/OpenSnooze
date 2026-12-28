@@ -10,11 +10,15 @@ private let simple = "SESSION_DATE,USAGE_HOURS,AHI,SLEEP_SCORE\n2025-03-01,5.5,2
 
 // Create small synthetic ZIPs without writing any files.
 private func zipData(_ entries: [(String, String)], deflated: Data? = nil) -> Data {
+    storedZip(entries.map { ($0.0, Data($0.1.utf8)) }, deflated: deflated)
+}
+
+func storedZip(_ entries: [(String, Data)], deflated: Data? = nil) -> Data {
     func u16(_ value: Int) -> [UInt8] { [UInt8(truncatingIfNeeded: value), UInt8(truncatingIfNeeded: value >> 8)] }
     func u32(_ value: Int) -> [UInt8] { u16(value) + u16(value >> 16) }
     var data = Data(), directory = Data()
-    for (name, text) in entries {
-        let bytes = Data(text.utf8), packed = deflated ?? bytes
+    for (name, bytes) in entries {
+        let packed = deflated ?? bytes
         let checksum = bytes.withUnsafeBytes { crc32(0, $0.bindMemory(to: Bytef.self).baseAddress, uInt($0.count)) }
         let local = data.count
         var common = u16(20) + u16(0) + u16(deflated == nil ? 0 : 8) + u32(0)
