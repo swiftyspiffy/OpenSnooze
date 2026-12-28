@@ -9,11 +9,12 @@
 
 **New to OpenSnooze?** Choose **Explore sample nights** on the welcome screen to try the charts without connecting a machine. When you’re ready, [connect a machine or import a report](Machines.md#getting-data-in).
 
-Open **Settings → Guides** in the app to search the 19 walkthroughs below, check off steps and jump to the right screen. Tap **Guide me** when it appears to highlight the next control. Tap any picture to enlarge it. The examples use sample data and won’t change your settings.
+Open **Settings → Guides** in the app to search the walkthroughs below, check off steps and jump to the right screen. Tap **Guide me** when it appears to highlight the next control. Tap any picture to enlarge it. The examples use sample data and won’t change your settings.
 
 ## Getting ready for bed
 
 - [Save my AirSense 11 nights automatically](Machines.md#airsense-11-pairing)
+- [Read a Löwenstein prisma card or pair a plus/max](Machines.md#löwenstein-prisma)
 - [Read Luna TravelPAP reports over Bluetooth](Machines.md#luna-travelpap)
 - [Read completed DreamStation 2 nights](Machines.md#dreamstation-2)
 - [See my home and travel machines in one history](Machines.md#multiple-machines)

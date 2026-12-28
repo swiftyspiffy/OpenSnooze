@@ -100,6 +100,20 @@ private struct NightReadings: View {
                         .font(.callout).foregroundStyle(Color.detailText)
                 }
             }
+            if let row = night.prisma {
+                Section("Löwenstein prisma") {
+                    if let version = row.firmware { LabeledContent("Firmware", value: version) }
+                    if row.card { Label("SD card",systemImage:"sdcard") }
+                    if let minutes = row.cardMinutes, minutes != night.minutes {
+                        LabeledContent("SD card", value:Measure.usage.format(Double(minutes)))
+                    }
+                    if row.recordedOnly { LabeledContent("Estimated therapy time", value:night.usageLabel) }
+                    if row.radio { Label("Experimental Bluetooth",systemImage:"antenna.radiowaves.left.and.right") }
+                    if row.card {
+                        Text("RECOVER estimates deep sleep. The recorded event index counts apneas and hypopneas per recorded hour.").font(.footnote)
+                    }
+                }
+            }
             if let row = night.travelPAP {
                 TravelPAPDetails(row: row)
             }

@@ -24,6 +24,10 @@ struct MachineArt: View {
                 box(x, y, 16, 10, 5, panel)
                 box(x+6, y+3, 4, 4, 2, [light, .teal])
             }
+            if model == "prisma" {
+                drawPrisma(in: &context)
+                return
+            }
             box(15, 67, 91, 6, 3, [.black.opacity(0.15), .clear])
             switch model {
             case "luna_travelpap":
@@ -179,5 +183,118 @@ struct MachineArt: View {
                 button(40, 6)
             }
         }.aspectRatio(120/78, contentMode: .fit).accessibilityHidden(true)
+    }
+
+    private func drawPrisma(in canvas: inout GraphicsContext) {
+        canvas.translateBy(x: 11, y: -2)
+        canvas.scaleBy(x: 0.15, y: 0.15)
+        func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x, y: y) }
+        func line(_ vertices: CGPoint...) -> Path { Path { $0.addLines(vertices) } }
+        func gradient(_ tones: [Double], _ start: CGPoint, _ end: CGPoint) -> GraphicsContext.Shading {
+            .linearGradient(Gradient(colors: tones.map { Color(white: $0) }), startPoint: start, endPoint: end)
+        }
+        let silver = Color(white: 0.92)
+        let edge = Color(white: 0.46)
+
+        // The rolled top continues down into the triangular right side.
+        var body = line(point(20, 423), point(155, 71), point(534, 76))
+        body.addQuadCurve(to: point(587, 127), control: point(574, 73))
+        body.addLine(to: point(635, 327))
+        body.addQuadCurve(to: point(613, 384), control: point(643, 367))
+        body.addLine(to: point(416, 506))
+        body.addQuadCurve(to: point(400, 508), control: point(410, 511))
+        body.closeSubpath()
+        canvas.fill(body, with: gradient([0.09, 0.28, 0.18], point(423, 255), point(623, 310)))
+        canvas.stroke(body, with: .color(edge), lineWidth: 3)
+        canvas.stroke(line(point(574, 106), point(565, 408)), with: .color(.black.opacity(0.65)), lineWidth: 2)
+        var side = canvas
+        side.concatenate(CGAffineTransform(a: 1, b: 0.5, c: -0.27, d: 1, tx: 526, ty: 118))
+        for (y, height) in [(CGFloat(0), CGFloat(86)), (90, 89), (186, 118)] {
+            let cover = Path(roundedRect: CGRect(x: 0, y: y, width: 25, height: height), cornerRadius: 5)
+            side.fill(cover, with: gradient([0.08, 0.27, 0.19], .zero, point(25, 0)))
+            side.stroke(cover, with: .color(.black.opacity(0.8)), lineWidth: 2)
+        }
+        side.stroke(line(point(11, 205), point(11, 276)), with: .color(.black), lineWidth: 4)
+
+        var front = line(point(404, 508), point(29, 430))
+        front.addQuadCurve(to: point(19, 401), control: point(12, 428))
+        front.addLine(to: point(105, 111))
+        front.addQuadCurve(to: point(181, 36), control: point(130, 31))
+        front.addLine(to: point(539, 76))
+        front.addQuadCurve(to: point(568, 92), control: point(559, 76))
+        front.addQuadCurve(to: point(490, 160), control: point(517, 69))
+        front.addLine(to: point(406, 478))
+        front.closeSubpath()
+        canvas.fill(front, with: gradient([0.45, 0.12, 0.22, 0.115], point(32, 192), point(483, 317)))
+        canvas.stroke(front, with: .color(.black.opacity(0.65)), lineWidth: 3)
+        var top = canvas
+        top.clip(to: front)
+        top.fill(Path(CGRect(x: 0, y: 0, width: 600, height: 106)),
+                 with: gradient([0.6, 0.24, 0.09], point(175, 33), point(169, 94)))
+        top.fill(line(point(105, 111), point(501, 161), point(571, 60), point(134, 12)),
+                 with: gradient([0.58, 0.26, 0.105, 0.17], point(178, 35), point(169, 120)))
+        top.stroke(line(point(156, 47), point(215, 54)), with: .color(.black), lineWidth: 4)
+        canvas.stroke(line(point(105, 111), point(490, 161)), with: .color(.black), lineWidth: 3)
+        canvas.stroke(line(point(47, 305), point(432, 376)), with: .color(.black), lineWidth: 3)
+        var trim = Path()
+        trim.move(to: point(90, 441))
+        trim.addQuadCurve(to: point(89, 417), control: point(84, 434))
+        trim.addLine(to: point(176, 120))
+        trim.addQuadCurve(to: point(229, 42), control: point(193, 54))
+        canvas.stroke(trim, with: .color(silver), lineWidth: 5)
+
+        // Recessed display, seven-segment clock and the four membrane keys.
+        var face = canvas
+        face.concatenate(CGAffineTransform(a: 1, b: 0.14, c: -0.28, d: 1, tx: 196, ty: 149))
+        face.fill(Path(CGRect(x: 0, y: 0, width: 257, height: 128)),
+                  with: gradient([0.13, 0.055, 0.095], .zero, point(245, 113)))
+        face.draw(Text(verbatim: "LÖWENSTEIN").font(.system(size: 9, weight: .semibold))
+            .foregroundColor(silver), at: point(-65, 4))
+        let segments = [line(point(2, 0), point(19, 0)), line(point(21, 3), point(21, 20)),
+                        line(point(2, 23), point(19, 23)), line(point(0, 26), point(0, 43)),
+                        line(point(2, 46), point(19, 46)), line(point(21, 26), point(21, 43)),
+                        line(point(0, 3), point(0, 20))]
+        for (x, active) in [(CGFloat(73), [0,1,2,3,4]), (102, [0,1,2,3,4]),
+                            (134, [0,1,2,4,5]), (163, [0,1,3,4,5,6])] {
+            var digit = face
+            digit.translateBy(x: x, y: 52)
+            for i in active { digit.stroke(segments[i], with: .color(Color(white: 0.75)), lineWidth: 5) }
+        }
+        for y: CGFloat in [70, 89] {
+            face.fill(Path(ellipseIn: CGRect(x: 126, y: y, width: 4, height: 5)), with: .color(silver))
+        }
+        for x: CGFloat in [-5, 44, 155, 206] {
+            let key = Path(roundedRect: CGRect(x: x, y: 135, width: 42, height: 31), cornerRadius: 3)
+            face.fill(key, with: .color(.black.opacity(0.45)))
+            face.stroke(key, with: .color(silver), lineWidth: 2)
+        }
+        for x: CGFloat in [16, 65] {
+            face.stroke(line(point(x-7, 151), point(x+7, 151)), with: .color(silver), lineWidth: 3)
+        }
+        face.stroke(line(point(65, 144), point(65, 158)), with: .color(silver), lineWidth: 3)
+        for y: CGFloat in [145, 151, 157] {
+            face.stroke(line(point(167, y), point(185, y)), with: .color(silver), lineWidth: 2.5)
+        }
+        face.fill(line(point(217, 154), point(235, 145), point(235, 154)), with: .color(silver))
+        face.fill(line(point(115, 143), point(121, 133), point(128, 143)), with: .color(silver))
+        for (radius, color) in [(CGFloat(37), Color.black), (35, silver), (23, Color(white: 0.1))] {
+            let rim = CGRect(x: 122-radius, y: 180-radius, width: 2*radius, height: 2*radius)
+            face.fill(Path(ellipseIn: rim), with: .color(color))
+        }
+        var power = Path()
+        power.addArc(center: point(122, 180), radius: 10, startAngle: .degrees(-60), endAngle: .degrees(240), clockwise: false)
+        face.stroke(power, with: .color(silver), lineWidth: 2.5)
+        face.stroke(line(point(122, 167), point(122, 179)), with: .color(silver), lineWidth: 3)
+
+        // Glossy left outlet projects toward the viewer.
+        canvas.fill(Path(ellipseIn: CGRect(x: 84, y: 187, width: 51, height: 86)), with: .color(.black))
+        var tube = line(point(43, 211), point(102, 190))
+        tube.addCurve(to: point(113, 248), control1: point(133, 182), control2: point(144, 236))
+        tube.addLine(to: point(59, 269))
+        canvas.fill(tube, with: gradient([0.12, 0.68, 0.09, 0.025, 0.33, 0.03], point(76, 199), point(96, 257)))
+        canvas.stroke(tube, with: .color(edge), lineWidth: 2)
+        let socket = CGRect(x: 29, y: 211, width: 49, height: 59)
+        canvas.fill(Path(ellipseIn: socket), with: .color(.black))
+        canvas.stroke(Path(ellipseIn: socket), with: .color(edge), lineWidth: 4)
     }
 }

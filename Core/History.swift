@@ -83,6 +83,8 @@ struct Archive: Codable, Sendable, Equatable {
     var incomplete = false
     var isSample = false
     var periods: [TherapyPeriod]?
+    // Pseudonymous matching across card and radio imports. No raw machine identifier.
+    var prismaID: String?
 
     func period(ending last: Day, days: Int) -> [Night] {
         guard days > 0 else { return [] }
@@ -243,6 +245,16 @@ struct Night: Codable, Identifiable, Sendable, Equatable {
         var pressureRows, apneaRows, hypopneaRows, snoreRows, leakRows, centralRows: Int?
     }
     var travelPAP: TravelDay?
+    struct PrismaDay: Codable, Sendable, Equatable {
+        var firmware: String?
+        var cardVersion: String?
+        var radioVersion: String?
+        var card: Bool
+        var radio: Bool
+        var recordedOnly = false
+        var cardMinutes: Int?
+    }
+    var prisma: PrismaDay?
     var state: String?
     var origin: String?
     var originZone: String?
@@ -483,6 +495,8 @@ struct FlowRecording: Codable, Equatable, Sendable {
     let gain: Double
     let offset: Double
     let samples: Data
+    var relative: Bool?
+    var unit: String { relative == true ? String(localized: "Relative") : "L/min" }
 
     var count: Int { samples.count / 2 }
     var end: Date { start.addingTimeInterval(Double(count) / Double(hz)) }

@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 struct CardImportView: View {
     let library: Library
     let received: (Archive) -> Void
+    @State var prisma = false
     @State private var model: AirSenseCard.Model?
     @State private var dropped = false
     private var busy: Bool { dropped || file != nil }
@@ -20,6 +21,7 @@ struct CardImportView: View {
             Section("Choose a machine") {
                 ForEach(AirSenseCard.Model.allCases, id: \.self) { choice in
                     Button {
+                        prisma = false
                         model = choice
                         problem = nil
                     } label: {
@@ -36,6 +38,19 @@ struct CardImportView: View {
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(model == choice ? .isSelected : [])
                 }
+                Button {
+                    model = nil
+                    prisma = true
+                    problem = nil
+                } label: {
+                    HStack(spacing: 16) {
+                        MachineArt(model: Prisma.modelType).frame(width: 78,height:54)
+                        Text("prisma SMART · SOFT").font(.headline)
+                        Spacer()
+                        Image(systemName: prisma ? "checkmark.circle.fill" : "circle")
+                            .foregroundStyle(prisma ? Color.lagoon : .secondary)
+                    }.frame(minHeight:62).contentShape(Rectangle())
+                }.buttonStyle(.plain).accessibilityAddTraits(prisma ? .isSelected : [])
             }
             Section {
                 Picker("Time zone", selection: $zone) {
@@ -48,7 +63,10 @@ struct CardImportView: View {
                 Text("Choose the time zone used by the machine. Each week is grouped by the date the session started, with a noon cutoff.")
             }
             Section {
-                Button { picking = true } label: { Label("Choose folder or ZIP", systemImage: "sdcard") }
+                Button { picking = true } label: {
+                    if prisma { Label("Choose file or folder", systemImage: "sdcard") }
+                    else { Label("Choose folder or ZIP", systemImage: "sdcard") }
+                }
                 if library.cardDrop != nil || library.cardURL != nil {
                     Button("Review import", systemImage: "square.and.arrow.down") {
                         if let url = library.cardURL { file = url } else { dropped = true }
@@ -57,13 +75,17 @@ struct CardImportView: View {
                 if busy { ProgressView() }
                 if let problem { Text(problem).foregroundStyle(.secondary) }
             } footer: {
-                Text("Select the AirSense DATALOG folder or a ZIP containing it. Usage and event rates are calculated from recorded airflow and event files. They may differ from the machine summary.")
+                if prisma {
+                    Text("Choose the card folder, ZIP or statistic.psstat. All summaries and the selected week of recordings are imported.")
+                } else {
+                    Text("Select the AirSense DATALOG folder or a ZIP containing it. Usage and event rates are calculated from recorded airflow and event files. They may differ from the machine summary.")
+                }
             }
-            .disabled(model == nil)
+            .disabled(model == nil && !prisma)
         }
         .disabled(busy)
-        .onAppear { if model == nil { model = library.cardModel } }
-        .fileImporter(isPresented: $picking, allowedContentTypes: [.folder, .zip]) { result in
+        .onAppear { if model == nil && !prisma { model = library.cardModel } }
+        .fileImporter(isPresented: $picking, allowedContentTypes: prisma ? [.folder,.data] : [.folder,.zip]) { result in
             do { file = try result.get() } catch {
                 DeveloperLog.shared.log(.sd, .failure(error))
                 problem = error.localizedDescription
@@ -72,13 +94,18 @@ struct CardImportView: View {
         .task(id: busy) {
             guard busy else { return }
             defer { file = nil; dropped = false }
-            guard let model, let zone = TimeZone(identifier: zone) else { return }
+            guard let zone = TimeZone(identifier: zone) else { return }
+            let model = model
+            @Sendable func load(_ url: URL) throws -> Archive {
+                if let model { return try AirSenseCard.read(url, model:model, zone:zone, through:end) }
+                return try PrismaCard.read(url, zone:zone, through:end)
+            }
             problem = nil
             let operation = DeveloperLog.shared.begin(.sd)
             let result: Result<Archive, Error>
             if let file {
                 let job = Task.detached(priority: .userInitiated) {
-                    try AirSenseCard.read(file, model: model, zone: zone, through: end)
+                    try load(file)
                 }
                 result = await withTaskCancellationHandler { await job.result } onCancel: { job.cancel() }
             } else if let item = library.cardDrop {
@@ -87,7 +114,7 @@ struct CardImportView: View {
                     item.loadInPlaceFileRepresentation(forTypeIdentifier: UTType.folder.identifier) { url, _, error in
                         continuation.resume(returning: Result {
                             guard let url else { throw error ?? AirSenseCard.Problem.empty }
-                            return try AirSenseCard.read(url, model: model, zone: zone, through: end)
+                            return try load(url)
                         })
                     }
                 }
@@ -143,7 +170,7 @@ struct BreathReview: View {
                 Chart {
                     ForEach(first..<last, id: \.self) { i in
                         LineMark(x: .value("Time", flow.start.addingTimeInterval(Double(i) / Double(flow.hz))),
-                                 y: .value("L/min", flow.value(i))).lineStyle(StrokeStyle(lineWidth: 1.4))
+                                 y: .value(flow.unit, flow.value(i))).lineStyle(StrokeStyle(lineWidth: 1.4))
                             .foregroundStyle(Color.lagoon)
                     }
                     ForEach(events.indices, id: \.self) { i in
@@ -160,11 +187,11 @@ struct BreathReview: View {
                 }}
                 .chartXSelection(value: Binding(get: { date }, set: { if let time = $0 { focus = time } }))
                 .inspectChart(tooltip: { time in
-                    clock(time, zone, seconds: true) + " · " + (flow.reading(at: time).map { $0.formatted(.number.precision(.fractionLength(1))) + " L/min" } ?? "—")
+                    clock(time, zone, seconds: true) + " · " + (flow.reading(at: time).map { $0.formatted(.number.precision(.fractionLength(1))) + " " + flow.unit } ?? "—")
                 }) { focus = $0 }
                 .environment(\.timeZone, TimeZone(identifier: zone) ?? .gmt)
                 .frame(height: 210)
-                LabeledContent(clock(date, zone, seconds: true), value: flow.value(sample).formatted(.number.precision(.fractionLength(1))) + " L/min")
+                LabeledContent(clock(date, zone, seconds: true), value: flow.value(sample).formatted(.number.precision(.fractionLength(1))) + " " + flow.unit)
                     .monospacedDigit()
                 HStack {
                     Button("Previous", systemImage: "backward.fill") {
@@ -182,7 +209,7 @@ struct BreathReview: View {
                 Text(zone + " · \(flow.hz) Hz")
             }
             Section("Breathing") {
-                if night.ahi == nil && events.isEmpty { Text("No event file") }
+                if night.ahi == nil && events.isEmpty && night.metrics?.contains(where: { $0.name == "Recorded event index" }) != true { Text("No event file") }
                 else if events.isEmpty { Text("No matches") }
                 ForEach(events.indices, id: \.self) { i in
                     let event = events[i]

@@ -4,10 +4,16 @@ enum ReportColumn: String, CaseIterable, Codable, Identifiable {
     case date = "Date", machine = "Machine", usage = "Usage", score = "Score", ahi = "AHI"
     case leak = "Leak", totalLeak = "Total leak", pressure = "Therapy pressure", mask = "Mask on/off"
     case meanLeak = "Average leak", leak95 = "Leak P95", meanPressure = "Mean pressure", pressure95 = "Pressure P95"
+    case obstructive = "Obstructive AHI", central = "Central AHI", p90 = "Pressure P90"
+    case highLeak = "High leak percentage", recover = "prisma RECOVER"
     var id: Self { self }
 
     func available(in archive: Archive) -> Bool {
-        switch self {
+        if archive.source == Prisma.source {
+            return [.date,.machine,.usage,.obstructive,.central,.p90,.highLeak,.recover].contains(self)
+        }
+        return switch self {
+        case .obstructive, .central, .p90, .highLeak, .recover: false
         case .meanLeak, .leak95, .meanPressure, .pressure95: archive.source == TravelPAP.source
         case .leak, .totalLeak, .pressure, .mask: archive.source != TravelPAP.source
         default: true
@@ -23,6 +29,8 @@ enum ReportColumn: String, CaseIterable, Codable, Identifiable {
         case .usage: Measure.usage.value(night)
         case .score: Measure.score.value(night)
         case .ahi: night.ahi
+        case .obstructive, .central, .p90, .highLeak, .recover:
+            night.metrics?.first { $0.name == rawValue }?.value
         case .leak: night.totalLeak == true ? nil : night.leak
         case .totalLeak: night.totalLeak == true ? night.leak : nil
         case .mask: Measure.mask.value(night)

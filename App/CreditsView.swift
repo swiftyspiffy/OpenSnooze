@@ -9,6 +9,10 @@ struct CreditsView: View {
                     project(String(localized: "Protocol project"), "https://github.com/maroliar/hass-resmed-airsense/tree/01dae572e9fe0732905e11427fed826266f91354")
                     notice(String(localized: "MIT License"), "AirSenseNotices", part: .airSense)
                 }
+                credit("Löwenstein prisma", String(localized: "Bluetooth reader"), "sdcard", .seafoam) {
+                    project("HMS Homelab · HMS-CPAP", "https://github.com/hms-homelab/hms-cpap/tree/93c8dfadcfec2dcaded4ce93c622116420eb625a")
+                    project("prisma JOURNAL", "https://www.prismajournal.com/")
+                }
                 credit("DreamStation 2", String(localized: "Bluetooth reader"), "antenna.radiowaves.left.and.right", .lagoon) {
                     project("HMS Homelab · cpapdash-ds2-ble", "https://github.com/hms-homelab/cpapdash-ds2-ble/tree/v0.1.2")
                     project("HMS Homelab · hms-cpapdash-parser", "https://github.com/hms-homelab/hms-cpapdash-parser/tree/e3341bd0cd5fe961051c2f7980374182d1d13656")

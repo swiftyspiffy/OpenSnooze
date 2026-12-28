@@ -245,7 +245,7 @@ struct SignalExplorer: View {
             }
             if !flow.isEmpty {
                 graph(i, axis, key: "\(i):flow", channel: .flow(flow), title: String(localized: "Recorded airflow"),
-                      unit: "L/min", height: height)
+                      unit: flow.first?.unit ?? "L/min", height: height)
             }
         }.padding(.horizontal, 6)
     }
@@ -301,7 +301,7 @@ struct SignalExplorer: View {
                 if let duration = item.moment?.seconds { Text("\(duration) seconds") }
                 if let flows = night.airflow, flows.contains(where: { $0.start <= item.date && $0.end > item.date }) {
                     GraphPlot(sample: archive.isSample, axis: axis, channel: .flow(flows), shown: (x-15)...(x+15), cursor: x, selection: nil,
-                              title: String(localized: "Recorded airflow"), unit: "L/min", height: 105, expand: nil)
+                              title: String(localized: "Recorded airflow"), unit: flows.first?.unit ?? "L/min", height: 105, expand: nil)
                 }
                 MomentReadout(night: night, time: item.date, zone: axis.zone, stage: nil)
                 if !archive.isSample {

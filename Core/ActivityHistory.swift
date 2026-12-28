@@ -58,10 +58,10 @@ enum ActivityDetail: String, Codable, CaseIterable {
             }
         case AirSenseCard.Problem.size, Transfer.Problem.tooLarge, MyAirImport.Problem.tooLarge,
              NearbyFailure.tooLarge, HMS.Failure.tooLarge: .tooLarge
-        case AirSenseCard.Problem.empty, TranscendLog.Problem.empty, MyAirImport.Problem.empty, HMS.Failure.empty: .noHistory
+        case Prisma.Problem.empty, AirSenseCard.Problem.empty, TranscendLog.Problem.empty, MyAirImport.Problem.empty, HMS.Failure.empty: .noHistory
         case AirSenseCard.Problem.overlap, MyAirAccount.Problem.duplicate, NearbyFailure.conflict: .ambiguous
         case is DecodingError, MyAirAccount.Problem.damaged, HMS.Failure.response: .malformed
-        case is Transfer.Problem, is AirSenseCard.Problem, is TranscendLog.Problem, is AirMiniDashboard.Problem,
+        case is Transfer.Problem, is Prisma.Problem, is AirSenseCard.Problem, is TranscendLog.Problem, is AirMiniDashboard.Problem,
              is AirMiniLog.Problem, is MyAirImport.Problem, is MyAirPDF.Problem, is MyAirAccount.Problem: .invalidReport
         case HMS.Failure.address: .invalid
         case NearbyFailure.interrupted: .interrupted

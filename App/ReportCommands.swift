@@ -82,7 +82,8 @@ struct ReportInput: ViewModifier {
     let enabled: Bool
     @State private var targeted = false
 
-    static let types: [UTType] = [.json, .commaSeparatedText, .pdf, .zip]
+    static let types: [UTType] = [.json, .commaSeparatedText, .pdf, .zip] +
+        ["psstat", "pscloud"].compactMap { UTType(filenameExtension: $0) }
 
     private var night: Night? {
         library.archive?.nights.first { $0.day.iso == currentDay } ?? library.archive?.latestUsable ?? library.archive?.nights.last

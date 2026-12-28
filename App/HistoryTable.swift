@@ -45,7 +45,9 @@ struct HistoryTable: View {
                     }
                 }.frame(width: visible.reduce(0) { $0 + layout.width($1) })
             }
-            if archive.source == TravelPAP.source {
+            if archive.source == Prisma.source {
+                Text(verbatim: "oAHI · cAHI (/h)     P90 (hPa)     RECOVER (min)").font(.caption)
+            } else if archive.source == TravelPAP.source {
                 Text(String(localized: "Pressure") + " (cmH₂O) · " + String(localized: "Leak") + " (L/min)").font(.caption)
             } else if sortKey == .pressure || visible.contains(.pressure) {
                 Text(String(localized: "Therapy pressure") + " · " + String(localized: "Sample mean") + " (cmH₂O)").font(.caption)
@@ -138,7 +140,12 @@ struct NightMenu: ViewModifier {
             Button("Copy summary", systemImage: "doc.on.doc") {
                 let leak = night.travelPAP == nil ? night.leakLabel + " " + Measure.leak.format(night.leak)
                     : Trend.lunaMeanLeak.title + " " + Trend.lunaMeanLeak.format(Trend.lunaMeanLeak.value(night))
-                let line = [night.day.label, night.usageLabel, "AHI " + Measure.events.format(night.ahi, showUnit: false),
+                let prisma = [ReportColumn.obstructive, .central, .p90, .highLeak, .recover].compactMap { column in
+                    guard let reading = night.metrics?.first(where: { $0.name == column.rawValue }) else { return nil as String? }
+                    return column.localizedTitle + " " + Trend.reading(reading.name,reading.unit).format(reading.value)
+                }
+                let line = night.prisma != nil ? ([night.day.label,night.usageLabel] + prisma).joined(separator: " · ") :
+                    [night.day.label, night.usageLabel, "AHI " + Measure.events.format(night.ahi, showUnit: false),
                             leak].joined(separator: " · ")
                 UIPasteboard.general.setItems([["public.utf8-plain-text": line]], options: [.localOnly: true, .expirationDate: Date.now.addingTimeInterval(120)])
             }

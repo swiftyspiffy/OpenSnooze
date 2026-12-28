@@ -43,6 +43,7 @@ OpenSnooze is a community project. We’re independent of Philips, ResMed and Tr
 | | Feature |
 | :---: | --- |
 | 📡 | Connect by Bluetooth to an **AirSense 11** or, after therapy, a **Transcend Micro**. Try the experimental [DreamStation 2](Guides/Machines.md#dreamstation-2) and [Luna TravelPAP](Guides/Machines.md#luna-travelpap) readers on iPhone, iPad and Mac, or the [AirMini reader](Guides/Machines.md#airmini) on iPhone and iPad. |
+| 💾 | Read [Löwenstein prisma SMART and SOFT](Guides/Machines.md#löwenstein-prisma) SD cards. The plus and max variants also have experimental Bluetooth history and live readings. |
 | 📥 | Import **myAir** reports, **AirMini** screenshots in batches, **AirSense 10 and 11** SD card recordings or **HMS-CPAP** data. |
 | 📷 | Scan iCode QR+ on a [Luna G3X](Guides/Machines.md#luna-g3x) or [Luna G3 BPAP](Guides/Machines.md#luna-g3-bpap) or open a photo to review daily summaries. Optional weekly scan reminders are available for these QR+ models. |
 | 🌙 | See how usage, mask seal, events per hour and mask removals add up to your score. |

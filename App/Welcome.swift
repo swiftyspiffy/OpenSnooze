@@ -236,6 +236,9 @@ private struct SourcePicker: View {
                 Button { library.connection = .micro } label: {
                     WelcomeTile(title: "Transcend Micro", detail: "Connect with Bluetooth", model: TranscendLog.device)
                 }.disabled(preview)
+                Button { library.connection = .prisma } label: {
+                    WelcomeTile(title: "Löwenstein prisma", detail: "SD card · Bluetooth (plus/max)", model: Prisma.modelType, tint: .seafoam)
+                }.disabled(preview)
                 Button { library.connection = .travelPAP } label: {
                     WelcomeTile(title: "Luna TravelPAP", detail: "Experimental Bluetooth", model: TravelPAP.modelType)
                 }.disabled(preview)
@@ -294,7 +297,7 @@ private enum ReportSource: CaseIterable {
     var detail: LocalizedStringKey {
         switch self {
         case .files: "PDF, ZIP, JSON, CSV"
-        case .card: "AirSense 10 & 11"
+        case .card: "AirSense 10 & 11 · prisma"
         case .cpapDash: "Connect to your dashboard"
         case .hms: "Read from your server"
         case .nearby: "Share reports between nearby devices"
@@ -336,9 +339,12 @@ private struct SourceGuide: View {
                     step(2, "Choose a myAir PDF, ZIP or JSON, AirMini JSON, a Micro capture or an OpenSnooze JSON or CSV.")
                     step(3, "Review nights before saving.")
                 case .card:
+                    Text("AirSense 10 & 11").font(.headline)
                     step(1, "After therapy, wait for the SD light to stop flashing. Use a card reader or a ZIP copy of DATALOG.")
                     step(2, "Choose the model, machine time zone and end date for a seven-day import.")
                     step(3, "Select the AirSense DATALOG folder or a ZIP containing it.")
+                    Text("Löwenstein prisma").font(.headline)
+                    Text("Choose the card folder, ZIP or statistic.psstat. All summaries and the selected week of recordings are imported.")
                 case .cpapDash, .hms:
                     if source == .cpapDash {
                         step(1, "Open your CpapDash web dashboard and copy its HTTPS address.")

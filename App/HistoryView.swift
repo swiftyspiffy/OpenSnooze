@@ -337,10 +337,14 @@ struct TherapyReport: Transferable {
         let pages = mainPages + tripPages + (bookmarks.count + 6) / 7
         let span = max(1, 1 + Int(end.value.timeIntervalSince(start.value) / 86400))
         let travel = TravelPAP.Report(archive, ending: end, days: span)
-        let titles = travel == nil ?
+        let prisma = archive.source == Prisma.source
+        let prismaFields: [Measure:ReportColumn] = [.score:.obstructive, .events:.central, .leak:.highLeak, .mask:.p90]
+        let titles = prisma ? [String(localized:"Average use"), "oAHI (/h)", "cAHI (/h)",
+                               String(localized:"High leak percentage") + " (%)", "P90 (hPa)"] : travel == nil ?
             [String(localized: "Therapy time"), String(localized: "Score"), String(localized: "AHI / hour"), leak + String(localized: " (L/min)"), String(localized: "Mask on/off")] :
             [String(localized: "Average use"), ScoreSource.lightTrip.label, String(localized: "AHI / hour"), String(localized: "Average leak"), "Pressure P95".localizedLabel]
         func daily(_ metric: Measure, _ night: Night) -> Double? {
+            if prisma, let field = prismaFields[metric] { return field.value(night) }
             if travel != nil {
                 if metric == .leak { return Trend.lunaMeanLeak.value(night) }
                 if metric == .mask { return Trend.lunaPressure.value(night) }
@@ -348,6 +352,10 @@ struct TherapyReport: Transferable {
             return metric.value(night)
         }
         func aggregate(_ metric: Measure) -> Double? {
+            if prisma, let field = prismaFields[metric] {
+                let values = nights.compactMap(field.value)
+                return values.isEmpty ? nil : values.reduce(0,+) / Double(values.count)
+            }
             guard let travel else { return metric.average(nights) }
             return switch metric {
             case .usage: travel.averageUse.map(Double.init)
@@ -356,6 +364,10 @@ struct TherapyReport: Transferable {
             case .leak: travel.leak
             case .mask: travel.pressure95
             }
+        }
+        func display(_ metric: Measure, _ value: Double?) -> String {
+            if prisma && metric != .usage { return value?.formatted(.number.precision(.fractionLength(0...2))) ?? "—" }
+            return metric.format(value, showUnit:false)
         }
         return UIGraphicsPDFRenderer(bounds: page).pdfData { context in
             func text(_ value: String, _ x: CGFloat, _ y: CGFloat, _ face: UIFont, _ color: UIColor, _ width: CGFloat = 540) {
@@ -382,9 +394,9 @@ struct TherapyReport: Transferable {
                 text(String(localized: "Independent summary  ·  Verify against the original report"), 36, 741, small, muted, 460)
                 text("\(number) / \(pages)", 506, 741, heading, ink)
             }
-            func graph(_ metric: Measure, y: CGFloat, title: String, unit: String, color: UIColor) {
+            @MainActor func graph(_ metric: Measure, y: CGFloat, title: String, unit: String, color: UIColor) {
                 let points = nights.compactMap { row -> (Int, Double)? in
-                    guard let value = metric.value(row) else { return nil }
+                    guard let value = daily(metric, row) else { return nil }
                     return (Int(row.day.value.timeIntervalSince(start.value)/86400), value)
                 }
                 text(title, 36, y, .boldSystemFont(ofSize: 15), ink, 384)
@@ -415,12 +427,16 @@ struct TherapyReport: Transferable {
                 let x = 36 + 110 * CGFloat(i)
                 box(x, 145, 100, 84, wash, 9)
                 text(titles[i], x+8, 156, small, ink, 86)
-                text(metric.format(aggregate(metric), showUnit: false), x+8, 174, .boldSystemFont(ofSize: 16), teal, 86)
+                text(display(metric, aggregate(metric)), x+8, 174, .boldSystemFont(ofSize: 16), teal, 86)
                 text(String(localized: "\(nights.compactMap { daily(metric, $0) }.count) values"), x+8, 202, small, muted, 86)
             }
             if let goal { text(goal, 36, 238, heading, teal) }
             graph(.usage, y: 260, title: String(localized: "Therapy time"), unit: String(localized: "Hours per date"), color: teal)
-            graph(.events, y: 434, title: String(localized: "Breathing events"), unit: String(localized: "AHI · events per hour"), color: ink)
+            if prisma {
+                graph(.mask, y: 434, title: "Pressure P90".localizedLabel, unit: "hPa", color: ink)
+            } else {
+                graph(.events, y: 434, title: String(localized: "Breathing events"), unit: String(localized: "AHI · events per hour"), color: ink)
+            }
             text(String(localized: "Reading this report"), 36, 615, heading, teal)
             if let travel {
                 let used = String(localized: "Days of use") + "  \(travel.used)/\(span)"
@@ -431,10 +447,12 @@ struct TherapyReport: Transferable {
             }
             text(String(localized: "Blank dates in the charts have no value. A short mark at the baseline can represent zero."), 36, 657, font, muted)
             text(travel != nil ? "LightTrip · " + String(localized: "Average leak") + " (L/min) · " + "Pressure P95".localizedLabel + " (cmH₂O)" : mixed ? String(localized: "¹ Total leak and other leak readings are not averaged together.") : String(localized: "A dash means there was no reported value."), 36, 676, font, muted)
-            text(Night.mixedScores(nights) ? String(localized: "* Partial night. Different score sources are not averaged.") : String(localized: "* Partial night. OpenSnooze calculates scores marked est."), 36, 695, font, muted)
+            if prisma {
+                text("oAHI · " + "Obstructive AHI".localizedLabel + "    cAHI · " + "Central AHI".localizedLabel, 36, 695, font, muted)
+            } else { text(Night.mixedScores(nights) ? String(localized: "* Partial night. Different score sources are not averaged.") : String(localized: "* Partial night. OpenSnooze calculates scores marked est."), 36, 695, font, muted) }
             if hasEstimates { text(String(localized: "Usage and AHI marked ~ are estimates from daily PDF charts."), 36, 714, font, muted) }
             let columns: [CGFloat] = [42, 147, 235, 308, 385, 482, 576]
-            let headers = travel != nil ? [String(localized: "Date"), String(localized: "Usage")] + Array(titles.dropFirst()) : [String(localized: "Date"), String(localized: "Usage"), String(localized: "Score"), String(localized: "AHI / h"), leak + String(localized: " (L/min)"), String(localized: "Mask on/off")]
+            let headers = prisma || travel != nil ? [String(localized: "Date"), String(localized: "Usage")] + Array(titles.dropFirst()) : [String(localized: "Date"), String(localized: "Usage"), String(localized: "Score"), String(localized: "AHI / h"), leak + String(localized: " (L/min)"), String(localized: "Mask on/off")]
             for offset in stride(from: 0, to: nights.count, by: perPage) {
                 begin(2 + offset / perPage, String(localized: "Nightly readings"))
                 box(36, 114, 540, 26, ink, 4)
@@ -459,7 +477,7 @@ struct TherapyReport: Transferable {
                             case .imported: suffix = String(localized: " file")
                             }
                         }
-                        text(metric.format(daily(metric, night), showUnit: false) + suffix, columns[j+1], y+4, font, ink, columns[j+2]-columns[j+1]-4)
+                        text(display(metric, daily(metric, night)) + suffix, columns[j+1], y+4, font, ink, columns[j+2]-columns[j+1]-4)
                     }
                 }
                 text(String(localized: "* Partial report   ·   est. = OpenSnooze estimate   ·   AHI is events per hour   ·   A dash means no value"), 36, 681, small, muted)

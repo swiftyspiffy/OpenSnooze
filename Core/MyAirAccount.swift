@@ -112,8 +112,8 @@ enum MyAirAccount {
 
     // Read exact top-level tables or selected DATALOG files from a classic ZIP. Never
     // extract paths or allocate according to the size of an unrelated entry.
-    static func tables(_ data: Data, cardDates: ClosedRange<String>? = nil) throws -> [String: Data] {
-        let card = cardDates != nil
+    static func tables(_ data: Data, cardDates: ClosedRange<String>? = nil, prisma: Day? = nil) throws -> [String: Data] {
+        let card = cardDates != nil || prisma != nil
         let limits = ["SLEEP_RECORD.csv": MyAirImport.byteLimit, "ACHIEVEMENT.csv": 1 << 20, "STREAK.csv": 1 << 20]
         let bytes = data[data.startIndex...]
         func u16(_ i: Int) -> Int {
@@ -144,7 +144,10 @@ enum MyAirAccount {
             guard length <= (card ? 1024 : 64),
                   let name = String(data: slice(entry + 46, length), encoding: .utf8) else { continue }
             let limit: Int
-            if let cardDates {
+            if let prisma {
+                guard PrismaCard.accepts(name, through: prisma) else { continue }
+                limit = AirSenseCard.fileLimit
+            } else if let cardDates {
                 guard AirSenseCard.accepts(name), let leaf = name.split(separator: "/").last,
                       cardDates.contains(String(leaf.prefix(8))) else { continue }
                 limit = AirSenseCard.fileLimit

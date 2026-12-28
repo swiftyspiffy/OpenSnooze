@@ -9,6 +9,7 @@ enum Connection: String, Identifiable {
     case airMiniBluetooth = "AirMini · Bluetooth"
     #endif
     case airMini = "AirMini"
+    case prisma = "Löwenstein prisma"
     case travelPAP = "Luna TravelPAP"
     case dreamStation = "DreamStation 2"
     case luna = "Luna G3X", lunaBPAP = "Luna G3 BPAP"
@@ -59,11 +60,12 @@ struct ConnectionButtons: View {
     let library: Library
     var body: some View {
         AirSenseButton(library: library)
-        Button { library.connection = .card } label: { Label("AirSense 10 & 11 · SD card", systemImage: "sdcard") }
+        Button { library.connection = .card } label: { Label("SD card", systemImage: "sdcard") }
         AirMiniButton(library: library)
         Button { library.connection = .hms } label: { Label("HMS-CPAP", systemImage:"server.rack") }
         DreamStationButton(library: library)
         TravelPAPButton(library: library)
+        PrismaButton(library: library)
         LunaButtons(library: library)
         MicroButton(library: library)
     }
@@ -90,6 +92,7 @@ struct ConnectionSheet: View {
                 case .airMiniBluetooth: AirMiniBluetoothView(zone: .current, received: review)
                 #endif
                 case .cpapDash, .hms: ServerView(title: connection.localizedTitle, connected: library.didConnectMachine, received: review)
+                case .prisma: PrismaView(library: library, received: review)
                 case .travelPAP: TravelPAPView(library: library, received: review)
                 case .dreamStation: DreamStationView(library: library, received: review)
                 case .micro: MicroView(library: library, received: review)
@@ -111,7 +114,7 @@ struct ConnectionSheet: View {
 
     private func review(_ archive: Archive) {
         let miniRead = archive.source == AirMiniLog.bluetoothSource
-        if (connection == .micro || connection == .dreamStation || connection == .travelPAP || connection == .hms || connection == .cpapDash || miniRead) && !archive.isSample && !archive.incomplete {
+        if (connection == .micro || connection == .dreamStation || connection == .prisma || connection == .travelPAP || connection == .hms || connection == .cpapDash || miniRead) && !archive.isSample && !archive.incomplete {
             library.didConnectMachine()
         }
         library.dashboardEntry = connection == .airMini && AirMiniDashboard.canExtend(archive)

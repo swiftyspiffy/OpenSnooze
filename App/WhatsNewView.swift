@@ -167,6 +167,8 @@ struct WhatsNewView: View {
         case .luna:
             card("qrcode.viewfinder", .seafoam, "Luna G3X & G3 BPAP",
                  "Scan iCode QR+ for daily summaries and turn on weekly scan reminders.")
+        case .prisma:
+            card("sdcard", .seafoam, "Löwenstein prisma", "SD card · Bluetooth (plus/max)")
         case .travelPAP:
             card("antenna.radiowaves.left.and.right", .seafoam, "Luna TravelPAP",
                  "Read daily reports over Bluetooth and see your LightTrip score. Experimental.")

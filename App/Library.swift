@@ -17,6 +17,34 @@ import WidgetKit
     }
     var incoming: Archive?
     let airSense = AirSenseReader()
+    let prisma = PrismaReader()
+
+    func prismaProfile(_ key: String) -> MachineProfile? {
+        let matches = book.machines.filter { $0.archive.source == Prisma.source && $0.archive.prismaID == key }
+        return matches.count == 1 ? matches.first : nil
+    }
+
+    func savePrisma(_ report: Archive) -> Bool {
+        guard prisma.automatic, canCommitAutomaticImport, !report.incomplete,
+              let id = report.prismaID, id == prisma.pairedID,
+              let target = prismaProfile(id), let plan = try? book.preview(report,target:target.id)
+        else { return false }
+        guard plan.added + plan.updated > 0 else { return true }
+        do {
+            try commit(plan.book)
+            if let latest = plan.machine.archive.nights.last, latest.day == report.nights.last?.day,
+               latest.minutes > 0, latest.day >= Day(local:.now).advanced(-1), latest.day <= Day(local:.now),
+               target.archive.nights.last?.day != latest.day || target.archive.nights.last?.minutes != latest.minutes {
+                NotificationSettings.shared.receivedNight(plan.machine.archive, machine:target.id)
+                for destination in HomeHub.shared.destinations where
+                    destination.settings?.machines?.contains(where: { $0.key == target.routeKey && $0.nights }) == true {
+                    destination.installed(plan.machine.archive, key:target.routeKey)
+                }
+            }
+            return true
+        } catch { return false }
+    }
+
     let micro = MicroReader()
     let microMonitor = MicroReader()
     var reconnectMicro = UserDefaults.standard.object(forKey: "micro.reconnect") as? Bool ?? true {
@@ -123,7 +151,7 @@ import WidgetKit
     private var pendingMicro: URL { file.deletingLastPathComponent().appending(path: "Micro-pending.json") }
     private var stagedMicro: (target: MicroSync.Target, end: Date)?
 
-    private var canCommitMicro: Bool {
+    private var canCommitAutomaticImport: Bool {
         UIApplication.shared.isProtectedDataAvailable && archive != nil && archive?.isSample != true &&
         candidate == nil && incoming == nil && !reading && !picking
     }
@@ -146,7 +174,7 @@ import WidgetKit
                     ActivityHistory.shared.log(.micro, .unchanged)
                     return
                 }
-                if canCommitMicro {
+                if canCommitAutomaticImport {
                     try saveMicro(plan, report: report, notify: true)
                     return
                 }
@@ -176,7 +204,7 @@ import WidgetKit
     }
 
     private func collectMicro() {
-        guard canCommitMicro, FileManager.default.fileExists(atPath: pendingMicro.path) else { return }
+        guard canCommitAutomaticImport, FileManager.default.fileExists(atPath: pendingMicro.path) else { return }
         do {
             let pending = try JSONDecoder().decode(MicroSync.Pending.self, from: Data(contentsOf: pendingMicro))
             // A protected read may have finished before crossing the radius.
@@ -203,6 +231,11 @@ import WidgetKit
     var airSenseReview: AirSenseReport?
     private(set) var book = MachineLibrary() {
         didSet {
+            if let paired = prisma.pairedID, oldValue.machines.contains(where: { $0.archive.prismaID == paired }),
+               !book.machines.contains(where: { $0.archive.prismaID == paired }) {
+                prisma.automatic = false
+                prisma.stop()
+            }
             missing = MissingReports(book)
             updateLunaReminder(loading: oldValue.machines.isEmpty)
         }
@@ -314,6 +347,7 @@ import WidgetKit
         file = directory.appending(path: "Therapy", directoryHint: .isDirectory).appending(path: "report.json")
         notebook = NotebookStore(directory: file.deletingLastPathComponent())
         nearby = NearbySync(directory: file.deletingLastPathComponent())
+        prisma.library = self
         airSense.library = self
         nearby.library = self
     }
@@ -546,6 +580,7 @@ import WidgetKit
         defer {
             refreshMicroSync()
             collectMicro()
+            prisma.resume()
         }
         if notebook.unavailable && UIApplication.shared.isProtectedDataAvailable { notebook.load() }
         guard nearby.canReadReports else {
@@ -668,7 +703,7 @@ import WidgetKit
                 receipt?.imported = .night(day, machine: plan.machine.id)
             }
             if record.source != MyAirAccount.source, record.nights.last?.readingScope != .pdfChart,
-               record.airSenseCard == nil, record.lunaModel == nil, record.source != TravelPAP.source, !(dashboardEntry && record.nights.count > 1) {
+               record.airSenseCard == nil, record.lunaModel == nil, record.source != TravelPAP.source, record.source != Prisma.source, !(dashboardEntry && record.nights.count > 1) {
                 NotificationSettings.shared.receivedNight(record, pairing: newPairing, machine: plan.machine.id)
             }
             let destinations = HomeHub.shared.destinations
@@ -746,6 +781,7 @@ import WidgetKit
             airSense.recordGraph = false
             if airSense.automatic { airSense.setAutomatic(false) }
             guard !airSense.automatic else { throw AirSenseError.storage }
+            try prisma.forget()
             try notebook.clear()
             try discardPendingMicro()
             for url in try stagedReports() { try FileManager.default.removeItem(at: url) }

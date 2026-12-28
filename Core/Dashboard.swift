@@ -62,6 +62,12 @@ struct DashboardLayout: Codable, Equatable {
     func groups(for night: Night, sample: Bool) -> [[NightCard]] {
         var result = [[NightCard]]()
         for card in visible {
+            if night.prisma != nil {
+                if card == .timeline && night.timeline == nil { continue }
+                if card == .events && ReportColumn.obstructive.value(night) == nil { continue }
+                if card == .seal && ReportColumn.highLeak.value(night) == nil { continue }
+                if card == .mask && ReportColumn.p90.value(night) == nil { continue }
+            }
             if card == .signals && (night.traces ?? []).isEmpty { continue }
             if card == .sleep && sample { continue }
             if card == .details && NightDetails(night).readings.isEmpty &&
@@ -72,6 +78,7 @@ struct DashboardLayout: Codable, Equatable {
                 result.append([card])
             }
         }
+        if result.isEmpty && night.prisma != nil { return [[.usage]] }
         return result
     }
 }

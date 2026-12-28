@@ -62,8 +62,15 @@ struct MachineLibrary: Codable, Equatable, Sendable {
 
     func matching(_ archive: Archive, pairing: UUID?) -> [MachineProfile] {
         machines.filter {
-            $0.pairing == pairing && $0.archive.zone == archive.zone &&
-            $0.archive.source == archive.source && $0.archive.device == archive.device
+            guard $0.pairing == pairing, $0.archive.source == archive.source, $0.archive.device == archive.device else { return false }
+            if let key = archive.prismaID, let saved = $0.archive.prismaID {
+                guard key == saved else { return false }
+                // Summary-only updates carry floating day labels. Travel must not
+                // change their day or create a second profile for the same unit.
+                if !archive.nights.contains(where: { $0.timeline != nil }) ||
+                   !$0.archive.nights.contains(where: { $0.timeline != nil }) { return true }
+            }
+            return $0.archive.zone == archive.zone
         }
     }
 
@@ -220,6 +227,10 @@ struct MachineLibrary: Codable, Equatable, Sendable {
                         }
                         continue
                     }
+                    if archive.source == Prisma.source {
+                        byDay[night.day] = archive.created >= previous.created ? Prisma.merge(old, night) : Prisma.merge(night, old)
+                        continue
+                    }
                     if old.airflow != nil && night.airflow == nil { continue }
                     if old.readingScope == .pdfChart && night.readingScope == .pdfChart {
                         if night.ahi == nil && old.minutes == night.minutes { night.ahi = old.ahi }
@@ -253,7 +264,11 @@ struct MachineLibrary: Codable, Equatable, Sendable {
                 byDay[night.day] = night
             }
             merged.nights = byDay.values.sorted { $0.day < $1.day }
-            if archive.airSenseCard != nil { _ = try Transfer.backup(merged) }
+            if archive.source == Prisma.source {
+                merged.prismaID = archive.prismaID ?? previous.prismaID
+                merged.zone = archive.nights.contains(where: { $0.timeline != nil }) ? archive.zone : previous.zone
+            }
+            if archive.airSenseCard != nil || archive.source == Prisma.source { _ = try Transfer.backup(merged) }
             machines[index].archive = try Transfer.validated(merged)
             return (.matched, match.id)
         } else {
@@ -321,6 +336,7 @@ struct MachineLibrary: Codable, Equatable, Sendable {
                 let local = machines[i]
                 guard local.keepSeparate != true, local.archive.source == archive.source,
                       local.archive.device == archive.device, local.archive.zone == archive.zone else { return false }
+                if let id = archive.prismaID, let localID = local.archive.prismaID { return id == localID }
                 return local.archive.nights == archive.nights || Self.sameHistory(local.archive, archive)
             }
             if related.count == 1 { matches = related }

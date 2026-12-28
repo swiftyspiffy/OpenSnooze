@@ -25,6 +25,10 @@ AirSense 11 summaries include usage, mask intervals, pressure, leak and events p
 
 [Read an AirSense 11 SD card](Guides/Machines.md#airsense-10-and-11-sd-cards) from a DATALOG folder or ZIP. This experimental reader covers completed, uncompressed BRP EDF records at 25 Hz, with optional EVE events and PLD signals. It still needs comparison with physical cards and matching manufacturer reports.
 
+### Löwenstein prisma SMART and SOFT
+
+The [experimental reader](Guides/Prisma.md) imports SD card summaries and detailed recordings for SMART, SMART plus, SMART max, SOFT, SOFT plus and SOFT max on iPhone, iPad and Mac. The four plus/max models also have direct Bluetooth for usage history and live values. Pairing can displace prisma APP. Use SD for daily component indices, RECOVER and waveforms. Physical hardware validation is pending. prismaLINE devices are outside this reader’s scope.
+
 ### React Health Luna TravelPAP
 
 The experimental [LT2000 Bluetooth reader](Guides/Machines.md#luna-travelpap) runs on iPhone, iPad and Mac. Start a read in standby and review the dated summaries before saving. Reports include therapy time, event indices, pressure, leak, LightTrip scores and any supported sensors and detail counts the machine supplies. Hardware verification is pending. [Reader notes](Guides/TravelPAP.md) explain the limits on event timing, leak comparisons and firmware support.

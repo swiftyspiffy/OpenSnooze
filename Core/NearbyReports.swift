@@ -104,6 +104,10 @@ struct NearbyReport: Codable, Sendable {
             else { useNew = try encoder.encode(old).lexicographicallyPrecedes(encoder.encode(night)) }
             var best = useNew ? night : old
             let other = useNew ? old : night
+            if result.source == Prisma.source {
+                days[night.day] = Prisma.merge(other, best)
+                continue
+            }
             if result.source == TravelPAP.source { best = best.retainingTravelDetails(from: other) }
             if result.source == AirSenseSummary.source && !best.intervals.isEmpty {
                 best.retainSamples(from: other)
@@ -116,7 +120,11 @@ struct NearbyReport: Codable, Sendable {
             days[night.day] = best
         }
         result.nights = days.values.sorted { $0.day < $1.day }
-        if result.airSenseCard != nil { _ = try Transfer.backup(result) }
+        if result.source == Prisma.source {
+            guard a.prismaID == nil || b.prismaID == nil || a.prismaID == b.prismaID else { throw Transfer.Problem.invalid }
+            result.prismaID = a.prismaID ?? b.prismaID
+        }
+        if result.airSenseCard != nil || result.source == Prisma.source { _ = try Transfer.backup(result) }
         return try Transfer.validated(result)
     }
 }

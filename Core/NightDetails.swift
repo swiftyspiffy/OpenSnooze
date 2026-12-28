@@ -19,6 +19,8 @@ struct NightDetails {
             case _ where name.hasPrefix("myAir "): self = .comparison
             case "Central", "Obstructive", "Hypopneas", "Alternate hypopneas", "Clear airway", "Apneas per hour", "Hypopneas per hour",
                  "Time in apnea", "RERA index", "Cheyne–Stokes respiration": self = .events
+            case "Obstructive AHI", "Central AHI", "High-pressure events", "RERA", "Recorded event index": self = .events
+            case "Pressure P05", "Pressure P50", "Pressure P90", "Minimum setting", "Maximum setting": self = .pressure
             case "Central hypopnea index", "Periodic breathing": self = .events
             case _ where name.hasSuffix("apnea index"): self = .events
             case "Mean IPAP", "IPAP P95", "Mean EPAP", "EPAP P95": self = .pressure
@@ -58,6 +60,9 @@ struct NightDetails {
         // Match the statistic and its unit. Never substitute a maximum or a
         // target for the typical value, or mix total leak with mask leak.
         let choices = [
+            ("Pressure P90", "hPa", "Pressure P90", "gauge.with.dots.needle.50percent"),
+            ("prisma RECOVER", "min", "prisma RECOVER", "moon.zzz.fill"),
+            ("Obstructive AHI", "/h", "Obstructive AHI", "lungs.fill"),
             ("Respiratory rate median", "breaths/min", "Breathing rate", "lungs.fill"),
             ("Average leak", "L/min", "Average leak", "wind"),
             ("IPAP P95", "cmH₂O", "IPAP P95", "arrow.down.circle"),

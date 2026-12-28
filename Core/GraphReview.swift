@@ -120,8 +120,8 @@ struct GraphExcerpt: Sendable {
                          "Pressure P95", "Average leak", "High leak time", "Central hypopnea index", "Periodic breathing",
                          "Tidal volume average", "Respiratory rate average", "Minute ventilation average",
                          "Mask pressure median", "Leak median", "Leak P95", "Mask pressure P95"]
-            let safe = known.contains(name) || HMS.fields.contains { $0.1 == name }
-            let units = ["L/min", "cmH₂O", "/min", "breaths/min", "bpm", "%", "mL", "/h", "s", "min"]
+            let safe = known.contains(name) || Prisma.columns.contains { $0.1 == name } || ["Measured pressure", "CPAP pressure", "IPAP", "EPAP", "Relative ventilation", "Obstruction"].contains(name) || HMS.fields.contains { $0.1 == name }
+            let units = ["hPa", "L/min", "cmH₂O", "/min", "breaths/min", "bpm", "%", "mL", "/h", "s", "min"]
             return (safe ? name.localizedLabel : String(localized: "Readings"), units.contains(unit) ? unit.localizedLabel : "")
         default: return (trend.title, trend.unit)
         }
@@ -148,7 +148,7 @@ struct GraphExcerpt: Sendable {
     init(flow: [FlowRecording], range: ClosedRange<Date>) {
         style = .line
         title = String(localized: "Recorded airflow")
-        unit = "L/min"
+        unit = flow.first?.unit ?? "L/min"
         length = range.upperBound.timeIntervalSince(range.lowerBound)
         lines = Self.crop(flow.map { $0.envelope(in: range, bins: 1200) }, to: range)
     }

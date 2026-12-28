@@ -228,7 +228,7 @@ struct Root: View {
             LabeledContent("Nights", value: "\(item.nights.count)")
             LabeledContent("First night", value: item.nights.first?.day.label ?? "—")
             LabeledContent("Last night", value: item.nights.last?.day.label ?? "—")
-            if item.lunaModel != nil || item.source == TravelPAP.source {
+            if item.lunaModel != nil || item.source == Prisma.source || item.source == TravelPAP.source {
                 NavigationLink("View details") {
                     List {
                         ForEach(item.nights.reversed()) { night in
@@ -242,7 +242,7 @@ struct Root: View {
                                 LabeledContent(night.day.label, value: night.usageLabel)
                             }
                         }
-                    }.navigationTitle(item.lunaModel?.localizedTitle ?? TravelPAP.model)
+                    }.navigationTitle(item.lunaModel?.localizedTitle ?? item.device ?? item.source)
                 }
                 if item.lunaModel == .bpap { LunaPressureNotice() }
                 Text("Experimental. Check the dates and readings against your machine before saving.")
@@ -660,7 +660,7 @@ struct SettingsView: View {
                     }
                     ExportSection(archive: archive)
                     Section {
-                        Button { library.connection = .card } label: { Label("AirSense 10 & 11 · SD card", systemImage: "sdcard") }
+                        Button { library.connection = .card } label: { Label("SD card", systemImage: "sdcard") }
                         Button { library.picking = true } label: { Label("Import from Files", systemImage: "doc.badge.plus") }
                         if library.saved {
                             Button("Remove all reports and reminders", role: .destructive) { removing = true }

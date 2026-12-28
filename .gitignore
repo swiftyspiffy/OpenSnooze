@@ -10,6 +10,12 @@ xcuserdata/
 *.xcarchive
 myair-cloud*.json
 *.edf
+*.wmedf
+*.psstat
+*.pscfg
+*.pscloud
+trendCurves.tc
+event_*.xml
 *.pdf
 *.zip
 ._*

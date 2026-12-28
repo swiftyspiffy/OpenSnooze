@@ -50,7 +50,16 @@ enum Transfer {
 
     static func read(_ data: Data, zone: TimeZone = .current) throws -> Archive {
         guard data.count <= limit else { throw Problem.tooLarge }
-        if data.starts(with: [0x50, 0x4b, 0x03, 0x04]) { return try MyAirAccount.read(data, zone: zone) }
+        if data.starts(with: [0x50, 0x4b, 0x03, 0x04]) {
+            if data.range(of: Data("statistic.psstat".utf8)) != nil {
+                let end = Day(local: .now, zone: zone)
+                let files = try MyAirAccount.tables(data, prisma:end)
+                if files.keys.contains(where: { $0.lowercased().hasSuffix(".psstat") }) {
+                    return try PrismaCard.decode(files,zone:zone,through:end)
+                }
+            }
+            return try MyAirAccount.read(data, zone: zone)
+        }
         if data.starts(with: "%PDF-".utf8) { return try MyAirPDF.read(data, zone: zone) }
         if data.starts(with: "date,".utf8) || data.starts(with: [0xef,0xbb,0xbf] + Array("date,".utf8)) {
             return try readCSV(data, zone:zone)
@@ -67,6 +76,10 @@ enum Transfer {
         }
         let header = try? JSONDecoder().decode(Header.self, from: data)
         if header?.kind == nil, header?.airMini == true { return try AirMiniLog.read(data, zone: zone) }
+        if header?.kind == nil, let raw = try? Prisma.json(data),
+           raw["statistics"] != nil || (raw["days"] != nil && raw["dev"] != nil) {
+            return try Prisma.decode(data, zone: zone)
+        }
         switch reportKind(header?.kind) {
         case "myair.cloud": return try MyAirImport.read(data)
         case "transcend.cloud": throw Problem.cloud
@@ -97,6 +110,9 @@ enum Transfer {
         }
         var archive = archive
         archive.source = MyAirImport.reportLabel(archive.source)
+        if let id = archive.prismaID {
+            guard archive.source == Prisma.source, id.wholeMatch(of: /[0-9a-f]{64}/) != nil else { throw Problem.invalid }
+        }
         var last: Day?
         for index in archive.nights.indices {
             let n = archive.nights[index]
@@ -111,6 +127,17 @@ enum Transfer {
                   [n.ahi,n.apnea,n.hypopnea,n.leak].compactMap({ $0 }).allSatisfy({ (0..<1_000_000).contains($0) }),
                   (n.metrics ?? []).allSatisfy({ abs($0.value) < 10_000_000 })
             else { throw Problem.invalid }
+            if n.prisma != nil || archive.source == Prisma.source {
+                guard let row = n.prisma, row.card || row.radio, (0...1500).contains(row.cardMinutes ?? 0),
+                      !row.recordedOnly || (row.card && !n.intervals.isEmpty),
+                      row.card || (n.timeline == nil && n.metrics == nil && n.traces == nil && n.airflow == nil),
+                      (n.metrics ?? []).allSatisfy({ reading in
+                          reading.value >= 0 && Prisma.columns.contains { $0.1 == reading.name && $0.2 == reading.unit }
+                      }),
+                      archive.source == Prisma.source || archive.source == "All machines",
+                      [row.firmware,row.cardVersion,row.radioVersion].compactMap({ $0 }).allSatisfy({ Prisma.version($0) != nil }),
+                      n.score == nil, n.ahi == nil, n.leak == nil, n.apnea == nil, n.hypopnea == nil, n.pairs == nil else { throw Problem.invalid }
+            }
             if n.travelPAP != nil || archive.source == TravelPAP.source {
                 guard let row = n.travelPAP, row.valid(for: n),
                       archive.source == TravelPAP.source || archive.source == "All machines"
@@ -150,20 +177,22 @@ enum Transfer {
         ("oximetry_minutes", "Oximetry time", "min"), ("mean_pulse_bpm", "Mean pulse", "bpm"),
         ("mean_oxygen_percent", "Mean oxygen", "%")
     ]
+    private static let prismaHeader = extended + "," + Prisma.columns.map { $0.0 }.joined(separator: ",")
     private static let travelHeader = extended + "," + travelColumns.map { $0.0 }.joined(separator: ",")
 
     static func csv(_ archive: Archive) -> Data {
         func text<T>(_ v: T?) -> String { v.map { String(describing:$0) } ?? "" }
         let travel = archive.source == TravelPAP.source
-        var lines = [travel ? travelHeader : extended]
+        let prisma = archive.source == Prisma.source
+        var lines = [prisma ? prismaHeader : travel ? travelHeader : extended]
         for n in archive.nights {
             let total = n.totalLeak == true
             var cells = [n.day.iso, String(n.minutes), text(n.score), text(n.ahi), text(n.apnea), text(n.hypopnea),
                          total ? "" : text(n.leak), total ? text(n.leak) : "", text(n.pairs),
                          n.provisional == true ? "1" : "0", archive.isSample ? "1" : "0",
                          n.score == nil ? "" : n.scoreSource.rawValue, n.readingScope?.rawValue ?? ""]
-            if travel {
-                cells += travelColumns.map { _, name, unit in
+            if travel || prisma {
+                cells += (prisma ? Prisma.columns : travelColumns).map { _, name, unit in
                     text(Trend.reading(name, unit).value(n))
                 }
             }
@@ -176,13 +205,14 @@ enum Transfer {
         guard let text = String(data:data, encoding:.utf8) else { throw Problem.invalidCSV }
         let lines = text.drop(while: { $0 == "\u{feff}" }).split(whereSeparator:\.isNewline)
         let travel = lines.first == Substring(travelHeader)
-        let v2 = travel || lines.first == Substring(extended)
+        let prisma = lines.first == Substring(prismaHeader)
+        let v2 = prisma || travel || lines.first == Substring(extended)
         guard v2 || lines.first == Substring(columns), lines.count > 1 else { throw Problem.invalidCSV }
         var sample: Bool?
         var nights: [Night] = []
         for line in lines.dropFirst() {
             let f = line.split(separator:",",omittingEmptySubsequences:false)
-            guard f.count == (travel ? 13 + travelColumns.count : v2 ? 13 : 11), let day = Day(String(f[0])), day.iso == f[0], let minutes = Int(f[1]),
+            guard f.count == (prisma ? 13 + Prisma.columns.count : travel ? 13 + travelColumns.count : v2 ? 13 : 11), let day = Day(String(f[0])), day.iso == f[0], let minutes = Int(f[1]),
                   f[6].isEmpty || f[7].isEmpty, ["0","1"].contains(f[9]), ["0","1"].contains(f[10]),
                   sample == nil || sample == (f[10] == "1") else { throw Problem.invalidCSV }
             sample = f[10] == "1"
@@ -206,9 +236,9 @@ enum Transfer {
             var night = try Night(day:day, minutes:minutes, score:parse(2), ahi:parse(3), apnea:parse(4), hypopnea:parse(5),
                                   leak:parse(f[7].isEmpty ? 6 : 7), pairs:parse(8), scoreName:name,
                                   provisional:f[9] == "1", totalLeak:!f[7].isEmpty, importedScope:scope)
-            if travel {
+            if travel || prisma {
                 var readings = [Reading]()
-                for (index, column) in travelColumns.enumerated() {
+                for (index, column) in (prisma ? Prisma.columns : travelColumns).enumerated() {
                     if let value: Double = try parse(13 + index) {
                         guard value >= 0 else { throw Problem.invalidCSV }
                         readings.append(Reading(name: column.1, value: value, unit: column.2))

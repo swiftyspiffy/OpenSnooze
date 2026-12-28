@@ -25,12 +25,36 @@ If you don’t see your machine, app or file type, choose **Request a machine** 
   - OpenSnooze checks chart positions and totals before importing. It keeps the readings and summaries without copying your PDF, name or serial number. In **All machines**, a recorded night takes priority over PDF estimates for that date. PDF estimates do not trigger smart home sends.
 - **[HMS-CPAP / CpapDash](https://github.com/hms-homelab/hms-cpap)**. Choose **Use another source → CpapDash** or **HMS-CPAP**. Both connect to the same self-hosted dashboard API. Copy the direct HTTPS address, select the time zone used by the server and tap **Fetch & review**. Pick up to 365 recent daily summaries and up to 90 detailed nights. The client reads sessions, events, signals, vitals and optional myAir comparisons. It does not edit the server. A live or partial night can change on the next fetch. Oximetry-only rows are excluded.
 - **Philips DreamStation 2**. [Read completed sessions over Bluetooth](#dreamstation-2) on iPhone, iPad or Mac. Pairing may disconnect DreamMapper.
+- **Löwenstein prisma SMART and SOFT**. [Import an SD card or pair a plus/max over Bluetooth](#löwenstein-prisma).
 - **Luna TravelPAP LT2000**. [Read daily reports over Bluetooth](#luna-travelpap) on iPhone, iPad or Mac.
 - **React Health Luna**. Scan iCode QR+ on a [G3X](#luna-g3x) or [G3 BPAP](#luna-g3-bpap), or choose a photo. No account or pairing is needed.
 - **Transcend Micro**. Import a Transcend Bluetooth capture or choose **Transcend Micro** from **Connect my CPAP**, **Settings → Machines** or Equipment. After your session, close MySleepDash and follow the illustrated steps. With the Micro plugged in, check the light over the Bluetooth button. If white, press the button briefly. Green means a device is already connected. When blue, tap **Find my Micro** and choose your machine. See the [Micro manual, pages 12–14](https://cdn.shopify.com/s/files/1/0670/0272/8513/files/104149-Rev-F.pdf#page=12). Stay on the screen while it reads the log. Confirm compatibility on your model and firmware before relying on Bluetooth. It requests R01 and R02 only. The Micro records events to the minute. Matching entries show a count, such as Hypopnea × 2. Completed sessions are grouped by start time from local noon to noon. Total leak includes the mask vent. The nightly leak statistic uses the 95th percentile of positive five-minute averages. The separate MySleepDash cloud summary contains period totals and cannot restore nightly events.
 - **OpenSnooze files**. Import a full JSON backup or an OpenSnooze nightly CSV. Review the source, date range and destination machine before saving.
 
 An HMS server needs to be reachable directly. Use a direct HTTPS origin with a certificate trusted by iOS. HTTP is blocked, including on local networks. The app declines credentials in URLs, redirects, paths and Home Assistant ingress tokens. It does not install or configure a Home Assistant integration.
+
+## Löwenstein prisma
+
+![Example of the prisma machine and connection choices](Images/prisma.png)
+
+Choose **Connect my CPAP → Löwenstein prisma**. Both methods are experimental. Check the first report against your machine before saving.
+
+### SD card for all SMART and SOFT variants
+
+1. Once the machine has finished writing, use a card reader or a ZIP of the card. Keep the original folder structure.
+2. Choose **SD card → prisma SMART · SOFT**. Set the machine’s time zone and the last date of the recording week. Select the card folder or ZIP. For summaries alone, open statistic.psstat.
+3. Check the machine and nightly dates. A session starting at 1 a.m. belongs to the previous date. Review and save. Choose the same profile and zone to add recordings from another week.
+
+In Night details, RECOVER is the machine’s estimate of deep sleep. High leak is a percentage of therapy time. P90 is an observed pressure. The recorded event index is calculated using hours of recordings with event files. [How to interpret the readings](Prisma.md)
+
+### Bluetooth for SMART plus/max and SOFT plus/max
+
+Pairing may replace the connection to prisma APP. To keep that pairing, use the card instead. OpenSnooze remembers one prisma pairing on this phone, tablet or Mac.
+
+1. In standby, enable Bluetooth pairing on the machine. Tap **Find my prisma**. Check the last digits against the label and confirm. Enter the four digits on the display.
+2. Keep the device nearby. The reader waits for standby before requesting history. Check dates and minutes, then save. Add the SD card to see event and pressure data.
+3. To reconnect and save usage after therapy ends, reopen **Löwenstein prisma** and enable **Save nights automatically**. Leave Bluetooth on. Background delivery depends on the system. After an interruption, wake the machine and reopen OpenSnooze. Use **Read nights** to retry.
+4. If the code is requested again, use **Forget pairing**, then pair in standby. A stale system bond may also need removal in Bluetooth settings. To remove the saved reader key without deleting therapy history, choose **Forget pairing**.
 
 ## Luna G3 BPAP
 

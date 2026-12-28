@@ -1,0 +1,281 @@
+{
+  "description": "Invented test inputs for the P28 parser in prisma JOURNAL v31. No patient data. Each psstat is a minimal isolated input, not a device export. Firmware and variant combinations are test cases only. Numeric keys can be present even if the selected firmware ignores them. High-pressure rate -1 and zeros for short usage are reader placeholders. Do not display those as measured values. All rates are per hour. Wall time uses a floating calendar clock.",
+  "cases": [
+    {
+      "name": "after midnight, exact 90% bin edge",
+      "wall": "2026-06-15T01:00",
+      "psstat": {
+        "dev": {
+          "fwversion": "3.17.0008",
+          "devid": "0x92",
+          "extwdev": "0x3"
+        },
+        "days": [
+          {
+            "day": {
+              "5": 1781485200,
+              "6": 120,
+              "7": 0,
+              "10": [3240,0,0,0,0,0,0,0,0,0,0,0,0,0,360,0,0,0,0,0],
+              "16": 4,
+              "17": 8,
+              "21": [0,0,0,0,0,0,0,0,108,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+              "38": 2,
+              "41": 2,
+              "42": 31,
+              "cfg": {
+                "cfg": {
+                  "6": 2,
+                  "9": 600,
+                  "10": 1600,
+                  "13": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "journalRow": {
+        "model": "prisma SMART max",
+        "therapyDay": "2026-06-14",
+        "minutes": 120,
+        "oAHI": 2,
+        "cAHI": 1,
+        "highPressureRate": 1,
+        "p90_hPa": 10,
+        "highLeakPercent": 10,
+        "recoverMinutes": 31
+      }
+    },
+    {
+      "name": "before 3.0, pre-noon",
+      "wall": "2026-06-15T11:59",
+      "psstat": {
+        "dev": {
+          "fwversion": "2.99",
+          "devid": "0x92",
+          "extwdev": "0x0"
+        },
+        "days": [
+          {
+            "day": {
+              "5": 1781524740,
+              "6": 120,
+              "7": 0,
+              "10": [3240,0,0,0,0,0,0,0,0,0,0,0,0,0,360,0,0,0,0,0],
+              "16": 4,
+              "17": 8,
+              "21": [0,0,0,0,0,0,0,0,108,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+              "38": 2,
+              "41": 2,
+              "42": 31,
+              "cfg": {
+                "cfg": {
+                  "6": 2,
+                  "9": 600,
+                  "10": 1600,
+                  "13": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "journalRow": {
+        "model": "prisma SMART",
+        "therapyDay": "2026-06-14",
+        "minutes": 120,
+        "oAHI": 2,
+        "cAHI": 4,
+        "highPressureRate": -1,
+        "p90_hPa": 10,
+        "highLeakPercent": 10,
+        "recoverMinutes": 31
+      }
+    },
+    {
+      "name": "3.0 boundary, noon",
+      "wall": "2026-06-15T12:00",
+      "psstat": {
+        "dev": {
+          "fwversion": "3.0",
+          "devid": "0x112",
+          "extwdev": "0x2"
+        },
+        "days": [
+          {
+            "day": {
+              "5": 1781524800,
+              "6": 120,
+              "7": 0,
+              "10": [3240,0,0,0,0,0,0,0,0,0,0,0,0,0,360,0,0,0,0,0],
+              "16": 4,
+              "17": 8,
+              "21": [0,0,0,0,0,0,0,0,108,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+              "38": 2,
+              "41": 2,
+              "42": 31,
+              "cfg": {
+                "cfg": {
+                  "6": 2,
+                  "9": 600,
+                  "10": 1600,
+                  "13": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "journalRow": {
+        "model": "prisma SMART plus",
+        "therapyDay": "2026-06-15",
+        "minutes": 120,
+        "oAHI": 2,
+        "cAHI": 1,
+        "highPressureRate": -1,
+        "p90_hPa": 10,
+        "highLeakPercent": 10,
+        "recoverMinutes": 31
+      }
+    },
+    {
+      "name": "3.5 boundary, evening",
+      "wall": "2026-06-15T22:30",
+      "psstat": {
+        "dev": {
+          "fwversion": "3.5",
+          "devid": "0x91",
+          "extwdev": "0x2"
+        },
+        "days": [
+          {
+            "day": {
+              "5": 1781562600,
+              "6": 120,
+              "7": 0,
+              "10": [3240,0,0,0,0,0,0,0,0,0,0,0,0,0,360,0,0,0,0,0],
+              "16": 4,
+              "17": 8,
+              "21": [0,0,0,0,0,0,0,0,108,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+              "38": 2,
+              "41": 2,
+              "42": 31,
+              "cfg": {
+                "cfg": {
+                  "6": 1,
+                  "9": 600,
+                  "10": 1600,
+                  "13": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "journalRow": {
+        "model": "prisma SOFT plus",
+        "therapyDay": "2026-06-15",
+        "minutes": 120,
+        "oAHI": 2,
+        "cAHI": 1,
+        "highPressureRate": 1,
+        "p90_hPa": 10,
+        "highLeakPercent": 10,
+        "recoverMinutes": 31
+      }
+    },
+    {
+      "name": "under three minutes",
+      "wall": "2026-06-15T18:00",
+      "psstat": {
+        "dev": {
+          "fwversion": "3.17.0008",
+          "devid": "0x111",
+          "extwdev": "0x3"
+        },
+        "days": [
+          {
+            "day": {
+              "5": 1781546400,
+              "6": 2,
+              "7": 0,
+              "10": [60,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+              "16": 0,
+              "17": 0,
+              "21": [0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+              "38": 0,
+              "41": 0,
+              "42": 0,
+              "cfg": {
+                "cfg": {
+                  "6": 1,
+                  "9": 600,
+                  "10": 1600,
+                  "13": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "journalRow": {
+        "model": "prisma SOFT max",
+        "therapyDay": "2026-06-15",
+        "minutes": 2,
+        "oAHI": 0,
+        "cAHI": 0,
+        "highPressureRate": 0,
+        "p90_hPa": 0,
+        "highLeakPercent": 0,
+        "recoverMinutes": 0
+      }
+    },
+    {
+      "name": "exactly three minutes",
+      "wall": "2026-06-15T21:00",
+      "psstat": {
+        "dev": {
+          "fwversion": "3.17.0008",
+          "devid": "0x92",
+          "extwdev": "0x3"
+        },
+        "days": [
+          {
+            "day": {
+              "5": 1781557200,
+              "6": 3,
+              "7": 0,
+              "10": [90,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+              "16": 1,
+              "17": 0,
+              "21": [0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+              "38": 0,
+              "41": 0,
+              "42": 0,
+              "cfg": {
+                "cfg": {
+                  "6": 2,
+                  "9": 600,
+                  "10": 1600,
+                  "13": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "journalRow": {
+        "model": "prisma SMART max",
+        "therapyDay": "2026-06-15",
+        "minutes": 3,
+        "oAHI": 20,
+        "cAHI": 0,
+        "highPressureRate": 0,
+        "p90_hPa": 8,
+        "highLeakPercent": 0,
+        "recoverMinutes": 0
+      }
+    }
+  ]
+}

@@ -60,6 +60,12 @@ extension Trend {
             String(localized: "Pressure was at or below this level for 95% of therapy time.")
         case .lunaMeanLeak:
             String(localized: "Average leak during therapy, as reported by the Luna.")
+        case .reading("Pressure P90", "hPa"):
+            String(localized: "Pressure was at or below this level for 90% of therapy time.")
+        case .reading("High leak percentage", "%"):
+            String(localized: "Share of therapy time with high leak.")
+        case .reading("Obstructive AHI", "/h"):
+            String(localized: "Obstructive events per therapy hour, calculated from the device counter.")
         case .lunaHighLeak:
             String(localized: "Time the Luna recorded a high leak during therapy.")
         case .summary(.usage):

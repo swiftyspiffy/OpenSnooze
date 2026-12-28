@@ -6,6 +6,8 @@
 
 On Mac, the optional menu bar item can show the latest score or the duration of a live session. Its popover includes the latest usage, AHI, leak and connection status. App Lock disables the item. **Copy summary** puts the date and selected readings on the clipboard. OpenSnooze requests a local-only copy with a two-minute expiration. Pasting the text into another app creates a separate copy. Saved exports and print jobs are outside OpenSnooze’s control.
 
+The [prisma reader](Prisma.md) keeps one pairing in the local Keychain. Use **Forget pairing** to remove it. Therapy reports can include a matching digest of the serial number. Keep backups private.
+
 ## Export and privacy
 
 **Settings → Appearance & app lock → App lock** and **Help & feedback → Privacy & sharing** offer the same optional lock for this device. It starts off. Verify with Face ID, Touch ID or the device passcode to turn it on or off. Once enabled, OpenSnooze asks you to unlock on launch and each time you return from the background. Cancel to keep the app locked, then tap Unlock to try again.

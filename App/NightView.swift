@@ -316,6 +316,11 @@ struct Dashboard: View {
                 library.connection = .dreamStation
             }.primaryAction()
         }
+        if reportBook == nil, !library.choosingMachine, library.recoveryMachine?.archive.source == Prisma.source {
+            Button("Löwenstein prisma", systemImage: "arrow.triangle.2.circlepath") {
+                library.connection = .prisma
+            }.primaryAction()
+        }
         if reportBook == nil, !library.choosingMachine, library.recoveryMachine?.archive.source == TravelPAP.source {
             Button("Find my TravelPAP", systemImage: "antenna.radiowaves.left.and.right") {
                 library.connection = .travelPAP
@@ -524,15 +529,24 @@ private struct Breakdown: View {
                 switch card {
                 case .usage: tile(.summary(.usage), String(localized: "Usage"), "clock.fill", .lagoon, lightTrip?.usage ?? night.usagePoints, lightTrip == nil ? 70 : 60)
                 case .seal:
-                    if night.leak == nil, let measure = night.lunaLeak {
+                    if night.prisma != nil {
+                        let field = Trend.reading("High leak percentage", "%")
+                        tile(field, field.title, "wind", .chartIndigo, nil, 20)
+                    } else if night.leak == nil, let measure = night.lunaLeak {
                         tile(measure, measure.title, "wind", .chartIndigo, lightTrip?.leak, 20)
                     } else {
                         tile(night.totalLeak == true ? .totalLeak : .summary(.leak),
                              showPoints && night.sealPoints != nil ? String(localized: "Mask seal") : night.leakLabel, "wind", .chartIndigo, night.sealPoints, 20)
                     }
+                case .events where night.prisma != nil:
+                    let field = Trend.reading("Obstructive AHI", "/h")
+                    tile(field, field.title, "lungs.fill", .chartRose, nil, 5)
                 case .events: tile(.summary(.events), String(localized: "Events / hour"), "waveform.path.ecg", .chartRose, lightTrip?.events ?? night.eventPoints, lightTrip == nil ? 5 : 20)
                 case .mask:
-                    if night.pairs == nil, Trend.lunaPressure.value(night) != nil {
+                    if night.prisma != nil {
+                        let field = Trend.reading("Pressure P90", "hPa")
+                        tile(field, field.title, "gauge.with.dots.needle.50percent", .chartAmber, nil, 5)
+                    } else if night.pairs == nil, Trend.lunaPressure.value(night) != nil {
                         tile(.lunaPressure, Trend.lunaPressure.title, "gauge.with.dots.needle.50percent", .chartAmber, nil, 5)
                     } else if night.pairs == nil, Trend.lunaRespiratoryRate.value(night) != nil {
                         tile(.lunaRespiratoryRate, String(localized: "Breathing rate"), "lungs.fill", .chartAmber, nil, 5)

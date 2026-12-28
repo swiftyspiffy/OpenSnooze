@@ -16,11 +16,28 @@
             <key>LSItemContentTypes</key>
             <array>
                 <string>public.json</string>
+                <string>com.swiftyspiffy.OpenSnooze.prisma-statistics</string>
                 <string>public.comma-separated-values-text</string>
                 <string>com.adobe.pdf</string>
                 <string>public.zip-archive</string>
                 <string>public.folder</string>
             </array>
+        </dict>
+    </array>
+    <key>UTImportedTypeDeclarations</key>
+    <array>
+        <dict>
+            <key>UTTypeIdentifier</key>
+            <string>com.swiftyspiffy.OpenSnooze.prisma-statistics</string>
+            <key>UTTypeDescription</key>
+            <string>prisma SMART / SOFT</string>
+            <key>UTTypeConformsTo</key>
+            <array><string>public.data</string></array>
+            <key>UTTypeTagSpecification</key>
+            <dict>
+                <key>public.filename-extension</key>
+                <array><string>psstat</string><string>pscloud</string></array>
+            </dict>
         </dict>
     </array>
     <key>ITSAppUsesNonExemptEncryption</key>
