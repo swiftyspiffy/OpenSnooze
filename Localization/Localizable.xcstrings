@@ -54198,6 +54198,88 @@
         }
       }
     },
+    "Continue": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продължи"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jatka"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continua"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "続ける"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계속"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжить"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продовжити"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续"
+          }
+        }
+      }
+    },
     "Copied": {
       "localizations": {
         "bg": {
@@ -92400,6 +92482,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "左手控制"
+          }
+        }
+      }
+    },
+    "Let OpenSnooze reconnect to your Transcend Micro and save new sessions automatically.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешете на OpenSnooze да се свързва отново с вашия Transcend Micro и автоматично да записва новите сесии."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaube OpenSnooze, sich erneut mit deinem Transcend Micro zu verbinden und neue Sitzungen automatisch zu speichern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let OpenSnooze reconnect to your Transcend Micro and save new sessions automatically."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite que OpenSnooze vuelva a conectarse a tu Transcend Micro y guarde las sesiones nuevas automáticamente."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anna OpenSnooze-sovelluksen muodostaa uudelleen yhteys Transcend Micro -laitteeseen ja tallentaa uudet hoitojaksot automaattisesti."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisez OpenSnooze à se reconnecter à votre Transcend Micro et à enregistrer automatiquement les nouvelles séances."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consenti a OpenSnooze di riconnettersi al tuo Transcend Micro e salvare automaticamente le nuove sessioni."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze が Transcend Micro に再接続し、新しいセッションを自動で保存できるようになりました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSnooze가 Transcend Micro에 다시 연결하여 새 세션을 자동으로 저장하도록 설정할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permita que o OpenSnooze se reconecte ao seu Transcend Micro e salve as novas sessões automaticamente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешите OpenSnooze повторно подключаться к Transcend Micro и автоматически сохранять новые сеансы."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дозвольте OpenSnooze повторно підключатися до Transcend Micro й автоматично зберігати нові сеанси."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许 OpenSnooze 重新连接到 Transcend Micro 并自动保存新的治疗记录。"
           }
         }
       }
@@ -130863,6 +131027,170 @@
         }
       }
     },
+    "Read completed sessions from your AirMini or DreamStation 2.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочетете завършените сесии от вашия AirMini или DreamStation 2."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lies abgeschlossene Sitzungen von deiner AirMini oder DreamStation 2 aus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read completed sessions from your AirMini or DreamStation 2."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee las sesiones finalizadas de tu AirMini o DreamStation 2."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue päättyneet hoitojaksot AirMini- tai DreamStation 2 -laitteesta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultez les séances terminées sur votre AirMini ou DreamStation 2."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leggi le sessioni completate sul tuo AirMini o DreamStation 2."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini または DreamStation 2 から終了したセッションを読み込めます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirMini 또는 DreamStation 2에서 완료된 세션을 불러올 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leia as sessões concluídas no seu AirMini ou DreamStation 2."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузите завершённые сеансы с AirMini или DreamStation 2."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантажуйте завершені сеанси з AirMini або DreamStation 2."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 AirMini 或 DreamStation 2 读取已完成的治疗记录。"
+          }
+        }
+      }
+    },
+    "Read completed sessions from your DreamStation 2.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочетете завършените сесии от вашия DreamStation 2."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lies abgeschlossene Sitzungen von deiner DreamStation 2 aus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read completed sessions from your DreamStation 2."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee las sesiones finalizadas de tu DreamStation 2."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue päättyneet hoitojaksot DreamStation 2 -laitteesta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultez les séances terminées sur votre DreamStation 2."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leggi le sessioni completate sul tuo DreamStation 2."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2 から終了したセッションを読み込めます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DreamStation 2에서 완료된 세션을 불러올 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leia as sessões concluídas no seu DreamStation 2."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузите завершённые сеансы с DreamStation 2."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантажуйте завершені сеанси з DreamStation 2."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 DreamStation 2 读取已完成的治疗记录。"
+          }
+        }
+      }
+    },
     "Read last 14 days": {
       "localizations": {
         "bg": {
@@ -155333,6 +155661,88 @@
         }
       }
     },
+    "Set a nightly target in History and see how often you meet it.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Задайте цел за продължителността на употреба на нощ в „История“ и вижте колко нощи сте я постигнали."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lege im Verlauf ein Ziel für die nächtliche Nutzung fest und sieh, in wie vielen Nächten du es erreicht hast."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a nightly target in History and see how often you meet it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fija un objetivo de uso por noche en Historial y comprueba cuántas noches lo alcanzaste."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aseta Historia-näkymässä yökohtainen käyttötavoite ja katso, kuinka monena yönä saavutit sen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans Historique, fixez un objectif d’utilisation par nuit et voyez combien de nuits vous l’avez atteint."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imposta un obiettivo di utilizzo notturno in Cronologia e scopri quante notti lo hai raggiunto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「履歴」で一晩の使用時間の目標を設定し、達成した日数を確認できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록에서 매일 밤의 사용 시간 목표를 설정하고 며칠이나 달성했는지 확인하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Defina uma meta de uso por noite no Histórico e veja em quantas noites você a atingiu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Задайте в разделе «История» цель по времени использования за ночь и узнайте, сколько ночей вы её достигали."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У розділі «Історія» задайте ціль щодо тривалості використання за ніч і дізнайтеся, скільки ночей ви її досягали."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“历史记录”中设置每晚的使用目标，查看有多少晚达成了目标。"
+          }
+        }
+      }
+    },
     "Set my own usage goal": {
       "localizations": {
         "bg": {
@@ -156315,6 +156725,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "股票 PDF"
+          }
+        }
+      }
+    },
+    "Share a single graph without dates, machine names or journal notes.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Споделете отделна графика без дати, имена на апарати или бележки от дневника."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teile ein einzelnes Diagramm ohne Datumsangaben, Gerätenamen oder Tagebuchnotizen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share a single graph without dates, machine names or journal notes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparte un gráfico sin fechas, nombres de equipos ni notas del diario."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jaa yksittäinen kaavio ilman päivämääriä, laitteiden nimiä tai päiväkirjamerkintöjä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partagez un graphique sans dates, noms d’appareils ni notes du journal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condividi un singolo grafico senza date, nomi dei dispositivi o note del diario."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日付、機器名、日誌のメモを含めずに、グラフを1つだけ共有できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "날짜, 기기 이름, 일지 메모를 제외하고 그래프 하나만 공유하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartilhe um único gráfico sem datas, nomes de aparelhos ou anotações do diário."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поделитесь отдельным графиком без дат, названий аппаратов и записей из дневника."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поділіться окремим графіком без дат, назв апаратів і нотаток зі щоденника."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "单独分享一张图表，不包含日期、设备名称或日记内容。"
           }
         }
       }
@@ -201558,6 +202050,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "什么是不同的?"
+          }
+        }
+      }
+    },
+    "What’s New": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Какво е новото"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was ist neu?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What’s New"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novedades"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uutta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveautés"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novità"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新機能"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새로운 기능"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novidades"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Что нового"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Що нового"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新功能"
           }
         }
       }

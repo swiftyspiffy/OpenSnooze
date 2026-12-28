@@ -88,6 +88,9 @@ struct ProtectedRoot: View {
     let preferences: Bool
     @State private var syncWindow = UUID()
     @State private var journal = JournalSession()
+    @State private var checkedForNews = false
+    @State private var announcement: WhatsNew?
+    @AppStorage("open.connections") private var openConnections = false
     @Environment(\.scenePhase) private var phase
 
     init(library: Library, settings: AppLock.Settings, report: ReportWindow? = nil, preferences: Bool = false) {
@@ -95,6 +98,12 @@ struct ProtectedRoot: View {
         self.preferences = preferences
         self.library = library
         _lock = State(initialValue: AppLock(settings: settings, authentication: DeviceOwner()))
+    }
+
+    private var deferNews: Bool {
+        openConnections || NotificationSettings.shared.pending != nil || !library.fileQueue.isEmpty ||
+        library.airSense.bedsideSession != nil || library.support.consent == .undecided ||
+        library.problem != nil || library.connection != nil || library.candidate != nil
     }
 
     var body: some View {
@@ -107,6 +116,21 @@ struct ProtectedRoot: View {
                 #if targetEnvironment(macCatalyst)
                 MacPreferences().environment(lock).recordingNotice()
                 #endif
+            } else if let announcement {
+                WhatsNewView(release: announcement) { self.announcement = nil }
+                    .recordingNotice()
+                    .onChange(of: deferNews, initial: true) {
+                        if deferNews { self.announcement = nil }
+                    }
+            } else if !checkedForNews, !StoreCapture.enabled, let release = library.whatsNew, release.isPending() {
+                // Decide before mounting Root so its sheets, import handlers and
+                // review prompt never compete with the launch announcement.
+                Color("WelcomeNight").ignoresSafeArea()
+                    .onChange(of: phase, initial: true) {
+                        guard phase == .active else { return }
+                        checkedForNews = true
+                        if !deferNews, release.claim() { announcement = release }
+                    }
             } else {
                 Root(library: library, selection: $selection)
                     #if targetEnvironment(macCatalyst)

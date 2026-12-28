@@ -67,6 +67,9 @@ struct DeveloperSettings: View {
                 Button { preview = .splash } label: {
                     Label("Show splash screen", systemImage: "moon.stars.fill")
                 }
+                if let latest = WhatsNew.announcements.first, let release = WhatsNew(version: latest.id) {
+                    WhatsNewButton(release: release, preview: true)
+                }
                 Button { preview = .metrics } label: {
                     Label("Preview sharing prompt", systemImage: "chart.bar.fill")
                 }

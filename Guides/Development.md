@@ -27,6 +27,14 @@ We wrote the Transcend Micro reader in Swift using [sjbowden’s public protocol
 
 The data layer has been exercised against a local HMS-CPAP 9.1.1 instance seeded with synthetic sessions, plus myAir account ZIPs, PDF and JSON reports and Transcend Micro captures. Direct Bluetooth reads, HealthKit, widget refresh and notification delivery need testing on a signed device.
 
+## What’s New
+
+The first announcement is for 1.1. The installed marketing version selects the card. Builds of 1.0 have no public entry. To preview the newest card without changing the version or seen state, open **Help & feedback → About OpenSnooze → Troubleshooting → What’s New** in Debug.
+
+For a feature update, prepend a patch to [WhatsNew.announcements](../Core/WhatsNew.swift) and add its localized rows to [WhatsNewView](../App/WhatsNewView.swift). Use a short version such as `1.1` for the first entry, then a full version such as `1.1.2` for a later announcement. The latest entry opens with earlier patches in the same series collapsed. Leave the list alone for fixes and rebuilds.
+
+Verify a fresh install skips the announcement and an upgrade shows it once after unlock. Check **About OpenSnooze → What’s New** to reopen it. Launching into an import, notification or Bedside session should take priority. Check the layout with large text and Reduce Motion, and keep platform-specific features on the platforms that support them.
+
 ## Translating the app
 
 The app, Watch app and widgets share [Localizable.xcstrings](../Localization/Localizable.xcstrings). The iOS app also uses [InfoPlist.xcstrings](../Localization/InfoPlist.xcstrings) for permission prompts and [AppShortcuts.xcstrings](../Localization/AppShortcuts.xcstrings) for Siri phrases.

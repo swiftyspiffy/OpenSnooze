@@ -238,6 +238,7 @@ import WidgetKit
     private(set) var undoImport: UndoImport?
     @ObservationIgnored var celebratedDays = Set<Day>()
     let support = AppSupport(details: .current)
+    let whatsNew = WhatsNew(version: AppDetails.current.version)
     struct Problem {
         let message: String
         let context: ReportContext

@@ -24,6 +24,7 @@ import UserNotifications
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         // Capture install state before the welcome screen can record a new choice.
+        library.whatsNew?.baselineNewInstall()
         _ = InstallConsent.needsReset("monitor")
         _ = InstallConsent.needsReset("home")
         let launch = DeveloperLog.shared.begin(.launch)

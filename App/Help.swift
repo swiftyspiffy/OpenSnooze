@@ -258,6 +258,9 @@ private struct AboutView: View {
                         Label("opensnooze.app", systemImage: "globe")
                     }
                     AboutFeedback()
+                    if let release = WhatsNew(version: support.details.version) {
+                        WhatsNewButton(release: release)
+                    }
                     LabeledContent("Version", value: "\(support.details.version) (\(support.details.build))")
                 }
                 Section("An independent project") {
