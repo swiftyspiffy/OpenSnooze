@@ -167,12 +167,24 @@ struct ConnectionsIntent: AppIntent {
     }
 }
 
+struct OpenBedsideModeIntent: AppIntent {
+    static let title: LocalizedStringResource = "Open Bedside Mode"
+    static let openAppWhenRun = true
+    @MainActor func perform() async throws -> some IntentResult {
+        DeveloperLog.shared.log(.shortcut, .requested)
+        NotificationSettings.shared.pending = .bedside
+        return .result()
+    }
+}
+
 struct OpenSnoozeShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: LastNightIntent(), phrases: ["Read my latest night in \(.applicationName)"],
                     shortTitle: "Latest night", systemImageName: "moon.stars.fill")
         AppShortcut(intent: ConnectionsIntent(), phrases: ["Check my \(.applicationName) connection"],
                     shortTitle: "Connection status", systemImageName: "antenna.radiowaves.left.and.right")
+        AppShortcut(intent: OpenBedsideModeIntent(), phrases: ["Open Bedside Mode in \(.applicationName)"],
+                    shortTitle: "Open Bedside Mode", systemImageName: "bed.double.fill")
     }
 }
 

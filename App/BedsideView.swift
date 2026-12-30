@@ -13,12 +13,12 @@ struct BedsidePresenter: ViewModifier {
     func body(content: Content) -> some View {
         let ready = available && phase == .active
         let session = ready ? reader.bedsideSession : nil
-        let openedAlert = ready && NotificationSettings.shared.pending == .bedside
+        let requested = ready && NotificationSettings.shared.pending == .bedside
         content
             .fullScreenCover(isPresented: $presented) { BedsideView(reader: reader) }
-            .task(id: openedAlert) {
-                // A tap is a manual visit, even after Done or before Bluetooth reconnects.
-                guard openedAlert else { return }
+            .task(id: requested) {
+                // Alerts and shortcuts can reopen Bedside after Done or before Bluetooth reconnects.
+                guard requested else { return }
                 while !presented && !canPresent {
                     do { try await Task.sleep(for: .milliseconds(250)) } catch { return }
                 }

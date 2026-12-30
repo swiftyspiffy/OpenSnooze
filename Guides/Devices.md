@@ -76,7 +76,7 @@ On iOS 27.1 and later, open the phone like a book for side-by-side pages or set 
 - On the Watch, turn on **Show on watch face**, then add OpenSnooze to a compatible face. The complication shows the reporting date and duration. A return arrow marks older reports, an asterisk marks a partial report and ≈ marks an estimate. Changes can take until the next refresh.
 - Use **Morning check-in** on the latest complete report to rate your rest from 1 to 5. The paired iPhone must be reachable. A success message means the rating was saved in the phone’s local sleep journal. If delivery fails, open OpenSnooze on the phone and retry. You can change or remove the rating in the journal.
 - **Nightly score** keeps its existing three fields. **Detailed widgets** enables Therapy time, AHI, Leak, Mask on/off, My week, Two weeks and Night at a glance. The detailed widgets and Watch receive date, duration, score, AHI, leak type and value, partial status and mask count. Device names, credentials, event timelines and HealthKit samples are excluded. Lock Screen support depends on the widget size.
-- **Shortcuts** enables an authenticated summary or a single measurement from the latest night. The connection shortcut opens the status screen. Missing values never become zeros.
+- **Shortcuts** enables an authenticated summary or a single measurement from the latest night. Missing values never become zeros. **Open connection status** and [**Open Bedside Mode**](Nights.md#bedside-mode) work even when sharing is off.
 - **Live Activity** shows tracked AirSense therapy time. It pauses during short breaks and resumes from the same time. The app must be active to start it. Session end and connection loss dismiss it. The system may end it earlier.
 
 ## Appearance

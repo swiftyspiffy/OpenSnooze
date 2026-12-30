@@ -75,6 +75,8 @@ Tap **Share graph** in the History chart or beside a signal in **Explore graphs*
 
 <img src="Images/bedside.png" width="384" alt="A dim clock showing 10:30 with Keep screen on switched on.">
 
+To go straight to the clock, say “Siri, open Bedside Mode in OpenSnooze” or choose **Open Bedside Mode** in Shortcuts. Unlock OpenSnooze if prompted. You can open the clock before therapy starts. The shortcut doesn’t start the machine.
+
 1. [Connect your AirSense 11](Machines.md#airsense-11-pairing) and turn on **Keep connected**. Bedside opens when the machine confirms therapy and OpenSnooze is active and unlocked. If you set a delay under **Confirm start after**, Bedside waits for confirmation.
 2. Tap **Done** to leave Bedside for this session. To disable automatic opening, go to **Settings → Customize Bedside → Style**, turn off **Open Bedside when therapy starts** and tap **Save**. Tapping a **Session started** notification opens Bedside even with that setting off. Unlock the app first if prompted. You can also open it from **Night → … → Bedside mode** or **Settings → Connection & activity → Bedside mode**.
 3. Swipe up to brighten Bedside or down to dim it. The sun button switches between dim and full brightness. The app remembers the level without changing your phone’s brightness.
