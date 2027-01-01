@@ -31,11 +31,9 @@ Se necesitan resúmenes de las sesiones. Los detalles son opcionales. Un registr
 
 ### ResMed AirMini
 
-Las muestras de fuga de un minuto por Bluetooth se convierten de L/s a L/min. Compara la misma noche con el informe original. Los archivos JSON sin unidades se siguen interpretando en L/min.
-
 [Importar registro de uso](Guides/Machines.md#experimental-usage-log) El archivo puede contener números de serie y se lee en el dispositivo. Admite hasta 30 fechas. Solo se ha probado con datos simulados.
 
-[Importar una captura de pantalla del panel de control en inglés](Guides/Machines.md#airmini), introduzca los valores manualmente o utilice un archivo JSON de airmini-sync. En el iPhone y el iPad puede probar la lectura del AirMini por Bluetooth después de la terapia si iOS permite el acceso. No hay datos en directo.
+[Importar una captura de pantalla del panel de control en inglés](Guides/Machines.md#airmini), introduzca los valores manualmente o utilice un archivo JSON de airmini-sync. OpenSnooze no se conecta directamente al AirMini a través de Bluetooth ni recibe actualizaciones en tiempo real de este dispositivo.
 
 ### HMS-CPAP y CpapDash
 

@@ -18,7 +18,7 @@ OpenSnoozeには、AirSense 11およびTranscend Microに対応した独自のSw
 
 - [AirMini 製品の詳細については、ResMed のウェブサイトをご覧ください](https://www.resmed.com/en-us/health-professionals/products/cpap/machines/airmini/) または [AirMiniアプリのiPhone用ガイド（PDF）を開きます](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/ios/1/2281191_airmini_patient-ehelp-ios_row_eng1.pdf)。
 - ResMedのAirMiniアプリと同期し、そのダッシュボードを開いて、日付を選択します。OpenSnoozeでは、<strong>設定 → 機器 → AirMini</strong>を選択してください。保存する前に、日付と認識されたすべての測定値を確認してください。
-- この分散アプリは、[ダッシュボードの画像、手動入力、および対応ファイル形式](Machines.md#airmini)に対応しています。 iPhoneとiPadでは、iOSがアクセスを許可した場合、治療後にAirMiniからBluetoothで記録を読み込む試験機能を利用できます。リアルタイムのデータには対応していません。
+- この分散アプリは、[ダッシュボードの画像、手動入力、および対応ファイル形式](Machines.md#airmini)に対応しています。ただし、AirMiniのBluetoothリーダーは直接接続できません。
 
 ## Philips DreamStation 2
 

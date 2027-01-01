@@ -3,7 +3,7 @@ import PhotosUI
 import UniformTypeIdentifiers
 
 struct AirMiniButton: View {
-    #if targetEnvironment(macCatalyst)
+    #if !AIRMINI_ACCESSORY
     static let icon = "text.viewfinder"
     #else
     static let icon = "antenna.radiowaves.left.and.right"
@@ -54,16 +54,16 @@ struct AirMiniView: View {
             if checking {
                 review
             } else {
-                #if !targetEnvironment(macCatalyst)
+                #if AIRMINI_ACCESSORY
                 Section {
                     NavigationLink {
                         AirMiniBluetoothView(zone: zone, received: received)
                     } label: {
-                        Label("Read over Bluetooth", systemImage: "antenna.radiowaves.left.and.right")
+                        Label(String(localized: "Read over Bluetooth", table: "AirMini"), systemImage: "antenna.radiowaves.left.and.right")
                     }
                     .disabled(batch > 0)
                 } footer: {
-                    Text("Experimental. Read up to 30 days if iOS allows access to your AirMini. You can still use screenshots below.")
+                    Text("Experimental. Read up to 30 days if iOS allows access to your AirMini. You can still use screenshots below.", tableName: "AirMini")
                 }
                 #endif
                 Section {
@@ -82,7 +82,7 @@ struct AirMiniView: View {
                         Button("Enter the numbers myself") { checking = true; problem = nil }
                     }
                 } footer: {
-                    Text("English screenshots are read on this device. OpenSnooze doesn’t keep the picture or change your pairing. For an airmini-sync JSON export, use Import from Files.")
+                    Text("OpenSnooze reads English screenshots on this device without saving the images. For airmini-sync JSON, use Import from Files.")
                 }
                 if batch == 0 {
                     Section {
@@ -92,12 +92,12 @@ struct AirMiniView: View {
                         Text("Experimental. Choose a saved AirMini feedback text file. Review dates and hours before saving. Existing AirMini dates are skipped.")
                     }
                 }
-                #if DEBUG
+                #if AIRMINI_ACCESSORY
                 Section {
                     NavigationLink {
                         AirMiniBluetoothCheck()
                     } label: {
-                        Label("Check Bluetooth compatibility", systemImage: "antenna.radiowaves.left.and.right")
+                        Label(String(localized: "Check Bluetooth compatibility", table: "AirMini"), systemImage: "antenna.radiowaves.left.and.right")
                     }
                 }
                 #endif

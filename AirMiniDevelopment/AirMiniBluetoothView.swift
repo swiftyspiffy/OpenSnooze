@@ -1,4 +1,4 @@
-#if !targetEnvironment(macCatalyst)
+#if AIRMINI_ACCESSORY
 import SwiftUI
 import ExternalAccessory
 
@@ -21,12 +21,12 @@ struct AirMiniBluetoothView: View {
                     Label(selected.name, systemImage: "checkmark.circle")
                     if reader.paired {
                         SetupAction(title: String(localized: "Read"), icon: "arrow.down.circle") { reader.start(zone: zone) }
-                        Button("Check machine status") { reader.start(zone: zone, checkOnly: true) }
+                        Button(String(localized: "Check machine status", table: "AirMini")) { reader.start(zone: zone, checkOnly: true) }
                         Text("Optional. Reads the version and settings to show the current state. Nothing is saved.")
                             .font(.footnote).foregroundStyle(Color.detailText)
                         Button("Forget pairing", role: .destructive) { forget = true }
                     } else {
-                        Text("Enter the four digits printed on the back of your AirMini.")
+                        Text("Enter the four digits printed on the back of your AirMini.", tableName: "AirMini")
                         SecureField("4-digit code", text: $reader.pin)
                             .keyboardType(.numberPad).font(.title2.monospacedDigit())
                             .onChange(of: reader.pin) { _, text in
@@ -40,7 +40,7 @@ struct AirMiniBluetoothView: View {
                 }
             } else if !reader.devices.isEmpty {
                 Section("Choose a machine") {
-                    Text("Choose your AirMini. Other ResMed machines can appear here too.")
+                    Text("Choose your AirMini. Other ResMed machines can appear here too.", tableName: "AirMini")
                     ForEach(reader.devices, id: \.connectionID) { accessory in
                         Button(accessory.name) { reader.choose(accessory) }
                     }
@@ -48,7 +48,7 @@ struct AirMiniBluetoothView: View {
                 }
             } else {
                 if let details = reader.details {
-                    Section("Check machine status") {
+                    Section(String(localized: "Check machine status", table: "AirMini")) {
                         LabeledContent("Status", value: details.state?.title ?? String(localized: "Unavailable"))
                         LabeledContent("Version", value: details.version ?? String(localized: "Unavailable"))
                     }
@@ -57,13 +57,13 @@ struct AirMiniBluetoothView: View {
                     ConnectionGuide(machine: .airMini, start: reader.find)
                 } else {
                     Section {
-                        Text("After your session, close the AirMini app. Keep the machine plugged in and nearby.")
-                        Text("Press the Bluetooth button on your AirMini. When the light flashes blue, tap Find my AirMini.")
+                        Text("After your session, close the AirMini app. Keep the machine plugged in and nearby.", tableName: "AirMini")
+                        Text("Press the Bluetooth button on your AirMini. When the light flashes blue, tap Find my AirMini.", tableName: "AirMini")
                         if let problem = reader.problem {
                             Text(problem)
                             ReportButton(screen: .airMini, issue: reader.issue ?? .bluetooth)
                         }
-                        SetupAction(title: String(localized: "Find my AirMini"), icon: "magnifyingglass", perform: reader.find)
+                        SetupAction(title: String(localized: "Find my AirMini", table: "AirMini"), icon: "magnifyingglass", perform: reader.find)
                     } footer: {
                         Text("Pair only if you recognize your machine.")
                     }
@@ -72,13 +72,13 @@ struct AirMiniBluetoothView: View {
                     NavigationLink {
                         AirMiniBluetoothCheck()
                     } label: {
-                        Label("Check Bluetooth compatibility", systemImage: "antenna.radiowaves.left.and.right")
+                        Label(String(localized: "Check Bluetooth compatibility", table: "AirMini"), systemImage: "antenna.radiowaves.left.and.right")
                     }
                 }
             }
         }
         .fitVerticalScroll()
-        .navigationTitle("AirMini · Bluetooth")
+        .navigationTitle(Text("AirMini · Bluetooth", tableName: "AirMini"))
         .helpTools(.airMini, issue: reader.issue)
         .onChange(of: reader.report) { if let report = reader.report { received(report) } }
         .onChange(of: scene) { if scene == .background { reader.stop() } }

@@ -18,7 +18,7 @@ OpenSnooze разполага със свои собствени Swift чете�
 
 - [Вижте информация за устройството AirMini на уебсайта на ResMed](https://www.resmed.com/en-us/health-professionals/products/cpap/machines/airmini/) или [Отворете ръководството за приложението AirMini за iPhone (PDF)](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/ios/1/2281191_airmini_patient-ehelp-ios_row_eng1.pdf).
 - Синхронизирайте се с приложението AirMini на ResMed, отворете неговия начален екран (Dashboard) и изберете деня. В OpenSnooze изберете **Настройки → Апарати → AirMini**. Проверете датата и всички разпознати стойности, преди да запазите.
-- Приложението поддържа [Снимки на началния екран, ръчно въвеждане на данни и съвместими файлове](Machines.md#airmini). На iPhone и iPad можете да изпробвате четене от AirMini чрез Bluetooth след терапията, ако iOS разреши достъп. Няма данни на живо.
+- Приложението поддържа [Снимки на началния екран, ръчно въвеждане на данни и съвместими файлове](Machines.md#airmini). Директният Bluetooth четец за AirMini не е включен.
 
 ## Philips DreamStation 2
 

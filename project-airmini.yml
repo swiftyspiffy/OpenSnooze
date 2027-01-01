@@ -1,0 +1,29 @@
+# Opt-in iPhone/iPad hardware checks only. Use project.yml for distribution.
+include: [project.yml]
+name: OpenSnoozeAirMini
+packages:
+  AirMiniKit:
+    url: https://github.com/psychoticbeef/AirMiniKit.git
+    exactVersion: 0.1.0
+targets:
+  OpenSnooze:
+    sources: [AirMiniDevelopment, Core/AirMiniGATT.swift]
+    dependencies:
+      - package: AirMiniKit
+        destinationFilters: [iOS]
+    settings:
+      configs:
+        Debug:
+          "SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphone*]": "$(inherited) DEBUG AIRMINI_ACCESSORY"
+          "INFOPLIST_FILE[sdk=iphone*]": "$(DERIVED_FILE_DIR)/AirMini-Info.plist"
+    preBuildScripts:
+      - name: Prepare local AirMini hardware test
+        inputFiles: ["$(SRCROOT)/App/Info.plist"]
+        outputFiles: ["$(DERIVED_FILE_DIR)/AirMini-Info.plist"]
+        script: |
+          set -eu
+          if [ "$CONFIGURATION" != Debug ] || [ "$ACTION" = install ]; then
+            echo "error: Use OpenSnooze.xcodeproj for distribution."
+            exit 1
+          fi
+          /usr/bin/plutil -insert UISupportedExternalAccessoryProtocols -json '["com.resmed.rpc"]' -o "$SCRIPT_OUTPUT_FILE_0" "$SCRIPT_INPUT_FILE_0"

@@ -75,12 +75,6 @@ Les résumés de séance sont indispensables. Les détails sont facultatifs. Un 
 
 ## AirMini
 
-**Lire via Bluetooth** Après le traitement, fermez l’app AirMini et choisissez votre appareil. Si la lecture est interrompue, reconnectez-vous et réessayez. Les nuits enregistrées sont conservées.
-
-Les mesures de fuite par minute reçues par Bluetooth sont converties de L/s en L/min. Comparez la même nuit au rapport d’origine. Les fichiers JSON sans unité indiquée restent interprétés en L/min.
-
-**Vérifier l’état de l’appareil** Facultatif. La version et les réglages sont lus pour afficher l’état actuel. Rien n’est enregistré.
-
 Dans l'application AirMini de ResMed, laissez la machine se synchroniser, puis sélectionnez une date sur l'écran [Tableau de bord](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=13). Prenez une capture d'écran montrant la date, le score et les quatre lignes de scores. Dans OpenSnooze, choisissez la capture d'écran et vérifiez chaque champ avant de l'enregistrer. Apple Vision lit les captures d'écran en anglais localement. OpenSnooze conserve uniquement les valeurs que vous approuvez. Vous pouvez saisir les chiffres vous-même pour les autres langues. Si la date ne comporte pas l'année, OpenSnooze suggère une date uniquement si le jour de la semaine, le mois et le jour correspondent à une nuit des 30 derniers jours.
 
 Enregistrer ajoute ou met à jour une date dans le rapport actuel du tableau de bord AirMini. Les autres appareils restent dans **Réglages → Appareils**. Un score d'étanchéité du masque n'est jamais considéré comme un taux de fuite mesuré.

@@ -50,7 +50,7 @@ A dagger (†) marks experimental features. Check your first import against the 
 | --- | --- | --- |
 | [ResMed AirSense 10](Guides/Machines.md#airsense-10-and-11-sd-cards) | SD card† (DATALOG folder or ZIP) | Airflow, pressure, leak and events. No Bluetooth pairing. |
 | [ResMed AirSense 11](Guides/Machines.md#airsense-11-pairing) | Bluetooth or [SD card†](Guides/Machines.md#airsense-10-and-11-sd-cards) | Summaries, live readings and automatic saves over Bluetooth. Breath-by-breath airflow from SD. |
-| [ResMed AirMini](Guides/Machines.md#airmini) | Bluetooth† on iPhone and iPad, screenshots, JSON, text logs† or manual entry | Up to 30 days of completed sessions over Bluetooth. Dashboard scores from screenshots or manual entry. |
+| [ResMed AirMini](Guides/Machines.md#airmini) | Dashboard screenshots, manual entry, JSON or text logs† | Review scores and usage from the AirMini app. Import detailed sessions from compatible JSON files. |
 | [Transcend Micro](Guides/Machines.md#automatic-micro-sync) | Bluetooth or a JSON capture | Completed sessions, events and total leak. Optional automatic sync† after therapy. |
 | [Philips DreamStation 2](Guides/Machines.md#dreamstation-2) | Bluetooth† | Completed sessions and available event details. |
 | [React Health Luna TravelPAP (LT2000)](Guides/Machines.md#luna-travelpap) | Bluetooth† | Daily reports and LightTrip scores for a night or a date range. |
@@ -96,6 +96,6 @@ Find illustrated walkthroughs, troubleshooting tips and instructions for buildin
 
 ## ⚖️ License
 
-OpenSnooze’s original code is available under the [MIT License](LICENSE). Third-party code and fonts retain their own terms. See the notices for [AirSense and BigInt](App/AirSenseNotices.txt), [MQTT and Promise](App/MQTTNotices.txt), [Manrope](App/ManropeLicense.txt) [AirMiniKit and libairmini](App/AirMiniNotices.txt) and [DreamStation 2](App/DreamStationNotices.txt).
+OpenSnooze’s original code is available under the [MIT License](LICENSE). Third-party code and fonts retain their own terms. See the notices for [AirSense and BigInt](App/AirSenseNotices.txt), [MQTT and Promise](App/MQTTNotices.txt), [Manrope](App/ManropeLicense.txt) and [DreamStation 2](App/DreamStationNotices.txt). The optional development project also includes [AirMiniKit and libairmini](AirMiniDevelopment/AirMiniNotices.txt).
 
 The license grants no rights to trademarks, service logos, the developer’s photograph, or Apple’s symbols and device artwork.

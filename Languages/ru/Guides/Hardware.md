@@ -18,7 +18,7 @@
 
 - [Ознакомьтесь с информацией об устройстве AirMini на веб-сайте компании ResMed](https://www.resmed.com/en-us/health-professionals/products/cpap/machines/airmini/) или [Откройте руководство пользователя приложения AirMini для iPhone (в формате PDF)](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/ios/1/2281191_airmini_patient-ehelp-ios_row_eng1.pdf).
 - Синхронизируйтесь с приложением AirMini компании ResMed, откройте его главную панель и выберите дату. В программе OpenSnooze выберите **Настройки → Аппараты → AirMini**. Проверьте дату и все распознанные значения перед сохранением.
-- Данное распределенное приложение поддерживает [Изображения главного экрана, ручной ввод данных и поддерживаемые типы файлов](Machines.md#airmini). На iPhone и iPad можно попробовать считать данные AirMini по Bluetooth после сеанса, если iOS разрешит доступ. Данные в реальном времени недоступны.
+- Данное распределенное приложение поддерживает [Изображения главного экрана, ручной ввод данных и поддерживаемые типы файлов](Machines.md#airmini). Прямое подключение Bluetooth-адаптера AirMini не поддерживается.
 
 ## Philips DreamStation 2
 

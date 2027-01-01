@@ -148,13 +148,8 @@ struct WhatsNewView: View {
             card("sparkles", .periwinkle, "Guided setup",
                  "Get step-by-step help with your CPAP, files, SD card, CpapDash or HMS-CPAP. You can also request support for another source.")
         case .bluetooth:
-            #if targetEnvironment(macCatalyst)
             card("antenna.radiowaves.left.and.right", .seafoam, "Experimental Bluetooth",
                  "Read nightly usage from DreamStation 2, Luna TravelPAP or prisma plus/max.")
-            #else
-            card("antenna.radiowaves.left.and.right", .seafoam, "Experimental Bluetooth",
-                 "Read nightly usage from AirMini, DreamStation 2, Luna TravelPAP or prisma plus/max.")
-            #endif
         case .weeklyGoal:
             card("target", Color(bedside: 0xFFCC83), "Weekly goal",
                  "Set a nightly target in History and see how often you meet it.")
@@ -176,9 +171,6 @@ struct WhatsNewView: View {
         case .dreamStation:
             card("antenna.radiowaves.left.and.right", .seafoam, "DreamStation 2",
                  "Follow illustrated pairing steps, review mask time and events, or reread all sessions. Saved details survive a summary-only update.")
-        case .airMiniStatus:
-            card("dot.radiowaves.left.and.right", Color(bedside: 0xADB6FF), "AirMini · Bluetooth",
-                 "On iPhone and iPad, check a paired AirMini’s status or read up to 30 days. Leak uses L/min. Interrupted reads leave saved nights intact.")
         case .airMini:
             card("photo.stack", Color(bedside: 0xFFCC83), "AirMini · Dashboard",
                  "Review up to 30 screenshots or try importing a usage log. Skip duplicates, correct a saved night and sync the correction.")

@@ -1,4 +1,4 @@
-#if !targetEnvironment(macCatalyst)
+#if AIRMINI_ACCESSORY
 import Foundation
 import Observation
 import ExternalAccessory
@@ -32,7 +32,7 @@ import AirMiniKit
         ActivityHistory.shared.log(.mini, .scanning)
         _ = discovery()
         guard devices.isEmpty else { return }
-        progress = String(localized: "Choose your AirMini in the Bluetooth list.")
+        progress = String(localized: "Choose your AirMini in the Bluetooth list.", table: "AirMini")
         let id = generation
         EAAccessoryManager.shared().showBluetoothAccessoryPicker(withNameFilter: nil) { [weak self] error in
             let picked = error == nil
@@ -80,7 +80,7 @@ import AirMiniKit
     }
 
     private static var openFailure: String {
-        String(localized: "iOS couldn’t open both AirMini streams. Close the AirMini app and try again.")
+        String(localized: "iOS couldn’t open both AirMini streams. Close the AirMini app and try again.", table: "AirMini")
     }
 
     func start(zone: TimeZone, checkOnly: Bool = false) {
@@ -143,8 +143,8 @@ import AirMiniKit
             guard let self, self.generation == id else { return }
             guard case .success(let value) = response else {
                 self.stop(reconnecting
-                    ? String(localized: "The saved pairing was rejected. Select your AirMini again, forget the pairing and pair again.")
-                    : String(localized: "Check the four digits on the back of your AirMini and try again."),
+                    ? String(localized: "The saved pairing was rejected. Select your AirMini again, forget the pairing and pair again.", table: "AirMini")
+                    : String(localized: "Check the four digits on the back of your AirMini and try again.", table: "AirMini"),
                     issue: reconnecting ? .savedPairing : .code)
                 return
             }

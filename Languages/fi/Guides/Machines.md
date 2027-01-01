@@ -75,12 +75,6 @@ Hoitojaksojen yhteenvedot ovat pakollisia. Lisätiedot ovat valinnaisia. Lukemin
 
 ## AirMini
 
-**Lue Bluetoothin kautta** Sulje AirMini-appi hoidon jälkeen ja valitse laitteesi. Jos luku keskeytyy, yhdistä ja yritä uudelleen. Tallennetut yöt säilyvät.
-
-Bluetoothin kautta saadut minuutin välein mitatut vuotoarvot muunnetaan yksiköstä L/s yksikköön L/min. Vertaa saman yön tietoja alkuperäiseen raporttiin. JSON-tiedostoille ilman yksikköä oletetaan edelleen L/min.
-
-**Tarkista laitteen tila** Valinnainen. Versio ja asetukset luetaan nykyisen tilan näyttämiseksi. Mitään ei tallenneta.
-
 ResMedin AirMini-sovelluksessa, anna laitteen synkronoitua, ja valitse sitten päivämäärä kohdasta [Etusivu](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=13). Ota näyttökuva, joka näyttää päivämäärän, tuloksen ja neljä tulosriviä. Avaa OpenSnooze-sovellus, valitse näyttökuva ja tarkista kaikki kentät ennen tallentamista. Apple Vision lukee englanninkieliset näyttökuvat paikallisesti. OpenSnooze säilyttää vain ne arvot, jotka hyväksyt. Voit syöttää numerot itse muille kielille. Jos päivämäärässä ei ole vuotta, OpenSnooze ehdottaa päivämäärää vain, jos sen viikonpäivä, kuukausi ja päivämäärä vastaavat jotakin yötä viimeisten 30 päivän aikana.
 
 Tallenna-toiminto lisää tai päivittää yhden päivämäärän nykyisessä AirMini-laitteen kojelautaraportissa. Muut laitteet pysyvät **Asetukset → Laitteet**-tilassa. Maskin tiiveysarvoa ei koskaan tulkita mitattuksi vuotoprosentiksi.

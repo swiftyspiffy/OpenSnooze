@@ -23,7 +23,7 @@ import Testing
     #expect(patch.features.count == 4)
     #expect(patch.features.contains(.setup) && patch.features.contains(.bluetooth))
     let machines = try #require(patch.topics.first { $0.id == .machines })
-    #expect(Set(machines.features).isSuperset(of: [.card, .prisma, .luna, .travelPAP, .dreamStation, .airMiniStatus, .microSync]))
+    #expect(Set(machines.features).isSuperset(of: [.card, .prisma, .luna, .travelPAP, .dreamStation, .airMini, .microSync]))
     #expect(changes.contains(.watch))
     let published = WhatsNew.announcements.flatMap { $0.features + $0.topics.flatMap(\.features) }
     #expect(Set(published) == Set(WhatsNew.Feature.allCases))

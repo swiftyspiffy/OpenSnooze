@@ -1,4 +1,4 @@
-#if DEBUG || !targetEnvironment(macCatalyst)
+#if AIRMINI_ACCESSORY
 import CoreBluetooth
 import SwiftUI
 
@@ -40,7 +40,7 @@ import SwiftUI
                 stopSearch()
                 phase = .choosing
             } else if phase == .searching {
-                reset(String(localized: "No matching machine appeared. Check that Bluetooth is on and the AirMini light is flashing blue. If it already shows as connected in Settings, leave it connected and try again."))
+                reset(String(localized: "No matching machine appeared. Check that Bluetooth is on and the AirMini light is flashing blue. If it already shows as connected in Settings, leave it connected and try again.", table: "AirMini"))
             } else if phase == .checking {
                 if !pending.isEmpty { finish() }
                 else { reset(String(localized: "Your machine didn’t respond in time. Move closer and try again.")) }
@@ -139,7 +139,7 @@ import SwiftUI
 
     func centralManager(_ manager: CBCentralManager, didFailToConnect peripheral: CBPeripheral, error: Error?) {
         guard manager === central, selected === peripheral else { return }
-        reset(String(localized: "Couldn’t connect. Wait until your session ends, close the AirMini app, and try again."))
+        reset(String(localized: "Couldn’t connect. Wait until your session ends, close the AirMini app, and try again.", table: "AirMini"))
     }
 
     func centralManager(_ manager: CBCentralManager, didDisconnectPeripheral peripheral: CBPeripheral, error: Error?) {
@@ -186,16 +186,16 @@ struct AirMiniBluetoothCheck: View {
             switch discovery.phase {
             case .idle:
                 Section {
-                    Label("Check your AirMini", systemImage: "antenna.radiowaves.left.and.right")
+                    Label(String(localized: "Check your AirMini", table: "AirMini"), systemImage: "antenna.radiowaves.left.and.right")
                         .font(.title2.bold()).accessibilityAddTraits(.isHeader)
                     Text("This optional check looks for a way to read nights directly. It won’t import nights or change settings.")
-                    Text("After your session, keep your AirMini plugged in and nearby. If it’s already connected in Bluetooth settings, leave it connected.")
+                    Text("After your session, keep your AirMini plugged in and nearby. If it’s already connected in Bluetooth settings, leave it connected.", tableName: "AirMini")
                     Text("Otherwise, press the **Bluetooth button** on the machine. Look for a flashing blue light.")
                     if let problem = discovery.problem {
                         Text(problem)
                         ReportButton(screen: .airMini, issue: .bluetooth)
                     }
-                    SetupAction(title: String(localized: "Find my AirMini"), icon: "magnifyingglass", perform: discovery.search)
+                    SetupAction(title: String(localized: "Find my AirMini", table: "AirMini"), icon: "magnifyingglass", perform: discovery.search)
                 } footer: {
                     Text("You don’t need to forget your existing pairing. If asked to pair, tap Cancel.")
                 }
@@ -204,11 +204,11 @@ struct AirMiniBluetoothCheck: View {
                     if discovery.phase != .choosing {
                         HStack(spacing: 12) {
                             ProgressView()
-                            Text(discovery.phase == .checking ? String(localized: "Checking Bluetooth services…") : String(localized: "Looking for your AirMini…"))
+                            Text(discovery.phase == .checking ? String(localized: "Checking Bluetooth services…", table: "AirMini") : String(localized: "Looking for your AirMini…", table: "AirMini"))
                         }
                     }
                     if !discovery.candidates.isEmpty {
-                        Text("Choose your AirMini. Other ResMed machines can appear here too.")
+                        Text("Choose your AirMini. Other ResMed machines can appear here too.", tableName: "AirMini")
                         ForEach(discovery.candidates) { item in
                             Button { choice = item } label: {
                                 Label(item.label, systemImage: "magnifyingglass").font(.headline).frame(minHeight: 44)
@@ -242,15 +242,15 @@ struct AirMiniBluetoothCheck: View {
             }
         }
         .fitVerticalScroll()
-        .navigationTitle("Bluetooth check").navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(String(localized: "Bluetooth check", table: "AirMini")).navigationBarTitleDisplayMode(.inline)
         .helpTools(.airMini, issue: discovery.problem == nil ? nil : .bluetooth)
-        .alert("Is this your AirMini?", isPresented: Binding(
+        .alert(Text("Is this your AirMini?", tableName: "AirMini"), isPresented: Binding(
             get: { choice != nil }, set: { if !$0 { choice = nil } }
         ), presenting: choice) { item in
-            Button("Check this machine") { discovery.inspect(item.id) }
+            Button(String(localized: "Check this machine", table: "AirMini")) { discovery.inspect(item.id) }
             Button("Cancel", role: .cancel) {}
         } message: { item in
-            Text("\(item.label)\n\nMatch any digits to the end of the serial number on your AirMini. If you’re unsure, tap Cancel.")
+            Text("\(item.label)\n\nMatch any digits to the end of the serial number on your AirMini. If you’re unsure, tap Cancel.", tableName: "AirMini")
         }
         .onDisappear { discovery.reset() }
         .onChange(of: scene) {

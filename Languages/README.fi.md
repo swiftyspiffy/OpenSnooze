@@ -62,4 +62,4 @@ Avaa sovelluksessa **Asetukset → Oppaat** ja seuraa ohjeita vaihe vaiheelta. T
 
 OpenSnoozen alkuperäistä lähdekoodia koskee [MIT-lisenssi](../LICENSE). Kolmansien osapuolten kirjastoilla ja fonteilla on omat käyttöehtonsa. Lisenssi ei anna oikeuksia tavaramerkkeihin, logoihin, kehittäjän valokuvaan tai Applen symboleihin ja laitekuviin.
 
-[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../App/AirMiniNotices.txt) · [DreamStation 2](../App/DreamStationNotices.txt)
+[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../AirMiniDevelopment/AirMiniNotices.txt) · [DreamStation 2](../App/DreamStationNotices.txt)

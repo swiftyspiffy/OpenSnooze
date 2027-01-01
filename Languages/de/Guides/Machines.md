@@ -75,12 +75,6 @@ Sitzungsübersichten sind erforderlich, Details sind optional. Bei einem nicht u
 
 ## AirMini
 
-**Über Bluetooth auslesen** Schließe nach der Therapie die AirMini-App und wähle dein Gerät. Bei einem Abbruch erneut verbinden und auslesen. Gespeicherte Nächte bleiben erhalten.
-
-Die minütlichen Leckagewerte über Bluetooth werden von L/s in L/min umgerechnet. Vergleiche dieselbe Nacht mit dem Originalbericht. Für JSON-Dateien ohne Einheitenangabe wird weiterhin L/min angenommen.
-
-**Gerätestatus prüfen** Optional. Liest Version und Einstellungen aus, um den aktuellen Status anzuzeigen. Es wird nichts gespeichert.
-
 In der AirMini-App von ResMed können Sie die Synchronisierung mit dem Gerät starten und dann ein Datum im Bereich [Übersichtsseite](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=13) auswählen. Machen Sie einen Screenshot, der das Datum, den Wert und die vier Wertzeilen zeigt. In OpenSnooze wählen Sie den Screenshot aus und überprüfen Sie alle Felder, bevor Sie ihn speichern. Apple Vision liest englische Screenshots lokal. OpenSnooze speichert nur die Werte, die Sie bestätigen. Sie können die Zahlen für andere Sprachen selbst eingeben. Wenn das Datum keine Jahresangabe enthält, schlägt OpenSnooze ein Datum nur dann vor, wenn der Wochentag, der Monat und der Tag mit einem Tag in den letzten 30 Tagen übereinstimmen.
 
 Das Speichern fügt einen Datensatz hinzu oder aktualisiert einen Eintrag im aktuellen AirMini-Dashboard-Bericht. Andere Geräte bleiben in **Einstellungen → Geräte**. Ein Wert für die Maskendichtigkeit wird niemals als gemessene Leckrate interpretiert.

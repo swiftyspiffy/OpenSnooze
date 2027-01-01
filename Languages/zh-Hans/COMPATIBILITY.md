@@ -31,11 +31,9 @@ AirSense 11 的摘要信息包括使用情况、面罩更换间隔、压力、�
 
 ### ResMed AirMini
 
-通过蓝牙收到的每分钟漏气采样值会从 L/s 转换为 L/min。请与同一晚的原始报告核对。未标明单位的 JSON 文件仍按 L/min 处理。
-
 [导入使用日志](Guides/Machines.md#experimental-usage-log) 文件可能含有序列号。最多可在本机读取 30 个日期的记录。目前仅使用模拟数据进行过测试。
 
-[导入英文仪表盘截图](Guides/Machines.md#airmini)，您可以手动输入数值，也可以使用 airmini-sync 的 JSON 文件。 如果 iOS 允许访问，您可以在治疗结束后，在 iPhone 和 iPad 上试用通过蓝牙读取 AirMini 记录的功能。不支持实时数据。
+[导入英文仪表盘截图](Guides/Machines.md#airmini)，您可以手动输入数值，也可以使用 airmini-sync 的 JSON 文件。OpenSnooze 应用程序不会直接通过蓝牙连接到 AirMini，也不会从 AirMini 接收实时更新。
 
 ### HMS-CPAP 和 CpapDash
 

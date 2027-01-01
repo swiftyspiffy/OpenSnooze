@@ -41,7 +41,7 @@ struct EquipmentView: View {
             }
             Section {
                 AirSenseButton(library: library)
-                #if !targetEnvironment(macCatalyst)
+                #if AIRMINI_ACCESSORY
                 AirMiniButton(library: library)
                 #endif
                 DreamStationButton(library: library)
@@ -50,7 +50,7 @@ struct EquipmentView: View {
                 MicroButton(library: library)
             } header: { Text("Bluetooth") }
         } trailing: {
-            #if targetEnvironment(macCatalyst)
+            #if !AIRMINI_ACCESSORY
             Section("Import nights") { AirMiniButton(library: library) }
             #endif
             if !archive.isSample {

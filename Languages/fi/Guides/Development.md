@@ -51,7 +51,7 @@ Valinnainen kehitystyökalu listaa käännöksiä vaativat käyttöliittymän te
 
 ## AirMinin Bluetooth-yhteensopivuuden tarkistaminen
 
-Jos yhteys AirMiniin epäonnistuu, valitse Tarkista yhteensopivuus Bluetooth. Tarkistus ei tuo tietoja.
+Vain debug-versiossa: valitse **Asetukset → Laitteet → AirMini → Tarkista yhteensopivuus Bluetooth**. App Store -versiossa on saatavilla kuvakaappauksia, käyttöohjeita ja tiedostojen tuontitoiminto. Tämä valinnainen toiminto käyttää Core Bluetooth -teknologiaa. Se ei voi tuoda yökohtaisia tietoja.
 
 1. Hoitojakson jälkeen, jätä AirMini-laite päälle. Pidä olemassa oleva Bluetooth-yhteys aktiivisena Asetuksista. Muussa tapauksessa paina AirMini-laitteen Bluetooth-painiketta ja etsi vilkkuva sininen valo.
 2. Napauta **Etsi AirMini**. Valitse vain laite, jonka tunnistat. Jos laitteen nimessä on kuusi numeroa, vertaa niitä sarjanumeron loppuosaan. Muita ResMed-laitteita saattaa näkyä. Peruuta kaikki odottamattomat parituspyynnöt.
@@ -61,13 +61,13 @@ Jos yhteys AirMiniin epäonnistuu, valitse Tarkista yhteensopivuus Bluetooth. Ta
 
 Tarkistus etsii lähellä olevia mainoksia ja järjestelmäyhteyksiä, jotka vastaavat valittuja palveluita. [FD56](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Assigned_Numbers/out/en/index-en.html) tunnistaa ResMed-laitteen. [1A700001](https://github.com/plusmalias/rfwatch/blob/60abc7f6fcdc7b0f0e523eefb97a1b124aaf049c/core/src/main/resources/devices/uuid128.tsv#L125) on vahvistamaton käyttäjävinkki. Kumpikaan ei tunnista tiettyä mallia. Jos kirjoitus- ja ilmoitus/indikaatiopari esiintyy epätavallisessa palvelussa, se vaatii tarkempaa tutkimusta, mutta ei välttämättä viittaa yhteensopivuusongelmiin. Negatiivinen tulos on epäselvä, koska iOS voi suodattaa palveluita ja tarkistus ohittaa tunnistamattomat laitteenimet.
 
-## AirMini · Lue Bluetoothin kautta
+## AirMini Bluetooth -laitteen kehitysvaiheen versio
 
-iPhonella ja iPadilla voit kokeilla AirMinin tietojen lukua Bluetoothin kautta hoidon jälkeen, jos iOS sallii sen. Reaaliaikaisia tietoja ei ole saatavilla. [Applen ulkoisten lisälaitteiden dokumentaatio](https://developer.apple.com/documentation/externalaccessory) selittää valmistajan valtuutuksen. Varmista ResMedin MFi-hyväksyntä ja tarkista salausilmoitukset ennen lisälaitetuen jakelua.
+Tässä vakioprojektissa ei ole mukana AirMini-lisälaitteen protokollaa eikä siihen liittyviä SDK-riippuvuuksia. Paikallista laitteistotestausvaihetta varten, luo erillinen projekti käyttäen `xcodegen generate --spec project-airmini.yml` ja käytä OpenSnooze-asetusta OpenSnoozeAirMini.xcodeproj, valitsemalla samalla Debug-tila. Käytä vakioprojektia TestFlight- ja App Store -jakelussa. [Applen ulkoisten lisälaitteiden dokumentaatio](https://developer.apple.com/documentation/externalaccessory) selittää valmistajan valtuutuksen. Varmista ResMedin MFi-hyväksyntä ja tarkista salausilmoitukset ennen lisälaitetuen jakelua.
 
-OpenSnooze käyttää kirjastoja [AirMiniKit](https://github.com/psychoticbeef/AirMiniKit) 0.1.0 ja [libairmini](https://github.com/psychoticbeef/libairmini) sekä iOS:n ulkoisten lisälaitteiden ja com.resmed.rpc -rajapintaa. Katso [lisenssit](../../../App/AirMiniNotices.txt). OpenSnooze käyttää suoraan tiedonsiirtoa ja laitekäärintää. Se tallentaa uudelleen yhdistämisen avaimet paikalliseen avainketjuun, kun vakaa lisälaitteen tunnus on käytettävissä. Se ei tallenna nelinumeroista avainta tai raakamessageja.
+Kehitysprojekti käyttää versioita [AirMiniKit](https://github.com/psychoticbeef/AirMiniKit) 0.1.0 ja [libairmini](https://github.com/psychoticbeef/libairmini) sekä iOS:n ulkoisten lisälaitteiden ja com.resmed.rpc -rajapintaa. Katso [lisenssit](../../../AirMiniDevelopment/AirMiniNotices.txt). OpenSnooze käyttää suoraan tiedonsiirtoa ja laitekäärintää. Se tallentaa uudelleen yhdistämisen avaimet paikalliseen avainketjuun, kun vakaa lisälaitteen tunnus on käytettävissä. Se ei tallenna nelinumeroista avainta tai raakamessageja.
 
-Istunnon jälkeen sulje AirMini-sovellus, avaa **AirMini → Lue Bluetoothin kautta**, paina laitteen Bluetooth-painiketta ja valitse se iOS-laitteen valikosta. Ensimmäisellä kytkennällä syötä neljä numeroa, jotka on painettu laitteen takana ([ResMedin iOS-käyttöohje](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=8)). Pidä näyttö auki. OpenSnooze -sovellus pyytää enintään 30 päivän tiedot maskin käytöstä, hengitystapahtumista, yhden minuutin paineesta ja vuodoista. Se katkaisee yhteyden ennen tarkastelua ja hylkää keskeytyneet tiedonsiirrot. Hoidon säätötoimintoja ei ole käytettävissä.
+Istunnon jälkeen sulje AirMini-sovellus, avaa **AirMini → Lue tiedot Bluetoothin kautta**, paina laitteen Bluetooth-painiketta ja valitse se iOS-laitteen valikosta. Ensimmäisellä kytkennällä syötä neljä numeroa, jotka on painettu laitteen takana ([ResMedin iOS-käyttöohje](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=8)). Pidä näyttö auki. OpenSnooze -sovellus pyytää enintään 30 päivän tiedot maskin käytöstä, hengitystapahtumista, yhden minuutin paineesta ja vuodoista. Se katkaisee yhteyden ennen tarkastelua ja hylkää keskeytyneet tiedonsiirrot. Hoidon säätötoimintoja ei ole käytettävissä.
 
 <a name="client-api"></a>
 

@@ -16,7 +16,7 @@ If you don’t see your machine, app or file type, choose **Request a machine** 
 
 - **AirSense 11 over Bluetooth**. Choose **Connect my CPAP → AirSense 11** on the welcome screen or **AirSense 11** in **Settings → Machines** or Equipment. This read-only connection works directly from the phone or iPad. Read the [pairing instructions](#airsense-11-pairing) before connecting.
 - **AirSense 10 and 11 SD cards**. Choose **Use another source → SD card** for the [read-only card guide](#airsense-10-and-11-sd-cards). **Connect my CPAP → AirSense 10** opens the guide with AirSense 10 already selected.
-- **ResMed AirMini**. On iPhone and iPad, choose **Connect my CPAP → AirMini** for Bluetooth. On Mac this opens the Dashboard importer. On all platforms, **Use another source → Files → AirMini · Dashboard** lets you review screenshots, enter a night or try a usage log. Choose **Import from Files** for an airmini-sync JSON export.
+- **ResMed AirMini**. Choose **Connect my CPAP → AirMini** or **Use another source → Files → AirMini · Dashboard** to review screenshots, enter a night or import a usage log. Choose **Import from Files** for an airmini-sync JSON export.
 - **myAir account ZIP**. Request a copy of your account data from myAir. Save the original ZIP to Files. In OpenSnooze tap **Settings → Reports & files → Import from Files**, choose the ZIP without unzipping it, check the dates and counts, then tap **Save nights**. Select **myAir account export** under **Machines** to see its scores separately. The ZIP has more daily detail than the PDF.
   - OpenSnooze reads daily use, AHI (events per hour), myAir scores and points, mask counts, leak percentiles, milestones and available streaks. Archived nights with recorded use count. Deleted records and days with no use are skipped. AHI does not give the time of each event.
   - Only the therapy tables are read, on your device. Account details, machine identifiers and other health records are excluded. Saving the ZIP history won’t trigger a new night alert or a smart home send. Reimporting the same ZIP updates the same dates. If you also imported a PDF, recorded nights take priority over chart estimates.
@@ -164,22 +164,7 @@ The experimental reader uses 25 Hz flow from BRP records. It can show pressure a
 
 ## AirMini
 
-### Experimental Bluetooth on iPhone and iPad
-
-1. After therapy, close ResMed’s AirMini app. Keep the machine plugged in and nearby. In **Settings → Machines → AirMini**, choose the time zone for your nights and tap **Read over Bluetooth**.
-2. Press the machine’s Bluetooth button. When the light flashes blue, tap **Find my AirMini**. Choose your machine in the iOS picker if prompted and select it in OpenSnooze.
-3. To pair, enter the four digits on the back of the machine and tap **Pair and read**. Pairing may interrupt another app’s connection. For a saved pairing, tap **Read**.
-4. Keep the screen open. Check the dates, usage and destination before saving. The reader requests up to 30 days of completed sessions, breathing events, pressure and leak where available.
-
-If a read stops, reconnect and tap **Read** again. Each attempt checks the last 30 days. The app discards an unfinished download and keeps saved nights. A missing channel can leave a measurement blank. A reported zero remains visible.
-
-For a saved pairing, **Check machine status** requests the software version and current settings separately. OpenSnooze shows only a recognized state and a numeric version when available. It closes the connection after this one-time check. It never changes machine settings.
-
-A Bluetooth connection alone may leave the data service unavailable. If the protocol list is empty, wait a few seconds and try again. A Simplicity-only connection cannot be used for this read. If opening the connection fails, close other apps using the machine. Forget a saved pairing only if you need to pair again.
-
-The experimental reader converts the one-minute Bluetooth leak signal from L/s to L/min. It uses the 95th percentile of the available samples. Compare the same night with a known report before relying on it. Older saved nights are left as recorded until you review and save a fresh download. Unlabelled JSON files keep the existing L/min interpretation. Check the exporter's units, especially if the same night differs by a factor of 60.
-
-If iOS doesn’t make the accessory available, try **Check Bluetooth compatibility** after a failed connection or use one of the imports below. The check lists services only. To remove a saved connection, select the AirMini and tap **Forget pairing**.
+OpenSnooze reads saved reports without pairing to your AirMini. For JSON files without units, OpenSnooze assumes L/min for leak. Check your exporter’s units.
 
 ### Experimental usage log
 

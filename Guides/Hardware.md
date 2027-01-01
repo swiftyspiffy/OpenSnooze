@@ -23,7 +23,7 @@ OpenSnooze has its own Swift readers for AirSense 10 and 11, DreamStation 2, Lun
 
 - [See the AirMini on ResMed’s website](https://www.resmed.com/en-us/health-professionals/products/cpap/machines/airmini/) or [open the AirMini app guide for iPhone (PDF)](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/ios/1/2281191_airmini_patient-ehelp-ios_row_eng1.pdf).
 - Sync with ResMed’s AirMini app, open its Dashboard and select the day. In OpenSnooze choose **Settings → Machines → AirMini**. Check the date and every recognized reading before saving.
-- On iPhone and iPad, try [Read over Bluetooth](Machines.md#airmini) after therapy. If iOS does not offer the accessory, use Dashboard images, manual entry or a compatible file. These imports also work on Mac.
+- Use [Dashboard screenshots, manual entry or a compatible file](Machines.md#airmini) on iPhone, iPad and Mac.
 
 ## Löwenstein prisma
 

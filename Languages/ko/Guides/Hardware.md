@@ -18,7 +18,7 @@ OpenSnooze는 AirSense 11 및 Transcend Micro 기기용 자체 Swift 리더를 �
 
 - [AirMini 제품에 대한 자세한 내용은 ResMed 웹사이트에서 확인하십시오](https://www.resmed.com/en-us/health-professionals/products/cpap/machines/airmini/) 또는 [iPhone용 AirMini 앱 사용 설명서(PDF)를 엽니다](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/ios/1/2281191_airmini_patient-ehelp-ios_row_eng1.pdf).
 - ResMed의 AirMini 앱과 동기화한 후, 앱의 대시보드를 열고 해당 날짜를 선택합니다. OpenSnooze에서 <strong>설정 → 기기 → AirMini</strong>을 선택하고, 저장하기 전에 날짜와 모든 인식된 측정값을 확인하십시오.
-- 이 분산 앱은 [대시보드 이미지, 수동 입력 기능, 호환 파일](Machines.md#airmini)을 지원합니다. iPhone과 iPad에서는 iOS가 접근을 허용하는 경우 치료 후 AirMini의 데이터를 Bluetooth로 읽는 실험 기능을 사용할 수 있습니다. 실시간 데이터는 지원하지 않습니다.
+- 이 분산 앱은 [대시보드 이미지, 수동 입력 기능, 호환 파일](Machines.md#airmini)을 지원합니다. AirMini 블루투스 리더는 지원되지 않습니다.
 
 ## Philips DreamStation 2
 

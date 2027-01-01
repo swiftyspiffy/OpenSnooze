@@ -75,12 +75,6 @@ iPhone, iPad 또는 Mac에서 완료된 치료 세션을 불러올 수 있습니
 
 ## AirMini
 
-**Bluetooth로 읽기** 치료 후 AirMini 앱을 닫고 본인의 기기를 선택하세요. 읽기가 중단되면 다시 연결하고 시도하세요. 저장된 기록은 유지됩니다.
-
-Bluetooth로 받은 1분 간격의 누출 측정값은 L/s에서 L/min으로 변환됩니다. 같은 날의 원본 보고서와 비교하세요. 단위가 없는 JSON 파일은 계속 L/min으로 해석합니다.
-
-**기기 상태 확인** 선택 사항입니다. 현재 상태를 표시하기 위해 버전과 설정을 읽습니다. 저장되는 정보는 없습니다.
-
 ResMed의 AirMini 앱에서, 먼저 기기와 동기화한 다음, [대시보드](https://document.resmed.com/documents/products/machine/airmini/patient-ehelp/airmini_patient-ehelp-ios_row_eng.pdf#page=13)에서 날짜를 선택합니다. 날짜, 점수, 그리고 네 개의 점수 항목이 모두 표시된 화면 캡처를 찍습니다. OpenSnooze에서, 캡처한 화면을 선택하고 모든 항목을 확인한 후 저장합니다. Apple Vision은 로컬에서 영어로 된 캡처 이미지를 읽습니다. OpenSnooze는 사용자가 승인한 값만 저장합니다. 다른 언어의 경우, 숫자를 직접 입력할 수 있습니다. 만약 날짜에 연도가 누락된 경우, OpenSnooze는 요일, 월, 일 정보가 지난 30일 이내의 특정 날짜와 일치하는 경우에만 날짜를 제안합니다.
 
 저장 기능은 현재 AirMini 대시보드 보고서에 있는 특정 날짜의 데이터를 추가하거나 업데이트합니다. 다른 기기의 데이터는 <strong>설정 → 기기</strong>에 남아 있습니다. 마스크 밀착 점수는 측정된 누출률로 간주되지 않습니다.

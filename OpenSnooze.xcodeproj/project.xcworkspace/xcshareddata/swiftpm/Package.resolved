@@ -1,15 +1,6 @@
 {
-  "originHash" : "d16d9137efbc77f486d498512a5457a9696369c07c073172fa8504dbfbb3d709",
+  "originHash" : "35bc14b7cf7c04ba0b3660f252e751d5ae0a8b45b79ce1e2e76ac712154bf097",
   "pins" : [
-    {
-      "identity" : "airminikit",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/psychoticbeef/AirMiniKit.git",
-      "state" : {
-        "revision" : "04034f01558e7eeaaf91febfa0cc6135b3aed213",
-        "version" : "0.1.0"
-      }
-    },
     {
       "identity" : "bigint",
       "kind" : "remoteSourceControl",
@@ -17,15 +8,6 @@
       "state" : {
         "revision" : "63feef7820abb1a8fb08587d7da56bb0b7db8751",
         "version" : "6.0.1"
-      }
-    },
-    {
-      "identity" : "libairmini",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/psychoticbeef/libairmini.git",
-      "state" : {
-        "revision" : "45742cca83c6cb64b69c120ad0a457edbc63a19d",
-        "version" : "0.1.0"
       }
     },
     {

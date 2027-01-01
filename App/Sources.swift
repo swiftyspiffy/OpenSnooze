@@ -5,7 +5,7 @@ import UniformTypeIdentifiers
 enum Connection: String, Identifiable {
     case airSense = "AirSense 11", hms = "HMS-CPAP", micro = "Transcend Micro", alerts = "Notifications"
     case card = "SD card", cpapDash = "CpapDash"
-    #if !targetEnvironment(macCatalyst)
+    #if AIRMINI_ACCESSORY
     case airMiniBluetooth = "AirMini · Bluetooth"
     #endif
     case airMini = "AirMini"
@@ -88,7 +88,7 @@ struct ConnectionSheet: View {
                 case .lunaBPAP: LunaView(library: library, model: .bpap, received: review)
                 case .card: CardImportView(library: library, received: review)
                 case .airMini: AirMiniView(current: library.archive, initialDrop: library.screenshotDrop, received: review)
-                #if !targetEnvironment(macCatalyst)
+                #if AIRMINI_ACCESSORY
                 case .airMiniBluetooth: AirMiniBluetoothView(zone: .current, received: review)
                 #endif
                 case .cpapDash, .hms: ServerView(title: connection.localizedTitle, connected: library.didConnectMachine, received: review)
@@ -113,8 +113,12 @@ struct ConnectionSheet: View {
     }
 
     private func review(_ archive: Archive) {
-        let miniRead = archive.source == AirMiniLog.bluetoothSource
-        if (connection == .micro || connection == .dreamStation || connection == .prisma || connection == .travelPAP || connection == .hms || connection == .cpapDash || miniRead) && !archive.isSample && !archive.incomplete {
+        var connected = connection == .micro || connection == .dreamStation || connection == .prisma ||
+            connection == .travelPAP || connection == .hms || connection == .cpapDash
+        #if AIRMINI_ACCESSORY
+        connected = connected || archive.source == AirMiniLog.bluetoothSource
+        #endif
+        if connected && !archive.isSample && !archive.incomplete {
             library.didConnectMachine()
         }
         library.dashboardEntry = connection == .airMini && AirMiniDashboard.canExtend(archive)

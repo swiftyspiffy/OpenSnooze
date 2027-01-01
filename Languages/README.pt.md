@@ -62,4 +62,4 @@ No app, abra **Ajustes → Guias** para acompanhar o passo a passo. Aqui você t
 
 O código original do OpenSnooze é distribuído sob a [licença MIT](../LICENSE). Bibliotecas e fontes de terceiros mantêm seus próprios termos. A licença não concede direitos sobre marcas, logotipos, a foto do desenvolvedor nem símbolos e imagens de dispositivos da Apple.
 
-[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../App/AirMiniNotices.txt) · [DreamStation 2](../App/DreamStationNotices.txt)
+[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../AirMiniDevelopment/AirMiniNotices.txt) · [DreamStation 2](../App/DreamStationNotices.txt)

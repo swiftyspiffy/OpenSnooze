@@ -31,11 +31,9 @@ AirSense 11 の概要には、利用状況、マスクの交換間隔、圧力�
 
 ### ResMed AirMini
 
-Bluetooth で受信した1分間隔の漏れの測定値は L/s から L/min に変換します。同じ夜の元のレポートと比較してください。単位表記のない JSON ファイルは引き続き L/min として扱います。
-
 [使用ログを読み込む](Guides/Machines.md#experimental-usage-log) ファイルにはシリアル番号が含まれる場合があります。端末上で最大30日分を読み取ります。テストには模擬データのみを使用しています。
 
-[英語のダッシュボード画面のスクリーンショットをインポートします](Guides/Machines.md#airmini) で、値を手動で入力するか、airmini-sync の JSON ファイルを使用してください。 iPhoneとiPadでは、iOSがアクセスを許可した場合、治療後にAirMiniからBluetoothで記録を読み込む試験機能を利用できます。リアルタイムのデータには対応していません。
+[英語のダッシュボード画面のスクリーンショットをインポートします](Guides/Machines.md#airmini) で、値を手動で入力するか、airmini-sync の JSON ファイルを使用してください。OpenSnooze は、Bluetooth を介して AirMini に直接接続することも、AirMini からのリアルタイムのデータを受信することもありません。
 
 ### HMS-CPAP および CpapDash
 

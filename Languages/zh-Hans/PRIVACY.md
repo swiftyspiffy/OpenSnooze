@@ -41,7 +41,6 @@ PNG 图表包含治疗读数，不含日期、设备名称或笔记。合并的 
 
 - <strong>Bluetooth.</strong> OpenSnooze 可以读取 AirSense 11 或 Transcend Micro 的报告。连接 AirSense 可以替代其他连接方式。AirSense 的密钥会保存在此设备的“钥匙串”中。选择 <strong>忘记配对</strong> 可以将其移除。可选功能可以检测会话变化，并在应用程序在后台运行时保存报告。保存通过蓝牙读取的数据后，OpenSnooze 会在本设备上记住这台 Micro。如果最近一晚的数据来自这台 Micro，App 会在打开期间检查已完成的夜间记录。启用可选的“治疗结束后同步”后，App 可以在后台重新连接，无需确认即可保存新的治疗记录。设备解锁前，报告会保存在受保护的本地文件中。
 - **DreamStation 2 Bluetooth** · 报告可能包含治疗序号和各段面罩佩戴时间内的事件次数。蓝牙标识符和读取位置仅保存在本机。不会保存机器序列号和配对码。
-- **AirMini Bluetooth** · **检查设备状态** 可选。读取版本和设置以显示当前状态，不保存任何数据。
 - <strong>相机和照片。</strong> 扫描 [Home Assistant 配对代码](Guides/HomeAssistant.md#connect-once) 并读取 AirMini 仪表盘图片的操作会在此设备上进行。 OpenSnooze 不会上传这些图片。 发送包含反馈的截图是另一个独立的选项。
 - <strong>HMS-CPAP.</strong> 该应用程序通过 HTTPS 从您输入的服务器获取报告。服务器的运营商可以看到这些请求。
 - <strong>Apple Health.</strong> 在获得用户许可的情况下，该应用程序会读取睡眠阶段数据，以便与该设备上的治疗时长进行比较。它不会将数据写入“健康”应用，也不会在报告、智能家居更新、使用统计或日志中包含“健康”应用的数据。请在“健康”应用中撤销相关权限。

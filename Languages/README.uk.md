@@ -62,4 +62,4 @@ OpenSnooze — незалежний проєкт спільноти, не пов
 
 На оригінальний код OpenSnooze поширюється [ліцензія MIT](../LICENSE). Для сторонніх бібліотек і шрифтів діють власні умови. Ліцензія не надає прав на торговельні марки, логотипи, фотографію розробника, символи Apple чи зображення пристроїв Apple.
 
-[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../App/AirMiniNotices.txt) · [DreamStation 2](../App/DreamStationNotices.txt)
+[AirSense & BigInt](../App/AirSenseNotices.txt) · [MQTT & Promise](../App/MQTTNotices.txt) · [Manrope](../App/ManropeLicense.txt) · [AirMini](../AirMiniDevelopment/AirMiniNotices.txt) · [DreamStation 2](../App/DreamStationNotices.txt)

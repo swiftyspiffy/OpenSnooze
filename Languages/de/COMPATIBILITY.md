@@ -31,11 +31,9 @@ Sitzungsübersichten sind erforderlich, Details sind optional. Bei einem nicht u
 
 ### ResMed AirMini
 
-Die minütlichen Leckagewerte über Bluetooth werden von L/s in L/min umgerechnet. Vergleiche dieselbe Nacht mit dem Originalbericht. Für JSON-Dateien ohne Einheitenangabe wird weiterhin L/min angenommen.
-
 [Nutzungsprotokoll importieren](Guides/Machines.md#experimental-usage-log) Die Datei kann Seriennummern enthalten. Sie wird lokal gelesen. Bis zu 30 Tage werden unterstützt. Bislang nur mit Beispieldaten getestet.
 
-[Importieren Sie einen Screenshot des englischen Dashboards](Guides/Machines.md#airmini), geben Sie die Werte selbst ein oder verwenden Sie eine "airmini-sync" JSON-Datei. Auf iPhone und iPad können Sie nach der Therapie versuchsweise Daten vom AirMini über Bluetooth auslesen, wenn iOS den Zugriff erlaubt. Es gibt keine Live-Daten.
+[Importieren Sie einen Screenshot des englischen Dashboards](Guides/Machines.md#airmini), geben Sie die Werte selbst ein oder verwenden Sie eine "airmini-sync" JSON-Datei. OpenSnooze stellt keine direkte Verbindung zur AirMini über Bluetooth her und empfängt keine Live-Updates von diesem Gerät.
 
 ### HMS-CPAP und CpapDash
 

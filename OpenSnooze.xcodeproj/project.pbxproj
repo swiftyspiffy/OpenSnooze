@@ -12,7 +12,6 @@
 		027A489861ECFFD5E2AEFA09 /* WidgetFaces.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A215CCD990719475B2281B /* WidgetFaces.swift */; };
 		04A588489977BAD171EB423E /* ManropeLicense.txt in Resources */ = {isa = PBXBuildFile; fileRef = AE7FE534351E92C8FEBD64A2 /* ManropeLicense.txt */; };
 		05D56678B16752B694C2A409 /* MissingReports.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48A4DC7B774B7B52BD12EB6F /* MissingReports.swift */; };
-		06D2C77A89420C4FE5F91F4F /* MQTT in Frameworks */ = {isa = PBXBuildFile; productRef = 0ABE654DE3C3DEEBACF456D5 /* MQTT */; };
 		06F88BC2B00E8E823372540B /* PrismaReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = E50528EB4D6960885B3ECBAF /* PrismaReader.swift */; };
 		07003A10A2FBFAD875095F12 /* PrismaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC195B7C2E7C0D694C104448 /* PrismaView.swift */; };
 		07835F11AA76E0EBEFD08C40 /* HomeTestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D73F66AF2AB6637585D77C42 /* HomeTestView.swift */; };
@@ -54,7 +53,6 @@
 		3824E72A26A268BF3359D8A0 /* SessionFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62ABB13902264BE60A978D04 /* SessionFilter.swift */; };
 		390AB24A9AF3D729CFA0DEDD /* AppLock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F3BB35B9B1960B0DC880F20 /* AppLock.swift */; };
 		39B3BC4BECBB1600A6044D88 /* HomeSharing.swift in Sources */ = {isa = PBXBuildFile; fileRef = B774ADC2900215AD144450B6 /* HomeSharing.swift */; };
-		3B580949C8BE9526053C91F3 /* AirMiniNotices.txt in Resources */ = {isa = PBXBuildFile; fileRef = 7396CFA2818E3C584FE0073C /* AirMiniNotices.txt */; };
 		3B8F1C7FE34D9D60B8B3367F /* ReviewTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7945D7476F7BAF8BAAD22603 /* ReviewTools.swift */; };
 		3CFD397CF87DA5BD7DCD8A52 /* NotificationPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABF8C3A919A17B9C9C84F4A4 /* NotificationPlan.swift */; };
 		416C934B252087FCF4C5AF90 /* BedsideColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = F111CF3A5DC4DA284D19D954 /* BedsideColors.swift */; };
@@ -70,7 +68,6 @@
 		4F916DD9FD1B5C06F3565D10 /* ReportCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DBCC3AA42D3386B297AD0D7 /* ReportCommands.swift */; };
 		5086B110B0E1ABDB09967694 /* NightComplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = A532955FD86505257B316163 /* NightComplication.swift */; };
 		54D8A1E8CF1701B1EE5FF19C /* Sources.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2DFCB47C097E147AFBE1E3F /* Sources.swift */; };
-		556DD6E98B68B685477F9419 /* AirMiniBluetoothCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2935D4370D1E09E53371E8F9 /* AirMiniBluetoothCheck.swift */; };
 		58714C57B76749BD191E321A /* WidgetGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = E506092DB8ADF3D4F203E5E4 /* WidgetGallery.swift */; };
 		5909F7F29FEDF1BCA7808AFF /* AirSenseMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20C353922189A1AF0497F45 /* AirSenseMonitor.swift */; };
 		591F44C6D2266DB6058735EF /* SmartHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27CA053AC4217B6F0EDA6F32 /* SmartHome.swift */; };
@@ -87,7 +84,6 @@
 		61D711619B1668EC0A140C0D /* MachineStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = F76C804C9D6EE43CA07A8CAC /* MachineStyle.swift */; };
 		64917976B97A7D7784B6DC27 /* MacTools.bundle in Resources */ = {isa = PBXBuildFile; fileRef = BC91444D4309821D3A8AD63F /* MacTools.bundle */; platformFilters = (maccatalyst, ); settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		66C1F22F700FCAB57198644B /* BedsideFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17D67651AB8A108BA936588D /* BedsideFace.swift */; };
-		67AEAB3D1F5D05ED5DCC841C /* AirMiniReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 865B597BC5D9CA0DD027BDED /* AirMiniReader.swift */; };
 		68347E0F916AA09368EA1AC2 /* BedsideDashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1379C70A096F8CE64A3DDFC1 /* BedsideDashboard.swift */; };
 		6A23BB693B7E55B36358CBEE /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 22F564D18D9AAE34E689B234 /* Localizable.xcstrings */; };
 		6B914EA840C2AEB2E34C8B8C /* ScoreFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = C26EAAC96DA2EDEFBE28C45B /* ScoreFeedback.swift */; };
@@ -100,7 +96,7 @@
 		74A2C7BA22801BE17DFE5F52 /* MetricDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA2F6B2095C6E50E56575DDD /* MetricDetails.swift */; };
 		7677C269F93ADC4B91108ED2 /* PersonalSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5494044CB49AF14B67061BF0 /* PersonalSnapshot.swift */; };
 		7798C5B1423528430101FFCF /* BedsideArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = C81CBFEF3E50BBFF98528F17 /* BedsideArt.swift */; };
-		77DDED4FDCB987B9A8EB6C29 /* AirMiniKit in Frameworks */ = {isa = PBXBuildFile; platformFilters = (ios, ); productRef = 2E4BF5D3D46DFE6101A4AD4D /* AirMiniKit */; };
+		77DDED4FDCB987B9A8EB6C29 /* BigInt in Frameworks */ = {isa = PBXBuildFile; productRef = 4A7731D142F5E173E8C0DE72 /* BigInt */; };
 		77E347ACBAFA7A37F9F2FE41 /* ReportMonth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 365BCEE65EF76A4696574BDA /* ReportMonth.swift */; };
 		79BD112349EB277E0EDDD12A /* NearbyTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A63AC48415B3E06B3DF19E7C /* NearbyTransport.swift */; };
 		7C1A1F090BB22824212B5BBC /* MyAirImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53F4C1A509B0C28591004533 /* MyAirImport.swift */; };
@@ -109,7 +105,6 @@
 		7F6BC692E328F80BD1ECB1DF /* NightInsights.swift in Sources */ = {isa = PBXBuildFile; fileRef = F493BD66BC3368A050E1B623 /* NightInsights.swift */; };
 		828FF0FD49E796AB8E519F8C /* AirSenseReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 726C59866EAC4E808D4BFA89 /* AirSenseReader.swift */; };
 		832F67CD2985C92F4703E6D5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F89671B0A72FF6329E3E881C /* PrivacyInfo.xcprivacy */; };
-		843779070E62B5C0E9F9559B /* AirMiniBluetoothView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8069A2CF8ECAB72E71BE9F4 /* AirMiniBluetoothView.swift */; };
 		868885B0113601C4498903C5 /* Companion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 845DD9EFD377E1F68B90E017 /* Companion.swift */; };
 		89D42AA7053B3343E439BAE2 /* EquipmentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AB0894BE51B33EE80F05D1A /* EquipmentView.swift */; };
 		8B468BB7DAF573B55A45A2D7 /* DeveloperLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD3EA78B9F5B0EE520ADB9FB /* DeveloperLog.swift */; };
@@ -132,7 +127,7 @@
 		A26F46E0D396E1027548C166 /* DeveloperSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EAE691BA396631EFDA66F51 /* DeveloperSettings.swift */; };
 		A427807F118139884F0D750E /* Routines.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20FF64392AF31CA37915DB78 /* Routines.swift */; };
 		A5AF295027D3F34CC5FA19BD /* BedsidePower.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACB149F2B3028B123ACA492 /* BedsidePower.swift */; };
-		A82F81C61A962D5A0F395982 /* BigInt in Frameworks */ = {isa = PBXBuildFile; productRef = 4A7731D142F5E173E8C0DE72 /* BigInt */; };
+		A82F81C61A962D5A0F395982 /* MQTT in Frameworks */ = {isa = PBXBuildFile; productRef = 0ABE654DE3C3DEEBACF456D5 /* MQTT */; };
 		A8CE87E7A21A0F94F2EC6658 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 93417924E2D41C12327FEDC5 /* Assets.xcassets */; };
 		AB6AC398B2520DA60E779DEA /* NightPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47B0DD5BB99367B980B5A8EE /* NightPicker.swift */; };
 		AE4065D4D15B17F98C2E63F1 /* BedsideEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F9B4D30D8EEEAFB9CC71527 /* BedsideEditor.swift */; };
@@ -169,7 +164,6 @@
 		E522E0901D884ACAF49C7AAA /* DreamStationTransfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B274B00B5FDCC4422CA32158 /* DreamStationTransfer.swift */; };
 		E6D21B8AFD2DB0523825F9FF /* NightWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F8A595D1D4B56F1ECA8ABE8 /* NightWidgets.swift */; };
 		E83411AACBB853BA6D182912 /* NearbySync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44E238957E52A53B3D845DDD /* NearbySync.swift */; };
-		EA00C474C556D74B36E48712 /* AirMiniGATT.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB42F3926E1096A1D9FBB199 /* AirMiniGATT.swift */; };
 		EA152168F45B80DF6233F280 /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DD1ACB95D481970D6DA4AFD /* History.swift */; };
 		EBD4C88E497D6EAF328BAB09 /* NightDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = D55E4C0C4371F7A2BB3F613A /* NightDetails.swift */; };
 		EC3C3475314EC2CE791A9DCC /* Signals.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6B70383EA0F24645B0EE963 /* Signals.swift */; };
@@ -269,7 +263,6 @@
 		22F564D18D9AAE34E689B234 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		27CA053AC4217B6F0EDA6F32 /* SmartHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartHome.swift; sourceTree = "<group>"; };
 		284A7D688E6ED2D1598B2A86 /* HistoryTable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryTable.swift; sourceTree = "<group>"; };
-		2935D4370D1E09E53371E8F9 /* AirMiniBluetoothCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirMiniBluetoothCheck.swift; sourceTree = "<group>"; };
 		29ADD2AA2324365C9AFE74E3 /* BedsideOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BedsideOptions.swift; sourceTree = "<group>"; };
 		2CB841300F6C2E3E41D7A32E /* GuideIllustration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideIllustration.swift; sourceTree = "<group>"; };
 		2DBCC3AA42D3386B297AD0D7 /* ReportCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportCommands.swift; sourceTree = "<group>"; };
@@ -315,7 +308,6 @@
 		70242722FA2DACC941571871 /* AirSenseSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirSenseSummary.swift; sourceTree = "<group>"; };
 		726C59866EAC4E808D4BFA89 /* AirSenseReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirSenseReader.swift; sourceTree = "<group>"; };
 		7347FDEC143CE2F2DC8CDEA2 /* EverydayGuides.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EverydayGuides.swift; sourceTree = "<group>"; };
-		7396CFA2818E3C584FE0073C /* AirMiniNotices.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = AirMiniNotices.txt; sourceTree = "<group>"; };
 		7443846D91B41B2DCBB772E4 /* NotebookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookView.swift; sourceTree = "<group>"; };
 		74AA41C501AAE7C31B88F319 /* DreamStationNotices.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = DreamStationNotices.txt; sourceTree = "<group>"; };
 		78C5C2D357F09CB2B718A60F /* MicroReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicroReader.swift; sourceTree = "<group>"; };
@@ -326,7 +318,6 @@
 		7F3BB35B9B1960B0DC880F20 /* AppLock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLock.swift; sourceTree = "<group>"; };
 		80D8FE5ABB39055098458112 /* NightReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightReviewView.swift; sourceTree = "<group>"; };
 		845DD9EFD377E1F68B90E017 /* Companion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Companion.swift; sourceTree = "<group>"; };
-		865B597BC5D9CA0DD027BDED /* AirMiniReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirMiniReader.swift; sourceTree = "<group>"; };
 		86BD2524F6CAC55B3D29D9EC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8788109F1685D46A47490C96 /* ReportLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportLayout.swift; sourceTree = "<group>"; };
 		87F9B5EC68943FCCA5DE8C01 /* Bedside.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bedside.swift; sourceTree = "<group>"; };
@@ -401,7 +392,6 @@
 		E506092DB8ADF3D4F203E5E4 /* WidgetGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetGallery.swift; sourceTree = "<group>"; };
 		E51EDD930925D963F909AD75 /* Overnight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Overnight.swift; sourceTree = "<group>"; };
 		E80C48E8EAF9B578D670CEE3 /* Dashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dashboard.swift; sourceTree = "<group>"; };
-		EB42F3926E1096A1D9FBB199 /* AirMiniGATT.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirMiniGATT.swift; sourceTree = "<group>"; };
 		EB47BD17FC1CD6C64FA95E75 /* ActivityHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityHistory.swift; sourceTree = "<group>"; };
 		EDB8003B5C7C346A04F51371 /* Desktop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Desktop.swift; sourceTree = "<group>"; };
 		F04E1152775D366AE596FE73 /* Notebook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notebook.swift; sourceTree = "<group>"; };
@@ -410,7 +400,6 @@
 		F593576BC3B6D624475B6BED /* LunaQR.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LunaQR.swift; sourceTree = "<group>"; };
 		F5D71DA2FE92CCB501782136 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		F76C804C9D6EE43CA07A8CAC /* MachineStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MachineStyle.swift; sourceTree = "<group>"; };
-		F8069A2CF8ECAB72E71BE9F4 /* AirMiniBluetoothView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirMiniBluetoothView.swift; sourceTree = "<group>"; };
 		F89671B0A72FF6329E3E881C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F90FF780F39DEA84A5041EC0 /* RoutineReplayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutineReplayView.swift; sourceTree = "<group>"; };
 		F9C652C2BF14765866FA5CD9 /* HistoryColumns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryColumns.swift; sourceTree = "<group>"; };
@@ -427,9 +416,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				77DDED4FDCB987B9A8EB6C29 /* AirMiniKit in Frameworks */,
-				A82F81C61A962D5A0F395982 /* BigInt in Frameworks */,
-				06D2C77A89420C4FE5F91F4F /* MQTT in Frameworks */,
+				77DDED4FDCB987B9A8EB6C29 /* BigInt in Frameworks */,
+				A82F81C61A962D5A0F395982 /* MQTT in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -439,10 +427,6 @@
 		10FB0954874EE60010C47D06 /* App */ = {
 			isa = PBXGroup;
 			children = (
-				2935D4370D1E09E53371E8F9 /* AirMiniBluetoothCheck.swift */,
-				F8069A2CF8ECAB72E71BE9F4 /* AirMiniBluetoothView.swift */,
-				7396CFA2818E3C584FE0073C /* AirMiniNotices.txt */,
-				865B597BC5D9CA0DD027BDED /* AirMiniReader.swift */,
 				7C7B9D77C29AF2DD8F06FAA9 /* AirMiniView.swift */,
 				CCE7504DCC2DB43CB4C81155 /* AirSenseNotices.txt */,
 				726C59866EAC4E808D4BFA89 /* AirSenseReader.swift */,
@@ -604,7 +588,6 @@
 			children = (
 				EB47BD17FC1CD6C64FA95E75 /* ActivityHistory.swift */,
 				DBD558A5122B5DFF03EE6ED7 /* AirMiniDashboard.swift */,
-				EB42F3926E1096A1D9FBB199 /* AirMiniGATT.swift */,
 				969933E551AC3EC98B877E1D /* AirMiniLog.swift */,
 				8F21D51BF2A3FCA701F905F2 /* AirSenseCard.swift */,
 				C20C353922189A1AF0497F45 /* AirSenseMonitor.swift */,
@@ -751,7 +734,6 @@
 			);
 			name = OpenSnooze;
 			packageProductDependencies = (
-				2E4BF5D3D46DFE6101A4AD4D /* AirMiniKit */,
 				4A7731D142F5E173E8C0DE72 /* BigInt */,
 				0ABE654DE3C3DEEBACF456D5 /* MQTT */,
 			);
@@ -825,7 +807,6 @@
 			mainGroup = 1A19F3F25554FAC83B4447BC;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				46E28552EC178ACECAA0E90F /* XCRemoteSwiftPackageReference "AirMiniKit" */,
 				B577EAE7540DCBFEDC067526 /* XCRemoteSwiftPackageReference "BigInt" */,
 				CD7ABBF15A65DA7ABD765F50 /* XCRemoteSwiftPackageReference "swift-mqtt" */,
 			);
@@ -848,7 +829,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3B580949C8BE9526053C91F3 /* AirMiniNotices.txt in Resources */,
 				00BC1DC70277FCEDAAA64CA1 /* AirSenseNotices.txt in Resources */,
 				457006B418A3488AF7B0298C /* AppShortcuts.xcstrings in Resources */,
 				CC62892EA50140B328378B43 /* Assets.xcassets in Resources */,
@@ -939,12 +919,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				347FD4D931D010F8F636A7AD /* ActivityHistory.swift in Sources */,
-				556DD6E98B68B685477F9419 /* AirMiniBluetoothCheck.swift in Sources */,
-				843779070E62B5C0E9F9559B /* AirMiniBluetoothView.swift in Sources */,
 				CC42589DCA586E00B726F298 /* AirMiniDashboard.swift in Sources */,
-				EA00C474C556D74B36E48712 /* AirMiniGATT.swift in Sources */,
 				9EEF150C1EDC082E49794BF2 /* AirMiniLog.swift in Sources */,
-				67AEAB3D1F5D05ED5DCC841C /* AirMiniReader.swift in Sources */,
 				B7B63023546FE39CF8BAFFA1 /* AirMiniView.swift in Sources */,
 				968ED480E04F201903396939 /* AirSenseCard.swift in Sources */,
 				5909F7F29FEDF1BCA7808AFF /* AirSenseMonitor.swift in Sources */,
@@ -1206,7 +1182,7 @@
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = OpenSnooze;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
-				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Read nights from your AirSense 11, AirMini, DreamStation 2 or Transcend Micro, receive AirSense session updates, or find your nearby iPhone or iPad for optional background sync.";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Read nights from your AirSense 11, DreamStation 2 or Transcend Micro, receive AirSense session updates, or find your nearby iPhone or iPad for optional background sync.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Scan Luna therapy summaries or a Home Assistant connection code. No photos or videos are saved.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Use Face ID to unlock OpenSnooze and protect your reports when app lock is on.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Read sleep stages and optional heart rate and blood oxygen to compare with therapy on this device. OpenSnooze never writes to Apple Health.";
@@ -1217,8 +1193,6 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_PREPROCESS = YES;
-				"INFOPLIST_PREPROCESSOR_DEFINITIONS[sdk=iphone*]" = AIRMINI_IOS;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1265,7 +1239,7 @@
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = OpenSnooze;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
-				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Read nights from your AirSense 11, AirMini, DreamStation 2 or Transcend Micro, receive AirSense session updates, or find your nearby iPhone or iPad for optional background sync.";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Read nights from your AirSense 11, DreamStation 2 or Transcend Micro, receive AirSense session updates, or find your nearby iPhone or iPad for optional background sync.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Scan Luna therapy summaries or a Home Assistant connection code. No photos or videos are saved.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Use Face ID to unlock OpenSnooze and protect your reports when app lock is on.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Read sleep stages and optional heart rate and blood oxygen to compare with therapy on this device. OpenSnooze never writes to Apple Health.";
@@ -1276,8 +1250,6 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_PREPROCESS = YES;
-				"INFOPLIST_PREPROCESSOR_DEFINITIONS[sdk=iphone*]" = AIRMINI_IOS;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1324,7 +1296,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 50;
+				CURRENT_PROJECT_VERSION = 51;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 42P2RC3MX3;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -1425,7 +1397,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 50;
+				CURRENT_PROJECT_VERSION = 51;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 42P2RC3MX3;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -1536,14 +1508,6 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		46E28552EC178ACECAA0E90F /* XCRemoteSwiftPackageReference "AirMiniKit" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/psychoticbeef/AirMiniKit.git";
-			requirement = {
-				kind = exactVersion;
-				version = 0.1.0;
-			};
-		};
 		B577EAE7540DCBFEDC067526 /* XCRemoteSwiftPackageReference "BigInt" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/attaswift/BigInt.git";
@@ -1567,11 +1531,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = CD7ABBF15A65DA7ABD765F50 /* XCRemoteSwiftPackageReference "swift-mqtt" */;
 			productName = MQTT;
-		};
-		2E4BF5D3D46DFE6101A4AD4D /* AirMiniKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 46E28552EC178ACECAA0E90F /* XCRemoteSwiftPackageReference "AirMiniKit" */;
-			productName = AirMiniKit;
 		};
 		4A7731D142F5E173E8C0DE72 /* BigInt */ = {
 			isa = XCSwiftPackageProductDependency;

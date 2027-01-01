@@ -14,10 +14,10 @@ enum AirMiniAccessory: Equatable {
 
     var message: String {
         switch self {
-        case .empty: String(localized: "iOS found the accessory but hasn’t listed its protocols. Wait a few seconds and search again.")
-        case .simplicityOnly: String(localized: "iOS lists Simplicity without the AirMini data protocol. Try a Dashboard screenshot.")
-        case .unsupported: String(localized: "This accessory doesn’t offer the AirMini data protocol.")
-        case .unavailable, .rpc: String(localized: "No AirMini is available to OpenSnooze. Close the AirMini app and try again, or use a Dashboard screenshot.")
+        case .empty: String(localized: "iOS found the accessory but hasn’t listed its protocols. Wait a few seconds and search again.", table: "AirMini")
+        case .simplicityOnly: String(localized: "iOS lists Simplicity without the AirMini data protocol. Try a Dashboard screenshot.", table: "AirMini")
+        case .unsupported: String(localized: "This accessory doesn’t offer the AirMini data protocol.", table: "AirMini")
+        case .unavailable, .rpc: String(localized: "No AirMini is available to OpenSnooze. Close the AirMini app and try again, or use a Dashboard screenshot.", table: "AirMini")
         }
     }
 

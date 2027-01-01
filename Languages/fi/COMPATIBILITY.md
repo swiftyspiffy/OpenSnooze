@@ -31,11 +31,9 @@ Hoitojaksojen yhteenvedot ovat pakollisia. Lisätiedot ovat valinnaisia. Lukemin
 
 ### ResMed AirMini
 
-Bluetoothin kautta saadut minuutin välein mitatut vuotoarvot muunnetaan yksiköstä L/s yksikköön L/min. Vertaa saman yön tietoja alkuperäiseen raporttiin. JSON-tiedostoille ilman yksikköä oletetaan edelleen L/min.
-
 [Tuo käyttöloki](Guides/Machines.md#experimental-usage-log) Tiedosto voi sisältää sarjanumeroita. Se luetaan paikallisesti. Enintään 30 päivää. Toimintoa on testattu vain keinotekoisilla tiedoilla.
 
-[Tuo englanninkielisen kojelaudan kuvakaappaus](Guides/Machines.md#airmini), syötä arvot itse tai käytä airmini-sync JSON -tiedostoa. iPhonella ja iPadilla voit kokeilla AirMinin tietojen lukua Bluetoothin kautta hoidon jälkeen, jos iOS sallii sen. Reaaliaikaisia tietoja ei ole saatavilla.
+[Tuo englanninkielisen kojelaudan kuvakaappaus](Guides/Machines.md#airmini), syötä arvot itse tai käytä airmini-sync JSON -tiedostoa. OpenSnooze ei muodosta suoraa Bluetooth-yhteyttä AirMini-laitteeseen eikä vastaanota sieltä reaaliaikaisia päivityksiä.
 
 ### HMS-CPAP ja CpapDash
 

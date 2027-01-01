@@ -55,7 +55,7 @@ The experimental [Bluetooth reader](Guides/Machines.md#dreamstation-2) for iPhon
 
 ### ResMed AirMini
 
-On iPhone and iPad, [Read over Bluetooth](Guides/Machines.md#airmini) can request up to 30 days after therapy. This experimental reader needs iOS to expose the AirMini data service and the machine to identify each download. Interrupted reads are discarded. **Check machine status** is a separate one-time read for saved pairings. Live readings, high-resolution data and settings history are unavailable. Bluetooth leak units still need comparison with a real machine.
+OpenSnooze imports [AirMini reports](Guides/Machines.md#airmini) without connecting to the machine.
 
 On all platforms you can import up to 30 English Dashboard screenshots, enter the values yourself or use an airmini-sync JSON file. The experimental [usage log importer](Guides/Machines.md#experimental-usage-log) recognizes clearly labeled dates and durations in text files. Actual feedback exports still need verification.
 

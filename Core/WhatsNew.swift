@@ -4,7 +4,7 @@ import Foundation
 struct WhatsNew: Identifiable, Sendable {
     enum Feature: CaseIterable, Sendable {
         case setup, bluetooth, weeklyGoal, shareGraph
-        case card, prisma, luna, travelPAP, dreamStation, airMiniStatus, airMini, microSync, micro, home, missing, imports
+        case card, prisma, luna, travelPAP, dreamStation, airMini, microSync, micro, home, missing, imports
         case navigation, layout, details, compare, health
         case milestones, journal, masks, travel, pdf
         case bedside, pause
@@ -29,7 +29,7 @@ struct WhatsNew: Identifiable, Sendable {
         // Include the full change list since the 1.0 App Store submission (build 33).
         Patch(id: "1.1", features: [.setup, .bluetooth, .weeklyGoal, .shareGraph], topics: [
             Topic(id: .machines, features: [
-                .card, .prisma, .luna, .travelPAP, .dreamStation, .airMiniStatus, .airMini,
+                .card, .prisma, .luna, .travelPAP, .dreamStation, .airMini,
                 .microSync, .micro, .home, .missing, .imports
             ]),
             Topic(id: .night, features: [.navigation, .layout, .details, .compare, .health]),

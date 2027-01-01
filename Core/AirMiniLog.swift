@@ -1,8 +1,8 @@
 import Foundation
 
-/// One GetLoggedData request. libairmini matches the JSON-RPC id before
-/// passing us the result body. Later notifications carry a separate stream id.
+/// Read airmini-sync exports. Only the hardware test build also accepts live streams.
 struct AirMiniLog: Sendable {
+    // Keep the original source identifier for merging previously saved reports.
     static let bluetoothSource = "AirMini · Bluetooth"
     private static let limit = 32 * 1024 * 1024
     private static let inactivity: Duration = .seconds(35)
@@ -15,14 +15,19 @@ struct AirMiniLog: Sendable {
     }
 
     enum Problem: LocalizedError {
-        case invalid, noNights, missingStream, usageRejected, timeout
+        case invalid, noNights
+        #if AIRMINI_ACCESSORY || SWIFT_PACKAGE
+        case missingStream, usageRejected, timeout
+        #endif
         var errorDescription: String? {
             switch self {
             case .invalid: String(localized: "Some AirMini data couldn’t be read. Try a fresh sync or choose a Dashboard screenshot.")
             case .noNights: String(localized: "No complete AirMini mask sessions were found. Try again after a full night.")
-            case .missingStream: String(localized: "AirMini didn’t identify the download. Reconnect and try again.")
-            case .usageRejected: String(localized: "AirMini declined the request for usage records.")
+            #if AIRMINI_ACCESSORY || SWIFT_PACKAGE
+            case .missingStream: String(localized: "AirMini didn’t identify the download. Reconnect and try again.", table: "AirMini")
+            case .usageRejected: String(localized: "AirMini declined the request for usage records.", table: "AirMini")
             case .timeout: String(localized: "The read took too long. Please try again.")
+            #endif
             }
         }
     }
@@ -76,6 +81,7 @@ struct AirMiniLog: Sendable {
     private var samples = [Channel: [Date: Double]]()
     private var hasBreathing = false
     private var partial = false
+    #if AIRMINI_ACCESSORY || SWIFT_PACKAGE
     private var stream: UInt64?
     private var early = [(id: UInt64, data: Data)]()
     private var receivedBytes = 0
@@ -90,6 +96,7 @@ struct AirMiniLog: Sendable {
     static func historyStart(now: Date = .now) -> String {
         now.addingTimeInterval(-30 * 86_400).ISO8601Format(.init(includingFractionalSeconds: true))
     }
+    #endif
 
     // Files are channel dictionaries, with no request, stream or terminal
     // requirement. Preserve the existing L/min convention for untagged exports.
@@ -103,6 +110,7 @@ struct AirMiniLog: Sendable {
         return try log.build(zone: zone, source: "AirMini · JSON", now: .now)
     }
 
+    #if AIRMINI_ACCESSORY || SWIFT_PACKAGE
     mutating func acceptChannels(_ response: String, now: ContinuousClock.Instant = .now) throws {
         struct Answer: Decodable {
             struct Item: Decodable { let dataId: String; let valid: Flag? }
@@ -192,6 +200,7 @@ struct AirMiniLog: Sendable {
     private var count: Int {
         statusCount + breathing.count + (samples[.pressure]?.count ?? 0) + (samples[.leak]?.count ?? 0)
     }
+    #endif
 
     private mutating func append(_ row: Row, channel: Channel, input: Input) throws {
         func date(_ text: String) throws -> Date {
@@ -259,10 +268,12 @@ struct AirMiniLog: Sendable {
         guard statusCount <= 30_000, breathing.count <= 200_000 else { throw Problem.invalid }
     }
 
+    #if AIRMINI_ACCESSORY || SWIFT_PACKAGE
     func report(zone: TimeZone, now: Date = .now) throws -> Archive {
         guard finished else { throw Problem.invalid }
         return try build(zone: zone, source: Self.bluetoothSource, now: now)
     }
+    #endif
 
     private func build(zone: TimeZone, source: String, now: Date) throws -> Archive {
         var calendar = Day.calendar

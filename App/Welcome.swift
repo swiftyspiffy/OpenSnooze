@@ -221,7 +221,7 @@ private struct SourcePicker: View {
                 Button { library.connection = .airSense } label: {
                     WelcomeTile(title: "AirSense 11", detail: "Connect with Bluetooth", model: AirSenseCard.Model.eleven.modelType)
                 }.disabled(preview)
-                #if !targetEnvironment(macCatalyst)
+                #if AIRMINI_ACCESSORY
                 Button { library.connection = .airMiniBluetooth } label: {
                     WelcomeTile(title: "AirMini", detail: "Experimental Bluetooth", model: "airmini")
                 }.disabled(preview)
