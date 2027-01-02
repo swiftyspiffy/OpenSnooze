@@ -88,8 +88,9 @@ struct BedsideView: View {
     @State private var thermalState = ProcessInfo.processInfo.thermalState
     @State private var editing = false
     @AppStorage("bedside.brightness") private var brightness = BedsideBrightness.dim
-    @GestureState private var dragLevel: Double?
-    private var level: Double { dragLevel ?? brightness }
+    @GestureState private var dragging = false
+    @State private var brightnessDrag = BedsideBrightness.Drag()
+    private var level: Double { brightnessDrag.level ?? brightness }
     private var dimmed: Bool { brightness < 1 }
     @AppStorage("bedside.stayAwake") private var stayAwake = false
     @State private var expiredInterruption: Date?
@@ -147,6 +148,7 @@ struct BedsideView: View {
         let controlsInk = BedsideColorInput.needsLightInk(screen.tint) ? Color.white : ink
         let immersive = (screen.fadeControls ?? true) && active && !editing && phase == .active && !voiceOver && !switchControl
         let fade = hidden && immersive
+        let controlsEnabled = !fade && brightnessDrag.level == nil
         let conserve = lowPower || thermalState == .serious || thermalState == .critical
         let animate = !editing && !conserve && !fade && phase == .active
         let display = reducedScreen(screen, conserve: conserve || tent)
@@ -196,14 +198,18 @@ struct BedsideView: View {
             }
             .environment(\.layoutDirection, controlsDirection)
             .padding(.horizontal, 16)
-            .opacity(fade ? 0 : 1).allowsHitTesting(!fade).accessibilityHidden(fade)
+            .opacity(fade ? 0 : 1).allowsHitTesting(controlsEnabled).accessibilityHidden(fade)
             GeometryReader { proxy in
                 face(display, ink: ink, animate: animate)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .contentShape(Rectangle())
                     .gesture(adjustment(height: proxy.size.height))
+                    .onChange(of: dragging) {
+                        // A cancelled drag resets GestureState without calling onEnded.
+                        if !dragging { brightnessDrag = .init() }
+                    }
                     .overlay(alignment: .top) {
-                        if let dragLevel {
+                        if let dragLevel = brightnessDrag.level {
                             Label(dragLevel.formatted(.percent.precision(.fractionLength(0))), systemImage: "sun.max.fill")
                                 .font(.headline.monospacedDigit()).padding(.horizontal, 14).padding(.vertical, 7)
                                 .background(.black.opacity(0.85), in: .capsule)
@@ -217,7 +223,7 @@ struct BedsideView: View {
             }
             .environment(\.layoutDirection, controlsDirection)
             .padding(.horizontal, 16)
-            .opacity(fade ? 0 : 1).allowsHitTesting(!fade).accessibilityHidden(fade)
+            .opacity(fade ? 0 : 1).allowsHitTesting(controlsEnabled).accessibilityHidden(fade)
         }
         .padding(.vertical, 8)
         .foregroundStyle(controlsInk).tint(controlsInk)
@@ -335,14 +341,16 @@ struct BedsideView: View {
     }
 
     private func adjustment(height: CGFloat) -> some Gesture {
-        let drag = DragGesture(minimumDistance: 8)
-            .updating($dragLevel) { value, level, _ in
-                guard abs(value.translation.height) > abs(value.translation.width) else { return }
-                level = BedsideBrightness.level(from: brightness, translation: value.translation.height, height: height)
+        let drag = DragGesture(minimumDistance: 8, coordinateSpace: .global)
+            .updating($dragging) { _, active, _ in active = true }
+            .onChanged { value in
+                brightnessDrag.update(from: brightness, translation: value.translation, height: height)
             }
             .onEnded { value in
-                guard abs(value.translation.height) > abs(value.translation.width) else { return }
-                brightness = BedsideBrightness.level(from: brightness, translation: value.translation.height, height: height)
+                brightnessDrag.update(from: brightness, translation: value.translation, height: height)
+                defer { brightnessDrag = .init() }
+                guard let level = brightnessDrag.level else { return }
+                brightness = level
                 interaction = .now
             }
         return drag.exclusively(before: TapGesture().onEnded { cycleTint() })

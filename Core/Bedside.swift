@@ -42,6 +42,20 @@ struct BedsideLaunch {
 /// Dim only the Bedside view. Half the height of the face covers the full range.
 enum BedsideBrightness {
     static let dim = 0.6
+
+    struct Drag {
+        private(set) var level: Double?
+        private var lastY = 0.0
+
+        mutating func update(from initial: Double, translation: CGSize, height: Double) {
+            // Once a vertical swipe starts, keep it through sideways drift over the controls.
+            guard level != nil || abs(translation.height) > abs(translation.width) else { return }
+            // Use each step so reversing at either limit takes effect immediately.
+            level = BedsideBrightness.level(from: level ?? initial, translation: translation.height - lastY, height: height)
+            lastY = translation.height
+        }
+    }
+
     static func level(from initial: Double, translation: Double, height: Double) -> Double {
         min(1, max(0.08, initial - translation / max(120, height / 2)))
     }

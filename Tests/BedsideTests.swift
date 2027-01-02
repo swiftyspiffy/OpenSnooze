@@ -277,6 +277,32 @@ import Testing
     #expect(BedsideBrightness.level(from: 0.5, translation: 200, height: 240) == 0.08)
 }
 
+@Test func bedsideBrightnessKeepsTrackingAfterSidewaysDrift() {
+    var drag = BedsideBrightness.Drag()
+    drag.update(from: 0.5, translation: CGSize(width: 6, height: 50), height: 400)
+    #expect(drag.level == 0.25)
+    drag.update(from: 0.5, translation: CGSize(width: 90, height: 25), height: 400)
+    #expect(drag.level == 0.375)
+    drag.update(from: 0.5, translation: CGSize(width: 100, height: -50), height: 400)
+    #expect(drag.level == 0.75)
+
+    var horizontal = BedsideBrightness.Drag()
+    horizontal.update(from: 0.5, translation: CGSize(width: 100, height: -50), height: 400)
+    #expect(horizontal.level == nil)
+}
+
+@Test func bedsideBrightnessReversesImmediatelyAfterPassingEitherLimit() {
+    var drag = BedsideBrightness.Drag()
+    drag.update(from: 0.5, translation: CGSize(width: 0, height: 200), height: 400)
+    #expect(drag.level == 0.08)
+    drag.update(from: 0.5, translation: CGSize(width: 0, height: 150), height: 400)
+    #expect(drag.level == 0.33)
+    drag.update(from: 0.5, translation: CGSize(width: 0, height: -200), height: 400)
+    #expect(drag.level == 1)
+    drag.update(from: 0.5, translation: CGSize(width: 0, height: -150), height: 400)
+    #expect(drag.level == 0.75)
+}
+
 @Test func bedsideCyclesSixColorsWithoutChangingLayoutOrOverrides() throws {
     var library = BedsideScreens()
     library.current.items[0].color = 0xFFD6A3
