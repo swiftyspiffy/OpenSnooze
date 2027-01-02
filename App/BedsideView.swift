@@ -103,6 +103,18 @@ struct BedsideView: View {
         return reader.listening && SessionFilter.isBriefDrop(dropped, now: .now)
     }
 
+    private var releaseReason: ActivityDetail? {
+        guard stayAwake else { return .screenOffSetting }
+        if thermalState == .critical { return .criticalHeat }
+        if thermalState == .serious { return .seriousHeat }
+        if editing { return .customizeBedside }
+        guard phase == .active else { return phase == .background ? .appInBackground : .appInactive }
+        if active || paused || reconnecting { return nil }
+        if reader.listening && reader.interruptedAt != nil { return .reconnectTimeout }
+        guard connected else { return .lost }
+        return reader.state.active == nil ? .therapyUnknown : .therapyStopped
+    }
+
     private var status: String {
         if reconnecting { return String(localized: "Checking therapy status") }
         if paused { return String(localized: "Therapy paused") }
@@ -278,13 +290,13 @@ struct BedsideView: View {
             do { try await Task.sleep(for: .seconds(max(0, remaining))) } catch { return }
             expiredInterruption = dropped
         }
-        .onChange(of: stayAwake && thermalState != .serious && thermalState != .critical && !editing && phase == .active && (active || paused || reconnecting), initial: true) { _, keepOn in
-            ActiveDisplay.setAwake(keepOn, for: displayID)
+        .onChange(of: releaseReason, initial: true) { _, reason in
+            ActiveDisplay.setAwake(reason == nil, for: displayID, bedside: reason ?? .enabled)
             #if OVERNIGHT_TEST
             capture()
             #endif
         }
-        .onDisappear { ActiveDisplay.setAwake(false, for: displayID) }
+        .onDisappear { ActiveDisplay.setAwake(false, for: displayID, bedside: releaseReason ?? .bedsideClosed) }
     }
 
     @ViewBuilder private func face(_ screen: BedsideScreen, ink: Color, animate: Bool) -> some View {
@@ -371,19 +383,13 @@ struct BedsideView: View {
     }
 }
 
-/// The idle timer belongs to UIApplication, even when multiple iPad windows are open.
 @MainActor enum ActiveDisplay {
-    private static var windows = Set<UUID>()
-    private static var original = false
+    private static var holds = DisplayHolds()
 
-    static func setAwake(_ awake: Bool, for window: UUID) {
+    static func setAwake(_ awake: Bool, for window: UUID, bedside: ActivityDetail? = nil) {
         let app = UIApplication.shared
-        if awake {
-            if windows.isEmpty { original = app.isIdleTimerDisabled }
-            windows.insert(window)
-            app.isIdleTimerDisabled = true
-        } else if windows.remove(window) != nil && windows.isEmpty {
-            app.isIdleTimerDisabled = original
+        if let disabled = holds.setAwake(awake, for: window, idleTimerDisabled: app.isIdleTimerDisabled, bedside: bedside) {
+            app.isIdleTimerDisabled = disabled
         }
     }
 }

@@ -77,6 +77,8 @@ enum DeveloperStep: String, Codable, CaseIterable, Sendable {
     case equipment = "Reports · Equipment"
     case compare = "Reports · Compare nights"
     case bedside = "Reports · Bedside mode"
+    case bedsideAwake = "Bedside · Keeping screen awake"
+    case bedsideReleased = "Bedside · Auto-Lock allowed"
     case watch = "Watch · Transfer"
     case checkIn = "Watch · Morning check-in"
     case removeWatch = "Watch · Clear data"
@@ -114,7 +116,7 @@ struct DeveloperEntry: Codable, Equatable, Sendable {
         case .failed, .denied, .unavailable, .timedOut, .interrupted, .rejected, .malformed,
              .storage, .partial, .ambiguous, .mismatch, .zone, .offline, .dns, .unreachable, .lost,
              .tls, .blocked, .transport, .invalid, .html, .unconfirmed, .tooLarge, .rateLimited,
-             .invalidReport, .expired, .noHistory: true
+             .invalidReport, .expired, .noHistory, .seriousHeat, .criticalHeat, .therapyUnknown, .reconnectTimeout: true
         default: false
         }
     }

@@ -2,6 +2,76 @@ import Foundation
 import Testing
 @testable import TherapyCore
 
+@Test @MainActor func bedsideLogsOneReleasePerHoldAndKeepsTheReasonAfterRelaunch() throws {
+    let directory = URL.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+    defer { try? FileManager.default.removeItem(at: directory) }
+    let file = directory.appending(path: "activity.json")
+    let history = ActivityHistory(file: file)
+    var display = DisplayHolds()
+    let window = UUID()
+    var disabled = false
+    func update(_ reason: ActivityDetail?) {
+        if let next = display.setAwake(reason == nil, for: window, idleTimerDisabled: disabled,
+                                       bedside: reason ?? .enabled, history: history) {
+            disabled = next
+        }
+    }
+    update(.screenOffSetting)
+    #expect(history.records.isEmpty)
+    update(nil)
+    update(nil)
+    #expect(disabled)
+    update(.therapyUnknown)
+    update(.appInactive)
+    update(.bedsideClosed)
+    #expect(!disabled)
+    history.log(.connected)
+    update(nil)
+    update(.reconnectTimeout)
+    history.flush()
+    let saved = ActivityHistory(file: file)
+    let records = saved.records.filter(ActivityRecord.Filter.bedside.includes)
+    #expect(records.map(\.kind) == [.bedsideReleased, .bedsideAwake, .bedsideReleased, .bedsideAwake])
+    #expect(records.compactMap(\.detail) == [.reconnectTimeout, .therapyUnknown])
+    #expect(saved.records.filter(ActivityRecord.Filter.errors.includes).map(\.detail) == [.reconnectTimeout, .therapyUnknown])
+    let report = String(decoding: try JSONEncoder().encode(saved.diagnostics), as: UTF8.self)
+    #expect(!report.contains(window.uuidString))
+    #expect(report.contains("Therapy status unknown"))
+}
+
+@Test @MainActor func bedsideOnlyReleasesTheLastWindowAndRestoresTheOriginalTimer() {
+    let history = ActivityHistory()
+    let first = UUID(), second = UUID()
+    var display = DisplayHolds()
+    func update(_ window: UUID, _ reason: ActivityDetail?, disabled: Bool = true) -> Bool? {
+        display.setAwake(reason == nil, for: window, idleTimerDisabled: disabled,
+                         bedside: reason ?? .enabled, history: history)
+    }
+    #expect(update(first, nil, disabled: false) == true)
+    #expect(update(second, nil) == true)
+    #expect(update(first, .bedsideClosed) == nil)
+    #expect(history.records.map(\.kind) == [.bedsideAwake])
+    #expect(update(second, .seriousHeat) == false)
+    #expect(update(second, .criticalHeat, disabled: false) == nil)
+    #expect(history.records.map(\.kind) == [.bedsideReleased, .bedsideAwake])
+    #expect(history.records.first?.detail == .seriousHeat)
+    // If something else already disabled Auto-Lock, Bedside never restores it to on.
+    #expect(update(first, nil) == true)
+    #expect(update(first, .appInactive) == true)
+    #expect(history.records.count == 2)
+}
+
+@Test @MainActor func bluetoothReadsShareTheTimerWithoutGeneratingBedsideEvents() {
+    let history = ActivityHistory()
+    var display = DisplayHolds()
+    let reader = UUID(), bedside = UUID()
+    #expect(display.setAwake(true, for: reader, idleTimerDisabled: false, history: history) == true)
+    #expect(display.setAwake(true, for: bedside, idleTimerDisabled: true, bedside: .enabled, history: history) == true)
+    #expect(display.setAwake(false, for: bedside, idleTimerDisabled: true, bedside: .bedsideClosed, history: history) == nil)
+    #expect(display.setAwake(false, for: reader, idleTimerDisabled: true, history: history) == false)
+    #expect(history.records.isEmpty)
+}
+
 @Test func bedsideDesignsSaveIndependently() throws {
     var library = BedsideScreens.load(Data())
     let original = library.current

@@ -83,6 +83,7 @@ struct ConnectionStatus: View {
                     Text("All").tag(ActivityRecord.Filter.all)
                     Text("Errors").tag(ActivityRecord.Filter.errors)
                     Text("Bluetooth").tag(ActivityRecord.Filter.bluetooth)
+                    Text("Bedside mode").tag(ActivityRecord.Filter.bedside)
                     Text("Sync").tag(ActivityRecord.Filter.sync)
                     Text("Smart home").tag(ActivityRecord.Filter.home)
                 }

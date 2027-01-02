@@ -100,6 +100,8 @@ Tap the preview for a full-size sample. Tap **Save** to keep changes on this dev
 
 During a Bluetooth interruption, Bedside mode shows that it’s checking therapy for up to two minutes. If the same machine confirms ongoing therapy during that window, the clock keeps the original start time. A longer gap starts a fresh clock when therapy is detected again. Leaving Bedside mode or ending therapy releases the screen. Lock Screen and StandBy use the separate Live Activity setting.
 
+If the screen goes dark overnight, open **Settings → Connection & activity → Recent activity** and set **Filter** to **Bedside mode**. **Bedside · Auto-Lock allowed** shows when and why OpenSnooze stopped keeping the screen awake. **Bedside · Keeping screen awake** shows when it started again. These entries describe what the app requested. They can’t tell you whether the phone actually locked.
+
 ## Reports and alerts
 
 **Night** shows therapy duration, available scores and component points, event counts, timed intervals, measurements and an event list. Local estimates, CpapDash and imported myAir scores have separate labels. Missing measurements remain blank. Choose a signal, then touch the chart to inspect its nearest sample. The charts use data supplied by the selected source. For example, a summary file cannot supply a breathing waveform. Tap the score for the point breakdown or a metric for an explanation, the latest reading and a 14-day chart. Changes compare with the preceding night with recorded use, skipping blank days and incompatible measurements. The moon and stars move while the app is active unless Reduce Motion is enabled.

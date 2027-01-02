@@ -19,6 +19,7 @@ enum ActivityKind: String, Codable, CaseIterable {
     case micro = "Transcend Micro", mini = "AirMini", server = "HMS-CPAP", qr = "Setup scanner"
     case alerts = "Notifications", sleep = "Sleep stages", widget = "Widgets", watch = "Watch sync"
     case liveActivity = "Live Activity", lock = "App lock", feedback = "Feedback delivery"
+    case bedsideAwake = "Bedside · Keeping screen awake", bedsideReleased = "Bedside · Auto-Lock allowed"
 }
 
 enum ActivityDetail: String, Codable, CaseIterable {
@@ -40,6 +41,10 @@ enum ActivityDetail: String, Codable, CaseIterable {
     case invalid = "Invalid settings", html = "Unexpected HTML response", unconfirmed = "No receipt"
     case tooLarge = "Too large", rateLimited = "Rate limited", invalidReport = "Invalid report"
     case test = "Test", scheduled = "Scheduled", expired = "Expired", superseded = "Replaced by newer state"
+    case screenOffSetting = "“Keep screen on” is off", bedsideClosed = "Bedside closed", customizeBedside = "Customize Bedside"
+    case appInactive = "App inactive", appInBackground = "App in background"
+    case seriousHeat = "Serious thermal state", criticalHeat = "Critical thermal state"
+    case therapyUnknown = "Therapy status unknown", therapyStopped = "Therapy stopped", reconnectTimeout = "Reconnect timed out"
 
     static func failure(_ error: Error) -> Self {
         switch error {
@@ -152,7 +157,7 @@ struct ActivityRecord: Codable, Identifiable, Sendable {
     var destination: String?
 
     enum Filter: CaseIterable {
-        case all, errors, bluetooth, sync, home
+        case all, errors, bluetooth, bedside, sync, home
 
         func includes(_ entry: ActivityRecord) -> Bool {
             switch self {
@@ -163,10 +168,12 @@ struct ActivityRecord: Codable, Identifiable, Sendable {
                 guard let detail = entry.detail else { return false }
                 return [.failed, .denied, .timedOut, .interrupted, .rejected, .malformed, .storage, .offline, .dns,
                         .unreachable, .lost, .tls, .blocked, .transport, .invalid, .html, .unconfirmed, .tooLarge,
-                        .rateLimited, .invalidReport, .unavailable, .expired].contains(detail)
+                        .rateLimited, .invalidReport, .unavailable, .expired, .seriousHeat, .criticalHeat,
+                        .therapyUnknown, .reconnectTimeout].contains(detail)
             case .bluetooth:
                 return [.connected, .reconnect, .disconnected, .bluetooth, .pairing, .monitor, .status,
                         .stream, .micro, .unavailable, .readFailed].contains(entry.kind)
+            case .bedside: return entry.kind == .bedsideAwake || entry.kind == .bedsideReleased
             case .sync:
                 return [.sync, .synced, .recovered, .readFailed, .watch, .history, .library, .imported, .micro].contains(entry.kind)
             case .home:
@@ -244,6 +251,8 @@ struct ActivityRecord: Codable, Identifiable, Sendable {
         case .widget: event(.widgets)
         case .watch: event(.watch)
         case .liveActivity: event(.liveActivity)
+        case .bedsideAwake: event(.bedsideAwake, .enabled)
+        case .bedsideReleased: event(.bedsideReleased)
         case .home, .simulation: event(.home)
         case .qr: event(.qr)
         case .alerts:

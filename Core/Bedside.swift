@@ -1,5 +1,27 @@
 import Foundation
 
+/// Bedside and Bluetooth reads across all windows share the app's idle timer.
+@MainActor struct DisplayHolds {
+    private var windows = Set<UUID>()
+    private var original = false
+
+    /// Only log Bedside when it changes the timer. A nil result leaves the setting alone.
+    mutating func setAwake(_ awake: Bool, for window: UUID, idleTimerDisabled: Bool,
+                           bedside: ActivityDetail? = nil, history: ActivityHistory = .shared) -> Bool? {
+        if !awake {
+            guard windows.remove(window) != nil, windows.isEmpty else { return nil }
+            if !original, let bedside { history.log(.bedsideReleased, bedside) }
+            return original
+        }
+        if windows.isEmpty {
+            original = idleTimerDisabled
+            if !original, bedside != nil { history.log(.bedsideAwake) }
+        }
+        windows.insert(window)
+        return true
+    }
+}
+
 /// A confirmed start is stable through short radio interruptions and mask breaks.
 struct BedsideLaunch {
     static let key = "bedside.openAutomatically"
