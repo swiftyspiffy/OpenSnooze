@@ -418,6 +418,38 @@ private func json(_ request: URLRequest) throws -> [String: Any] {
     }
 }
 
+@Test @MainActor func bedsideFeedbackSurvivesRelaunchWithoutADeveloperRecording() async throws {
+    let dir = URL.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+    defer { try? FileManager.default.removeItem(at: dir) }
+    let file = dir.appending(path: "activity.json")
+    let history = ActivityHistory(file: file)
+    history.log(.bedsideAwake)
+    #expect(ActivityHistory(file: file).records.first?.kind == .bedsideAwake)
+    history.log(.bedsideReleased, .therapyUnknown)
+
+    let reopened = ActivityHistory(file: file)
+    let recorder = Recorder()
+    for kind in [FeedbackKind.problem, .other] {
+        var draft = FeedbackDraft(category: kind, context: context, app: details, screens: [])
+        draft.message = "Screen went dark overnight"
+        let withoutLogs = await draft.snapshot(activity: reopened.diagnostics, developer: [])
+        #expect(withoutLogs.logs == nil)
+        draft.includeActivity = true
+        let reviewed = await draft.snapshot(activity: reopened.diagnostics, developer: [])
+        try await recorder.api.submit(reviewed)
+        let request = try #require(await recorder.requests.last)
+        let payload = try json(request)
+        #expect(payload["developerLogs"] == nil)
+        let logs = try #require(payload["logs"] as? [[String: Any]])
+        #expect(logs.compactMap { $0["kind"] as? String } == [ActivityKind.bedsideReleased.rawValue, ActivityKind.bedsideAwake.rawValue])
+        #expect(logs.first?["detail"] as? String == "Therapy status unknown")
+        #expect(logs.last?["at"] as? String == "1970-01-01T00:00:00.000Z")
+        #expect(logs.allSatisfy { Set($0.keys).isSubset(of: ["kind", "detail", "at"]) })
+    }
+    reopened.clear()
+    #expect(ActivityHistory(file: file).records.isEmpty)
+}
+
 @Test @MainActor func legacyLogKeepsItsTimeAndRouteAndCanBeCleared() throws {
     let dir = URL.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
     defer { try? FileManager.default.removeItem(at: dir) }

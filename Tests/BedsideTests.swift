@@ -28,7 +28,6 @@ import Testing
     history.log(.connected)
     update(nil)
     update(.reconnectTimeout)
-    history.flush()
     let saved = ActivityHistory(file: file)
     let records = saved.records.filter(ActivityRecord.Filter.bedside.includes)
     #expect(records.map(\.kind) == [.bedsideReleased, .bedsideAwake, .bedsideReleased, .bedsideAwake])

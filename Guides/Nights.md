@@ -102,6 +102,8 @@ During a Bluetooth interruption, Bedside mode shows that it’s checking therapy
 
 If the screen goes dark overnight, open **Settings → Connection & activity → Recent activity** and set **Filter** to **Bedside mode**. **Bedside · Auto-Lock allowed** shows when and why OpenSnooze stopped keeping the screen awake. **Bedside · Keeping screen awake** shows when it started again. These entries describe what the app requested. They can’t tell you whether the phone actually locked.
 
+The last 2,000 activity events stay on your device across launches. To report an overnight issue, choose **Help & feedback → Report a problem**, turn on **Include app logs** and tap **Review message**. You can inspect the full activity log before sending. The filter only affects the on-screen list. No developer recording is needed.
+
 ## Reports and alerts
 
 **Night** shows therapy duration, available scores and component points, event counts, timed intervals, measurements and an event list. Local estimates, CpapDash and imported myAir scores have separate labels. Missing measurements remain blank. Choose a signal, then touch the chart to inspect its nearest sample. The charts use data supplied by the selected source. For example, a summary file cannot supply a breathing waveform. Tap the score for the point breakdown or a metric for an explanation, the latest reading and a 14-day chart. Changes compare with the preceding night with recorded use, skipping blank days and incompatible measurements. The moon and stars move while the app is active unless Reduce Motion is enabled.

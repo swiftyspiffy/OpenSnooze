@@ -278,6 +278,8 @@ struct ActivityRecord: Codable, Identifiable, Sendable {
                              delay: delay.flatMap { (1...3600).contains($0) ? $0 : nil }, skipReason: skipReason, destination: destination), at: 0)
         if records.count > Self.limit { records.removeLast() }
         save()
+        // A Bedside release can arrive after the app's background flush, just before suspension.
+        if kind == .bedsideReleased || kind == .bedsideAwake { flush() }
     }
 
     func clear() {
